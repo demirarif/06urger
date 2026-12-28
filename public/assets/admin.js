@@ -621,25 +621,33 @@
       return Promise.reject(new Error(s.kind === 'video' ? 'Bu alan MP4, MOV ya da WebM video kabul eder.' : 'Bu alan JPEG, PNG ya da WebP fotoğraf kabul eder.'));
     }
     if (file.size > 600 * 1024 * 1024) return Promise.reject(new Error('Dosya 600 MB sınırını aşıyor.'));
+    var yer = '/api/admin/places/' + placeId + '/media/' + encodeURIComponent(s.key);
     return (s.kind === 'photo' ? downscale(file) : Promise.resolve(file)).then(function (body) {
+      // Sunucu bir adres verirse dosya doğrudan depoya gider; vermezse sunucunun kendisine yüklenir
+      return api('POST', yer + '/adres', { tur: body.type || type, boyut: body.size }).then(function (r) { return gonder(body, r); });
+    });
+    function gonder(body, r) {
+      var ad = body.name || file.name || 'dosya', dis = r.yukle;
       return new Promise(function (res, rej) {
         var x = new XMLHttpRequest();
-        x.open('PUT', '/api/admin/places/' + placeId + '/media/' + encodeURIComponent(s.key));
-        x.withCredentials = true;
-        x.setRequestHeader('X-Requested-With', '06urger');
+        x.open('PUT', dis || yer);
+        if (!dis) {
+          x.withCredentials = true;
+          x.setRequestHeader('X-Requested-With', '06urger');
+          x.setRequestHeader('X-Filename', encodeURIComponent(ad));
+        }
         x.setRequestHeader('Content-Type', body.type || type);
-        x.setRequestHeader('X-Filename', encodeURIComponent(body.name || file.name || 'dosya'));
         x.upload.onprogress = function (e) { if (e.lengthComputable && onProgress) onProgress(e.loaded / e.total); };
         x.onload = function () {
           var j = {}; try { j = JSON.parse(x.responseText || '{}'); } catch (e) { j = {}; }
-          if (x.status === 401) { S.user = null; renderAuth('login'); rej(new Error(j.error || 'Oturum kapandı.')); }
+          if (x.status === 401 && !dis) { S.user = null; renderAuth('login'); rej(new Error(j.error || 'Oturum kapandı.')); }
           else if (x.status >= 200 && x.status < 300) res(j);
-          else rej(new Error(j.error || 'Yükleme başarısız (' + x.status + ')'));
+          else rej(new Error(!dis && j.error || 'Yükleme başarısız (' + x.status + ')'));
         };
         x.onerror = function () { rej(new Error('Bağlantı koptu, yükleme tamamlanamadı.')); };
         x.send(body);
-      });
-    });
+      }).then(function (j) { return dis ? api('POST', yer + '/tamam', { yol: r.yol, ad: ad }) : j; });
+    }
   }
   function bindMedia(root, p) {
     function go(key, file, card) {

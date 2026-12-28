@@ -10,6 +10,7 @@ import hmac
 import json
 import mimetypes
 import os
+import random
 import re
 import secrets
 import shutil
@@ -21,6 +22,8 @@ import time
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlsplit
+
+import bulut
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PUBLIC = os.path.realpath(os.path.join(ROOT, "public"))
@@ -65,7 +68,7 @@ if ALAN and not re.match(r"^[a-z0-9-]+(\.[a-z0-9-]+)+$", ALAN):
     raise SystemExit("ALAN yalnızca alan adı olmalı, örnek: ornek.com")
 # Vercel: disk kalıcı değil, sıkıştırmayı ve sayfaları dağıtımı Vercel yapar
 BULUT = bool(os.environ.get("VERCEL"))
-UZAK = os.environ.get("DATABASE_URL") or ""
+UZAK = bool(os.environ.get("DATABASE_URL"))  # veri data/ klasöründe değil Neon ve Vercel Blob'da (bulut.py)
 SIKISAN = (".html", ".css", ".js", ".json", ".svg", ".txt")
 SIKISIK = {}  # {dosya: (etag, gzip'li içerik)}
 
@@ -93,7 +96,9 @@ def now_iso():
     return datetime.now(timezone(timedelta(hours=3))).strftime("%Y-%m-%dT%H:%M:%S")  # sunucu nerede olursa olsun Türkiye saati
 
 
-def db():
+def db(bayat=False):
+    if UZAK:
+        return bulut.baglan(kur, bayat)
     con = sqlite3.connect(DB_PATH, timeout=30)
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys=ON")
@@ -134,21 +139,28 @@ def sutun_ekle(con, tablo, sutunlar):
     return bool(yeni)
 
 
+def kur(con):
+    """Tabloları ve eksik sütunları tamamlar, veritabanı boşsa başlangıç verisini yazar, süresi dolan oturumları siler."""
+    con.executescript(SCHEMA)
+    sutun_ekle(con, "places", ["google TEXT", "branches TEXT DEFAULT '[]'", "smash INTEGER DEFAULT 0", "fiyat TEXT"])
+    sutun_ekle(con, "slots", ["tips TEXT"])
+    sutun_ekle(con, "sessions", ["kod_id INTEGER", "ad TEXT"])
+    if sutun_ekle(con, "users", ["ad TEXT DEFAULT ''", "rol TEXT DEFAULT 'ekip'", "sifre_degis INTEGER DEFAULT 0"]):
+        con.execute("UPDATE users SET rol='sahip' WHERE id=(SELECT MIN(id) FROM users)")  # ilk hesap sitenin sahibi
+    con.commit()
+    if con.execute("SELECT COUNT(*) FROM places").fetchone()[0] == 0 and os.path.isfile(SEED):
+        seed_db(con)
+    con.execute("DELETE FROM sessions WHERE expires_at < ?", (int(time.time()),))
+    con.commit()
+
+
 def init_db():
+    if UZAK:
+        return db().close()  # kurulumu ilk bağlantı yapar
     os.makedirs(UPLOADS, exist_ok=True)
     con = db()
     try:
-        con.executescript(SCHEMA)
-        sutun_ekle(con, "places", ["google TEXT", "branches TEXT DEFAULT '[]'", "smash INTEGER DEFAULT 0", "fiyat TEXT"])
-        sutun_ekle(con, "slots", ["tips TEXT"])
-        sutun_ekle(con, "sessions", ["kod_id INTEGER", "ad TEXT"])
-        if sutun_ekle(con, "users", ["ad TEXT DEFAULT ''", "rol TEXT DEFAULT 'ekip'", "sifre_degis INTEGER DEFAULT 0"]):
-            con.execute("UPDATE users SET rol='sahip' WHERE id=(SELECT MIN(id) FROM users)")  # ilk hesap sitenin sahibi
-        con.commit()
-        if con.execute("SELECT COUNT(*) FROM places").fetchone()[0] == 0 and os.path.isfile(SEED):
-            seed_db(con)
-        con.execute("DELETE FROM sessions WHERE expires_at < ?", (int(time.time()),))
-        con.commit()
+        kur(con)
     finally:
         con.close()
 
@@ -670,6 +682,7 @@ class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     server_version = "06urger"
     sys_version = ""
+    govde = None  # okunan istek gövdesi; istek baştan çalışırsa yeniden gerekir
 
     def log_message(self, fmt, *args):
         pass
@@ -800,7 +813,9 @@ class Handler(BaseHTTPRequestHandler):
         if n > MAX_JSON:
             self.close_connection = True
             raise ApiError(413, "İstek çok büyük.")
-        raw = self.rfile.read(n) if n > 0 else b""
+        if self.govde is None:
+            self.govde = self.rfile.read(n) if n > 0 else b""
+        raw = self.govde
         if not raw.strip():
             return {}
         try:
@@ -870,6 +885,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def deneme_siniri(self, tur):
         """Aynı adresten 5 dakikada en çok 5 hatalı giriş."""
+        if UZAK:
+            if bulut.hatali_sayisi(tur, self.istemci()) >= 5:
+                raise ApiError(429, "Çok fazla hatalı deneme. 5 dakika sonra tekrar dene.")
+            return
         k, now = (tur, self.istemci()), time.time()
         with FAILS_LOCK:
             FAILS[k] = [t for t in FAILS.get(k, []) if now - t < 300]
@@ -877,6 +896,8 @@ class Handler(BaseHTTPRequestHandler):
                 raise ApiError(429, "Çok fazla hatalı deneme. 5 dakika sonra tekrar dene.")
 
     def hatali_deneme(self, tur):
+        if UZAK:
+            return bulut.hatali_ekle(tur, self.istemci())
         with FAILS_LOCK:
             FAILS.setdefault((tur, self.istemci()), []).append(time.time())
 
@@ -897,6 +918,7 @@ class Handler(BaseHTTPRequestHandler):
         self.route()
 
     def route(self):
+        self.govde = None
         try:
             adres = urlsplit(self.path)
             raw_path, sorgu = adres.path, "?" + adres.query if adres.query else ""
@@ -949,7 +971,20 @@ class Handler(BaseHTTPRequestHandler):
                 pass
 
     def api(self, path):
-        con = db()
+        son = time.monotonic() + 25
+        while time.monotonic() < son:
+            try:
+                return self.api_dene(path)
+            except bulut.Cakisma:  # aynı anda başka bir kayıt yapıldı; istek yeni veriyle baştan çalışır
+                time.sleep(random.uniform(0.01, 0.25))
+            except bulut.Ulasilamadi as e:
+                sys.stderr.write("VERİTABANI %s %s: %s\n" % (self.command, path, e))
+                break
+        self.close_connection = True
+        self.send_json(503, {"error": "Veritabanına ulaşılamadı. Birazdan yeniden dene."})
+
+    def api_dene(self, path):
+        con = db(bayat=path.startswith("/api/public/"))
         try:
             try:
                 self.api_inner(con, path)
@@ -1094,15 +1129,35 @@ class Handler(BaseHTTPRequestHandler):
                     con.execute("DELETE FROM puan WHERE place_id=?", (pid,))
                     con.execute("DELETE FROM places WHERE id=?", (pid,))
                     con.commit()
-                for p in paths:
-                    self.remove_upload(p)
+                self.dosyalari_sil(paths)
                 d = os.path.join(UPLOADS, row["slug"])
-                if re.match(r"^[a-z0-9-]+$", row["slug"]) and os.path.isdir(d):
+                if not UZAK and re.match(r"^[a-z0-9-]+$", row["slug"]) and os.path.isdir(d):
                     shutil.rmtree(d, ignore_errors=True)
                 return self.send_json(200, {"ok": True})
 
         if m == "PUT" and len(sub) == 4 and sub[0] == "places" and sub[1].isdigit() and sub[2] == "media":
             return self.upload(con, int(sub[1]), sub[3])
+
+        # Dosya sunucudan geçmeden doğrudan depoya yüklenecekse: önce adres, yükleme bitince tamam
+        if m == "POST" and len(sub) == 5 and sub[0] == "places" and sub[1].isdigit() and sub[2] == "media" and sub[4] in ("adres", "tamam"):
+            body, pid = self.read_json(), int(sub[1])
+            if not UZAK:
+                return self.send_json(200, {"yukle": None})
+            if sub[4] == "adres":
+                boyut = int(num(body.get("boyut"), "Dosya boyutu gerekli."))
+                tur = str(body.get("tur") or "").split(";")[0].strip().lower()
+                yer, slot = self.medya_yeri(con, pid, sub[3], tur, boyut)
+                yol = "%s-%d-%s.%s" % (yer, int(time.time() * 1000), secrets.token_hex(3), MIME_EXT[tur][0])
+                return self.send_json(200, {"yukle": bulut.yukleme_adresi(yol, tur, boyut), "yol": yol})
+            yol = str(body.get("yol") or "")
+            bilgi = bulut.dosya(yol) if re.match(r"^[a-z0-9-]+/[a-z0-9_-]+-\d+-[0-9a-f]{6}\.[a-z0-9]+$", yol) else None
+            if not bilgi:
+                raise ApiError(400, "Yüklenen dosya bulunamadı.")
+            tur = str(bilgi.get("contentType") or "").split(";")[0].strip().lower()
+            yer, slot = self.medya_yeri(con, pid, sub[3], tur, int(bilgi.get("size") or 0))
+            if not yol.startswith(yer + "-") or con.execute("SELECT 1 FROM media WHERE path=?", (yol,)).fetchone():
+                raise ApiError(400, "Bu dosya bu alana ait değil.")
+            return self.medya_yaz(con, pid, slot, yol, tur, int(bilgi["size"]), satir(body.get("ad"), 200))
 
         if m == "DELETE" and len(sub) == 2 and sub[0] == "media" and sub[1].isdigit():
             r = con.execute("SELECT * FROM media WHERE id=?", (int(sub[1]),)).fetchone()
@@ -1112,7 +1167,7 @@ class Handler(BaseHTTPRequestHandler):
                 con.execute("DELETE FROM media WHERE id=?", (r["id"],))
                 con.execute("UPDATE places SET updated_at=? WHERE id=?", (now_iso(), r["place_id"]))
                 con.commit()
-            self.remove_upload(r["path"])
+            self.dosyalari_sil([r["path"]])
             return self.send_json(200, {"ok": True})
 
         if m == "PUT" and sub == ["settings"]:
@@ -1254,6 +1309,16 @@ class Handler(BaseHTTPRequestHandler):
 
         raise ApiError(404, "Böyle bir adres yok.")
 
+    def dosyalari_sil(self, yollar):
+        if not UZAK:
+            for yol in yollar:
+                self.remove_upload(yol)
+            return
+        try:
+            bulut.dosya_sil(yollar)
+        except bulut.Ulasilamadi as e:  # kayıt silindi; dosya depoda kalırsa yalnızca yer tutar
+            sys.stderr.write("DOSYA SİLİNEMEDİ %s: %s\n" % (yollar, e))
+
     def remove_upload(self, rel):
         full = os.path.realpath(os.path.join(UPLOADS, *rel.split("/")))
         base = os.path.realpath(UPLOADS)
@@ -1266,32 +1331,48 @@ class Handler(BaseHTTPRequestHandler):
         except (OSError, ValueError):
             pass
 
-    def upload(self, con, pid, slot_key):
+    def medya_yeri(self, con, pid, slot_key, mime, size):
+        """Yüklenecek dosyayı denetler; (mekan/alan biçiminde yer, alan) döner."""
         place = con.execute("SELECT * FROM places WHERE id=?", (pid,)).fetchone()
         if not place:
             raise ApiError(404, "Mekan bulunamadı.")
         slot = con.execute("SELECT * FROM slots WHERE key=?", (slot_key,)).fetchone()
         if not slot:
             raise ApiError(404, "Böyle bir medya alanı yok.")
+        if size > MAX_UPLOAD:
+            raise ApiError(413, "Dosya çok büyük (en fazla 600 MB).")
+        if size <= 0:
+            raise ApiError(400, "Boş dosya yüklenemez.")
+        if mime not in MIME_EXT:
+            raise ApiError(400, "Bu dosya türü desteklenmiyor (JPEG, PNG, WebP, MP4, MOV, WebM).")
+        if MIME_EXT[mime][1] != slot["kind"]:
+            raise ApiError(400, "Bu alana %s yüklenmeli." % ("fotoğraf" if slot["kind"] == "photo" else "video"))
+        if not re.match(r"^[a-z0-9-]+$", place["slug"]):
+            raise ApiError(400, "Mekan adresi geçersiz.")
+        return "%s/%s" % (place["slug"], slot_key), slot
+
+    def medya_yaz(self, con, pid, slot, rel, mime, size, original):
+        now = now_iso()
+        with WRITE_LOCK:
+            cur = con.execute("INSERT INTO media(place_id,slot,kind,path,mime,size,original_name,created_at) "
+                              "VALUES(?,?,?,?,?,?,?,?)", (pid, slot["key"], slot["kind"], rel, mime, size, original, now))
+            con.execute("UPDATE places SET updated_at=? WHERE id=?", (now, pid))
+            con.commit()
+        self.send_json(201, {"media": {"id": cur.lastrowid, "slot": slot["key"], "slot_label": slot["label"], "kind": slot["kind"],
+                                       "url": "/uploads/" + rel, "mime": mime}})
+
+    def upload(self, con, pid, slot_key):
+        if UZAK:
+            raise ApiError(400, "Dosya bu adresten yüklenmez.")
         cl = self.headers.get("Content-Length")
         if cl is None or not cl.strip().isdigit():
             raise ApiError(400, "Content-Length gerekli.")
         size = int(cl)
-        if size > MAX_UPLOAD:
-            raise ApiError(413, "Dosya çok büyük (en fazla 600 MB).")
-        if size == 0:
-            raise ApiError(400, "Boş dosya yüklenemez.")
         mime = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
-        if mime not in MIME_EXT:
-            raise ApiError(400, "Bu dosya türü desteklenmiyor (JPEG, PNG, WebP, MP4, MOV, WebM).")
-        ext, kind = MIME_EXT[mime]
-        if kind != slot["kind"]:
-            raise ApiError(400, "Bu alana %s yüklenmeli." % ("fotoğraf" if slot["kind"] == "photo" else "video"))
+        yer, slot = self.medya_yeri(con, pid, slot_key, mime, size)
+        ext, slug = MIME_EXT[mime][0], yer.split("/")[0]
         original = unquote(self.headers.get("X-Filename") or "")[:200]
         original = re.sub(r"[\x00-\x1f]", "", original)
-        slug = place["slug"]
-        if not re.match(r"^[a-z0-9-]+$", slug):
-            raise ApiError(400, "Mekan adresi geçersiz.")
         folder = os.path.join(UPLOADS, slug)
         os.makedirs(folder, exist_ok=True)
         ms = int(time.time() * 1000)
@@ -1320,15 +1401,7 @@ class Handler(BaseHTTPRequestHandler):
             except OSError:
                 pass
             raise
-        rel = "%s/%s" % (slug, fname)
-        now = now_iso()
-        with WRITE_LOCK:
-            cur = con.execute("INSERT INTO media(place_id,slot,kind,path,mime,size,original_name,created_at) "
-                              "VALUES(?,?,?,?,?,?,?,?)", (pid, slot_key, kind, rel, mime, size, original, now))
-            con.execute("UPDATE places SET updated_at=? WHERE id=?", (now, pid))
-            con.commit()
-        self.send_json(201, {"media": {"id": cur.lastrowid, "slot": slot_key, "slot_label": slot["label"], "kind": kind,
-                                       "url": "/uploads/" + rel, "mime": mime}})
+        self.medya_yaz(con, pid, slot, "%s/%s" % (slug, fname), mime, size, original)
 
 
 def lan_addresses():

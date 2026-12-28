@@ -19,6 +19,7 @@
   ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/uploads/:yol*", "destination": "https://pfh5cv7dx4ukntci.public.blob.vercel-storage.com/:yol*" },
     { "source": "/nasil-puanliyoruz", "destination": "/yontem" },
     { "source": "/m/:mekan", "destination": "/benchmark" }
   ],
