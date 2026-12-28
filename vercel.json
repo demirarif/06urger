@@ -11,7 +11,7 @@
     "api/index.py": { "maxDuration": 30, "excludeFiles": "{public/**,tests/**,araclar/**,data/**,yedekler/**,*.md,*.bat}" }
   },
   "redirects": [
-    { "source": "/:yol*", "has": [{ "type": "host", "value": "www.06urger.com" }], "destination": "https://06urger.com/:yol*", "permanent": true },
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "www.06urger.com" }], "destination": "https://06urger.com/$1", "permanent": true },
     { "source": "/", "has": [{ "type": "host", "value": "yonetim.06urger.com" }], "destination": "/admin", "permanent": false },
     { "source": "/:sayfa(benchmark|harita|nasil-puanliyoruz)", "has": [{ "type": "host", "value": "yonetim.06urger.com" }], "destination": "https://06urger.com/:sayfa", "permanent": false },
     { "source": "/m/:mekan", "has": [{ "type": "host", "value": "yonetim.06urger.com" }], "destination": "https://06urger.com/m/:mekan", "permanent": false },
