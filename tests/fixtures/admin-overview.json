@@ -1,0 +1,4012 @@
+{
+ "criteria": [
+  {
+   "key": "et",
+   "label": "Et ve pişirme",
+   "short": "Et",
+   "max": 35,
+   "desc": "Köftenin kalitesi, sululuğu ve istenen pişme derecesinin tutması."
+  },
+  {
+   "key": "denge",
+   "label": "Ekmek, sos, denge",
+   "short": "Denge",
+   "max": 20,
+   "desc": "Ekmeğin, sosun ve malzemenin birbirini taşıması."
+  },
+  {
+   "key": "ozgunluk",
+   "label": "Özgünlük",
+   "short": "Özgünlük",
+   "max": 20,
+   "desc": "Başkasında olmayanı yapmak: kendine ait tarifler, ev yapımı ürünler."
+  },
+  {
+   "key": "memnuniyet",
+   "label": "Memnuniyet ve istikrar",
+   "short": "İstikrar",
+   "max": 15,
+   "desc": "Yorumlardaki memnuniyet ve kalitenin zaman içinde korunması."
+  },
+  {
+   "key": "liste",
+   "label": "Listeler ve tavsiyeler",
+   "short": "Tavsiye",
+   "max": 7,
+   "desc": "Bağımsız listelerde ve tavsiyelerde yer alması."
+  },
+  {
+   "key": "hacim",
+   "label": "Yorum hacmi",
+   "short": "Hacim",
+   "max": 3,
+   "desc": "Yorum sayısının büyüklüğü; küçük bir güven katsayısı."
+  }
+ ],
+ "tadim": [
+  {
+   "key": "kofte",
+   "burger": true,
+   "label": "Köfte",
+   "max": 25,
+   "katman": "et",
+   "grup": "Köfte",
+   "desc": "Etin tadı, sululuğu, istenen pişme derecesi."
+  },
+  {
+   "key": "ekmek",
+   "burger": true,
+   "label": "Ekmek",
+   "max": 20,
+   "katman": "denge",
+   "grup": "Ekmek",
+   "desc": "Tazeliği, kızarması, burgeri dağılmadan taşıması."
+  },
+  {
+   "key": "denge",
+   "burger": true,
+   "label": "Denge",
+   "max": 15,
+   "katman": "ozgunluk",
+   "grup": "Denge",
+   "desc": "Köfte, ekmek, sos ve malzemenin tek ısırıkta uyumu."
+  },
+  {
+   "key": "sos",
+   "burger": true,
+   "label": "Sos",
+   "max": 10,
+   "katman": "liste",
+   "grup": "Sos ve malzeme",
+   "desc": "Tadı, miktarı, burgere yakışması."
+  },
+  {
+   "key": "ozgunluk",
+   "label": "Menü özgünlüğü",
+   "max": 10,
+   "katman": "memnuniyet",
+   "grup": "Özgünlük",
+   "desc": "Başka yerde olmayan tarifler, kendi yaptığı ürünler."
+  },
+  {
+   "key": "malzeme",
+   "burger": true,
+   "label": "Malzeme tazeliği",
+   "max": 7,
+   "katman": "liste",
+   "grup": "Sos ve malzeme",
+   "desc": "Peynir, sebze ve turşu."
+  },
+  {
+   "key": "temizlik",
+   "label": "Mekan ve temizlik",
+   "max": 4,
+   "katman": "hacim",
+   "grup": "Küçük detaylar",
+   "desc": "Masalar, tezgah, tuvalet, oturma düzeni."
+  },
+  {
+   "key": "tutum",
+   "label": "Çalışanların tutumu",
+   "max": 4,
+   "katman": "hacim",
+   "grup": "Küçük detaylar",
+   "desc": "Karşılama, ilgi, sorun çıkınca çözüm."
+  },
+  {
+   "key": "yanlar",
+   "label": "Patates ve yanlar",
+   "max": 3,
+   "katman": "hacim",
+   "grup": "Küçük detaylar",
+   "desc": "Sıcaklığı, çıtırlığı, özeni."
+  },
+  {
+   "key": "fiyat",
+   "label": "Fiyat",
+   "max": 2,
+   "katman": "hacim",
+   "grup": "Küçük detaylar",
+   "desc": "Ödediğimizin karşılığı. Fiyat performans ayrı bir liste, burada payı küçük."
+  }
+ ],
+ "slots": [
+  {
+   "key": "kapak",
+   "label": "Kapak fotoğrafı",
+   "kind": "photo",
+   "required": true,
+   "hint": "Burgerin en iyi açısı. Dikey 4:5, doğal ışık, sade arka plan.",
+   "tips": [
+    "Telefonu dik tut (4:5 ya da 9:16).",
+    "Burger kadrajın ortasında, tabak ve arka plan sade olsun.",
+    "Pencere ışığı ya da gün ışığı kullan; flaş kullanma.",
+    "Göz hizasının biraz üstünden, yaklaşık 45 derece."
+   ]
+  },
+  {
+   "key": "kesit",
+   "label": "Kesit fotoğrafı",
+   "kind": "photo",
+   "required": true,
+   "hint": "Burgeri ortadan kes; köftenin pişme derecesi ve katmanlar görünsün.",
+   "tips": [
+    "Burgeri ortadan ikiye kes.",
+    "Kesik yüzü kameraya çevir; köftenin rengi ve katmanlar net görünsün.",
+    "Yakından çek, arka planı sade tut."
+   ]
+  },
+  {
+   "key": "giris_video",
+   "label": "Giriş videosu",
+   "kind": "video",
+   "required": true,
+   "hint": "Tabela ve kapıdan içeri giriş. 3 ila 5 saniye, dikey 9:16.",
+   "tips": [
+    "Telefonu dik tut (9:16).",
+    "Önce tabelayı kadraja al, sonra kapıdan içeri yürü.",
+    "3 ila 5 saniye, tek plan, yavaş ve sabit hareket."
+   ]
+  },
+  {
+   "key": "isirik_video",
+   "label": "İlk ısırık videosu",
+   "kind": "video",
+   "required": true,
+   "hint": "İlk ısırık ve ilk tepki. 5 ila 10 saniye, dikey 9:16.",
+   "tips": [
+    "Telefonu dik tut (9:16).",
+    "Burgeri kameraya göster, sonra ilk ısırığı al.",
+    "İlk tepkin görünsün; konuşacaksan kısa tut.",
+    "5 ila 10 saniye."
+   ]
+  },
+  {
+   "key": "menu",
+   "label": "Menü fotoğrafı",
+   "kind": "photo",
+   "required": false,
+   "hint": "Fiyatlar okunacak netlikte.",
+   "tips": [
+    "Menünün tamamı kadraja girsin.",
+    "Fiyatlar okunacak netlikte olsun; parlamaya dikkat et."
+   ]
+  },
+  {
+   "key": "mekan",
+   "label": "Mekan fotoğrafı",
+   "kind": "photo",
+   "required": false,
+   "hint": "İç mekan ya da tezgah; kalabalıksa yüzler görünmesin.",
+   "tips": [
+    "İç mekanı ya da tezgahı geniş açıyla çek.",
+    "Kalabalıksa yüzler görünmesin."
+   ]
+  },
+  {
+   "key": "yapim_video",
+   "label": "Yapım videosu",
+   "kind": "video",
+   "required": false,
+   "hint": "Izgara, smash anı ya da montaj. 5 ila 15 saniye.",
+   "tips": [
+    "Izgarayı, smash anını ya da montajı çek.",
+    "5 ila 15 saniye, mümkünse yakın plan.",
+    "Çekmeden önce mekandan izin al."
+   ]
+  }
+ ],
+ "burgerler": [],
+ "stats": {
+  "places": 47,
+  "tasted": 0,
+  "places_examined": 48,
+  "reviews_total": 52763,
+  "date": "2026-12-25"
+ },
+ "settings": {
+  "tagline": "Ankara'nın burger benchmark'ı",
+  "instagram": ""
+ },
+ "places": [
+  {
+   "id": 14,
+   "slug": "etmanyak",
+   "name": "Etmanyak",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 1,
+   "total": 79.2,
+   "scores": {
+    "et": 25.167,
+    "denge": 15.333,
+    "ozgunluk": 18.5,
+    "memnuniyet": 10.5,
+    "liste": 6.667,
+    "hacim": 3.0
+   },
+   "kat": {
+    "et": 25.167,
+    "denge": 15.333,
+    "ozgunluk": 18.5,
+    "memnuniyet": 10.5,
+    "liste": 6.667,
+    "hacim": 3.0
+   },
+   "tadim": null,
+   "artilar": "Vişne Tulum, Kemiğin Gücü, haftanın burgeri gibi kendine ait tarifler; soslar çok övülüyor; en çok tavsiye edilen yerlerden",
+   "eksiler": "Kuru ya da istenenden farklı pişmiş köfte, sıradan ekmek diyenler",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.33,
+    "reviews": 6556,
+    "stars": {
+     "5": 4314,
+     "4": 1062,
+     "3": 580,
+     "2": 250,
+     "1": 350
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Etmanyak Burger&Sosis",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Etmanyak+Burger%26Sosis/data=!4m7!3m6!1s0x14d34ff85b07e763:0xf42a339d5ff14022!8m2!3d39.8964581!4d32.8562316!16s%2Fg%2F11g_zy0qxg!19sChIJY-cHW_hP0xQRIkDxX50zKvQ",
+     "lat": 39.8964581,
+     "lng": 32.8562316,
+     "reviews": 3752,
+     "rating": 4.36
+    },
+    {
+     "name": "Etmanyak Burger Sosis",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Etmanyak+Burger+Sosis/data=!4m7!3m6!1s0x14d339383d928fa3:0x12de8e1dc51576af!8m2!3d39.8638356!4d32.695272!16s%2Fg%2F11nx65nd0f!19sChIJo4-SPTg50xQRr3YVxR2O3hI",
+     "lat": 39.8638356,
+     "lng": 32.695272,
+     "reviews": 2359,
+     "rating": 4.3
+    },
+    {
+     "name": "Etmanyak Burger & Sosis",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Etmanyak+Burger+%26+Sosis/data=!4m7!3m6!1s0x14d349c8360af059:0xefca001b54691b72!8m2!3d39.913977!4d32.767145!16s%2Fg%2F11mrnxrl4v!19sChIJWfAKNshJ0xQRchtpVBsAyu8",
+     "lat": 39.913977,
+     "lng": 32.767145,
+     "reviews": 445,
+     "rating": 4.3
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 29,
+    "kotu": 174
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 1,
+   "slug": "100-burger",
+   "name": "100 Burger",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 2,
+   "total": 78.7,
+   "scores": {
+    "et": 26.0,
+    "denge": 16.667,
+    "ozgunluk": 16.5,
+    "memnuniyet": 10.5,
+    "liste": 6.0,
+    "hacim": 3.0
+   },
+   "kat": {
+    "et": 26.0,
+    "denge": 16.667,
+    "ozgunluk": 16.5,
+    "memnuniyet": 10.5,
+    "liste": 6.0,
+    "hacim": 3.0
+   },
+   "tadim": null,
+   "artilar": "Kendi ekmeği ve sosları; Sorrel, tütsülü etli Prime ve aylık burgerler",
+   "eksiler": "İstenen pişme derecesi her zaman tutmuyor; 1 ve 2 yıldız %11, sıra ve servis şikayeti",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.32,
+    "reviews": 5747,
+    "stars": {
+     "5": 3912,
+     "4": 809,
+     "3": 388,
+     "2": 201,
+     "1": 437
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "100 Burger-Emek",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/100+Burger-Emek/data=!4m7!3m6!1s0x14d34f0f61b12897:0x5b62421fa96734fd!8m2!3d39.922367!4d32.817156!16s%2Fg%2F11q2ys08mv!19sChIJlyixYQ9P0xQR_TRnqR9CYls",
+     "lat": 39.922367,
+     "lng": 32.817156,
+     "reviews": 2496,
+     "rating": 4.37
+    },
+    {
+     "name": "100 Burger-Maidan",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/100+Burger-Maidan/data=!4m7!3m6!1s0x14d3473bfb4a97d5:0x945a08d7e3f1f1ad!8m2!3d39.9095056!4d32.7652304!16s%2Fg%2F11y3htgf14!19sChIJ1ZdK-ztH0xQRrfHx49cIWpQ",
+     "lat": 39.9095056,
+     "lng": 32.7652304,
+     "reviews": 1022,
+     "rating": 4.28
+    },
+    {
+     "name": "100 Burger-Kentpark",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/100+Burger-Kentpark/data=!4m7!3m6!1s0x14d347c858261825:0x68ef841099aa1eb!8m2!3d39.9102067!4d32.7771384!16s%2Fg%2F11vxxlncbd!19sChIJJRgmWMhH0xQR66GaCUH4jgY",
+     "lat": 39.9102067,
+     "lng": 32.7771384,
+     "reviews": 1065,
+     "rating": 4.2
+    },
+    {
+     "name": "100 Burger-İncek",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/100+Burger-%C4%B0ncek/data=!4m7!3m6!1s0x14d3412f61e7dc45:0x8a3a4cd724961c3d!8m2!3d39.8317413!4d32.7322239!16s%2Fg%2F11k4xdwl40!19sChIJRdznYS9B0xQRPRyWJNdMOoo",
+     "lat": 39.8317413,
+     "lng": 32.7322239,
+     "reviews": 942,
+     "rating": 4.4
+    },
+    {
+     "name": "100 Burger-Panora",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/100+Burger-Panora/data=!4m7!3m6!1s0x14d34500035aab1b:0xcc51fd8d76104264!8m2!3d39.8482702!4d32.8332108!16s%2Fg%2F11ypzl4clx!19sChIJG6taAwBF0xQRZEIQdo39Ucw",
+     "lat": 39.8482702,
+     "lng": 32.8332108,
+     "reviews": 222,
+     "rating": 4.01
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 34,
+    "kotu": 132
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 45,
+   "slug": "unique",
+   "name": "Unique",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 3,
+   "total": 73.7,
+   "scores": {
+    "et": 23.667,
+    "denge": 16.167,
+    "ozgunluk": 14.833,
+    "memnuniyet": 9.0,
+    "liste": 7.0,
+    "hacim": 3.0
+   },
+   "kat": {
+    "et": 23.667,
+    "denge": 16.167,
+    "ozgunluk": 14.833,
+    "memnuniyet": 9.0,
+    "liste": 7.0,
+    "hacim": 3.0
+   },
+   "tadim": null,
+   "artilar": "Kendi ekmeği ve sosları; listeler puanı tam (7/7)",
+   "eksiler": "Son iki yılda 1 ve 2 yıldız %17 (genelde %11); tuzlu ya da fazla pişmiş köfte",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.27,
+    "reviews": 3903,
+    "stars": {
+     "5": 2504,
+     "4": 656,
+     "3": 317,
+     "2": 151,
+     "1": 275
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Unique Burgers",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Unique+Burgers/data=!4m7!3m6!1s0x14d34fefd9ced149:0x149c58b008211ac2!8m2!3d39.9309956!4d32.8267117!16s%2Fg%2F11gxhcmh63!19sChIJSdHO2e9P0xQRwhohCLBYnBQ",
+     "lat": 39.9309956,
+     "lng": 32.8267117,
+     "reviews": 3903,
+     "rating": 4.27
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 22,
+    "kotu": 195
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 42,
+   "slug": "the-juicy-lucy",
+   "name": "The Juicy Lucy",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 4,
+   "total": 73.3,
+   "scores": {
+    "et": 25.833,
+    "denge": 15.5,
+    "ozgunluk": 13.167,
+    "memnuniyet": 13.333,
+    "liste": 3.5,
+    "hacim": 2.0
+   },
+   "kat": {
+    "et": 25.833,
+    "denge": 15.5,
+    "ozgunluk": 13.167,
+    "memnuniyet": 13.333,
+    "liste": 3.5,
+    "hacim": 2.0
+   },
+   "tadim": null,
+   "artilar": "İçi peynirli imza burger, ev yapımı soslar; 1 ve 2 yıldız %6 ve düşüş yok",
+   "eksiler": "Ana tarif bilinen bir tarif; pişme derecesi bazen tutmuyor",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.63,
+    "reviews": 771,
+    "stars": {
+     "5": 635,
+     "4": 68,
+     "3": 21,
+     "2": 13,
+     "1": 34
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "The Juicy Lucy Burger",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/The+Juicy+Lucy+Burger/data=!4m7!3m6!1s0x14d3450c62c7066d:0x69dbd6b4a8b329cd!8m2!3d39.8769974!4d32.8607162!16s%2Fg%2F11k34mkvx5!19sChIJbQbHYgxF0xQRzSmzqLTW22k",
+     "lat": 39.8769974,
+     "lng": 32.8607162,
+     "reviews": 610,
+     "rating": 4.57
+    },
+    {
+     "name": "The Juicy Lucy Burger (çukurambar)",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/The+Juicy+Lucy+Burger+%28%C3%A7ukurambar%29/data=!4m7!3m6!1s0x14d349a920205bed:0xf57f9d9539190c51!8m2!3d39.9007198!4d32.8068485!16s%2Fg%2F11yxqyh3_j!19sChIJ7VsgIKlJ0xQRUQwZOZWdf_U",
+     "lat": 39.9007198,
+     "lng": 32.8068485,
+     "reviews": 161,
+     "rating": 4.84
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 9,
+    "kotu": 2
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 6,
+   "slug": "bromo",
+   "name": "Bromo",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 5,
+   "total": 73.2,
+   "scores": {
+    "et": 24.333,
+    "denge": 17.0,
+    "ozgunluk": 13.667,
+    "memnuniyet": 12.833,
+    "liste": 4.333,
+    "hacim": 1.0
+   },
+   "kat": {
+    "et": 24.333,
+    "denge": 17.0,
+    "ozgunluk": 13.667,
+    "memnuniyet": 12.833,
+    "liste": 4.333,
+    "hacim": 1.0
+   },
+   "tadim": null,
+   "artilar": "Kendi ekmeği ve sosları neredeyse şikayetsiz; son yıl 1 ve 2 yıldız yalnız %2,4",
+   "eksiler": "Yorumu az (467); 4 ila 11 ay önce kokulu ve çiğ köfte yazanlar olmuş",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.42,
+    "reviews": 467,
+    "stars": {
+     "5": 329,
+     "4": 71,
+     "3": 25,
+     "2": 17,
+     "1": 25
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Bromo",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Bromo/@39.93,32.76,11z/data=!4m6!3m5!1s0x14d34f4d6b6543e7:0x72a24d12a874a7!8m2!3d39.903562!4d32.851337!16s%2Fg%2F11np8cjb92",
+     "lat": 39.903562,
+     "lng": 32.851337,
+     "reviews": 467,
+     "rating": 4.42
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 3,
+    "kotu": 7
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 36,
+   "slug": "ratu",
+   "name": "Ratu",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 6,
+   "total": 71.8,
+   "scores": {
+    "et": 26.0,
+    "denge": 14.833,
+    "ozgunluk": 12.167,
+    "memnuniyet": 13.833,
+    "liste": 3.0,
+    "hacim": 2.0
+   },
+   "kat": {
+    "et": 26.0,
+    "denge": 14.833,
+    "ozgunluk": 12.167,
+    "memnuniyet": 13.833,
+    "liste": 3.0,
+    "hacim": 2.0
+   },
+   "tadim": null,
+   "artilar": "Köfteden neredeyse hiç şikayet yok; 1 ve 2 yıldız %3,8",
+   "eksiler": "Tarifleri çok ayrışmıyor, güçlü güncel listede yok",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.76,
+    "reviews": 560,
+    "stars": {
+     "5": 495,
+     "4": 30,
+     "3": 14,
+     "2": 10,
+     "1": 11
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Ratu Burger House",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Ratu+Burger+House/@39.93,32.76,11z/data=!4m6!3m5!1s0x14d34f7360b90805:0x10bc2b97f43c3b5a!8m2!3d39.8982154!4d32.8492617!16s%2Fg%2F11h88172hg",
+     "lat": 39.8982154,
+     "lng": 32.8492617,
+     "reviews": 560,
+     "rating": 4.76
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 6,
+    "kotu": 6
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 41,
+   "slug": "thats",
+   "name": "That's",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 6,
+   "total": 71.8,
+   "scores": {
+    "et": 24.333,
+    "denge": 15.667,
+    "ozgunluk": 13.333,
+    "memnuniyet": 11.667,
+    "liste": 4.833,
+    "hacim": 2.0
+   },
+   "kat": {
+    "et": 24.333,
+    "denge": 15.667,
+    "ozgunluk": 13.333,
+    "memnuniyet": 11.667,
+    "liste": 4.833,
+    "hacim": 2.0
+   },
+   "tadim": null,
+   "artilar": "Kendi ekmeği ve patatesi; Oggusto dahil birkaç listede",
+   "eksiler": "Son aylarda köftenin küçüldüğünü ve kuruduğunu yazanlar var",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.51,
+    "reviews": 795,
+    "stars": {
+     "5": 575,
+     "4": 118,
+     "3": 59,
+     "2": 15,
+     "1": 28
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "That's Burger",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/That's+Burger/@39.93,32.76,11z/data=!4m6!3m5!1s0x14d34ed1f3c3173d:0xbe0acf4b386f25c8!8m2!3d39.9437421!4d32.8201296!16s%2Fg%2F11cjnn5qvj",
+     "lat": 39.9437421,
+     "lng": 32.8201296,
+     "reviews": 795,
+     "rating": 4.51
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 3,
+    "kotu": 28
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 43,
+   "slug": "the-log",
+   "name": "The LOG",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 8,
+   "total": 71.7,
+   "scores": {
+    "et": 23.5,
+    "denge": 15.5,
+    "ozgunluk": 17.167,
+    "memnuniyet": 9.0,
+    "liste": 4.5,
+    "hacim": 2.0
+   },
+   "kat": {
+    "et": 23.5,
+    "denge": 15.5,
+    "ozgunluk": 17.167,
+    "memnuniyet": 9.0,
+    "liste": 4.5,
+    "hacim": 2.0
+   },
+   "tadim": null,
+   "artilar": "En özgünlerden: meyve reçelli burgerler, kaburgadan yapılan köfte",
+   "eksiler": "Son 3 ayda metinli yorumlarda 1 ve 2 yıldız %5'ten %21'e çıkmış",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.46,
+    "reviews": 907,
+    "stars": {
+     "5": 666,
+     "4": 112,
+     "3": 56,
+     "2": 27,
+     "1": 46
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "The LOG",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/The+LOG/data=!4m7!3m6!1s0x14d34fd99839c34b:0x554a4d8bb44eab4c!8m2!3d39.9065999!4d32.8683198!16s%2Fg%2F11f611468n!19sChIJS8M5mNlP0xQRTKtOtItNSlU",
+     "lat": 39.9065999,
+     "lng": 32.8683198,
+     "reviews": 907,
+     "rating": 4.46
+    }
+   ],
+   "smash": true,
+   "fiyat": {
+    "iyi": 4,
+    "kotu": 30
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 15,
+   "slug": "etoile",
+   "name": "Étoile",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 9,
+   "total": 69.3,
+   "scores": {
+    "et": 25.833,
+    "denge": 15.167,
+    "ozgunluk": 11.667,
+    "memnuniyet": 12.333,
+    "liste": 2.333,
+    "hacim": 2.0
+   },
+   "kat": {
+    "et": 25.833,
+    "denge": 15.167,
+    "ozgunluk": 11.667,
+    "memnuniyet": 12.333,
+    "liste": 2.333,
+    "hacim": 2.0
+   },
+   "tadim": null,
+   "artilar": "Köfte sulu bulunuyor, soslar güçlü",
+   "eksiler": "Ekmek hazır, uzun bekleme; yalnız bir listede",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.59,
+    "reviews": 662,
+    "stars": {
+     "5": 546,
+     "4": 42,
+     "3": 25,
+     "2": 19,
+     "1": 30
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Etoìle Burger",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Eto%C3%ACle+Burger/@39.93,32.76,11z/data=!4m6!3m5!1s0x14d34d1b3802e5eb:0xa9f70df349affb12!8m2!3d39.9732244!4d32.822439!16s%2Fg%2F11vqj8k5v9",
+     "lat": 39.9732244,
+     "lng": 32.822439,
+     "reviews": 662,
+     "rating": 4.59
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 19,
+    "kotu": 2
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 7,
+   "slug": "bunbro",
+   "name": "Bunbro",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 10,
+   "total": 69.2,
+   "scores": {
+    "et": 25.333,
+    "denge": 17.167,
+    "ozgunluk": 10.833,
+    "memnuniyet": 10.833,
+    "liste": 3.0,
+    "hacim": 2.0
+   },
+   "kat": {
+    "et": 25.333,
+    "denge": 17.167,
+    "ozgunluk": 10.833,
+    "memnuniyet": 10.833,
+    "liste": 3.0,
+    "hacim": 2.0
+   },
+   "tadim": null,
+   "artilar": "Kendi ekmeği araştırmadaki en net övgülerden birini alıyor",
+   "eksiler": "Son 3 ayda şikayet artmış: tuz ve lezzet",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.59,
+    "reviews": 805,
+    "stars": {
+     "5": 631,
+     "4": 89,
+     "3": 41,
+     "2": 18,
+     "1": 26
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Bunbro Burger Co.",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Bunbro+Burger+Co./@39.93,32.76,11z/data=!4m6!3m5!1s0x14d3418a5fefdbd7:0x13dc5872ac5b1ca9!8m2!3d39.8245404!4d32.7230561!16s%2Fg%2F11w1kpt9w8",
+     "lat": 39.8245404,
+     "lng": 32.7230561,
+     "reviews": 805,
+     "rating": 4.59
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 2,
+    "kotu": 15
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 20,
+   "slug": "fries-and-more",
+   "name": "Fries and More",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 11,
+   "total": 69.0,
+   "scores": {
+    "et": 26.0,
+    "denge": 17.0,
+    "ozgunluk": 8.833,
+    "memnuniyet": 14.167,
+    "liste": 1.0,
+    "hacim": 2.0
+   },
+   "kat": {
+    "et": 26.0,
+    "denge": 17.0,
+    "ozgunluk": 8.833,
+    "memnuniyet": 14.167,
+    "liste": 1.0,
+    "hacim": 2.0
+   },
+   "tadim": null,
+   "artilar": "Sulu smash köfte, yumuşak ekmek; 1 ve 2 yıldız %2,5",
+   "eksiler": "Menüsü bilinen smash çeşitleri; tavsiye neredeyse yok",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.81,
+    "reviews": 638,
+    "stars": {
+     "5": 582,
+     "4": 22,
+     "3": 18,
+     "2": 3,
+     "1": 13
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Fries and More - Smash Burgers, Hot Dogs, Churros",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Fries+and+More+-+Smash+Burgers,+Hot+Dogs,+Churros/data=!4m7!3m6!1s0x14d34f0ffb867de1:0xad07c76c23076e60!8m2!3d39.9264372!4d32.8187722!16s%2Fg%2F11yd1mgdyx!19sChIJ4X2G-w9P0xQRYG4HI2zHB60",
+     "lat": 39.9264372,
+     "lng": 32.8187722,
+     "reviews": 638,
+     "rating": 4.81
+    }
+   ],
+   "smash": true,
+   "fiyat": {
+    "iyi": 10,
+    "kotu": 0
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 29,
+   "slug": "khufu",
+   "name": "Khufu",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 12,
+   "total": 68.8,
+   "scores": {
+    "et": 27.5,
+    "denge": 15.333,
+    "ozgunluk": 12.667,
+    "memnuniyet": 11.833,
+    "liste": 0.5,
+    "hacim": 1.0
+   },
+   "kat": {
+    "et": 27.5,
+    "denge": 15.333,
+    "ozgunluk": 12.667,
+    "memnuniyet": 11.833,
+    "liste": 0.5,
+    "hacim": 1.0
+   },
+   "tadim": null,
+   "artilar": "En yüksek et puanı: kıymayı kendi çekiyor, köfteden şikayet yok",
+   "eksiler": "Yeni, yalnız 39 metinli yorum; videolarının çoğu reklam",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.83,
+    "reviews": 153,
+    "stars": {
+     "5": 140,
+     "4": 6,
+     "3": 4,
+     "2": 0,
+     "1": 3
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Khufu Hamburger",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Khufu+Hamburger/@39.93,32.76,11z/data=!4m6!3m5!1s0x14d33ff8b5c88883:0x3bd343c4ab0a211d!8m2!3d39.8482806!4d32.7047419!16s%2Fg%2F11zcnm4597",
+     "lat": 39.8482806,
+     "lng": 32.7047419,
+     "reviews": 153,
+     "rating": 4.83
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 3,
+    "kotu": 2
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 28,
+   "slug": "kenneth",
+   "name": "Kenneth",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 13,
+   "total": 67.8,
+   "scores": {
+    "et": 26.333,
+    "denge": 15.167,
+    "ozgunluk": 11.5,
+    "memnuniyet": 13.333,
+    "liste": 0.5,
+    "hacim": 1.0
+   },
+   "kat": {
+    "et": 26.333,
+    "denge": 15.167,
+    "ozgunluk": 11.5,
+    "memnuniyet": 13.333,
+    "liste": 0.5,
+    "hacim": 1.0
+   },
+   "tadim": null,
+   "artilar": "Köfteden şikayet yok; 1 ve 2 yıldız %1,3",
+   "eksiler": "Yeni; birbirine çok benzeyen uzun yorumlar var, tavsiyesi az",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.91,
+    "reviews": 380,
+    "stars": {
+     "5": 364,
+     "4": 8,
+     "3": 3,
+     "2": 1,
+     "1": 4
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Kenneth Burger",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Kenneth+Burger/@39.93,32.76,11z/data=!4m6!3m5!1s0x14d34ff056f2dc8f:0x8a0bfeadebb05862!8m2!3d39.9232918!4d32.8609745!16s%2Fg%2F11mm94t9sl",
+     "lat": 39.9232918,
+     "lng": 32.8609745,
+     "reviews": 380,
+     "rating": 4.91
+    }
+   ],
+   "smash": true,
+   "fiyat": {
+    "iyi": 18,
+    "kotu": 2
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 39,
+   "slug": "sofa",
+   "name": "Sofa",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 14,
+   "total": 67.0,
+   "scores": {
+    "et": 23.0,
+    "denge": 13.667,
+    "ozgunluk": 13.167,
+    "memnuniyet": 10.667,
+    "liste": 3.5,
+    "hacim": 3.0
+   },
+   "kat": {
+    "et": 23.0,
+    "denge": 13.667,
+    "ozgunluk": 13.167,
+    "memnuniyet": 10.667,
+    "liste": 3.5,
+    "hacim": 3.0
+   },
+   "tadim": null,
+   "artilar": "Tiftikli, Cafe de Paris soslu imza burger; GOP şubesi çok iyi",
+   "eksiler": "Ümitköy'de kuru köfte ve servis şikayeti; 1 ve 2 yıldız %14",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.21,
+    "reviews": 1531,
+    "stars": {
+     "5": 1025,
+     "4": 170,
+     "3": 118,
+     "2": 63,
+     "1": 155
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Sofa Burger Ümitköy",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Sofa+Burger+%C3%9Cmitk%C3%B6y/@39.93,32.76,11z/data=!4m6!3m5!1s0x14d338883a727d09:0x860693e4f180b78d!8m2!3d39.8945527!4d32.7048038!16s%2Fg%2F11bv2crwqk",
+     "lat": 39.8945527,
+     "lng": 32.7048038,
+     "reviews": 1015,
+     "rating": 4.07
+    },
+    {
+     "name": "Sofa Burger Onyx Çayyolu",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Sofa+Burger+Onyx+%C3%87ayyolu/data=!4m7!3m6!1s0x14d33f209579e2db:0x61940ec150a7552e!8m2!3d39.8665645!4d32.6779924!16s%2Fg%2F11mf0x0wk6!19sChIJ2-J5lSA_0xQRLlWnUMEOlGE",
+     "lat": 39.8665645,
+     "lng": 32.6779924,
+     "reviews": 289,
+     "rating": 4.34
+    },
+    {
+     "name": "Sofa Burger GOP",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Sofa+Burger+GOP/data=!4m7!3m6!1s0x14d34fcf3117c26b:0x72fd8aaaafce65ee!8m2!3d39.892009!4d32.8740559!16s%2Fg%2F11y_khd5dd!19sChIJa8IXMc9P0xQR7mXOr6qK_XI",
+     "lat": 39.892009,
+     "lng": 32.8740559,
+     "reviews": 227,
+     "rating": 4.65
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 8,
+    "kotu": 15
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 46,
+   "slug": "volkies",
+   "name": "Volkie's",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 15,
+   "total": 66.7,
+   "scores": {
+    "et": 21.667,
+    "denge": 14.833,
+    "ozgunluk": 13.667,
+    "memnuniyet": 11.0,
+    "liste": 3.5,
+    "hacim": 2.0
+   },
+   "kat": {
+    "et": 21.667,
+    "denge": 14.833,
+    "ozgunluk": 13.667,
+    "memnuniyet": 11.0,
+    "liste": 3.5,
+    "hacim": 2.0
+   },
+   "tadim": null,
+   "artilar": "Kendi brioche ekmeği çok övülüyor; beğendili ve mantarlı burgerler",
+   "eksiler": "Kuru ve kıkırdaklı köfte şikayeti övgüye yakın; sos az",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.47,
+    "reviews": 1159,
+    "stars": {
+     "5": 836,
+     "4": 163,
+     "3": 82,
+     "2": 29,
+     "1": 49
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Volkie's Burger",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Volkie%27s+Burger/data=!4m7!3m6!1s0x14d34fe1ac566307:0x9dadd048cf909b59!8m2!3d39.9050626!4d32.8646518!16s%2Fg%2F11mnc9dsmj!19sChIJB2NWrOFP0xQRWZuQz0jQrZ0",
+     "lat": 39.9050626,
+     "lng": 32.8646518,
+     "reviews": 1159,
+     "rating": 4.47
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 11,
+    "kotu": 27
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 10,
+   "slug": "burger-wave",
+   "name": "Burger Wave",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 16,
+   "total": 66.5,
+   "scores": {
+    "et": 24.167,
+    "denge": 14.333,
+    "ozgunluk": 11.5,
+    "memnuniyet": 13.167,
+    "liste": 1.333,
+    "hacim": 2.0
+   },
+   "kat": {
+    "et": 24.167,
+    "denge": 14.333,
+    "ozgunluk": 11.5,
+    "memnuniyet": 13.167,
+    "liste": 1.333,
+    "hacim": 2.0
+   },
+   "tadim": null,
+   "artilar": "1 ve 2 yıldız yalnız %2,2; köz patlıcanlı ve pancarlı tarifler",
+   "eksiler": "Köfte övgüleri genel kalıyor; temizlik şikayeti tekrar ediyor",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.81,
+    "reviews": 667,
+    "stars": {
+     "5": 593,
+     "4": 50,
+     "3": 9,
+     "2": 2,
+     "1": 13
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Burger Wave Büklüm",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Burger+Wave+B%C3%BCkl%C3%BCm/data=!4m7!3m6!1s0x14d34f0301ff2fa7:0x2a630a40304bbacf!8m2!3d39.909369!4d32.859962!16s%2Fg%2F11rcq4fxsw!19sChIJpy__AQNP0xQRz7pLMEAKYyo",
+     "lat": 39.909369,
+     "lng": 32.859962,
+     "reviews": 667,
+     "rating": 4.81
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 18,
+    "kotu": 4
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 22,
+   "slug": "gogo-munchie",
+   "name": "Gogo Munchie",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 16,
+   "total": 66.5,
+   "scores": {
+    "et": 23.333,
+    "denge": 15.0,
+    "ozgunluk": 14.167,
+    "memnuniyet": 10.0,
+    "liste": 2.0,
+    "hacim": 2.0
+   },
+   "kat": {
+    "et": 23.333,
+    "denge": 15.0,
+    "ozgunluk": 14.167,
+    "memnuniyet": 10.0,
+    "liste": 2.0,
+    "hacim": 2.0
+   },
+   "tadim": null,
+   "artilar": "Domates reçelli, damla sakızlı saganaki burger; ekmek övülüyor",
+   "eksiler": "Soslar için görüşler karışık; 1 ve 2 yıldız %12",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.29,
+    "reviews": 588,
+    "stars": {
+     "5": 400,
+     "4": 74,
+     "3": 43,
+     "2": 29,
+     "1": 42
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Gogo Munchie",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Gogo+Munchie/data=!4m7!3m6!1s0x14d3475122eaa83b:0x418a0c71eceb7a58!8m2!3d39.9098008!4d32.7647434!16s%2Fg%2F11vxpjp_9f!19sChIJO6jqIlFH0xQRWHrr7HEMikE",
+     "lat": 39.9098008,
+     "lng": 32.7647434,
+     "reviews": 557,
+     "rating": 4.27
+    },
+    {
+     "name": "GoGo Munchie Merkez Ankara",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/GoGo+Munchie+Merkez+Ankara/data=!4m7!3m6!1s0x14d34fb2520f4783:0x22b53287f4b46657!8m2!3d39.9445434!4d32.8322077!16s%2Fg%2F11z_x2tcxn!19sChIJg0cPUrJP0xQRV2a09IcytSI",
+     "lat": 39.9445434,
+     "lng": 32.8322077,
+     "reviews": 31,
+     "rating": 4.68
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 10,
+    "kotu": 6
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 24,
+   "slug": "hoop",
+   "name": "Hoop",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 18,
+   "total": 66.2,
+   "scores": {
+    "et": 23.667,
+    "denge": 15.0,
+    "ozgunluk": 10.667,
+    "memnuniyet": 9.833,
+    "liste": 5.0,
+    "hacim": 2.0
+   },
+   "kat": {
+    "et": 23.667,
+    "denge": 15.0,
+    "ozgunluk": 10.667,
+    "memnuniyet": 9.833,
+    "liste": 5.0,
+    "hacim": 2.0
+   },
+   "tadim": null,
+   "artilar": "Trüf sosu beğeniliyor; Hürriyet yazısında ve bir “en iyi 8” listesinde",
+   "eksiler": "Menü çoğunlukla standart smash; son yıl 1 ve 2 yıldız %17,7",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.58,
+    "reviews": 563,
+    "stars": {
+     "5": 456,
+     "4": 43,
+     "3": 24,
+     "2": 13,
+     "1": 27
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Hoop Burger",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Hoop+Burger/@39.93,32.76,11z/data=!4m6!3m5!1s0x14d34f7071c51353:0x7c53ec84ae9bc252!8m2!3d39.879822!4d32.872371!16s%2Fg%2F11pxwbp6c2",
+     "lat": 39.879822,
+     "lng": 32.872371,
+     "reviews": 563,
+     "rating": 4.58
+    }
+   ],
+   "smash": true,
+   "fiyat": {
+    "iyi": 3,
+    "kotu": 28
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 5,
+   "slug": "aynen",
+   "name": "Aynen",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 19,
+   "total": 65.7,
+   "scores": {
+    "et": 22.0,
+    "denge": 14.5,
+    "ozgunluk": 15.333,
+    "memnuniyet": 12.833,
+    "liste": 0.0,
+    "hacim": 1.0
+   },
+   "kat": {
+    "et": 22.0,
+    "denge": 14.5,
+    "ozgunluk": 15.333,
+    "memnuniyet": 12.833,
+    "liste": 0.0,
+    "hacim": 1.0
+   },
+   "tadim": null,
+   "artilar": "Beğendili Ottoman, Çerkes peynirli İsli; el yapımı soslar",
+   "eksiler": "Köftede övgü ile şikayet yakın; hiçbir listede bulunamadı",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.57,
+    "reviews": 329,
+    "stars": {
+     "5": 251,
+     "4": 46,
+     "3": 15,
+     "2": 4,
+     "1": 13
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Aynen Street Food",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Aynen+Street+Food/@39.93,32.76,11z/data=!4m6!3m5!1s0x14d34f556d79d8eb:0x5aa6d6fb7883cd4a!8m2!3d39.9257096!4d32.8185654!16s%2Fg%2F11t7vp3syc",
+     "lat": 39.9257096,
+     "lng": 32.8185654,
+     "reviews": 329,
+     "rating": 4.57
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 14,
+    "kotu": 5
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 27,
+   "slug": "jeremy",
+   "name": "Jeremy",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 19,
+   "total": 65.7,
+   "scores": {
+    "et": 22.167,
+    "denge": 15.5,
+    "ozgunluk": 14.0,
+    "memnuniyet": 10.167,
+    "liste": 2.833,
+    "hacim": 1.0
+   },
+   "kat": {
+    "et": 22.167,
+    "denge": 15.5,
+    "ozgunluk": 14.0,
+    "memnuniyet": 10.167,
+    "liste": 2.833,
+    "hacim": 1.0
+   },
+   "tadim": null,
+   "artilar": "Kendi ekmeği, sosu ve turşusu; füme kaburgalı smash",
+   "eksiler": "Çiğ, sinirli ya da kokulu köfte şikayeti övgüye yakın",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.33,
+    "reviews": 400,
+    "stars": {
+     "5": 272,
+     "4": 60,
+     "3": 22,
+     "2": 19,
+     "1": 27
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Jeremy Gourmet",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Jeremy+Gourmet/@39.93,32.76,11z/data=!4m6!3m5!1s0x14d345b9b1e14e53:0x34bdfc87ae8bd863!8m2!3d39.8773826!4d32.8607556!16s%2Fg%2F11mvq1x33y",
+     "lat": 39.8773826,
+     "lng": 32.8607556,
+     "reviews": 400,
+     "rating": 4.33
+    }
+   ],
+   "smash": true,
+   "fiyat": {
+    "iyi": 4,
+    "kotu": 13
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 40,
+   "slug": "tezgah",
+   "name": "Tezgah",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 21,
+   "total": 65.5,
+   "scores": {
+    "et": 23.833,
+    "denge": 13.5,
+    "ozgunluk": 12.5,
+    "memnuniyet": 11.167,
+    "liste": 2.5,
+    "hacim": 2.0
+   },
+   "kat": {
+    "et": 23.833,
+    "denge": 13.5,
+    "ozgunluk": 12.5,
+    "memnuniyet": 11.167,
+    "liste": 2.5,
+    "hacim": 2.0
+   },
+   "tadim": null,
+   "artilar": "Ev yapımı soslar, soğan halkası, tiftik kaburgalı Extreme",
+   "eksiler": "Bayat ekmek ve fazla pişmiş köfte; Emek şubesi daha zayıf",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.54,
+    "reviews": 1370,
+    "stars": {
+     "5": 1106,
+     "4": 88,
+     "3": 60,
+     "2": 36,
+     "1": 80
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Tezgah Burger",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Tezgah+Burger/data=!4m7!3m6!1s0x14d34f001552da93:0x4a901abfa050424b!8m2!3d39.917257!4d32.817017!16s%2Fg%2F11x7xz1g6n!19sChIJk9pSFQBP0xQRS0JQoL8akEo",
+     "lat": 39.917257,
+     "lng": 32.817017,
+     "reviews": 703,
+     "rating": 4.46
+    },
+    {
+     "name": "Tezgah Burger",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Tezgah+Burger/data=!4m7!3m6!1s0x14d34f001552da93:0x4a901abfa050424b!8m2!3d39.917257!4d32.817017!16s%2Fg%2F11x7xz1g6n!19sChIJk9pSFQBP0xQRS0JQoL8akEo",
+     "lat": 39.917257,
+     "lng": 32.817017,
+     "reviews": 497,
+     "rating": 4.58
+    },
+    {
+     "name": "Tezgah Burger Ovacık",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Tezgah+Burger+Ovac%C4%B1k/data=!4m7!3m6!1s0x14d34dd56b5ffe73:0x5ef14ac75f9ff4e7!8m2!3d39.9987171!4d32.8213502!16s%2Fg%2F11zcwzdn4r!19sChIJc_5fa9VN0xQR5_SfX8dK8V4",
+     "lat": 39.9987171,
+     "lng": 32.8213502,
+     "reviews": 85,
+     "rating": 4.85
+    },
+    {
+     "name": "TEZGAH BURGER",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Tezgah+Burger/data=!4m7!3m6!1s0x14d34f001552da93:0x4a901abfa050424b!8m2!3d39.917257!4d32.817017!16s%2Fg%2F11x7xz1g6n!19sChIJk9pSFQBP0xQRS0JQoL8akEo",
+     "lat": 39.917257,
+     "lng": 32.817017,
+     "reviews": 85,
+     "rating": 4.62
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 12,
+    "kotu": 18
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 23,
+   "slug": "herds",
+   "name": "Herd's",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 22,
+   "total": 65.2,
+   "scores": {
+    "et": 23.333,
+    "denge": 13.833,
+    "ozgunluk": 17.0,
+    "memnuniyet": 8.667,
+    "liste": 0.333,
+    "hacim": 2.0
+   },
+   "kat": {
+    "et": 23.333,
+    "denge": 13.833,
+    "ozgunluk": 17.0,
+    "memnuniyet": 8.667,
+    "liste": 0.333,
+    "hacim": 2.0
+   },
+   "tadim": null,
+   "artilar": "Kendi tütsülediği et, yaban mersinli ve kayısılı burgerler",
+   "eksiler": "Burger köftesinde kuru ve sert şikayeti; 1 ve 2 yıldız %13,6",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.31,
+    "reviews": 1267,
+    "stars": {
+     "5": 924,
+     "4": 111,
+     "3": 60,
+     "2": 43,
+     "1": 129
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Herd's BBQ & Burger",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Herd%27s+BBQ+%26+Burger/data=!4m7!3m6!1s0x14d34fa2ed786bbd:0x67c05e7481503dca!8m2!3d39.8833948!4d32.7590358!16s%2Fg%2F11swtj15_9!19sChIJvWt47aJP0xQRyj1QgXRewGc",
+     "lat": 39.8833948,
+     "lng": 32.7590358,
+     "reviews": 1030,
+     "rating": 4.23
+    },
+    {
+     "name": "Herd's BBQ & Burger Hoşdere",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Herd%27s+BBQ+%26+Burger+Ho%C5%9Fdere/data=!4m7!3m6!1s0x14d345099ff48d1f:0x7fcbf78ebcf7dcc8!8m2!3d39.8852831!4d32.8497286!16s%2Fg%2F11yl_kp3jm!19sChIJH430nwlF0xQRyNz3vI73y38",
+     "lat": 39.8852831,
+     "lng": 32.8497286,
+     "reviews": 237,
+     "rating": 4.65
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 10,
+    "kotu": 25
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 25,
+   "slug": "hum",
+   "name": "Hum",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 23,
+   "total": 64.5,
+   "scores": {
+    "et": 23.667,
+    "denge": 14.5,
+    "ozgunluk": 11.833,
+    "memnuniyet": 13.0,
+    "liste": 0.5,
+    "hacim": 1.0
+   },
+   "kat": {
+    "et": 23.667,
+    "denge": 14.5,
+    "ozgunluk": 11.833,
+    "memnuniyet": 13.0,
+    "liste": 0.5,
+    "hacim": 1.0
+   },
+   "tadim": null,
+   "artilar": "Kendi ekmeği ve acı sosu, 8 saat pişen tiftik; 1 ve 2 yıldız %2,4",
+   "eksiler": "Asıl işi sandviç ve tost; yalnız 38 metinli yorum",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.9,
+    "reviews": 124,
+    "stars": {
+     "5": 118,
+     "4": 3,
+     "3": 0,
+     "2": 2,
+     "1": 1
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Hum",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Hum/data=!4m7!3m6!1s0x14d34f8aad537c9d:0xe6ea91999964222f!8m2!3d39.9068384!4d32.8548039!16s%2Fg%2F11wmpw6g0b!19sChIJnXxTrYpP0xQRLyJkmZmR6uY",
+     "lat": 39.9068384,
+     "lng": 32.8548039,
+     "reviews": 124,
+     "rating": 4.9
+    }
+   ],
+   "smash": true,
+   "fiyat": {
+    "iyi": 1,
+    "kotu": 1
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 35,
+   "slug": "rakun",
+   "name": "Rakun",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 23,
+   "total": 64.5,
+   "scores": {
+    "et": 24.667,
+    "denge": 15.0,
+    "ozgunluk": 10.167,
+    "memnuniyet": 13.667,
+    "liste": 0.0,
+    "hacim": 1.0
+   },
+   "kat": {
+    "et": 24.667,
+    "denge": 15.0,
+    "ozgunluk": 10.167,
+    "memnuniyet": 13.667,
+    "liste": 0.0,
+    "hacim": 1.0
+   },
+   "tadim": null,
+   "artilar": "Köfteden şikayet yok; 1 ve 2 yıldız %0,9",
+   "eksiler": "Birkaç aylık yer, yorumlar kısa ve genel; tavsiyesi yok",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.95,
+    "reviews": 334,
+    "stars": {
+     "5": 325,
+     "4": 5,
+     "3": 1,
+     "2": 1,
+     "1": 2
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Rakun Burger",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Rakun+Burger/data=!4m7!3m6!1s0x14d34f9af772b409:0xe296d950432c6a3!8m2!3d39.914887!4d32.8577!16s%2Fg%2F11msbqyn22!19sChIJCbRy95pP0xQRo8YyBJVtKQ4",
+     "lat": 39.914887,
+     "lng": 32.8577,
+     "reviews": 334,
+     "rating": 4.95
+    }
+   ],
+   "smash": true,
+   "fiyat": {
+    "iyi": 15,
+    "kotu": 1
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 17,
+   "slug": "fess",
+   "name": "FeSS",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 25,
+   "total": 64.2,
+   "scores": {
+    "et": 21.667,
+    "denge": 13.333,
+    "ozgunluk": 12.333,
+    "memnuniyet": 10.667,
+    "liste": 4.167,
+    "hacim": 2.0
+   },
+   "kat": {
+    "et": 21.667,
+    "denge": 13.333,
+    "ozgunluk": 12.333,
+    "memnuniyet": 10.667,
+    "liste": 4.167,
+    "hacim": 2.0
+   },
+   "tadim": null,
+   "artilar": "",
+   "eksiler": "",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.37,
+    "reviews": 533,
+    "stars": {
+     "5": 343,
+     "4": 109,
+     "3": 42,
+     "2": 13,
+     "1": 26
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "fessburger",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/fessburger/@39.93,32.76,11z/data=!4m6!3m5!1s0x14d34f57170e330f:0x552e20c93274b22!8m2!3d39.9666627!4d32.8293454!16s%2Fg%2F11s22y0lrn",
+     "lat": 39.9666627,
+     "lng": 32.8293454,
+     "reviews": 533,
+     "rating": 4.37
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 8,
+    "kotu": 6
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 11,
+   "slug": "burgerdinho",
+   "name": "Burgerdinho",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 26,
+   "total": 63.3,
+   "scores": {
+    "et": 20.667,
+    "denge": 13.833,
+    "ozgunluk": 11.667,
+    "memnuniyet": 10.167,
+    "liste": 5.0,
+    "hacim": 2.0
+   },
+   "kat": {
+    "et": 20.667,
+    "denge": 13.833,
+    "ozgunluk": 11.667,
+    "memnuniyet": 10.167,
+    "liste": 5.0,
+    "hacim": 2.0
+   },
+   "tadim": null,
+   "artilar": "",
+   "eksiler": "",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.34,
+    "reviews": 1201,
+    "stars": {
+     "5": 804,
+     "4": 188,
+     "3": 95,
+     "2": 43,
+     "1": 71
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Burgerdinho",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Burgerdinho/data=!4m7!3m6!1s0x14d34f818a620bd9:0xcd01673f4f480c1d!8m2!3d39.8889094!4d32.8547824!16s%2Fg%2F11bz_qr7dc!19sChIJ2QtiioFP0xQRHQxITz9nAc0",
+     "lat": 39.8889094,
+     "lng": 32.8547824,
+     "reviews": 1156,
+     "rating": 4.35
+    },
+    {
+     "name": "Burgerdinho Atılım Üniversitesi",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Burgerdinho+At%C4%B1l%C4%B1m+%C3%9Cniversitesi/data=!4m7!3m6!1s0x14d341b7b0aaafb9:0x740166c00b233096!8m2!3d39.8154343!4d32.7257797!16s%2Fg%2F11thc21bjg!19sChIJua-qsLdB0xQRljAjC8BmAXQ",
+     "lat": 39.8154343,
+     "lng": 32.7257797,
+     "reviews": 36,
+     "rating": 4.25
+    },
+    {
+     "name": "Burgerdinho",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Burgerdinho/data=!4m7!3m6!1s0x14d34f818a620bd9:0xcd01673f4f480c1d!8m2!3d39.8889094!4d32.8547824!16s%2Fg%2F11bz_qr7dc!19sChIJ2QtiioFP0xQRHQxITz9nAc0",
+     "lat": 39.8889094,
+     "lng": 32.8547824,
+     "reviews": 9,
+     "rating": 3.44
+    }
+   ],
+   "smash": true,
+   "fiyat": {
+    "iyi": 10,
+    "kotu": 13
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 12,
+   "slug": "carnivoor",
+   "name": "Carnivoor",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 26,
+   "total": 63.3,
+   "scores": {
+    "et": 24.667,
+    "denge": 14.5,
+    "ozgunluk": 10.5,
+    "memnuniyet": 12.667,
+    "liste": 0.0,
+    "hacim": 1.0
+   },
+   "kat": {
+    "et": 24.667,
+    "denge": 14.5,
+    "ozgunluk": 10.5,
+    "memnuniyet": 12.667,
+    "liste": 0.0,
+    "hacim": 1.0
+   },
+   "tadim": null,
+   "artilar": "",
+   "eksiler": "",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.44,
+    "reviews": 550,
+    "stars": {
+     "5": 437,
+     "4": 30,
+     "3": 21,
+     "2": 13,
+     "1": 49
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Carnivoor Burger - Onyx Çayyolu",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Carnivoor+Burger+-+Onyx+%C3%87ayyolu/@39.93,32.76,11z/data=!4m6!3m5!1s0x14d339e66a0e8219:0x2666d289f6b672a2!8m2!3d39.8662611!4d32.678981!16s%2Fg%2F11p34v9hbz",
+     "lat": 39.8662611,
+     "lng": 32.678981,
+     "reviews": 10,
+     "rating": 4.8
+    },
+    {
+     "name": "Carnivoor Burger - Sinpaş Ege Vadisi",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/search/Carnivoor%20Burger%20-%20Sinpa%C5%9F%20Ege%20Vadisi/@39.8553,32.8443,16z",
+     "lat": null,
+     "lng": null,
+     "reviews": 540,
+     "rating": 4.44
+    }
+   ],
+   "smash": true,
+   "fiyat": {
+    "iyi": 2,
+    "kotu": 0
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 31,
+   "slug": "mimo",
+   "name": "MiMo",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 28,
+   "total": 61.5,
+   "scores": {
+    "et": 25.0,
+    "denge": 13.167,
+    "ozgunluk": 8.667,
+    "memnuniyet": 12.667,
+    "liste": 1.0,
+    "hacim": 1.0
+   },
+   "kat": {
+    "et": 25.0,
+    "denge": 13.167,
+    "ozgunluk": 8.667,
+    "memnuniyet": 12.667,
+    "liste": 1.0,
+    "hacim": 1.0
+   },
+   "tadim": null,
+   "artilar": "",
+   "eksiler": "",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.87,
+    "reviews": 460,
+    "stars": {
+     "5": 434,
+     "4": 10,
+     "3": 5,
+     "2": 4,
+     "1": 7
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "MiMo Burger Smash Burger- Hot Dogs & Kahve",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/MiMo+Burger+Smash+Burger-+Hot+Dogs+%26+Kahve/@39.93,32.76,11z/data=!4m6!3m5!1s0x14d3376f77bb9107:0xa52ec83b1208d20e!8m2!3d39.9734601!4d32.6939506!16s%2Fg%2F11njx47qvd",
+     "lat": 39.9734601,
+     "lng": 32.6939506,
+     "reviews": 460,
+     "rating": 4.87
+    }
+   ],
+   "smash": true,
+   "fiyat": {
+    "iyi": 6,
+    "kotu": 1
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 34,
+   "slug": "piel-roja",
+   "name": "Piel Roja",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 28,
+   "total": 61.5,
+   "scores": {
+    "et": 18.5,
+    "denge": 10.333,
+    "ozgunluk": 16.833,
+    "memnuniyet": 6.333,
+    "liste": 6.5,
+    "hacim": 3.0
+   },
+   "kat": {
+    "et": 18.5,
+    "denge": 10.333,
+    "ozgunluk": 16.833,
+    "memnuniyet": 6.333,
+    "liste": 6.5,
+    "hacim": 3.0
+   },
+   "tadim": null,
+   "artilar": "",
+   "eksiler": "",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.06,
+    "reviews": 1725,
+    "stars": {
+     "5": 892,
+     "4": 451,
+     "3": 134,
+     "2": 86,
+     "1": 162
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Piel Roja Gastropub & Smokehouse",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Piel+Roja+Gastropub+%26+Smokehouse/@39.93,32.76,11z/data=!4m6!3m5!1s0x14d347ab8267a5cb:0x37807475d6277525!8m2!3d39.8834618!4d32.7556354!16s%2Fg%2F11cm07p7bd",
+     "lat": 39.8834618,
+     "lng": 32.7556354,
+     "reviews": 1725,
+     "rating": 4.06
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 16,
+    "kotu": 26
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 4,
+   "slug": "arca",
+   "name": "Arca",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 30,
+   "total": 61.2,
+   "scores": {
+    "et": 22.5,
+    "denge": 13.5,
+    "ozgunluk": 11.833,
+    "memnuniyet": 11.333,
+    "liste": 1.0,
+    "hacim": 1.0
+   },
+   "kat": {
+    "et": 22.5,
+    "denge": 13.5,
+    "ozgunluk": 11.833,
+    "memnuniyet": 11.333,
+    "liste": 1.0,
+    "hacim": 1.0
+   },
+   "tadim": null,
+   "artilar": "",
+   "eksiler": "",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.52,
+    "reviews": 226,
+    "stars": {
+     "5": 173,
+     "4": 21,
+     "3": 16,
+     "2": 8,
+     "1": 8
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Arca Burger Ankara",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Arca+Burger+Ankara/@39.93,32.76,11z/data=!4m6!3m5!1s0x14d34f9a65c52877:0x8c0f223d1534b7d8!8m2!3d39.896351!4d32.8798528!16s%2Fg%2F11zb2652y2",
+     "lat": 39.896351,
+     "lng": 32.8798528,
+     "reviews": 226,
+     "rating": 4.52
+    }
+   ],
+   "smash": true,
+   "fiyat": {
+    "iyi": 3,
+    "kotu": 2
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 44,
+   "slug": "tiftik",
+   "name": "Tiftik",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 31,
+   "total": 59.3,
+   "scores": {
+    "et": 18.833,
+    "denge": 11.5,
+    "ozgunluk": 15.833,
+    "memnuniyet": 6.667,
+    "liste": 3.5,
+    "hacim": 3.0
+   },
+   "kat": {
+    "et": 18.833,
+    "denge": 11.5,
+    "ozgunluk": 15.833,
+    "memnuniyet": 6.667,
+    "liste": 3.5,
+    "hacim": 3.0
+   },
+   "tadim": null,
+   "artilar": "",
+   "eksiler": "",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.18,
+    "reviews": 4034,
+    "stars": {
+     "5": 2624,
+     "4": 478,
+     "3": 341,
+     "2": 220,
+     "1": 371
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Tiftik Street Food",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Tiftik+Street+Food/@39.93,32.76,11z/data=!4m6!3m5!1s0x14d339cda558ac73:0x62c6c08e92fd2baf!8m2!3d39.8754835!4d32.6515871!16s%2Fg%2F11lcj7q589",
+     "lat": 39.8754835,
+     "lng": 32.6515871,
+     "reviews": 4034,
+     "rating": 4.18
+    }
+   ],
+   "smash": true,
+   "fiyat": {
+    "iyi": 17,
+    "kotu": 148
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 26,
+   "slug": "jammin",
+   "name": "Jammin",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 32,
+   "total": 58.5,
+   "scores": {
+    "et": 22.667,
+    "denge": 13.0,
+    "ozgunluk": 9.167,
+    "memnuniyet": 12.667,
+    "liste": 0.0,
+    "hacim": 1.0
+   },
+   "kat": {
+    "et": 22.667,
+    "denge": 13.0,
+    "ozgunluk": 9.167,
+    "memnuniyet": 12.667,
+    "liste": 0.0,
+    "hacim": 1.0
+   },
+   "tadim": null,
+   "artilar": "",
+   "eksiler": "",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.88,
+    "reviews": 179,
+    "stars": {
+     "5": 173,
+     "4": 1,
+     "3": 0,
+     "2": 0,
+     "1": 5
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Jammin Burger & Cajun",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Jammin+Burger+%26+Cajun/@39.93,32.76,11z/data=!4m6!3m5!1s0x14d349fba97aab1d:0xefd508e29ce3bb00!8m2!3d39.9718689!4d32.7303303!16s%2Fg%2F11tfgdklzv",
+     "lat": 39.9718689,
+     "lng": 32.7303303,
+     "reviews": 179,
+     "rating": 4.88
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 10,
+    "kotu": 0
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 30,
+   "slug": "milhungry",
+   "name": "Milhungry",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 32,
+   "total": 58.5,
+   "scores": {
+    "et": 19.0,
+    "denge": 13.833,
+    "ozgunluk": 13.5,
+    "memnuniyet": 9.167,
+    "liste": 1.0,
+    "hacim": 2.0
+   },
+   "kat": {
+    "et": 19.0,
+    "denge": 13.833,
+    "ozgunluk": 13.5,
+    "memnuniyet": 9.167,
+    "liste": 1.0,
+    "hacim": 2.0
+   },
+   "tadim": null,
+   "artilar": "Ekmeği çok övülüyor; bal kaymaklı tavuk, Nankör Kedi, mısır kaburga",
+   "eksiler": "Köftede yaklaşık 7 övgüye 10 şikayet; yoğun sos eti bastırıyor",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.16,
+    "reviews": 596,
+    "stars": {
+     "5": 397,
+     "4": 52,
+     "3": 51,
+     "2": 35,
+     "1": 61
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "MILHUNGRY ANKARA",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/MILHUNGRY+ANKARA/@39.93,32.76,11z/data=!4m6!3m5!1s0x14d33978c3c02b81:0x1028cbdf5bce7636!8m2!3d39.8967267!4d32.7052259!16s%2Fg%2F11zcnklrz7",
+     "lat": 39.8967267,
+     "lng": 32.7052259,
+     "reviews": 596,
+     "rating": 4.16
+    }
+   ],
+   "smash": true,
+   "fiyat": {
+    "iyi": 5,
+    "kotu": 6
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 18,
+   "slug": "fourway",
+   "name": "Fourway",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 34,
+   "total": 58.3,
+   "scores": {
+    "et": 22.333,
+    "denge": 12.833,
+    "ozgunluk": 10.5,
+    "memnuniyet": 11.667,
+    "liste": 1.0,
+    "hacim": 0.0
+   },
+   "kat": {
+    "et": 22.333,
+    "denge": 12.833,
+    "ozgunluk": 10.5,
+    "memnuniyet": 11.667,
+    "liste": 1.0,
+    "hacim": 0.0
+   },
+   "tadim": null,
+   "artilar": "",
+   "eksiler": "",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.57,
+    "reviews": 83,
+    "stars": {
+     "5": 68,
+     "4": 8,
+     "3": 0,
+     "2": 0,
+     "1": 7
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "FOURWAY",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/FOURWAY/data=!4m7!3m6!1s0x14d345964305634d:0x207bb72403f82b1c!8m2!3d39.8920242!4d32.8249931!16s%2Fg%2F11jznnrqjw!19sChIJTWMFQ5ZF0xQRHCv4AyS3eyA",
+     "lat": 39.8920242,
+     "lng": 32.8249931,
+     "reviews": 83,
+     "rating": 4.57
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 6,
+    "kotu": 0
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 16,
+   "slug": "farm-burger",
+   "name": "Farm Burger",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 35,
+   "total": 57.7,
+   "scores": {
+    "et": 21.333,
+    "denge": 13.167,
+    "ozgunluk": 9.667,
+    "memnuniyet": 8.0,
+    "liste": 3.5,
+    "hacim": 2.0
+   },
+   "kat": {
+    "et": 21.333,
+    "denge": 13.167,
+    "ozgunluk": 9.667,
+    "memnuniyet": 8.0,
+    "liste": 3.5,
+    "hacim": 2.0
+   },
+   "tadim": null,
+   "artilar": "",
+   "eksiler": "",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.5,
+    "reviews": 596,
+    "stars": {
+     "5": 474,
+     "4": 48,
+     "3": 15,
+     "2": 16,
+     "1": 43
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Farm Burger",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Farm+Burger/data=!4m7!3m6!1s0x14d3457822775855:0x59c5b88e987f8a4a!8m2!3d39.9074686!4d32.8120304!16s%2Fg%2F11n7f_g7tf!19sChIJVVh3InhF0xQRSop_mI64xVk",
+     "lat": 39.9074686,
+     "lng": 32.8120304,
+     "reviews": 596,
+     "rating": 4.5
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 15,
+    "kotu": 2
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 33,
+   "slug": "periperi",
+   "name": "PeriPeri",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 36,
+   "total": 57.0,
+   "scores": {
+    "et": 23.333,
+    "denge": 12.333,
+    "ozgunluk": 9.667,
+    "memnuniyet": 9.667,
+    "liste": 0.0,
+    "hacim": 2.0
+   },
+   "kat": {
+    "et": 23.333,
+    "denge": 12.333,
+    "ozgunluk": 9.667,
+    "memnuniyet": 9.667,
+    "liste": 0.0,
+    "hacim": 2.0
+   },
+   "tadim": null,
+   "artilar": "Sulu smash köfte, yumuşak ekmek; et puanı Unique'e yakın",
+   "eksiler": "Aşırı yağ şikayeti çok; menü çok kısa; tavsiye bulunamadı",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.62,
+    "reviews": 1008,
+    "stars": {
+     "5": 846,
+     "4": 54,
+     "3": 37,
+     "2": 29,
+     "1": 42
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "PeriPeri Burger",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/PeriPeri+Burger/data=!4m7!3m6!1s0x14d34fc4fba5f1ab:0xad4614b1d00fec86!8m2!3d39.9273541!4d32.8296411!16s%2Fg%2F11mrrm2vnx!19sChIJq_Gl-8RP0xQRhuwP0LEURq0",
+     "lat": 39.9273541,
+     "lng": 32.8296411,
+     "reviews": 1008,
+     "rating": 4.62
+    }
+   ],
+   "smash": true,
+   "fiyat": {
+    "iyi": 12,
+    "kotu": 12
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 2,
+   "slug": "akali",
+   "name": "Akali",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 37,
+   "total": 52.8,
+   "scores": {
+    "et": 19.667,
+    "denge": 13.5,
+    "ozgunluk": 10.0,
+    "memnuniyet": 7.667,
+    "liste": 0.0,
+    "hacim": 2.0
+   },
+   "kat": {
+    "et": 19.667,
+    "denge": 13.5,
+    "ozgunluk": 10.0,
+    "memnuniyet": 7.667,
+    "liste": 0.0,
+    "hacim": 2.0
+   },
+   "tadim": null,
+   "artilar": "Yumuşak ekmek, 13 ayrı sos",
+   "eksiler": "Et övgüsü ile şikayeti başa baş; Google puanı tek garsona yazılmış yorumlarla yüksek görünüyor",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.35,
+    "reviews": 820,
+    "stars": {
+     "5": 618,
+     "4": 56,
+     "3": 37,
+     "2": 29,
+     "1": 80
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Akali Cepa",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Akali+Cepa/data=!4m7!3m6!1s0x14d349d693f1bd65:0xcab959259207721c!8m2!3d39.9096412!4d32.7779594!16s%2Fg%2F11mkrqkwcb!19sChIJZb3xk9ZJ0xQRHHIHkiVZuco",
+     "lat": 39.9096412,
+     "lng": 32.7779594,
+     "reviews": 820,
+     "rating": 4.35
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 1,
+    "kotu": 11
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 8,
+   "slug": "bunzilla",
+   "name": "Bunzilla",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 38,
+   "total": 52.7,
+   "scores": {
+    "et": 22.5,
+    "denge": 12.833,
+    "ozgunluk": 6.167,
+    "memnuniyet": 10.167,
+    "liste": 0.0,
+    "hacim": 1.0
+   },
+   "kat": {
+    "et": 22.5,
+    "denge": 12.833,
+    "ozgunluk": 6.167,
+    "memnuniyet": 10.167,
+    "liste": 0.0,
+    "hacim": 1.0
+   },
+   "tadim": null,
+   "artilar": "",
+   "eksiler": "",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.84,
+    "reviews": 198,
+    "stars": {
+     "5": 183,
+     "4": 8,
+     "3": 1,
+     "2": 2,
+     "1": 4
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "BUNZILLA BURGER",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/BUNZILLA+BURGER/@39.93,32.76,11z/data=!4m6!3m5!1s0x14d34f206fa913cd:0xee9dbb32f72ea0dd!8m2!3d39.9224686!4d32.8609728!16s%2Fg%2F11w8000637",
+     "lat": 39.9224686,
+     "lng": 32.8609728,
+     "reviews": 198,
+     "rating": 4.84
+    }
+   ],
+   "smash": true,
+   "fiyat": {
+    "iyi": 7,
+    "kotu": 0
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 37,
+   "slug": "smash-nout",
+   "name": "Smash N'Out",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 39,
+   "total": 52.0,
+   "scores": {
+    "et": 20.0,
+    "denge": 12.333,
+    "ozgunluk": 10.0,
+    "memnuniyet": 4.667,
+    "liste": 4.0,
+    "hacim": 1.0
+   },
+   "kat": {
+    "et": 20.0,
+    "denge": 12.333,
+    "ozgunluk": 10.0,
+    "memnuniyet": 4.667,
+    "liste": 4.0,
+    "hacim": 1.0
+   },
+   "tadim": null,
+   "artilar": "",
+   "eksiler": "",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 3.83,
+    "reviews": 287,
+    "stars": {
+     "5": 152,
+     "4": 44,
+     "3": 24,
+     "2": 25,
+     "1": 42
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Smash N'out",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Smash+N'out/@39.93,32.76,11z/data=!4m6!3m5!1s0x14d33fd3da22048f:0xed3a62db272ee9ad!8m2!3d39.8645781!4d32.7106295!16s%2Fg%2F11pz0sq30g",
+     "lat": 39.8645781,
+     "lng": 32.7106295,
+     "reviews": 287,
+     "rating": 3.83
+    }
+   ],
+   "smash": true,
+   "fiyat": {
+    "iyi": 1,
+    "kotu": 7
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 19,
+   "slug": "franco",
+   "name": "Franco",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 40,
+   "total": 51.8,
+   "scores": {
+    "et": 19.333,
+    "denge": 10.667,
+    "ozgunluk": 11.5,
+    "memnuniyet": 4.0,
+    "liste": 4.333,
+    "hacim": 2.0
+   },
+   "kat": {
+    "et": 19.333,
+    "denge": 10.667,
+    "ozgunluk": 11.5,
+    "memnuniyet": 4.0,
+    "liste": 4.333,
+    "hacim": 2.0
+   },
+   "tadim": null,
+   "artilar": "",
+   "eksiler": "",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.08,
+    "reviews": 659,
+    "stars": {
+     "5": 388,
+     "4": 113,
+     "3": 59,
+     "2": 22,
+     "1": 77
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Franco Burger",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Franco+Burger/data=!4m7!3m6!1s0x14d338c252b9837f:0xc0535da0ce5e06d7!8m2!3d39.8800429!4d32.6877067!16s%2Fg%2F11b808fx99!19sChIJf4O5UsI40xQR1wZezqBdU8A",
+     "lat": 39.8800429,
+     "lng": 32.6877067,
+     "reviews": 334,
+     "rating": 4.08
+    },
+    {
+     "name": "Franco Burger",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Franco+Burger/data=!4m7!3m6!1s0x14d338c252b9837f:0xc0535da0ce5e06d7!8m2!3d39.8800429!4d32.6877067!16s%2Fg%2F11b808fx99!19sChIJf4O5UsI40xQR1wZezqBdU8A",
+     "lat": 39.8800429,
+     "lng": 32.6877067,
+     "reviews": 116,
+     "rating": 4.4
+    },
+    {
+     "name": "Franco Burger",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Franco+Burger/data=!4m7!3m6!1s0x14d338c252b9837f:0xc0535da0ce5e06d7!8m2!3d39.8800429!4d32.6877067!16s%2Fg%2F11b808fx99!19sChIJf4O5UsI40xQR1wZezqBdU8A",
+     "lat": 39.8800429,
+     "lng": 32.6877067,
+     "reviews": 70,
+     "rating": 4.23
+    },
+    {
+     "name": "Franco Burger Eryaman",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Franco+Burger+Eryaman/data=!4m7!3m6!1s0x14d337d38a62bf69:0xa33c493ce30c9689!8m2!3d39.9863585!4d32.6549072!16s%2Fg%2F11pqpycm5s!19sChIJab9iitM30xQRiZYM4zxJPKM",
+     "lat": 39.9863585,
+     "lng": 32.6549072,
+     "reviews": 139,
+     "rating": 3.74
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 4,
+    "kotu": 18
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 3,
+   "slug": "aloha",
+   "name": "Aloha",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 41,
+   "total": 51.5,
+   "scores": {
+    "et": 19.5,
+    "denge": 10.833,
+    "ozgunluk": 8.667,
+    "memnuniyet": 9.0,
+    "liste": 1.5,
+    "hacim": 2.0
+   },
+   "kat": {
+    "et": 19.5,
+    "denge": 10.833,
+    "ozgunluk": 8.667,
+    "memnuniyet": 9.0,
+    "liste": 1.5,
+    "hacim": 2.0
+   },
+   "tadim": null,
+   "artilar": "",
+   "eksiler": "",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.34,
+    "reviews": 525,
+    "stars": {
+     "5": 369,
+     "4": 69,
+     "3": 28,
+     "2": 14,
+     "1": 45
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "ALOHA BURGER",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/ALOHA+BURGER/@39.93,32.76,11z/data=!4m6!3m5!1s0x14d34fa88928d289:0x1285d9adf2780d0d!8m2!3d39.912477!4d32.856712!16s%2Fg%2F11c34ywsjm",
+     "lat": 39.912477,
+     "lng": 32.856712,
+     "reviews": 525,
+     "rating": 4.34
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 5,
+    "kotu": 4
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 38,
+   "slug": "smokey",
+   "name": "Smokey",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 41,
+   "total": 51.5,
+   "scores": {
+    "et": 20.5,
+    "denge": 10.667,
+    "ozgunluk": 13.0,
+    "memnuniyet": 6.333,
+    "liste": 0.0,
+    "hacim": 1.0
+   },
+   "kat": {
+    "et": 20.5,
+    "denge": 10.667,
+    "ozgunluk": 13.0,
+    "memnuniyet": 6.333,
+    "liste": 0.0,
+    "hacim": 1.0
+   },
+   "tadim": null,
+   "artilar": "Burgerin içinde füme brisket ve pastrami",
+   "eksiler": "Bayat ekmek; son iki haftada 1 ve 2 yıldız %43,8",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.29,
+    "reviews": 256,
+    "stars": {
+     "5": 188,
+     "4": 16,
+     "3": 14,
+     "2": 14,
+     "1": 24
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Smokey BBQ&Burger",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Smokey+BBQ%26Burger/data=!4m7!3m6!1s0x14d3490050fac6cf:0x4d9d45b727316cae!8m2!3d39.905775!4d32.803305!16s%2Fg%2F11yny081k8!19sChIJz8b6UABJ0xQRrmwxJ7dFnU0",
+     "lat": 39.905775,
+     "lng": 32.803305,
+     "reviews": 256,
+     "rating": 4.29
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 5,
+    "kotu": 2
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 13,
+   "slug": "drool",
+   "name": "Drool",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 43,
+   "total": 49.2,
+   "scores": {
+    "et": 20.667,
+    "denge": 12.0,
+    "ozgunluk": 6.667,
+    "memnuniyet": 8.5,
+    "liste": 0.333,
+    "hacim": 1.0
+   },
+   "kat": {
+    "et": 20.667,
+    "denge": 12.0,
+    "ozgunluk": 6.667,
+    "memnuniyet": 8.5,
+    "liste": 0.333,
+    "hacim": 1.0
+   },
+   "tadim": null,
+   "artilar": "",
+   "eksiler": "",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.33,
+    "reviews": 415,
+    "stars": {
+     "5": 291,
+     "4": 45,
+     "3": 30,
+     "2": 24,
+     "1": 25
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Drool",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Drool/data=!4m7!3m6!1s0x14d3393ac1302987:0x1b38ca788386c3ed!8m2!3d39.8908033!4d32.6908682!16s%2Fg%2F11yk4_s0ft!19sChIJhykwwTo50xQR7cOGg3jKOBs",
+     "lat": 39.8908033,
+     "lng": 32.6908682,
+     "reviews": 415,
+     "rating": 4.33
+    }
+   ],
+   "smash": true,
+   "fiyat": {
+    "iyi": 2,
+    "kotu": 13
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 21,
+   "slug": "frydam",
+   "name": "Frydam",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 44,
+   "total": 47.3,
+   "scores": {
+    "et": 19.833,
+    "denge": 12.333,
+    "ozgunluk": 7.667,
+    "memnuniyet": 6.5,
+    "liste": 0.0,
+    "hacim": 1.0
+   },
+   "kat": {
+    "et": 19.833,
+    "denge": 12.333,
+    "ozgunluk": 7.667,
+    "memnuniyet": 6.5,
+    "liste": 0.0,
+    "hacim": 1.0
+   },
+   "tadim": null,
+   "artilar": "",
+   "eksiler": "",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.51,
+    "reviews": 261,
+    "stars": {
+     "5": 213,
+     "4": 10,
+     "3": 13,
+     "2": 8,
+     "1": 17
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Frydam Fries Burgers Sauces",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Frydam+Fries+Burgers+Sauces/@39.93,32.76,11z/data=!4m6!3m5!1s0x408209d4dbc9ad43:0x1a467c9333162bb6!8m2!3d39.9069154!4d32.8606742!16s%2Fg%2F11x97nk9jy",
+     "lat": 39.9069154,
+     "lng": 32.8606742,
+     "reviews": 261,
+     "rating": 4.51
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 1,
+    "kotu": 3
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 32,
+   "slug": "no-fork",
+   "name": "No Fork",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 45,
+   "total": 47.2,
+   "scores": {
+    "et": 18.167,
+    "denge": 12.0,
+    "ozgunluk": 9.333,
+    "memnuniyet": 6.667,
+    "liste": 0.0,
+    "hacim": 1.0
+   },
+   "kat": {
+    "et": 18.167,
+    "denge": 12.0,
+    "ozgunluk": 9.333,
+    "memnuniyet": 6.667,
+    "liste": 0.0,
+    "hacim": 1.0
+   },
+   "tadim": null,
+   "artilar": "Kendi ekmeği övülüyor; son 3 ayda toparlanmış görünüyor",
+   "eksiler": "Yaklaşık 7 ay önce kokan et, çiğ tavuk ve uzun bekleme şikayetleri",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.33,
+    "reviews": 337,
+    "stars": {
+     "5": 245,
+     "4": 28,
+     "3": 22,
+     "2": 13,
+     "1": 29
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "No Fork Burger",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/No+Fork+Burger/@39.93,32.76,11z/data=!4m6!3m5!1s0x14d34f22d5d37ebd:0xa90162c859d74dbe!8m2!3d39.896409!4d32.856705!16s%2Fg%2F11p5jcmq5r",
+     "lat": 39.896409,
+     "lng": 32.856705,
+     "reviews": 337,
+     "rating": 4.33
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 6,
+    "kotu": 5
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 9,
+   "slug": "burgasm",
+   "name": "Burgasm",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 46,
+   "total": 46.7,
+   "scores": {
+    "et": 16.667,
+    "denge": 11.333,
+    "ozgunluk": 8.667,
+    "memnuniyet": 6.0,
+    "liste": 1.0,
+    "hacim": 3.0
+   },
+   "kat": {
+    "et": 16.667,
+    "denge": 11.333,
+    "ozgunluk": 8.667,
+    "memnuniyet": 6.0,
+    "liste": 1.0,
+    "hacim": 3.0
+   },
+   "tadim": null,
+   "artilar": "",
+   "eksiler": "",
+   "notlar": "",
+   "etiket": "",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 4.3,
+    "reviews": 3975,
+    "stars": {
+     "5": 2969,
+     "4": 247,
+     "3": 174,
+     "2": 145,
+     "1": 440
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "Burgasm Burger&SteakHouse",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/Burgasm+Burger%26SteakHouse/@39.93,32.76,11z/data=!4m6!3m5!1s0x14d33f39ff5abd57:0x25c1763ed944e86d!8m2!3d39.8710751!4d32.7041632!16s%2Fg%2F11jzqq309j",
+     "lat": 39.8710751,
+     "lng": 32.7041632,
+     "reviews": 3975,
+     "rating": 4.3
+    }
+   ],
+   "smash": false,
+   "fiyat": {
+    "iyi": 16,
+    "kotu": 69
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  },
+  {
+   "id": 47,
+   "slug": "white-burger",
+   "name": "White Burger",
+   "semt": "",
+   "adres": "",
+   "instagram": "",
+   "rank": 47,
+   "total": 36.7,
+   "scores": {
+    "et": 14.333,
+    "denge": 9.333,
+    "ozgunluk": 6.0,
+    "memnuniyet": 3.0,
+    "liste": 1.0,
+    "hacim": 3.0
+   },
+   "kat": {
+    "et": 14.333,
+    "denge": 9.333,
+    "ozgunluk": 6.0,
+    "memnuniyet": 3.0,
+    "liste": 1.0,
+    "hacim": 3.0
+   },
+   "tadim": null,
+   "artilar": "Yumuşak ekmeği ve köftesini sevenler var",
+   "eksiler": "1 ve 2 yıldız %31,5; aşırı yağlı, kuru, ince köfte; büyük zincir",
+   "notlar": "",
+   "etiket": "Elendi · ilk tur puanı",
+   "kaynak": "arastirma",
+   "ziyaret_tarihi": "",
+   "updated_at": "2026-12-25",
+   "google": {
+    "rating": 3.48,
+    "reviews": 2978,
+    "stars": {
+     "5": 1292,
+     "4": 336,
+     "3": 413,
+     "2": 374,
+     "1": 563
+    },
+    "as_of": "2026-12"
+   },
+   "branches": [
+    {
+     "name": "White Burger By Serhat Doğramacı Ankara Yenimahalle",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/White+Burger+By+Serhat+Do%C4%9Framac%C4%B1+Ankara+Yenimahalle/data=!4m7!3m6!1s0x14d34b884ce32cd1:0x8a2022c72392b513!8m2!3d39.960111!4d32.7707019!16s%2Fg%2F11xw2k9j06!19sChIJ0SzjTIhL0xQRE7WSI8ciIIo",
+     "lat": 39.960111,
+     "lng": 32.7707019,
+     "reviews": 1489,
+     "rating": 3.4
+    },
+    {
+     "name": "White Burger By Serhat Doğramacı Ankara Ümitköy",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/White+Burger+By+Serhat+Do%C4%9Framac%C4%B1+Ankara+%C3%9Cmitk%C3%B6y/data=!4m7!3m6!1s0x14d339327f864825:0x37cc99dce8167191!8m2!3d39.895125!4d32.7048923!16s%2Fg%2F11mltrkmh0!19sChIJJUiGfzI50xQRkXEW6NyZzDc",
+     "lat": 39.895125,
+     "lng": 32.7048923,
+     "reviews": 741,
+     "rating": 3.43
+    },
+    {
+     "name": "White Burger By Serhat Doğramacı Ankara Bestekar",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/White+Burger+By+Serhat+Do%C4%9Framac%C4%B1+Ankara+Bestekar/data=!4m7!3m6!1s0x14d34fb81cfcc98d:0xe51edd7460e371ed!8m2!3d39.9078233!4d32.8594204!16s%2Fg%2F11yzcpd2_l!19sChIJjcn8HLhP0xQR7XHjYHTdHuU",
+     "lat": 39.9078233,
+     "lng": 32.8594204,
+     "reviews": 472,
+     "rating": 3.84
+    },
+    {
+     "name": "White Burger By Serhat Doğramacı Ankara Söğütözü",
+     "adres": "",
+     "maps_url": "https://www.google.com/maps/place/White+Burger+By+Serhat+Do%C4%9Framac%C4%B1+Ankara+S%C3%B6%C4%9F%C3%BCt%C3%B6z%C3%BC/data=!4m7!3m6!1s0x14d34fe592802105:0x8bb1e51eeb1e55db!8m2!3d39.9144208!4d32.8080038!16s%2Fg%2F11n3_684km!19sChIJBSGAkuVP0xQR21Ue6x7lsYs",
+     "lat": 39.9144208,
+     "lng": 32.8080038,
+     "reviews": 276,
+     "rating": 3.39
+    }
+   ],
+   "smash": true,
+   "fiyat": {
+    "iyi": 13,
+    "kotu": 152
+   },
+   "cover": null,
+   "media": [],
+   "burger": "",
+   "ortalama": null,
+   "puanlar": [],
+   "tattik": false,
+   "status": "yayinda",
+   "created_at": "2026-12-25",
+   "missing": [
+    "kapak",
+    "kesit",
+    "giris_video",
+    "isirik_video"
+   ]
+  }
+ ]
+}

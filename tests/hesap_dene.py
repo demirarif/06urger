@@ -1,0 +1,165 @@
+# -*- coding: utf-8 -*-
+"""Hesap, misafir, not, hamburger listesi ve adres davranışını dener: python tests/hesap_dene.py
+Kendi geçici verisini kurar ve siler; gerçek data/ klasörüne dokunmaz. 8671 ve 8672 kapılarını kullanır."""
+import http.client, json, os, shutil, sqlite3, subprocess, sys, tempfile, time
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SUNUCU = os.path.join(ROOT, 'server.py')
+sys.dont_write_bytecode = True; sys.path.insert(0, ROOT); sys.stdout.reconfigure(encoding='utf-8')
+import server
+veri = tempfile.mkdtemp(prefix='06urger-dene-'); server.veri_klasoru(veri)
+ilk = server.db(); server.hesap_ac(ilk, 'deneme', 'deneme-1234', '', 'sahip'); ilk.commit(); ilk.close()
+hata, sayac = [], [0]
+def bekle(ad, kosul, ek=''):
+    sayac[0] += 1
+    if not kosul: hata.append(ad); print('HATA', ad, str(ek)[:300])
+def ac(port, **ortam):
+    p = subprocess.Popen([sys.executable, SUNUCU, '--port', str(port), '--data', veri], env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1', **ortam), stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    for _ in range(80):
+        try:
+            c = http.client.HTTPConnection('127.0.0.1', port, timeout=3); c.request('GET', '/robots.txt'); c.getresponse().read(); return p
+        except OSError: time.sleep(.1)
+    raise SystemExit('sunucu acilmadi: ' + p.stdout.read(2000).decode('utf-8', 'replace'))
+class K:  # bir tarayıcı
+    def __init__(s, port, host=None): s.port, s.host, s.c = port, host or '127.0.0.1:%d' % port, {}
+    def __call__(s, m, yol, govde=None, baslik=None, xrw=True):
+        h = {'Host': s.host}
+        if s.c: h['Cookie'] = '; '.join('%s=%s' % x for x in s.c.items())
+        if m != 'GET' and xrw: h['X-Requested-With'] = '06urger'
+        h.update(baslik or {})
+        c = http.client.HTTPConnection('127.0.0.1', s.port, timeout=15)
+        c.request(m, yol, json.dumps(govde).encode() if govde is not None else None, h); r = c.getresponse(); v = r.read()
+        for k, x in r.getheaders():
+            if k.lower() == 'set-cookie':
+                ad, d = x.split(';')[0].split('=', 1); s.son = x
+                if d: s.c[ad] = d
+                else: s.c.pop(ad, None)
+        s.h = dict((k.lower(), x) for k, x in r.getheaders())
+        try: return r.status, json.loads(v)
+        except ValueError: return r.status, v.decode('utf-8', 'replace')
+P = 8671; p = ac(P)
+try:
+    con = sqlite3.connect(veri + '/06urger.db'); con.row_factory = sqlite3.Row
+    a = K(P); s, v = a('GET', '/api/admin/state'); bekle('durum', s == 200 and v == {'setup_needed': False, 'site': '', 'user': None}, v)
+    bekle('basliksiz istek', a('POST', '/api/admin/login', {}, xrw=False)[0] == 403)
+    s, v = a('POST', '/api/admin/login', {'username': 'deneme', 'password': 'deneme-1234'}); bekle('sahip giris', s == 200 and v['user'] == {'id': 1, 'username': 'deneme', 'ad': 'deneme', 'rol': 'sahip', 'sifre_degis': False}, v)
+    # yeni hesap: ilk şifre ve değiştirme
+    s, v = a('POST', '/api/admin/users', {'username': 'ugurd', 'password': 'ilk12345', 'ad': 'Uğur D'}); bekle('hesap ac', s == 201 and v['user']['rol'] == 'ekip' and v['user']['sifre_degis'] is True and v['user']['ad'] == 'Uğur D', v)
+    bekle('ayni ad', a('POST', '/api/admin/users', {'username': 'UGURD', 'password': 'ilk12345'})[0] == 409)
+    bekle('kisa sifre', a('POST', '/api/admin/users', {'username': 'x1', 'password': '123'})[0] == 400)
+    bekle('turkce kullanici adi', a('POST', '/api/admin/users', {'username': 'uğur', 'password': 'ilk12345'})[0] == 400)
+    u = K(P); s, v = u('POST', '/api/admin/login', {'username': 'ugurd', 'password': 'ilk12345'}); bekle('ekip giris', s == 200 and v['user']['sifre_degis'] is True, v)
+    for m, y, g in (('GET', '/api/admin/overview', None), ('PUT', '/api/admin/places/1', {}), ('GET', '/api/admin/users', None), ('GET', '/api/admin/misafir', None)):
+        s, v = u(m, y, g); bekle('ilk sifreyle kapali ' + y, s == 403 and v.get('kod') == 'sifre_degis' and v['error'] == 'Önce yeni şifreni belirle.', v)
+    bekle('durum acik', u('GET', '/api/admin/state')[1]['user']['sifre_degis'] is True)
+    bekle('ayni sifre olmaz', u('POST', '/api/admin/password', {'new': 'ilk12345'})[0] == 400)
+    bekle('kisa yeni sifre', u('POST', '/api/admin/password', {'new': 'kisa'})[0] == 400)
+    s, v = u('POST', '/api/admin/password', {'new': 'yeni sifrem 1'}); bekle('yeni sifre', s == 200 and v['user']['sifre_degis'] is False, v)
+    bekle('panel acildi', u('GET', '/api/admin/overview')[0] == 200)
+    bekle('eski sifre gecmez', K(P)('POST', '/api/admin/login', {'username': 'ugurd', 'password': 'ilk12345'})[0] == 401)
+    bekle('yeni sifre gecer', K(P)('POST', '/api/admin/login', {'username': 'ugurd', 'password': 'yeni sifrem 1'})[0] == 200)
+    bekle('current gerekir', u('POST', '/api/admin/password', {'new': 'baska sifre 2'})[0] == 400)
+    bekle('current ile', u('POST', '/api/admin/password', {'current': 'yeni sifrem 1', 'new': 'baska sifre 2'})[0] == 200)
+    # ekip yetkisi
+    for m, y, g in (('GET', '/api/admin/users', None), ('POST', '/api/admin/users', {}), ('GET', '/api/admin/misafir', None), ('PUT', '/api/admin/misafir/kod/1', {'aktif': False}), ('PUT', '/api/admin/puan/1', {'dahil': True}), ('DELETE', '/api/admin/puan/1', None)):
+        s, v = u(m, y, g); bekle('ekibe kapali %s %s' % (m, y), s == 403 and 'kod' not in v, v)
+    # kodlar
+    for k in ('cheddar1111', 'tursu2222'): con.execute("insert into misafir_kod(kod,created_at) values(?,'x')", (k,))
+    con.commit()
+    s, o = a('GET', '/api/admin/overview'); yer = {x['slug']: x for x in o['places']}; F = yer['fourway']; Y = yer['frydam']
+    bekle('genel bakis', set(('criteria', 'tadim', 'slots', 'burgerler', 'stats', 'settings', 'places')) <= set(o) and o['burgerler'] == [] and o['stats']['tasted'] == 0 and o['stats']['places'] == 47, o['stats'])
+    bekle('mekan alanlari', F['tadim'] is None and F['ortalama'] is None and F['puanlar'] == [] and F['burger'] == '', F)
+    g = K(P); bekle('misafir durum', g('GET', '/api/misafir/durum') == (200, {'misafir': None, 'site': ''}))
+    bekle('oturumsuz', g('GET', '/api/misafir/mekanlar')[0] == 401)
+    bekle('adsiz', g('POST', '/api/misafir/giris', {'kod': 'cheddar1111', 'ad': ' '})[0] == 400)
+    bekle('yanlis kod', g('POST', '/api/misafir/giris', {'kod': 'cheddar9999', 'ad': 'Ali'})[0] == 401)
+    bekle('bos kod', g('POST', '/api/misafir/giris', {'kod': '', 'ad': 'Ali'})[0] == 401)
+    s, v = g('POST', '/api/misafir/giris', {'kod': ' TURŞU 2222', 'ad': '  Ali   Can '}); bekle('kod gevsek yazim', s == 200 and v == {'misafir': {'ad': 'Ali Can'}}, v)
+    bekle('misafir cerezi', g.son.startswith('mid=') and 'HttpOnly' in g.son and 'Max-Age=172800' in g.son, g.son)
+    s, v = g('GET', '/api/misafir/mekanlar'); bekle('misafir mekanlar', s == 200 and len(v['places']) == 47 and len(v['tadim']) == 10 and set(v['places'][0]) == {'id', 'name', 'slug', 'benim'}, v if s != 200 else '')
+    fid, yid = F['id'], Y['id']
+    bekle('notsuz', g('PUT', '/api/misafir/puan/%d' % fid, {'notlar': {}})[0] == 400)
+    bekle('bilinmeyen kriter', g('PUT', '/api/misafir/puan/%d' % fid, {'notlar': {'xx': 3}})[0] == 400)
+    bekle('olmayan mekan', g('PUT', '/api/misafir/puan/99999', {'notlar': {'kofte': 3}})[0] == 404)
+    mn = {'kofte': 10, 'ekmek': 10, 'denge': 10, 'sos': 10, 'malzeme': 10}
+    s, v = g('PUT', '/api/misafir/puan/%d' % fid, {'notlar': mn, 'yorum': 'güzel', 'burger': 'Prime  Burger'}); bekle('misafir notu', s == 200 and v['benim']['puan'] == 77.0 and v['benim']['burger'] == 'Prime Burger' and v['benim']['yorum'] == 'güzel', v)
+    bekle('misafir panele giremez', g('GET', '/api/admin/overview')[0] == 401)
+    s, v = a('GET', '/api/admin/misafir'); bekle('sahip gorur', s == 200 and v['puanlar'][0]['ad'] == 'Ali Can' and v['puanlar'][0]['mekan'] == 'Fourway' and v['puanlar'][0]['dahil'] is False and v['kodlar'][1]['kullananlar'] == ['Ali Can'] and v['kodlar'][1]['puan_sayisi'] == 1 and v['kodlar'][1]['son_kullanim'], v)
+    pid = v['puanlar'][0]['id']
+    # kendi notum, ortalama
+    an = {c['key']: 8 for c in o['tadim']}
+    s, v = a('PUT', '/api/admin/places/%d' % fid, {'tadim': an, 'burger': 'prime burger', 'kaynak': 'tadim'}); q = v['place']; bekle('sahip notu', s == 200 and q['tadim'] == an and q['total'] == 80.0 and q['burger'] == 'prime burger' and q['kaynak'] == 'tadim', q)
+    bekle('misafir katilmadi', q['ortalama'] == {k: 8.0 for k in an} and [x['tur'] for x in q['puanlar']] == ['ekip', 'misafir'] and q['puanlar'][0]['ben'] is True and q['puanlar'][1]['ad'] == 'Ali Can', q['puanlar'])
+    s, v = u('PUT', '/api/admin/places/%d' % fid, {'tadim': {'kofte': 6, 'fiyat': None}}); q = v['place']; bekle('ekip notu', q['tadim'] == {'kofte': 6.0} and q['ortalama']['kofte'] == 7.0 and q['ortalama']['ekmek'] == 8.0 and q['total'] == 77.5, (q['tadim'], q['ortalama'], q['total']))
+    gz = [x for x in q['puanlar'] if x['tur'] == 'misafir'][0]; bekle('ekip misafirin adini gormez', gz['ad'] == 'Misafir' and gz['yorum'] == '' and gz['notlar'] == {k: 10.0 for k in mn}, gz)
+    bekle('ekibin cevabinda ad yok', 'Ali' not in json.dumps(u('GET', '/api/admin/overview')[1], ensure_ascii=False))
+    s, v = a('GET', '/api/admin/overview'); q = [x for x in v['places'] if x['id'] == fid][0]; bekle('sahibin kendi notu durur', q['tadim'] == {k: 8.0 for k in an} and len(q['puanlar']) == 3 and v['stats']['tasted'] == 1, q['tadim'])
+    s, pub = a('GET', '/api/public/benchmark'); q = [x for x in pub['places'] if x['id'] == fid][0]
+    bekle('acik yanit', q['kaynak'] == 'tadim' and q['tadim']['kofte'] == 7.0 and q['total'] == 77.5 and not {'puanlar', 'ortalama', 'burger', 'tattik', 'status', 'missing'} & set(q) and 'Ali' not in json.dumps(pub, ensure_ascii=False) and pub['stats']['tasted'] == 1, list(q))
+    bekle('hamburger listesi', len(pub['burgerler']) == 1 and pub['burgerler'][0] == {'ad': 'prime burger', 'place': 'Fourway', 'slug': 'fourway', 'puan': 80.0, 'kisi': 1}, pub['burgerler'])
+    # misafiri ortalamaya kat
+    s, v = a('PUT', '/api/admin/puan/%d' % pid, {'dahil': True}); q = v['place']; bekle('kat', s == 200 and q['ortalama']['kofte'] == 8.0 and q['ortalama']['ekmek'] == 9.0 and q['ortalama']['tutum'] == 8.0, q['ortalama'])
+    pub = a('GET', '/api/public/benchmark')[1]; bekle('hamburger iki kisi', pub['burgerler'][0]['kisi'] == 2 and pub['burgerler'][0]['puan'] == 90.0 and 'Ali' not in json.dumps(pub, ensure_ascii=False), pub['burgerler'])
+    s, v = g('PUT', '/api/misafir/puan/%d' % fid, {'notlar': mn, 'yorum': 'yeni yorum', 'burger': 'Prime Burger'}); bekle('yalniz yorum degisti, onay kalir', a('GET', '/api/admin/misafir')[1]['puanlar'][0]['dahil'] is True)
+    s, v = g('PUT', '/api/misafir/puan/%d' % fid, {'notlar': {'kofte': 1}, 'burger': 'Prime Burger'}); x = a('GET', '/api/admin/misafir')[1]['puanlar']; bekle('not degisince onay duser', len(x) == 1 and x[0]['dahil'] is False and x[0]['notlar'] == {'kofte': 1.0}, x)
+    g2 = K(P); g2('POST', '/api/misafir/giris', {'kod': 'tursu2222', 'ad': 'ali can'}); v = g2('GET', '/api/misafir/mekanlar')[1]; bekle('ayni ad ayni not', [x['benim'] for x in v['places'] if x['id'] == fid][0]['notlar'] == {'kofte': 1.0})
+    g3 = K(P); g3('POST', '/api/misafir/giris', {'kod': 'tursu2222', 'ad': 'Veli'}); v = g3('GET', '/api/misafir/mekanlar')[1]; bekle('baskasinin notunu gormez', all(x['benim'] is None for x in v['places']))
+    bekle('hesap notu misafir ucundan silinmez', a('DELETE', '/api/admin/puan/%d' % [x for x in q['puanlar'] if x['tur'] == 'ekip'][0]['id'])[0] == 404)
+    # kod kapatma, yenileme
+    s, v = a('PUT', '/api/admin/misafir/kod/2', {'aktif': False}); bekle('kod kapandi', s == 200 and v['kod']['aktif'] is False and g('GET', '/api/misafir/mekanlar')[0] == 401, v)
+    bekle('kapali kodla giris', K(P)('POST', '/api/misafir/giris', {'kod': 'tursu2222', 'ad': 'Ali'})[0] == 401)
+    s, v = a('PUT', '/api/admin/misafir/kod/2', {'yenile': True}); yk = v['kod']['kod']; bekle('kod yenilendi', yk != 'tursu2222' and yk.isalnum() and v['kod']['aktif'] is True and v['kod']['puan_sayisi'] == 1, v)
+    bekle('yeni kodla notu durur', g('POST', '/api/misafir/giris', {'kod': yk, 'ad': 'Ali Can'})[0] == 200 and [x['benim'] for x in g('GET', '/api/misafir/mekanlar')[1]['places'] if x['id'] == fid][0] is not None)
+    bekle('kod gövdesi', a('PUT', '/api/admin/misafir/kod/2', {})[0] == 400 and a('PUT', '/api/admin/misafir/kod/77', {'aktif': True})[0] == 404)
+    # kodu elle değiştirme, ekleme, silme
+    KOD = '/api/admin/misafir/kod'
+    s, v = a('PUT', KOD + '/2', {'kod': '  Ali  Usta 06 '}); bekle('kod elle degisti', s == 200 and v['kod']['kod'] == 'Ali Usta 06' and v['kod']['puan_sayisi'] == 1 and g('GET', '/api/misafir/mekanlar')[0] == 401, v)
+    bekle('eski kod calismaz', K(P)('POST', '/api/misafir/giris', {'kod': yk, 'ad': 'Ali Can'})[0] == 401)
+    bekle('elle yazilan kodla giris', g('POST', '/api/misafir/giris', {'kod': 'aliusta06', 'ad': 'Ali Can'})[0] == 200)
+    a('PUT', KOD + '/2', {'kod': 'ALI USTA 06'}); bekle('yalniz harf boyu degisince oturum surer', g('GET', '/api/misafir/mekanlar')[0] == 200)
+    bekle('kod dogrulama', [a('PUT', KOD + '/2', {'kod': x})[0] for x in ('', 'abc', '!!!!!!', 'a' * 25, None)] == [400] * 5 and a('PUT', KOD + '/1', {'kod': 'ali usta 06'})[0] == 409 and a('PUT', KOD + '/77', {'kod': 'yepyeni1'})[0] == 404)
+    s, v = a('POST', KOD, {}); y1 = v['kod']; bekle('rastgele kod ekle', s == 201 and len(y1['kod']) >= 7 and y1['aktif'] is True, v)
+    s, v = a('POST', KOD, {'kod': 'dostlar06'}); y2 = v['kod']; bekle('elle kod ekle', s == 201 and y2['kod'] == 'dostlar06' and a('POST', KOD, {'kod': 'Dostlar 06'})[0] == 409)
+    g4 = K(P); bekle('eklenen kodla giris', g4('POST', '/api/misafir/giris', {'kod': 'dostlar06', 'ad': 'Ayla'})[0] == 200)
+    bekle('kod sil', a('DELETE', KOD + '/%d' % y2['id'], {}) == (200, {'ok': True}) and g4('GET', '/api/misafir/mekanlar')[0] == 401 and a('DELETE', KOD + '/%d' % y2['id'], {})[0] == 404)
+    bekle('notu olan kod silinmez', a('DELETE', KOD + '/2', {})[0] == 409 and a('DELETE', KOD + '/%d' % y1['id'], {})[0] == 200)
+    bekle('kod islerini yalniz sahip yapar', u('POST', KOD, {})[0] == 403 and u('DELETE', KOD + '/1', {})[0] == 403)
+    a('PUT', KOD + '/2', {'kod': yk}); g('POST', '/api/misafir/giris', {'kod': yk, 'ad': 'Ali Can'})
+    # panel ve misafir aynı tarayıcıda
+    a('POST', '/api/misafir/giris', {'kod': yk, 'ad': 'Arif'}); bekle('iki oturum birlikte', set(a.c) == {'sid', 'mid'} and a('GET', '/api/admin/overview')[0] == 200 and a('GET', '/api/misafir/durum')[1]['misafir'] == {'ad': 'Arif'})
+    a('POST', '/api/misafir/cikis', {}); bekle('misafir cikis', a('GET', '/api/misafir/durum')[1]['misafir'] is None and a('GET', '/api/admin/overview')[0] == 200)
+    bekle('misafir notu sil', a('DELETE', '/api/admin/puan/%d' % pid) == (200, {'ok': True}) and a('GET', '/api/admin/misafir')[1]['puanlar'] == [])
+    # kendi notunu silme
+    s, v = a('PUT', '/api/admin/places/%d' % fid, {'tadim': None}); q = v['place']; bekle('kendi notum silindi', q['tadim'] is None and len(q['puanlar']) == 1 and q['ortalama'] == {'kofte': 6.0}, q['puanlar'])
+    s, v = u('PUT', '/api/admin/places/%d' % fid, {'tadim': {}}); s, v = a('PUT', '/api/admin/places/%d' % fid, {'kaynak': 'arastirma'}); q = v['place']; bekle('basa dondu', q['total'] == F['total'] and q['rank'] == F['rank'] and q['ortalama'] is None and q['puanlar'] == [], (q['total'], F['total']))
+    bekle('hamburger yine bos', a('GET', '/api/public/benchmark')[1]['burgerler'] == [])
+    # yeni mekan ve silme
+    s, v = a('POST', '/api/admin/places', {'name': 'Deneme Yeri', 'tadim': {'kofte': 5}, 'burger': 'X'}); n = v['place']; bekle('yeni mekan notla', s == 201 and n['tadim'] == {'kofte': 5.0} and n['burger'] == 'X' and n['status'] == 'taslak', n)
+    bekle('taslak misafire gorunmez', all(x['name'] != 'Deneme Yeri' for x in g('GET', '/api/misafir/mekanlar')[1]['places']) and g('PUT', '/api/misafir/puan/%d' % n['id'], {'notlar': {'kofte': 3}})[0] == 404)
+    bekle('mekanla not silinir', a('DELETE', '/api/admin/places/%d' % n['id'])[0] == 200 and con.execute('select count(*) from puan where place_id=?', (n['id'],)).fetchone()[0] == 0)
+    # adresler
+    for y, kac in (('/', 200), ('/benchmark', 200), ('/harita', 200), ('/nasil-puanliyoruz', 200), ('/nasil-puanliyoruz/', 200), ('/m/fourway', 200), ('/admin', 200), ('/misafir', 200), ('/yok', 404), ('/../server.py', 404), ('/%2e%2e/server.py', 404)):
+        bekle('sayfa ' + y, K(P)('GET', y)[0] == kac)
+    y = K(P, 'yonetim.localhost:%d' % P); bekle('alt alan panel', 'admin.js' in y('GET', '/')[1] and 'misafir.js' in y('GET', '/misafir')[1])
+    s, v = y('GET', '/harita?yer=fourway'); bekle('alt alandan siteye', s == 302 and y.h['location'] == 'http://localhost:%d/harita?yer=fourway' % P, y.h)
+    s, v = y('GET', '/admin'); bekle('alt alanda admin', s == 302 and y.h['location'] == '/')
+    bekle('alt alan site', y('GET', '/api/admin/state')[1]['site'] == 'http://localhost:%d' % P)
+    bekle('bozuk host', K(P, 'yonetim.<x>')('GET', '/api/admin/state')[1]['site'] == '')
+    # deneme sınırı
+    z = K(P); kod = [z('POST', '/api/admin/login', {'username': 'deneme', 'password': 'yanlis'})[0] for _ in range(6)]; bekle('sinir', kod[-1] == 429, kod)
+    bekle('misafir sayaci ayri', z('POST', '/api/misafir/giris', {'kod': yk, 'ad': 'Ali Can'})[0] == 200)
+finally: p.terminate(); p.wait()
+p = ac(P + 1, ALAN='ornek.com', VEKIL='1')
+try:
+    a = K(P + 1, 'ornek.com'); s, v = a('GET', '/admin'); bekle('yayinda admin yonlenir', s == 302 and a.h['location'] == 'https://yonetim.ornek.com/', a.h)
+    s, v = a('GET', '/misafir'); bekle('yayinda misafir yonlenir', a.h.get('location') == 'https://yonetim.ornek.com/misafir')
+    bekle('yayinda admin.html', a('GET', '/admin.html')[0] == 302)
+    bekle('sitede panel ucu kapali', a('GET', '/api/admin/state')[0] == 404 and a('GET', '/api/misafir/durum')[0] == 404 and a('POST', '/api/admin/login', {'username': 'deneme', 'password': 'deneme-1234'})[0] == 404)
+    bekle('site acik', a('GET', '/')[0] == 200 and a('GET', '/api/public/benchmark')[0] == 200)
+    w = K(P + 1, 'www.ornek.com'); s, v = w('GET', '/benchmark?x=1'); bekle('www', s == 302 and w.h['location'] == 'https://ornek.com/benchmark?x=1')
+    y = K(P + 1, 'yonetim.ornek.com'); bekle('panel', 'admin.js' in y('GET', '/')[1] and y('GET', '/api/admin/state')[1]['site'] == 'https://ornek.com')
+    s, v = y('POST', '/api/admin/login', {'username': 'deneme', 'password': 'deneme-1234'}); bekle('guvenli cerez', s == 200 and 'Secure' in y.son, y.son)
+    bekle('baska adresten panel yok', K(P + 1, 'yonetim.baska.com')('GET', '/api/admin/state')[0] == 404)
+    bekle('uzaktan kurulum olmaz', K(P + 1, 'yonetim.ornek.com')('POST', '/api/admin/setup', {'username': 'x2', 'password': '12345678'})[0] == 409)
+finally: p.terminate(); p.wait()
+con.close(); shutil.rmtree(veri, ignore_errors=True)
+print('%d denetim, %d hata' % (sayac[0], len(hata)))
+sys.exit(1 if hata else 0)

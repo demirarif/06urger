@@ -1,0 +1,10 @@
+/data
+/yedekler
+/tests
+/araclar
+/public/tasarim
+/*.bat
+/*.md
+/*.jpg
+*.rar
+.env*

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className = 'js';</script>
+<title>06urger · Bu burger nereden görünüyor?</title>
+<meta name="description" content="Ankara’nın burgercilerini 100 üzerinden puanlıyoruz.">
+<meta name="theme-color" content="#F2F0EB">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="06urger">
+<meta property="og:title" content="06urger · Bu burger nereden görünüyor?">
+<meta property="og:description" content="Ankara’nın burgercilerini 100 üzerinden puanlıyoruz.">
+<meta property="og:locale" content="tr_TR">
+<link rel="icon" href="/favicon.svg">
+<link rel="preload" href="/assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/temel.css">
+<link rel="stylesheet" href="/assets/ana.css">
+</head>
+<body>
+<a class="atla" href="#ilk5">Listeye geç</a>
+<main id="ana">
+  <div class="yol" id="yol">
+    <section class="hero" id="hero" aria-label="Karşılama">
+      <div class="kars">
+        <img class="duran" src="/assets/img/kule-aksam-m.webp" alt="">
+        <canvas id="tuval" aria-hidden="true"></canvas>
+        <h1 id="baslik">Bu burger nereden görünüyor?</h1>
+        <div class="tanitim">
+          <p class="gelen">Bir burger ne kadar uzaktan görünüyorsa, o kadar yol gitmeye değer. <span class="ikinci">Ankara’nın burgercilerini 100 üzerinden puanlıyoruz.</span></p>
+          <a class="dugme gelen" href="#ilk5">En iyileri gör</a>
+        </div>
+        <a class="zirve gelen" id="zirve" href="/benchmark" hidden><span id="zirve-ust">Şu an zirvede</span><strong id="zirve-ad"></strong><b id="zirve-puan"></b></a>
+      </div>
+
+      <!-- burger katmanlarına ayrılırken: her katman bir kriter -->
+      <div class="acilim" id="acilim">
+        <img class="ac-duran" src="/assets/img/burger-acik.webp" alt="Katmanlarına ayrılmış burger" width="760" height="1345" loading="lazy">
+        <div class="ac-bas">
+          <h2>AI neye göre puanladı?</h2>
+          <p><span>Google yorumlarını altı kriterde analiz etti.</span> <span>Her katman bir kriter, toplamı 100 puan.</span></p>
+        </div>
+        <ol class="ac-kriter" id="ac-kriter">
+          <li data-k="et"><b>35</b><h3>Et ve pişirme</h3><p>Köftenin kalitesi, sululuğu ve istenen pişme derecesinin tutması.</p></li>
+          <li data-k="denge"><b>20</b><h3>Ekmek, sos, denge</h3><p>Ekmeğin, sosun ve malzemenin birbirini taşıması.</p></li>
+          <li data-k="ozgunluk"><b>20</b><h3>Özgünlük</h3><p>Başkasında olmayanı yapmak: kendine ait tarifler, ev yapımı ürünler.</p></li>
+          <li data-k="memnuniyet"><b>15</b><h3>Memnuniyet ve istikrar</h3><p>Yorumlardaki memnuniyet ve kalitenin zaman içinde korunması.</p></li>
+          <li data-k="liste"><b>7</b><h3>Listeler ve tavsiyeler</h3><p>Bağımsız listelerde ve tavsiyelerde yer alması.</p></li>
+          <li data-k="hacim"><b>3</b><h3>Yorum hacmi</h3><p>Yorum sayısının büyüklüğü; küçük bir güven katsayısı.</p></li>
+        </ol>
+        <div class="ac-kriter ac-yuz" id="ac-yuz" aria-hidden="true"><b>100</b><h3>Tam puan</h3><p>Bir katman seç, hangi kriteri taşıdığını gör.</p></div>
+        <div class="ac-hesap" id="ac-hesap" aria-hidden="true"></div>
+        <svg class="ac-cizgi" id="ac-cizgi" aria-hidden="true"><path pathLength="1"/></svg>
+        <p class="ac-son" id="ac-son" hidden><span>100 alan burgerci henüz yok.</span> <em id="ac-yakin"></em></p>
+      </div>
+
+      <header class="ust">
+        <a class="logo gir" id="logo" href="#ana" aria-label="06urger, sayfa başı"><img src="/assets/logo/yazi-acik.svg" alt="" width="1295" height="595"><img src="/assets/logo/yazi-mavi.svg" alt="" width="1295" height="595"></a>
+        <nav class="menu gelen" id="menu" aria-label="Ana menü">
+          <a href="/benchmark">Benchmark</a>
+          <a href="/harita">Harita</a>
+          <a href="/nasil-puanliyoruz">Nasıl puanlıyoruz</a>
+        </nav>
+        <button class="menu-dugme gelen" id="menu-dugme" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+      </header>
+      <div class="perde" id="perde">Izgara ısınıyor</div>
+    </section>
+  </div>
+
+  <section class="ilk5" id="ilk5" aria-labelledby="ilk5-b">
+    <div class="ilk5-ust">
+      <h2 id="ilk5-b">İlk 5</h2>
+      <div class="ilk5-yan"><p>Ankara’nın en iyi hamburgercileri</p><p class="ilk5-kim" id="ilk5-kim"><span>Puanlar şimdilik AI analizi.</span> <span>Biz gidip tattıkça değişecek.</span></p></div>
+    </div>
+    <ol class="tablo" id="tablo" aria-live="polite"><li class="tablo-bekle"><span>Liste yükleniyor</span><noscript>Listeyi görmek için tarayıcında JavaScript’i aç.</noscript></li></ol>
+    <div class="ilk5-alt">
+      <a class="dugme" href="/benchmark">Daha fazlası</a>
+      <p id="ilk5-not">Bütün liste benchmark sayfasında.</p>
+      <p class="ilk5-etiket" id="ilk5-etiket"><small class="et-ai">AI</small> <span><span>Google yorumlarının yapay zeka analizi.</span> <span>Gittiğimiz yerde etiket kalkar, bizim puanımız gelir.</span></span></p>
+    </div>
+  </section>
+
+  <section class="arastirma" id="arastirma" aria-labelledby="ar-b">
+    <h2 id="ar-b">Nasıl bulduk?</h2>
+    <div class="ar-metin" id="ar-metin">
+      <p class="ar-buyuk" id="ar-buyuk">Ankara’daki hamburgercilerin Google yorumlarında verilen yıldızları ve en yeni yorumların metnini yapay zekayla analiz ettik.</p>
+      <p>Bu sıralama bir başlangıç. Mekanlara tek tek gidip kendi puanımızı vereceğiz; gittiğimiz yerin puanı bizimkiyle değişecek.<span id="ar-tarih"></span></p>
+    </div>
+    <div class="ar-iki">
+      <div class="ar-neye"><h3>AI neye göre puanladı?</h3><p>Google yorumlarına bakarak, altı kriterde.</p><ol id="ar-ai"></ol></div>
+      <div class="ar-neye ar-biz"><h3>Biz neye göre puanlayacağız?</h3><p>Mekana gidip tadarak, on kriterde.</p><ol id="ar-biz"></ol></div>
+      <a class="dugme" href="/nasil-puanliyoruz">Nasıl puanlıyoruz</a>
+    </div>
+  </section>
+</main>
+
+<footer class="alt">
+  <img class="alt-logo" src="/assets/logo/yazi-mavi.svg" alt="06urger" width="1295" height="595" loading="lazy">
+  <nav aria-label="Alt menü"><a href="/benchmark">Benchmark</a><a href="/harita">Harita</a><a href="/nasil-puanliyoruz">Nasıl puanlıyoruz</a><span id="alt-insta"></span><a href="/admin">Yönetim</a></nav>
+</footer>
+
+<script src="/assets/katman.js"></script>
+<script src="/assets/kule.js"></script>
+<script src="/assets/ana.js"></script>
+</body>
+</html>

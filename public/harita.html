@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className = 'js';</script>
+<title>Harita · 06urger</title>
+<meta name="description" content="Ankara’daki burgercilerin haritası. Noktaya bas, mekanın puanını gör.">
+<meta name="theme-color" content="#0D4E92">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="06urger">
+<meta property="og:title" content="Harita · 06urger">
+<meta property="og:description" content="Ankara’daki burgercilerin haritası. Noktaya bas, mekanın puanını gör.">
+<meta property="og:locale" content="tr_TR">
+<link rel="icon" href="/favicon.svg">
+<link rel="preload" href="/assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/temel.css">
+<link rel="stylesheet" href="/assets/bench.css">
+</head>
+<body data-sayfa="harita">
+<div id="sayfa">
+<a class="atla" href="#h-kutu">Haritaya geç</a>
+<header class="bant">
+  <div class="b-ust">
+    <a class="b-logo" href="/" aria-label="06urger ana sayfa"><img src="/assets/logo/yazi-mavi.svg" alt="" width="1295" height="595"></a>
+    <button class="menu-dugme" id="menu-dugme" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+    <nav class="menu" id="menu" aria-label="Ana menü">
+      <a href="/">Ana sayfa</a>
+      <a href="/benchmark">Benchmark</a>
+      <a href="/harita" aria-current="page">Harita</a>
+      <a href="/nasil-puanliyoruz">Nasıl puanlıyoruz</a>
+    </nav>
+  </div>
+  <div class="h-ust">
+    <h1>Harita</h1>
+    <p>Uzaktan en iyilerin adı okunur, yaklaştıkça diğerleri de çıkar.</p>
+  </div>
+</header>
+
+<main id="ana">
+  <noscript><p class="js-yok">Haritayı görmek için tarayıcında JavaScript açık olmalı.</p></noscript>
+  <section class="harita" aria-label="Harita">
+    <div class="h-kutu" id="h-kutu" tabindex="-1">
+      <canvas id="h-tuval" role="img" aria-label="Ankara haritasında mekanların konumları. Aynı mekanlar Benchmark listesinde."></canvas>
+      <div class="h-dugme"><button type="button" id="h-arti" aria-label="Yaklaş"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.4"/></svg></button><button type="button" id="h-eksi" aria-label="Uzaklaş"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h16" stroke="currentColor" stroke-width="2.4"/></svg></button></div>
+      <p class="h-kaynak">Yollar: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> katkıcıları · Konumlar: Google Haritalar</p>
+    </div>
+  </section>
+
+  <nav class="gecis" aria-label="Devamı">
+    <a href="/benchmark"><span>Listeye git</span><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h42M34 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3"/></svg></a>
+  </nav>
+</main>
+
+<footer class="alt">
+  <img class="alt-logo" src="/assets/logo/yazi-mavi.svg" alt="06urger" width="1295" height="595" loading="lazy">
+  <nav aria-label="Alt menü">
+      <a href="/">Ana sayfa</a>
+      <a href="/benchmark">Benchmark</a>
+      <a href="/harita" aria-current="page">Harita</a>
+      <a href="/nasil-puanliyoruz">Nasıl puanlıyoruz</a>
+      <span id="alt-insta"></span>
+      <a href="/admin">Yönetim</a>
+  </nav>
+</footer>
+</div>
+
+<div class="golge" id="golge" hidden></div>
+<aside class="detay" id="detay" role="dialog" aria-modal="true" aria-labelledby="d-ad" tabindex="-1" hidden></aside>
+
+<script src="/assets/harita.js"></script>
+<script src="/assets/bench.js"></script>
+</body>
+</html>

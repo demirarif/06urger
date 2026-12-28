@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06urger paylaşım testi</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/temel.css">
+<link rel="stylesheet" href="/assets/studio.css">
+</head>
+<body>
+<!-- Paylaşım bileşeni tek başına. Seçenekler:
+     tur, key, slug, burger   açılışta seçili gelen (tur: liste, mekan, hamburger)
+     deneme=1                 tarayıcıdaki veriyi değiştirir: üç mekan tadılmış, beş örnek hamburger, bir uzun ad; hiçbir yere yazılmaz
+     foto=<adres>             kapak fotoğraflı kart
+     pencere=1                bileşen yerine Studio.open penceresi
+     is=liste:genel:10,mekan:etmanyak,hamburger   bileşen açılmaz, yalnızca kareler çizilir (f, tema, logo, h, kapak ile) -->
+<div id="kutu" style="padding:20px"></div>
+<script src="/assets/brand.js"></script>
+<script src="/assets/cards.js"></script>
+<script src="/assets/studio.js"></script>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search), kutu = document.getElementById('kutu');
+    fetch('/api/public/benchmark').then(function (r) { return r.json(); }).then(function (D) {
+      if (q.get('deneme')) {
+        D.places.forEach(function (p, i) {
+          if (i > 2 && p.slug !== 'frydam') return;
+          p.kaynak = 'tadim'; p.tadim = {}; D.tadim.forEach(function (c, n) { p.tadim[c.key] = 6 + (n * 3 + i) % 4; });
+        });
+        var uzun = D.places.filter(function (p) { return p.slug === 'akali'; })[0]; if (uzun) { uzun.name = 'Baba Burger’s by Akalı Smokey'; uzun.rank = 2; uzun.total = 78.9; uzun.smash = true; }
+        D.places.sort(function (a, b) { return a.rank - b.rank; });
+        D.burgerler = [['Prime Burger', '100-burger', 88.4, 3], ['Deneme Karamelize Soğanlı Trüf Mantarlı Burger', 'akali', 84.2, 1], ['Örnek Smash', 'frydam', 79, 2], ['Deneme Burger', 'etmanyak', 71.5, 1], ['Bir Başka Örnek', 'bromo', 66, 1]].map(function (b) {
+          return { ad: b[0], slug: b[1], place: (D.places.filter(function (p) { return p.slug === b[1]; })[0] || {}).name, puan: b[2], kisi: b[3] };
+        });
+      }
+      if (q.get('foto')) D.places.forEach(function (x) { x.cover = { kind: 'photo', url: q.get('foto') }; });
+      if (q.get('handle')) D.site.instagram = q.get('handle');
+      if (!q.get('is')) {
+        var o = { data: D, kind: q.get('tur'), key: q.get('key'), slug: q.get('slug'), burger: q.get('burger') };
+        window.studyo = q.get('pencere') ? Studio.open(o) : Studio.mount(kutu, o);
+        return;
+      }
+      var f = q.get('f') || 'post', say = 0, isler = [];
+      kutu.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;padding:8px;background:#888';
+      q.get('is').split(',').forEach(function (s) {
+        var a = s.split(':'), o = a[0] === 'liste' ? { key: a[1], count: a[2] } : a[0] === 'mekan' ? { slug: a[1] } : { burger: a[1] };
+        o.format = f; if (q.get('kapak')) o.kapak = q.get('kapak') === '1';
+        Cards.slides(a[0], o, D).forEach(function (x) { isler.push(x); });
+      });
+      Cards.ready().then(function () {
+        return Promise.all(isler.map(function (x, i) {
+          var c = document.createElement('canvas'), t = q.get('tema');
+          c.style.cssText = 'height:' + (q.get('h') || 640) + 'px;width:auto;max-width:none';
+          kutu.appendChild(c);
+          return Cards.render(c, x, { format: f, theme: t === 'hepsi' ? ['mavi', 'acik', 'kehribar'][i % 3] : t || 'mavi', logo: q.get('logo') || 'yazi', data: D }).then(function () { say++; });
+        }));
+      }).then(function () { window.bitti = say; });
+    });
+  })();
+</script>
+</body>
+</html>

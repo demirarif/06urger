@@ -1,0 +1,105 @@
+/* 06urger paylaşım ekranı. Bütün sınıflar st- ile başlar; renk ve yazı değişkenleri temel.css'tedir.
+   Düzen, içinde durduğu kutunun enine bakar (container); panelde, pencerede ve açık sitede aynı çalışır. */
+.st-kok { container: st / inline-size; color: var(--murekkep); font: 500 18px/1.4 var(--metin); }
+.st-kok button { font-family: inherit; }
+.st-kok h3, .st-kok p, .st-kok figure { margin: 0; }
+.st-kok [hidden] { display: none; }
+
+/* köşesi kesik kutular */
+.st-tur, .st-b, .st-dugme, .st-close { clip-path: polygon(var(--p) 0, calc(100% - var(--p)) 0, 100% var(--p), 100% calc(100% - var(--p)), calc(100% - var(--p)) 100%, var(--p) 100%, 0 calc(100% - var(--p)), 0 var(--p)); }
+
+/* ne paylaşılacak */
+.st-turler { display: grid; grid-template-columns: auto auto auto; gap: 8px; margin-bottom: 26px; }
+.st-tur { --p: 12px; min-width: 0; min-height: 72px; padding: 0 6px 4px; border: 0; background: rgba(27, 29, 36, .08); color: inherit; font: 400 clamp(15px, 4.6cqi, 30px)/1 var(--baslik); white-space: nowrap; cursor: pointer; }
+.st-kok .st-tur { font-family: var(--baslik); }
+
+.st-govde { display: flex; flex-direction: column; gap: 28px; }
+.st-ayar { min-width: 0; }
+.st-onizleme { order: -1; min-width: 0; }
+.st-ayar-ic { display: flex; flex-direction: column; gap: 24px; }
+.st-alan { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.st-ad { font: 400 21px/1.3 var(--baslik); }
+.st-sec { display: flex; flex-wrap: wrap; gap: 6px; }
+.st-b { --p: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 14px 1px; border: 0; background: rgba(27, 29, 36, .08); color: inherit; font: 600 17px/1.15 var(--metin); white-space: nowrap; cursor: pointer; }
+.st-tur:hover, .st-b:hover { background: rgba(27, 29, 36, .15); }
+.st-tur.st-on, .st-b.st-on { background: var(--mavi); color: var(--sut); }
+.st-tur:focus-visible, .st-b:focus-visible { outline: 0; box-shadow: inset 0 0 0 3px var(--kehribar); }
+.st-b small { display: block; margin-top: 3px; font-size: 15px; font-weight: 500; }
+.st-iki { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.st-iki .st-b { justify-content: flex-start; min-height: 62px; text-align: left; }
+.st-sekil { flex: none; border: 2px solid currentColor; }
+.st-iki .st-sekil { margin: 0 auto 0 0; }
+.st-iki .st-b { display: grid; grid-template-columns: 32px 1fr; }
+.st-renk { width: 22px; height: 22px; box-shadow: 0 0 0 2px var(--sut), 0 0 0 3px var(--cizgi); }
+.st-logolar { display: grid; grid-template-columns: repeat(3, 1fr); }
+.st-logolar .st-b { flex-direction: column; justify-content: flex-end; gap: 9px; min-height: 108px; padding: 10px 6px 9px; background: var(--zemin); color: var(--yazi); box-shadow: inset 0 0 0 1px var(--cizgi); }
+.st-logolar .st-b img { display: block; width: auto; margin: auto; }
+.st-logolar .st-b:hover, .st-logolar .st-b.st-on { background: var(--zemin); color: var(--yazi); }
+.st-logolar .st-b.st-on { font-weight: 800; box-shadow: inset 0 0 0 4px var(--murekkep); }
+.st-logolar .st-b:focus-visible { box-shadow: inset 0 0 0 4px var(--kehribar), inset 0 0 0 7px var(--murekkep); }
+
+.st-ara { width: 100%; min-height: 48px; padding: 0; border: 0; border-bottom: 2px solid var(--murekkep); border-radius: 0; background: none; color: inherit; font: 500 19px/1 var(--metin); }
+.st-ara:focus { outline: 0; border-color: var(--mavi); box-shadow: 0 2px 0 var(--mavi); }
+.st-ara::placeholder { color: rgba(27, 29, 36, .7); }
+.st-liste { position: relative; max-height: 312px; overflow-y: auto; overscroll-behavior: contain; }
+.st-oge { display: flex; align-items: baseline; gap: 10px; width: 100%; min-height: 46px; padding: 11px 10px 10px; border: 0; border-bottom: 1px solid var(--cizgi); background: none; color: inherit; font: 500 18px/1.25 var(--metin); text-align: left; cursor: pointer; }
+.st-oge:hover { background: var(--sut); }
+.st-oge.st-on { background: var(--mavi); color: var(--sut); }
+.st-oge:focus-visible { outline-offset: -3px; }
+.st-no { flex: none; width: 26px; }
+.st-isim { flex: 1; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+.st-isim small { display: block; font-size: 16px; font-weight: 500; }
+.st-puan { font: 400 18px/1 var(--baslik); }
+.st-yok { padding: 8px 0; }
+
+/* önizleme */
+.st-ust { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
+.st-eylem { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; }
+.st-dugme { --p: 12px; min-height: 54px; padding: 0 28px 3px; border: 0; background: var(--kehribar); color: var(--murekkep); font: 400 22px/1 var(--baslik); cursor: pointer; }
+.st-kok .st-dugme { font-family: var(--baslik); }
+.st-dugme:hover { background: var(--murekkep); color: var(--sut); }
+.st-dugme:focus-visible { outline: 0; box-shadow: inset 0 0 0 3px var(--mavi); }
+.st-bag { min-height: 44px; padding: 0; border: 0; background: none; color: var(--mavi); font: 700 18px/1 var(--metin); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; white-space: nowrap; cursor: pointer; }
+.st-bag:hover { color: var(--murekkep); }
+.st-durum { min-height: 26px; padding: 6px 0; font-size: 17px; font-weight: 700; }
+.st-kareler { display: grid; gap: 22px 18px; align-items: start; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.st-kareler.st-f-hikaye { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
+.st-kareler.st-f-yatay { grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr)); }
+.st-kareler.st-tekli { display: block; }
+.st-kare { min-width: 0; }
+.st-kare canvas { display: block; width: 100%; height: auto; box-shadow: 0 0 0 1px var(--cizgi); }
+.st-tekli .st-kare canvas { width: auto; max-width: 100%; max-height: max(420px, 100vh - 250px); }
+.st-kare figcaption { display: flex; align-items: center; gap: 18px; }
+.st-kare figcaption span { margin-right: auto; }
+.st-bos { grid-column: 1 / -1; padding: 0 0 20px; font: 400 24px/1.35 var(--baslik); }
+
+@container st (min-width: 820px) {
+  .st-govde { display: grid; grid-template-columns: 370px minmax(0, 1fr); gap: 40px; align-items: start; }
+  .st-onizleme { order: 0; }
+  .st-tur { min-height: 84px; }
+  .st-turler { grid-template-columns: repeat(3, 1fr); }
+  .st-sabit { position: sticky; top: 16px; }
+}
+@container st (max-width: 560px) {
+  .st-turler { gap: 6px; margin-bottom: 20px; }
+  .st-tur { min-height: 60px; }
+  .st-kareler:not(.st-tekli) { grid-auto-flow: column; grid-auto-columns: 78%; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1px 1px 8px; }
+  .st-kareler.st-f-yatay:not(.st-tekli) { grid-auto-columns: 92%; }
+  .st-kare { scroll-snap-align: center; }
+  .st-tekli .st-kare canvas { max-height: 62vh; margin: 0 auto; }
+}
+
+/* pencere */
+.st-root { position: fixed; inset: 0; z-index: 1000; display: flex; justify-content: center; background: rgba(27, 29, 36, .66); animation: st-in .2s ease-out; }
+@keyframes st-in { from { opacity: 0; } }
+.st-panel { display: flex; flex-direction: column; min-height: 0; width: 100%; max-width: 1640px; background: var(--tuy); }
+.st-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 22px; background: var(--mavi); color: var(--sut); }
+.st-title { display: flex; align-items: center; gap: 20px; min-width: 0; }
+.st-title img { display: block; margin-left: -4px; }
+.st-title-t { font: 400 28px/1.2 var(--baslik); }
+.st-close { --p: 9px; flex: none; display: grid; place-items: center; width: 50px; height: 50px; padding: 0; border: 0; background: var(--kehribar); color: var(--murekkep); cursor: pointer; }
+.st-close:hover { background: var(--sut); }
+.st-close:focus-visible { outline: 0; box-shadow: inset 0 0 0 4px var(--murekkep); }
+.st-body { flex: 1; min-height: 0; overflow-y: auto; padding: 24px 22px 40px; }
+@media (max-width: 560px) { .st-head { padding: 10px 16px; } .st-body { padding: 18px 16px 32px; } }
+@media (prefers-reduced-motion: reduce) { .st-root { animation: none; } }

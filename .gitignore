@@ -1,0 +1,15 @@
+# hesaplar, kodlar, puanlar ve yüklenen dosyalar
+data/
+yedekler/
+.env*
+.vercel
+# yalnızca bu bilgisayarda duran çalışma dosyaları
+.qa/
+/atakule.jpg
+/CLAUDE.md
+/CONTRACT.md
+/araclar/listeler/
+/public/tasarim/
+*.rar
+__pycache__/
+*.pyc

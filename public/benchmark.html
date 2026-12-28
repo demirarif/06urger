@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className = 'js'; if (location.hash === '#harita') location.replace('/harita'); if (location.hash === '#yontem') location.replace('/nasil-puanliyoruz');</script>
+<title>Benchmark · 06urger</title>
+<meta name="description" content="Ankara’daki burgercilerin 100 üzerinden puanlandığı listeler. Başlangıç puanları yapay zeka analizi, gidip tattıkça değişecek.">
+<meta name="theme-color" content="#0D4E92">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="06urger">
+<meta property="og:title" content="Benchmark · 06urger">
+<meta property="og:description" content="Ankara’daki burgercilerin 100 üzerinden puanlandığı listeler. Başlangıç puanları yapay zeka analizi, gidip tattıkça değişecek.">
+<meta property="og:locale" content="tr_TR">
+<link rel="icon" href="/favicon.svg">
+<link rel="preload" href="/assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/temel.css">
+<link rel="stylesheet" href="/assets/bench.css">
+<link rel="stylesheet" href="/assets/neye.css">
+</head>
+<body data-sayfa="benchmark">
+<div id="sayfa">
+<a class="atla" href="#siralama">Listeye geç</a>
+<header class="bant">
+  <div class="b-ust">
+    <a class="b-logo" href="/" aria-label="06urger ana sayfa"><img src="/assets/logo/yazi-mavi.svg" alt="" width="1295" height="595"></a>
+    <button class="menu-dugme" id="menu-dugme" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+    <nav class="menu" id="menu" aria-label="Ana menü">
+      <a href="/">Ana sayfa</a>
+      <a href="/benchmark" aria-current="page">Benchmark</a>
+      <a href="/harita">Harita</a>
+      <a href="/nasil-puanliyoruz">Nasıl puanlıyoruz</a>
+    </nav>
+  </div>
+  <div class="b-baslik">
+    <h1>Benchmark</h1>
+    <div class="b-yan">
+      <p class="b-not" id="b-not"><span>Puanlar şimdilik AI analizi.</span> <span>Biz gidip tattıkça değişecek.</span></p>
+      <p class="b-soru"><a href="/nasil-puanliyoruz#ai" data-neye="ai"><span class="ny-i" aria-hidden="true">i</span>AI neye göre puanladı?</a><a href="/nasil-puanliyoruz#biz" data-neye="biz"><span class="ny-i" aria-hidden="true">i</span>Biz neye göre puanlayacağız?</a></p>
+      <p id="b-ozet">&nbsp;</p>
+    </div>
+  </div>
+</header>
+
+<main id="ana">
+  <noscript><p class="js-yok">Listeyi görmek için tarayıcında JavaScript açık olmalı.</p></noscript>
+  <section class="siralama" id="siralama" aria-label="Sıralama">
+    <div class="arac" id="arac">
+      <div class="sekmeler" id="sekmeler" role="group" aria-label="Kategori"></div>
+      <button class="sekme-ok" id="sekme-ok" type="button" tabindex="-1" aria-hidden="true" hidden><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button>
+      <label class="ara"><span class="gizli">Mekan ara</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm4.8 11.3L20.5 20.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <input type="search" id="ara" placeholder="Mekan ara" autocomplete="off" enterkeyhint="search">
+      </label>
+    </div>
+    <div class="kat" id="kat">
+      <div role="status"><p id="kat-not"></p><p class="kat-ai" id="kat-ai" hidden></p></div>
+      <button class="paylas" id="b-paylas" type="button">Listeyi paylaş</button>
+    </div>
+    <ol class="satirlar" id="satirlar"><li class="bekle">Liste yükleniyor</li></ol>
+  </section>
+
+  <nav class="gecis" aria-label="Devamı">
+    <a href="/harita"><span>Haritada gör</span><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h42M34 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3"/></svg></a>
+    <a href="/nasil-puanliyoruz"><span>Nasıl puanlıyoruz</span><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h42M34 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3"/></svg></a>
+  </nav>
+</main>
+
+<footer class="alt">
+  <img class="alt-logo" src="/assets/logo/yazi-mavi.svg" alt="06urger" width="1295" height="595" loading="lazy">
+  <nav aria-label="Alt menü">
+      <a href="/">Ana sayfa</a>
+      <a href="/benchmark" aria-current="page">Benchmark</a>
+      <a href="/harita">Harita</a>
+      <a href="/nasil-puanliyoruz">Nasıl puanlıyoruz</a>
+      <span id="alt-insta"></span>
+      <a href="/admin">Yönetim</a>
+  </nav>
+</footer>
+</div>
+
+<div class="golge" id="golge" hidden></div>
+<aside class="detay" id="detay" role="dialog" aria-modal="true" aria-labelledby="d-ad" tabindex="-1" hidden></aside>
+
+<script src="/assets/neye.js"></script>
+<script src="/assets/bench.js"></script>
+</body>
+</html>

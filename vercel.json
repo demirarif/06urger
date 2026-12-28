@@ -1,0 +1,35 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "regions": ["fra1"],
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "functions": {
+    "api/index.py": { "maxDuration": 30, "excludeFiles": "{public/**,tests/**,araclar/**,data/**,yedekler/**,*.md,*.bat}" }
+  },
+  "redirects": [
+    { "source": "/:yol*", "has": [{ "type": "host", "value": "www.06urger.com" }], "destination": "https://06urger.com/:yol*", "permanent": true },
+    { "source": "/", "has": [{ "type": "host", "value": "yonetim.06urger.com" }], "destination": "/admin", "permanent": false },
+    { "source": "/:sayfa(benchmark|harita|nasil-puanliyoruz)", "has": [{ "type": "host", "value": "yonetim.06urger.com" }], "destination": "https://06urger.com/:sayfa", "permanent": false },
+    { "source": "/m/:mekan", "has": [{ "type": "host", "value": "yonetim.06urger.com" }], "destination": "https://06urger.com/m/:mekan", "permanent": false },
+    { "source": "/:sayfa(admin|misafir)", "has": [{ "type": "host", "value": "06urger.com" }], "destination": "https://yonetim.06urger.com/:sayfa", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/nasil-puanliyoruz", "destination": "/yontem" },
+    { "source": "/m/:mekan", "destination": "/benchmark" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+    ] },
+    { "source": "/:sayfa(admin|misafir)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/assets/fonts/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/assets/(img|logo)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] }
+  ]
+}
