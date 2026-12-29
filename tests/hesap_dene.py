@@ -38,7 +38,7 @@ class K:  # bir tarayıcı
 P = 8671; p = ac(P)
 try:
     con = sqlite3.connect(veri + '/06urger.db'); con.row_factory = sqlite3.Row
-    a = K(P); s, v = a('GET', '/api/admin/state'); bekle('durum', s == 200 and v == {'setup_needed': False, 'site': '', 'user': None}, v)
+    a = K(P); s, v = a('GET', '/api/admin/state'); bekle('durum', s == 200 and v == {'setup_needed': False, 'site': '', 'logo': 'cizim', 'user': None}, v)
     bekle('basliksiz istek', a('POST', '/api/admin/login', {}, xrw=False)[0] == 403)
     s, v = a('POST', '/api/admin/login', {'username': 'deneme', 'password': 'deneme-1234'}); bekle('sahip giris', s == 200 and v['user'] == {'id': 1, 'username': 'deneme', 'ad': 'deneme', 'rol': 'sahip', 'sifre_degis': False}, v)
     # yeni hesap: ilk şifre ve değiştirme
@@ -68,7 +68,19 @@ try:
     bekle('genel bakis', set(('criteria', 'tadim', 'slots', 'burgerler', 'stats', 'settings', 'places')) <= set(o) and o['burgerler'] == [] and o['stats']['tasted'] == 0 and o['stats']['places'] == 45, o['stats'])
     b = a('GET', '/api/public/benchmark')[1]; bekle('sayilar listeden toplanir', b['stats']['places'] == len(b['places']) == 45 and b['stats']['reviews_total'] == sum(p['google']['reviews'] for p in b['places']) == o['stats']['reviews_total'] and not {'frydam', 'piel-roja'} & {p['slug'] for p in b['places']}, b['stats'])
     bekle('mekan alanlari', F['tadim'] is None and F['ortalama'] is None and F['puanlar'] == [] and F['burger'] == '', F)
-    g = K(P); bekle('misafir durum', g('GET', '/api/misafir/durum') == (200, {'misafir': None, 'site': ''}))
+    g = K(P); bekle('misafir durum', g('GET', '/api/misafir/durum') == (200, {'misafir': None, 'site': '', 'logo': 'cizim'}))
+    # logonun hali: panelde seçilir, dört yanıtta da görünür
+    AY = '/api/admin/settings'; insta = o['settings']['instagram']
+    def haller(): return [a('GET', '/api/public/benchmark')[1]['site']['logo'], a('GET', '/api/admin/overview')[1]['settings']['logo'], a('GET', '/api/admin/state')[1]['logo'], g('GET', '/api/misafir/durum')[1]['logo']]
+    bekle('logo baslangicta cizim', haller() == ['cizim'] * 4, haller())
+    bekle('logo oturumsuz degismez', g('PUT', AY, {'logo': 'gercek'})[0] == 401 and haller() == ['cizim'] * 4)
+    s, v = a('PUT', AY, {'logo': 'gercek'}); bekle('logo gercek', s == 200 and v['settings']['logo'] == 'gercek' and v['settings']['instagram'] == insta and haller() == ['gercek'] * 4, (s, v, haller()))
+    for x in ('baska', '', None, ['cizim'], {'hal': 'cizim'}, 1, True):
+        s, v = a('PUT', AY, {'logo': x, 'instagram': 'degismemeli'}); bekle('olmayan logo %r' % (x,), s == 400 and v.get('error') and haller() == ['gercek'] * 4 and a('GET', '/api/admin/overview')[1]['settings']['instagram'] == insta, (s, v))
+    s, v = a('PUT', AY, {'instagram': '@deneme'}); bekle('instagram logoyu degistirmez', s == 200 and v['settings']['instagram'] == 'deneme' and v['settings']['logo'] == 'gercek', v)
+    s, v = a('PUT', AY, {'instagram': insta, 'logo': 'cizim'}); bekle('logo geri', s == 200 and v['settings']['instagram'] == insta and haller() == ['cizim'] * 4, (s, v))
+    con.execute("insert or replace into settings values('logo','[\"cizim\"]')"); con.commit(); bekle('bozuk kayitta cizim', haller() == ['cizim'] * 4, haller())
+    con.execute("delete from settings where key='logo'"); con.commit()
     bekle('oturumsuz', g('GET', '/api/misafir/mekanlar')[0] == 401)
     bekle('adsiz', g('POST', '/api/misafir/giris', {'kod': 'cheddar1111', 'ad': ' '})[0] == 400)
     bekle('yanlis kod', g('POST', '/api/misafir/giris', {'kod': 'cheddar9999', 'ad': 'Ali'})[0] == 401)

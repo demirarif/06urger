@@ -25,7 +25,7 @@ textarea { font: inherit; color: inherit; }
 .ms-giris { display: grid; padding: 24px 16px; color: var(--sut); }
 .ms-form { display: grid; gap: 20px; align-content: center; width: 100%; max-width: 470px; margin: auto; padding: 30px 28px 32px; border-radius: var(--pencere); }
 .ms-form.cam.koyu { background-color: rgba(10, 56, 108, .66); }
-.ms-form .amblem { justify-self: start; }
+.ms-form .marka { justify-self: start; margin-bottom: 4px; }
 .ms-form h1 { margin-bottom: 6px; }
 .ms-uyari { font-weight: 700; color: var(--kehribar); }
 .ms-form .ms-hata { color: var(--kehribar); }
@@ -36,7 +36,6 @@ textarea { font: inherit; color: inherit; }
 
 /* üst çubuk */
 .ms-ust { display: flex; align-items: center; justify-content: space-between; min-height: 72px; padding: 0 max(var(--yan), calc((100% - 1080px) / 2 + var(--yan))); background: var(--mavi); color: var(--sut); }
-.ms-kucuklogo { width: 86px; height: auto; margin: 6px 0; }
 .ms-cikis, .ms-geri { display: inline-flex; align-items: center; min-height: 48px; padding: 0; border: 0; background: none; font-size: 18px; font-weight: 700; text-decoration: none; cursor: pointer; }
 .ms-cikis { min-width: 48px; justify-content: flex-end; }
 .ms-geri::before { content: ''; width: 10px; height: 10px; margin-right: 10px; border: solid; border-width: 0 0 3px 3px; transform: rotate(45deg); }

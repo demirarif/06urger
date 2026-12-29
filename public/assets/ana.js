@@ -150,6 +150,7 @@
   function oranlar(kutu, kriter) { kutu.innerHTML = kriter.map(function (c) { return '<li style="--m:' + Number(c.max) + '"><b>' + esc(c.max) + '</b><span>' + esc(c.label) + '</span><i aria-hidden="true"></i></li>'; }).join(''); }
   function yaz(d) {
     var l = d.places.filter(function (p) { return p.rank != null; }), b = l[0], st = d.stats || {}, site = d.site || {};
+    if (window.Ust) Ust.logo(site.logo);
     if (b) {
       $('zirve-ad').textContent = b.name; $('zirve-puan').textContent = puan(b.total); $('zirve').href = '/m/' + encodeURIComponent(b.slug); $('zirve').hidden = false; $('zirve-ust').innerHTML = 'Şu an zirvede' + (tattik(b) || ai(b));
       if (b.total < 100) { son.querySelector('span').innerHTML = '100 alan<br>burgerci<br>henüz yok.'; $('ac-yakin').innerHTML = 'En yakını <br>' + puan(b.total) + '.'; son.hidden = false; }

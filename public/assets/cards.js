@@ -1,5 +1,5 @@
 /* 06urger paylaşım görselleri: sitedeki renkler, yazılar ve burger katmanlarıyla tuvale çizilir.
-   DOM arayüzü yoktur (bkz. studio.js). Önce Cards.ready(), sonra Cards.render(tuval, slayt, { format, theme, logo, data }).
+   DOM arayüzü yoktur (bkz. studio.js). Önce Cards.ready(), sonra Cards.render(tuval, slayt, { format, theme, logo, hal, data }); hal: logonun camları, cizim ya da gercek.
    Slaytlar: Cards.slides('liste', { key, count, kapak, format }, data), Cards.slides('mekan', { slug }, data), Cards.slides('hamburger', { burger }, data) */
 (function () {
   'use strict';
@@ -179,7 +179,7 @@
   /* ---------- üst ve alt satır ---------- */
   function chrome(ctx, L, slide, data) {
     var T = L.T, y = L.yan ? 60 : L.safeTop + 52, base = L.H - L.safeBottom - (L.yan ? 68 : 58), ed = edition(data), yer = 'Ankara' + (ed ? ', ' + ed : ''), h = handle(data), n = slide.total > 1 ? slide.index + ' / ' + slide.total : '';
-    if (window.Brand) Brand.draw(ctx, L.pad - 3, y, L.logo, { version: T.logo, tur: L.tur });
+    if (window.Brand) Brand.draw(ctx, L.pad, y, L.logo, { version: T.logo, tur: L.tur, hal: L.hal });
     if (L.yan) {
       text(ctx, 34, 600); put(ctx, yer, L.pad, base - 54, T.text);
       if (n) put(ctx, n, L.pad + L.sw, base - 54, T.text, 'right');
@@ -532,7 +532,7 @@
   function paint(canvas, slide, o, photo) {
     var key = FORMATS[o.format] ? o.format : 'post', F = FORMATS[key], T = THEMES[o.theme] || THEMES.mavi, story = key === 'hikaye', kare = key === 'kare', yan = key === 'yatay', tur = LOGOS[o.logo] ? o.logo : 'durbun-yazi', ctx = canvas.getContext('2d');
     canvas.width = F.w; canvas.height = F.h;
-    var L = { W: F.w, H: F.h, pad: yan ? 72 : 64, T: T, fmt: key, yan: yan, tur: tur, logo: Math.round((kare ? 88 : 112) * LOGOS[tur].en), safeTop: story ? 210 : 0, safeBottom: story ? 300 : 0 };
+    var L = { W: F.w, H: F.h, pad: yan ? 72 : 64, T: T, fmt: key, yan: yan, tur: tur, hal: o.hal, logo: Math.round((kare ? 88 : 112) * LOGOS[tur].en), safeTop: story ? 210 : 0, safeBottom: story ? 300 : 0 };
     L.sw = yan ? SIDE[slide.type] || 600 : L.W - L.pad * 2; // başlığın eni
     L.x = yan ? L.pad + L.sw + 80 : L.pad; L.w = L.W - L.pad - L.x; // içeriğin yeri
     L.logoAlt = (yan ? 60 : L.safeTop + 52) + L.logo;
@@ -547,7 +547,7 @@
   function render(canvas, slide, o) {
     o = o || {};
     var c = slide && slide.type === 'place' && slide.place && slide.place.cover, url = c && c.kind !== 'video' && c.url;
-    var logo = window.Brand ? Brand.load(LOGOS[o.logo] ? o.logo : 'durbun-yazi') : null;
+    var logo = window.Brand ? Brand.load(LOGOS[o.logo] ? o.logo : 'durbun-yazi', { hal: o.hal, version: (THEMES[o.theme] || THEMES.mavi).logo }) : null;
     return Promise.all([url ? image(url) : null, logo]).then(function (r) {
       var im = r[0];
       try { paint(canvas, slide, o, im); } catch (e) { if (window.console) console.error('Cards.render', e); if (im) paint(canvas, slide, o, null); }

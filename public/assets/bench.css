@@ -2,7 +2,7 @@
 body { overflow-x: hidden; overflow-x: clip; }
 
 /* ---------- başlık bandı: üst çubuk ve logo temel.css'te ---------- */
-.bant { position: relative; padding-top: calc(14px + var(--lh)); background: var(--mavi); color: var(--sut); }
+.bant { position: relative; padding-top: calc(14px + var(--lh) * 1.2153); background: var(--mavi); color: var(--sut); }
 .bant :focus-visible, .harita :focus-visible { outline-color: var(--kehribar); }
 /* sağdaki not: üstü "Benchmark" harflerinin tepesine, son satırı taban çizgisine oturur (Gloock: tepe .99, taban .98; satır payları aşağıda düşülür) */
 .b-baslik { --h: clamp(60px, 8.8vw, 184px); display: flex; align-items: flex-start; justify-content: space-between; gap: 6px 32px; padding: clamp(18px, 2vw, 40px) var(--kenar) clamp(24px, 2.6vw, 48px); }
@@ -117,7 +117,7 @@ html:not(.js) :is(.siralama, .harita, .yontem) { display: none; }
 .h-ust p { max-width: 24ch; font: 400 clamp(19px, 1.5vw, 29px)/1.34 var(--baslik); text-wrap: balance; }
 /* harita bütün ekranı kaplar; başlık, çubuk ve düğmeler üstünde yüzer */
 .h-kutu { position: relative; height: 100vh; height: 100svh; min-height: 360px; outline: 0; }
-.h-kutu .h-ust { position: absolute; z-index: 1; left: 0; top: calc(14px + var(--lh)); padding-bottom: 0; pointer-events: none; }
+.h-kutu .h-ust { position: absolute; z-index: 1; left: 0; top: calc(14px + var(--lh) * 1.2153); padding-bottom: 0; pointer-events: none; }
 .h-kutu::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 0 0, rgba(13, 78, 146, .94) 18%, rgba(13, 78, 146, 0) 52%); }
 #h-tuval { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
 .h-dugme { position: absolute; z-index: 1; right: var(--kenar); bottom: 28px; display: grid; border-radius: 27px; overflow: hidden; }

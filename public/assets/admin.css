@@ -222,6 +222,11 @@ input[type=range]::-moz-range-thumb { width: 32px; height: 32px; border: 0; bord
 .ad-form { display: grid; gap: 16px; max-width: 580px; }
 .ad-form h2 { margin: 0; }
 .ad-form .ad-btn { justify-self: start; }
+/* ayarlar: logonun görüntüsü, seçilen kutunun çevresinde halka */
+.ad-logolar { display: flex; flex-wrap: wrap; gap: 16px; }
+.ad-logolar button { flex: 1 1 226px; display: grid; justify-items: center; gap: 10px; padding: 24px 14px 15px; border: 0; border-radius: var(--kutu); background: var(--mavi); color: var(--sut); font: 700 17px/1.2 var(--metin); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ad-logolar .marka { --l: 44px; } .ad-logolar button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--sut), 0 0 0 6px var(--mavi), 0 14px 22px -8px rgba(8, 38, 72, .5); } .ad-logolar button:focus-visible { outline-offset: 7px; }
+.ad-form > small { font-size: 16px; color: var(--soluk); }
 .ad-users { display: flex; gap: 6px; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
 .ad-users li { padding: 3px 14px 4px; border-radius: 999px; background: var(--duman); font-weight: 700; }
 

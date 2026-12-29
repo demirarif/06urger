@@ -22,7 +22,7 @@
   }
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
-  function logo(h, koyu) { return window.Brand ? Brand.amblem({ height: h, koyu: koyu }) : '<strong class="ad-logo-fallback">06urger</strong>'; }
+  function logo(h, koyu) { return window.Brand ? Brand.logo({ height: h, koyu: koyu }) : '<strong class="ad-logo-fallback">06urger</strong>'; }
 
   function sahip() { return !!S.user && S.user.rol === 'sahip'; }
   function adim() { return S.user ? S.user.ad || S.user.username || '' : ''; }
@@ -66,6 +66,7 @@
   function loadOverview() {
     return api('GET', '/api/admin/overview').then(function (ov) {
       ov.criteria = ov.criteria || []; ov.slots = ov.slots || []; ov.places = ov.places || []; ov.settings = ov.settings || {}; ov.tadim = ov.tadim || [];
+      if (window.Brand) Brand.hal(ov.settings.logo);
       S.ov = ov; return ov;
     });
   }
@@ -130,7 +131,7 @@
     studyoKapat(); app.className = 'ad-auth isinli';
     app.innerHTML =
       '<form class="ad-authcard cam" id="authform" autocomplete="on">' +
-      '<div class="ad-authlogo">' + logo(104) + '</div>' +
+      '<div class="ad-authlogo">' + logo(62) + '</div>' +
       '<h1>' + (setup ? 'İlk kurulum' : 'Yönetim girişi') + '</h1>' +
       '<p class="ad-soluk">' + (setup ? 'İlk yönetici hesabını oluştur. Şifre en az 8 karakter olmalı.' : 'Mekan ekle, puanla, çekimleri yükle.') + '</p>' +
       '<label class="ad-field"><span>Kullanıcı adı</span><input name="username" required autocomplete="username" autocapitalize="none"></label>' +
@@ -156,7 +157,7 @@
     closeVisit(true); S.ov = null;
     studyoKapat(); app.className = 'ad-auth isinli';
     app.innerHTML =
-      '<form class="ad-authcard cam" id="sifreform"><div class="ad-authlogo">' + logo(104) + '</div><h1>Yeni şifreni belirle</h1>' +
+      '<form class="ad-authcard cam" id="sifreform"><div class="ad-authlogo">' + logo(62) + '</div><h1>Yeni şifreni belirle</h1>' +
       '<p class="ad-soluk">Merhaba ' + esc(adim()) + '. Sana verilen ilk şifre yalnızca bu giriş içindi.</p>' +
       '<input type="text" name="username" value="' + esc(S.user && S.user.username || '') + '" autocomplete="username" hidden>' +
       '<label class="ad-field"><span>Yeni şifre</span><input name="yeni" type="password" required minlength="8" autocomplete="new-password"><small>En az 8 karakter.</small></label>' +
@@ -186,7 +187,7 @@
   function renderShell() {
     app.className = 'ad-shell';
     app.innerHTML =
-      '<aside class="ad-side"><a class="ad-brand" href="#/pano" aria-label="06urger yönetim">' + logo(98, true) + '<span>Yönetim</span></a>' +
+      '<aside class="ad-side"><a class="ad-brand" href="#/pano" aria-label="06urger yönetim">' + logo(44, true) + '<span>Yönetim</span></a>' +
       '<nav class="ad-nav" aria-label="Bölümler">' + NAV.filter(function (n) { return !n.sahip || sahip(); }).map(function (n) {
         return '<a href="#/' + n.id + '" data-nav="' + n.id + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">' + n.icon + '</svg><span' + (n.kisa ? ' data-kisa="' + n.kisa + '"' : '') + '><span>' + n.label + '</span></span></a>';
       }).join('') + '</nav>' +
@@ -582,7 +583,7 @@
     });
     var last = places.map(function (x) { return String(x.updated_at || '').slice(0, 10); }).sort().pop() || '';
     return {
-      site: { title: '06urger', tagline: S.ov.settings.tagline || '', instagram: S.ov.settings.instagram || '', updated_at: last },
+      site: { title: '06urger', tagline: S.ov.settings.tagline || '', instagram: S.ov.settings.instagram || '', logo: S.ov.settings.logo, updated_at: last },
       stats: Object.assign({ date: last }, S.ov.stats, { places: places.length, tasted: places.filter(function (x) { return x.tadim; }).length }),
       criteria: S.ov.criteria, tadim: S.ov.tadim, places: places, burgerler: S.ov.burgerler || []
     };
@@ -739,6 +740,9 @@
     var m = main(head('Ayarlar', 'Oturum: ' + esc(adim())) +
       '<form class="ad-card ad-form" id="f-set"><h2>Site</h2><label class="ad-field"><span>Instagram kullanıcı adı</span><input name="instagram" value="' + esc(st.instagram) + '" placeholder="06urger" autocapitalize="none"><small>Başında @ olmadan yaz. Paylaşım kartlarında görünür.</small></label>' +
       '<button class="ad-btn ad-btn--ana" type="submit">Kaydet</button></form>' +
+      '<div class="ad-card ad-form"><h2 id="logo-ad">Logo</h2><div class="ad-logolar" id="logolar" role="group" aria-labelledby="logo-ad">' + [['cizim', 'Çizim'], ['gercek', 'Gerçek görüntülü']].map(function (x) {
+        return '<button type="button" data-hal="' + x[0] + '" aria-pressed="' + (st.logo === x[0]) + '">' + Brand.logo({ koyu: true, hal: x[0] }) + '<span>' + x[1] + '</span></button>';
+      }).join('') + '</div><small>Sitede, panelde ve misafir sayfasında görünür. Paylaşım görselinde ayrıca seçebilirsin.</small></div>' +
       '<form class="ad-card ad-form" id="f-pass"><h2>Şifre değiştir</h2><input type="text" name="username" value="' + esc(S.user.username || '') + '" autocomplete="username" hidden><label class="ad-field"><span>Mevcut şifre</span><input name="current" type="password" required autocomplete="current-password"></label>' +
       '<label class="ad-field"><span>Yeni şifre</span><input name="new" type="password" required minlength="8" autocomplete="new-password"><small>En az 8 karakter.</small></label>' +
       '<button class="ad-btn" type="submit">Şifreyi değiştir</button></form>' +
@@ -757,6 +761,13 @@
       e.preventDefault();
       api('PUT', '/api/admin/settings', { instagram: e.target.instagram.value.trim().replace(/^@/, '') })
         .then(function (r) { if (r.settings) S.ov.settings = r.settings; toast('Ayarlar kaydedildi.', 'ok'); }).catch(fail);
+    });
+    $('#logolar', m).addEventListener('click', function (e) { // basınca kaydeder
+      var b = e.target.closest('button'), hal = b && b.getAttribute('data-hal'); if (!hal || hal === S.ov.settings.logo) return;
+      api('PUT', '/api/admin/settings', { logo: hal }).then(function (r) {
+        S.ov.settings = r.settings; Brand.hal(hal); $('.ad-side .am-ic').src = '/assets/logo/06-' + hal + '.webp';
+        $$('#logolar button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-hal') === hal)); }); toast('Logo değişti.', 'ok');
+      }).catch(fail);
     });
     $('#f-pass', m).addEventListener('submit', function (e) {
       e.preventDefault(); var f = e.target;
@@ -1033,7 +1044,7 @@
 
   /* ---------- başlangıç ---------- */
   api('GET', '/api/admin/state').then(function (st) {
-    S.site = st.site || '';
+    S.site = st.site || ''; if (window.Brand) Brand.hal(st.logo);
     if (st.setup_needed) { renderAuth('setup'); return; }
     if (!st.user) { renderAuth('login'); return; }
     S.user = st.user;

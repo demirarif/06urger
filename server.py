@@ -290,6 +290,9 @@ def get_slots(con):
     return out
 
 
+LOGO_HAL = ("cizim", "gercek")  # sitedeki logonun camları: çizim ya da gerçek görüntülü; panelde seçilir
+
+
 def get_settings(con):
     out = {}
     for r in con.execute("SELECT key, value FROM settings"):
@@ -298,7 +301,13 @@ def get_settings(con):
         except ValueError:
             out[r["key"]] = r["value"]
     out["instagram"] = out.get("instagram") or "06urger"  # sitenin hesabı; panelde değiştirilir
+    out["logo"] = out["logo"] if out.get("logo") in LOGO_HAL else LOGO_HAL[0]
     return out
+
+
+def panel_ayar(con):
+    st = get_settings(con)
+    return {"tagline": st.get("tagline", ""), "instagram": st["instagram"], "logo": st["logo"]}
 
 
 def jload(text, default):
@@ -448,7 +457,7 @@ def public_benchmark(con):
     st = get_settings(con)
     upd = max([p["updated_at"] for p in places] or [""])
     return {"site": {"title": "06urger", "tagline": st.get("tagline", ""), "instagram": st.get("instagram", ""),
-                     "updated_at": upd},
+                     "logo": st["logo"], "updated_at": upd},
             "stats": site_stats(st, places, sum(1 for p in places if p["tadim"])),
             "criteria": criteria, "tadim": TADIM, "places": places, "burgerler": burgerler}
 
@@ -459,7 +468,7 @@ def admin_overview(con, user):
     yayinda = [p for p in places if p["status"] == "yayinda"]
     return {"criteria": criteria, "tadim": TADIM, "slots": slots, "burgerler": burgerler,
             "stats": site_stats(st, yayinda, sum(1 for p in yayinda if p["tattik"])),
-            "settings": {"tagline": st.get("tagline", ""), "instagram": st.get("instagram", "")}, "places": places}
+            "settings": panel_ayar(con), "places": places}
 
 
 def admin_place(con, pid, user):
@@ -1044,7 +1053,7 @@ class Handler(BaseHTTPRequestHandler):
 
         if m == "GET" and sub == ["state"]:
             n = con.execute("SELECT COUNT(*) FROM users").fetchone()[0]
-            return self.send_json(200, {"setup_needed": n == 0, "site": self.site(), "user": self.current_user(con)})
+            return self.send_json(200, {"setup_needed": n == 0, "site": self.site(), "logo": get_settings(con)["logo"], "user": self.current_user(con)})
 
         if m == "POST" and sub == ["setup"]:
             body = self.read_json()
@@ -1195,16 +1204,17 @@ class Handler(BaseHTTPRequestHandler):
 
         if m == "PUT" and sub == ["settings"]:
             body = self.read_json()
+            if "logo" in body and body["logo"] not in LOGO_HAL:
+                raise ApiError(400, "Böyle bir logo yok.")
             with WRITE_LOCK:
-                for k in ("tagline", "instagram"):
+                for k in ("tagline", "instagram", "logo"):
                     if k in body:
                         v = str(body[k] or "").strip()[:300]
                         if k == "instagram":
                             v = v.lstrip("@")
                         con.execute("INSERT OR REPLACE INTO settings VALUES(?,?)", (k, json.dumps(v, ensure_ascii=False)))
                 con.commit()
-            st = get_settings(con)
-            return self.send_json(200, {"settings": {"tagline": st.get("tagline", ""), "instagram": st.get("instagram", "")}})
+            return self.send_json(200, {"settings": panel_ayar(con)})
 
         if m == "GET" and sub == ["misafir"]:
             return self.send_json(200, misafir_ozeti(con))
@@ -1285,7 +1295,7 @@ class Handler(BaseHTTPRequestHandler):
     def misafir_api(self, con, m, sub):
         g = self.current_guest(con)
         if m == "GET" and sub == ["durum"]:
-            return self.send_json(200, {"misafir": {"ad": g["ad"]} if g else None, "site": self.site()})
+            return self.send_json(200, {"misafir": {"ad": g["ad"]} if g else None, "site": self.site(), "logo": get_settings(con)["logo"]})
 
         if m == "POST" and sub == ["giris"]:
             self.deneme_siniri("misafir")

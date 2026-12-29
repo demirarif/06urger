@@ -1,36 +1,55 @@
-/* 06urger logosu.
-   Sayfada: Brand.amblem({ height, koyu }), dürbün ve altında ad. Seçim düğmelerinde: Brand.kucuk(tur).
-   Tuvalde: Brand.load(tur) bitince Brand.draw(ctx, x, y, h, { version, tur }).
-   tur: yazi, durbun, durbun-yazi, daire, daire-yazi. version (yazının rengi): acik, mavi, erkek */
+/* 06urger logosu: 06 dürbün, yanında urger.
+   Sayfada: Brand.logo({ height, koyu, sari, hal }), stili temel.css'te (.marka). height 06'nın yüksekliği; verilmezse --l stilden gelir. Seçim düğmelerinde: Brand.kucuk(tur, { hal, version }).
+   Tuvalde: Brand.load(tur, { hal, version }) bitince Brand.draw(ctx, x, y, h, { tur, hal, version }).
+   Brand.hal(h): camların hali, cizim ya da gercek. Panelde seçilir, sunucudan gelir; verilince hatırlanır.
+   tur: yazi, durbun (yalnızca 06), daire, durbun-yazi (logonun tamamı), daire-yazi. version (zemin): acik, mavi, erkek (kehribar) */
 (function () {
   'use strict';
-  var RENK = { acik: '#0D4E92', mavi: '#FFFEFA', erkek: '#1B1D24' }, foto = {}, soz = {};
-  var RESIM = { durbun: { src: '/assets/logo/amblem-tek-parca.webp', w: 647, h: 420 }, daire: { src: '/assets/logo/amblem-daire.webp', w: 480, h: 480 } };
-  function resmi(tur) { return String(tur).split('-')[0]; } // yazi türünde resim yok
+  var RENK = { acik: '#0D4E92', mavi: '#FFFEFA', erkek: '#0D4E92' }, foto = {}, soz = {}, secili = 'cizim', harfler = null;
+  /* ölçüler 06'nın yüksekliğine göre: 06'nın eni, logonun tamamının eni ve boyu (g'nin kuyruğuyla); temel.css'teki .marka ile aynı */
+  var O = { en: 1.6278, tam: 4.339, boy: 1.2153, birim: 259.5, x: 127.5, y: 156 };
+  /* "urger", yazı tipinden bağımsız çizim */
+  var URGER = 'M663 159.4Q635.6 159.4 618.5 151.9Q600.4 144.1 600.4 130.7Q600.4 120.7 609.8 112.9Q616.3 107.6 626.2 104Q608.2 97 608.2 82.5Q608.2 73.1 615.5 65.2Q621 59.1 629.8 55.1Q620 49.5 614.1 40.4Q606.7 29.1 606.7 13.9Q606.7 -8.3 622.2 -21.8Q637.5 -35.1 663 -35.1Q674.9 -35.1 686.3 -31.5H732.6Q733.1 -31.5 733.6 -31.3Q734 -31.1 734.4 -30.8Q734.8 -30.4 734.9 -30Q735.1 -29.5 735.1 -29Q735.1 -28.4 734.8 -27.8L732.3 -23.2Q731.9 -22.6 731.4 -22.3Q730.8 -21.9 730.1 -21.9H703.5Q709.5 -16.9 713.4 -10Q719.1 0.3 719.1 13.9Q719.1 36.1 704 49.7Q688.9 63.1 663 63.1Q649.6 63.1 639.1 59.3Q633.3 62.7 633.3 66.7Q633.3 69.9 638.5 71.2Q638.6 71.2 638.6 71.2Q642 72.2 648.4 72.9Q654.9 73.6 664.1 73.9Q664.2 73.9 664.2 73.9L673 74.4L673.1 74.4Q703 75.5 719.4 86Q736.4 96.8 736.4 115.7Q736.4 136.8 716.4 148.3Q697 159.4 663 159.4ZM409.4 107.1 409.2 83Q402.8 91.6 392.9 97.6Q378.8 106.1 363.1 106.1Q345 106.1 334 94.1Q323.1 82.2 323.1 62.9V-6.2Q323.1 -15 319.7 -19.7Q316.7 -24 305 -24Q304.5 -24 304 -24.1Q303.6 -24.3 303.2 -24.7Q302.9 -25 302.7 -25.5Q302.5 -26 302.5 -26.5V-29Q302.5 -29.5 302.7 -30Q302.9 -30.4 303.2 -30.8Q303.6 -31.1 304 -31.3Q304.5 -31.5 305 -31.5H330.6Q343.1 -31.5 349.5 -34.1Q355.1 -36.6 357.2 -40Q357.6 -40.5 358.1 -40.8Q358.7 -41.1 359.3 -41.1H361.9Q362.4 -41.1 362.8 -41Q363.3 -40.8 363.6 -40.4Q364 -40.1 364.2 -39.6Q364.4 -39.1 364.4 -38.6V65.5Q364.4 77.4 369 84.4Q373.4 90.9 380.2 90.9Q387.2 90.9 394.9 84.7Q402.6 78.5 408.6 67.9V-6.2Q408.6 -14.4 404.6 -19.3Q400.8 -24 390.8 -24Q390.3 -24 389.9 -24.1Q389.4 -24.3 389.1 -24.7Q388.7 -25 388.5 -25.5Q388.3 -26 388.3 -26.5V-29Q388.3 -29.5 388.5 -30Q388.7 -30.4 389.1 -30.8Q389.4 -31.1 389.9 -31.3Q390.3 -31.5 390.8 -31.5H416.5Q428.9 -31.5 435.4 -34.1Q441.2 -36.6 443.3 -40Q443.6 -40.5 444.2 -40.8Q444.8 -41.1 445.4 -41.1H448Q448.5 -41.1 448.9 -41Q449.4 -40.8 449.7 -40.4Q450.1 -40.1 450.3 -39.6Q450.5 -39.1 450.5 -38.6V-38.6L450.2 77.2Q450.2 85.3 455.1 90.2Q459.9 95.2 468 95.2Q468.5 95.2 469 95.4Q469.4 95.6 469.8 95.9Q470.1 96.3 470.3 96.8Q470.5 97.2 470.5 97.7V100Q470.5 100.5 470.3 101Q470.1 101.4 469.8 101.8Q469.4 102.1 469 102.3Q468.5 102.5 468 102.5H442.9Q436.4 102.5 431.4 102.9Q426.5 103.2 423.3 103.7Q417.5 105 415.3 108.5Q414.9 109 414.4 109.3Q413.8 109.6 413.2 109.6H411.9Q411.4 109.6 411 109.4Q410.5 109.2 410.1 108.9Q409.8 108.5 409.6 108.1Q409.4 107.6 409.4 107.1ZM807.5 105.5Q789.3 105.5 775.1 96.5Q760.9 87.5 753 71.5Q745.1 55.6 745.1 35.2Q745.1 14.3 753.8 -1.5Q762.5 -17.4 777.7 -26.2Q792.9 -35.1 812.1 -35.1Q828.2 -35.1 840.8 -28.7Q853.5 -22.3 861 -10.7Q868.6 0.9 869.7 16L870 19.9Q870 20.3 869.8 20.8Q869.7 21.3 869.4 21.7Q869 22 868.6 22.2Q868.1 22.5 867.6 22.5Q867.5 22.5 867.5 22.5H784.7Q784.9 47.7 796.1 62.8Q807.3 78 826.1 78Q837.6 78 848.1 72.3Q858.6 66.6 865.1 57Q865.6 56.2 866.4 56Q867.2 55.7 868 56L870.3 56.8Q870.8 56.9 871.1 57.2Q871.5 57.6 871.7 58Q872 58.5 872 58.9Q872 59.4 871.9 59.9Q867.4 73.4 857.9 83.7Q848.4 93.9 835.5 99.7Q822.6 105.5 807.5 105.5ZM878.7 100V97.5Q878.7 97 878.9 96.5Q879.1 96 879.4 95.7Q879.8 95.3 880.2 95.2Q880.7 95 881.2 95H881.4Q889.5 95 894.4 90.1Q899.2 85.2 899.2 77.2V-6.2Q899.2 -15 895.8 -19.6Q892.6 -24 881.2 -24Q880.7 -24 880.2 -24.1Q879.8 -24.3 879.4 -24.7Q879.1 -25 878.9 -25.5Q878.7 -26 878.7 -26.5V-29Q878.7 -29.5 878.9 -30Q879.1 -30.4 879.4 -30.8Q879.8 -31.1 880.2 -31.3Q880.7 -31.5 881.2 -31.5H906.3Q919.3 -31.5 925.7 -34Q931.8 -36.4 934.2 -40Q934.5 -40.5 935.1 -40.9Q935.6 -41.1 936.3 -41.1H937.6Q938.1 -41.1 938.5 -41Q939 -40.8 939.3 -40.4Q939.7 -40.1 939.9 -39.6Q940.1 -39.2 940.1 -38.7L940.2 -7.6Q942.1 -10.9 944.2 -14.3Q949.7 -23.1 958.1 -29.1Q966.7 -35.3 978.7 -35.3Q982.7 -35.3 987.2 -34.5Q991.9 -33.7 996.9 -31.6Q997.4 -31.4 997.7 -31Q998 -30.7 998.2 -30.3Q998.4 -29.9 998.5 -29.4Q998.5 -28.9 998.3 -28.5L988.4 1.2Q988.3 1.7 988 2.1Q987.6 2.5 987.2 2.7Q986.7 2.9 986.2 3Q985.7 3 985.3 2.8Q985 2.8 984.9 2.6Q975.9 -2.3 969.5 -4.3Q963.1 -6.2 958.4 -6.2Q951 -6.2 947.5 -1.8Q943.7 3.1 940.8 9.8V77.2Q940.8 85.2 945.7 90.1Q950.5 95 958.6 95H958.9Q959.4 95 959.9 95.2Q960.3 95.3 960.7 95.7Q961 96 961.2 96.5Q961.4 97 961.4 97.5V100Q961.4 100.5 961.2 101Q961 101.4 960.7 101.8Q960.3 102.1 959.9 102.3Q959.4 102.5 958.9 102.5H881.2Q880.7 102.5 880.2 102.3Q879.8 102.1 879.4 101.8Q879.1 101.4 878.9 101Q878.7 100.5 878.7 100ZM478 100V97.5Q478 97 478.2 96.5Q478.4 96 478.7 95.7Q479.1 95.3 479.5 95.2Q480 95 480.5 95H480.7Q488.8 95 493.7 90.1Q498.5 85.2 498.5 77.2V-6.2Q498.5 -15 495.1 -19.6Q491.9 -24 480.5 -24Q480 -24 479.5 -24.1Q479.1 -24.3 478.7 -24.7Q478.4 -25 478.2 -25.5Q478 -26 478 -26.5V-29Q478 -29.5 478.2 -30Q478.4 -30.4 478.7 -30.8Q479.1 -31.1 479.5 -31.3Q480 -31.5 480.5 -31.5H505.6Q518.6 -31.5 525 -34Q531.1 -36.4 533.5 -40Q533.8 -40.5 534.4 -40.9Q534.9 -41.1 535.6 -41.1H536.8Q537.3 -41.1 537.8 -41Q538.2 -40.8 538.6 -40.4Q539 -40.1 539.1 -39.6Q539.3 -39.2 539.3 -38.7L539.5 -7.6Q541.4 -10.9 543.5 -14.3Q549 -23.1 557.4 -29.1Q566 -35.3 578 -35.3Q582 -35.3 586.5 -34.5Q591.1 -33.7 596.2 -31.6Q596.7 -31.4 597 -31Q597.3 -30.7 597.5 -30.3Q597.7 -29.9 597.8 -29.4Q597.8 -28.9 597.6 -28.5L587.7 1.2Q587.6 1.7 587.2 2.1Q586.9 2.5 586.5 2.7Q586 2.9 585.5 3Q585 3 584.6 2.8Q584.3 2.8 584.1 2.6Q575.2 -2.3 568.8 -4.3Q562.4 -6.2 557.7 -6.2Q550.2 -6.2 546.8 -1.8Q543 3.1 540.1 9.8V77.2Q540.1 85.2 545 90.1Q549.8 95 557.9 95H558.2Q558.7 95 559.1 95.2Q559.6 95.3 560 95.7Q560.3 96 560.5 96.5Q560.7 97 560.7 97.5V100Q560.7 100.5 560.5 101Q560.3 101.4 560 101.8Q559.6 102.1 559.1 102.3Q558.7 102.5 558.2 102.5H480.5Q480 102.5 479.5 102.3Q479.1 102.1 478.7 101.8Q478.4 101.4 478.2 101Q478 100.5 478 100ZM665.8 151.1Q677.1 151.1 686.6 147.8Q696 144.6 701.5 138.9Q706.8 133.5 706.8 126.7Q706.8 119.5 699.2 115.2Q690.3 110.6 671.7 110.4Q671.6 110.4 671.5 110.4L662.7 109.9L662.7 109.9Q655.2 109.6 649 109Q643 108.4 638.4 107.4Q634.5 109 632.5 113Q630.2 117.8 630.2 124.6Q630.2 136.6 639.2 143.8Q648.4 151.1 665.8 151.1ZM662.8 55.1Q669 55.1 673.4 44.7Q677.8 33.2 677.8 13.9Q677.8 -5.7 673.4 -16.9Q669.2 -26.8 663 -26.8Q656.6 -26.8 652.7 -16.9Q648.3 -5.7 648.3 13.9Q648.3 33.5 652.7 45Q656.6 55.1 662.8 55.1ZM831.4 13.7Q831 -4 825.3 -15.2Q819.5 -26.2 809.3 -26.2Q799.6 -26.2 792.9 -15.3Q786.4 -4.4 785.1 13.7H831.4Z';
+
+  function hal(h) { if (h === 'cizim' || h === 'gercek') { secili = h; try { localStorage.setItem('logo-hal', h); } catch (e) {} } return secili; }
+  try { hal(localStorage.getItem('logo-hal')); } catch (e) {}
   function yazili(tur) { return /yazi$/.test(tur); }
-  function img(r) { return '<img src="' + r.src + '" alt="" width="' + r.w + '" height="' + r.h + '">'; }
+  function resim(tur, o) { // yazi türünde resim yok
+    var k = String(tur).split('-')[0], h = (o && o.hal) || secili;
+    return k === 'daire' ? '06-daire-' + h : k === 'durbun' ? '06-isaret-' + h + (o && o.version === 'erkek' ? '-mavi' : '') : '';
+  }
 
-  /* dürbün, altında ad (stil temel.css'te). height: amblemin boyu, koyu: mavi zemin */
-  function amblem(o) { o = o || {}; return '<span class="amblem' + (o.koyu ? ' koyu' : '') + '" role="img" aria-label="06urger" style="--l:' + (o.height || 110) + 'px">' + img(RESIM.durbun) + '<b aria-hidden="true">06urger</b></span>'; }
-  function kucuk(tur) { var r = RESIM[resmi(tur)]; return '<span class="lk" aria-hidden="true">' + (r ? img(r) : '') + (yazili(tur) ? '<b>06urger</b>' : '') + '</span>'; }
+  function logo(o) {
+    o = o || {};
+    return '<span class="marka' + (o.koyu ? ' koyu' : '') + (o.sari ? ' sari' : '') + '" role="img" aria-label="06urger"' + (o.height ? ' style="--l:' + o.height + 'px"' : '') + '><span class="am"><i class="am-d1"></i><i class="am-d2"></i><img class="am-ic" src="/assets/logo/06-' + (o.hal || secili) + '.webp" alt="" width="521" height="320"><i class="am-on"></i></span><span class="ad" aria-hidden="true"><i>u</i>rger</span></span>';
+  }
+  function kucuk(tur, o) {
+    o = o || {}; var r = resim(tur, o), d = /^daire/.test(tur);
+    return '<span class="lk" aria-hidden="true">' + (tur === 'durbun-yazi' ? logo({ hal: o.hal, koyu: o.version === 'mavi', sari: o.version === 'erkek' }) : (r ? '<img src="/assets/logo/' + r + '.webp" alt="" width="' + (d ? 480 : 716) + '" height="' + (d ? 480 : 440) + '">' : '') + (yazili(tur) ? '<b>06urger</b>' : '')) + '</span>';
+  }
 
-  function load(tur) {
-    var k = resmi(tur), r = RESIM[k]; if (!r) return Promise.resolve();
-    return soz[k] || (soz[k] = new Promise(function (bitti) { var i = new Image(); i.onload = function () { foto[k] = i; bitti(); }; i.onerror = function () { delete soz[k]; bitti(); }; i.src = r.src; }));
+  function load(tur, o) {
+    var k = resim(tur, o); if (!k) return Promise.resolve();
+    return soz[k] || (soz[k] = new Promise(function (bitti) { var i = new Image(); i.onload = function () { foto[k] = i; bitti(); }; i.onerror = function () { delete soz[k]; bitti(); }; i.src = '/assets/logo/' + k + '.webp'; }));
   }
 
   // Sol üst köşe (x, y), yükseklik h; çizilen genişliği döndürür
   function draw(ctx, x, y, h, o) {
-    var tur = o.tur, i = foto[resmi(tur)], en = 0, z = i ? h * 0.38 : h;
-    ctx.save();
-    if (i) { en = h * i.width / i.height; ctx.drawImage(i, x, y, en, h); }
-    if (yazili(tur) || !i) {
-      if (i) en += h * 0.1;
-      ctx.font = '400 ' + z + 'px Gloock'; ctx.fillStyle = RENK[o.version] || RENK.acik; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; if ('letterSpacing' in ctx) ctx.letterSpacing = (z * -0.025) + 'px';
-      ctx.fillText('06urger', x + en, y + (i ? h * 0.633 : h * 0.88)); en += ctx.measureText('06urger').width;
+    var tur = o.tur, i = foto[resim(tur, o)], en = 0, l, z;
+    ctx.save(); ctx.fillStyle = ctx.strokeStyle = RENK[o.version] || RENK.acik; ctx.lineJoin = 'round';
+    if (i && tur === 'durbun-yazi') {
+      l = h / O.boy; en = l * O.tam; ctx.drawImage(i, x, y, l * O.en, l);
+      ctx.translate(x, y); ctx.scale(l / O.birim, l / O.birim); ctx.translate(O.x, O.y); ctx.fill(harfler || (harfler = new Path2D(URGER)));
+    } else {
+      if (i) { en = h * i.width / i.height; ctx.drawImage(i, x, y, en, h); }
+      if (yazili(tur) || !i) {
+        z = i ? h * 0.38 : h; if (i) en += h * 0.1;
+        ctx.font = '400 ' + z + 'px Gloock'; ctx.lineWidth = z * 0.0246; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; if ('letterSpacing' in ctx) ctx.letterSpacing = (z * 0.02) + 'px';
+        l = y + (i ? h * 0.633 : h * 0.88); ctx.fillText('06urger', x + en, l); ctx.strokeText('06urger', x + en, l); en += ctx.measureText('06urger').width;
+      }
     }
     ctx.restore(); return en;
   }
 
-  window.Brand = { amblem: amblem, kucuk: kucuk, load: load, draw: draw };
+  window.Brand = { logo: logo, kucuk: kucuk, load: load, draw: draw, hal: hal };
 })();

@@ -309,7 +309,7 @@
   /* ---------- açılış ---------- */
   function yukle() {
     fetch('/api/public/benchmark').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
-      if (!d || !Array.isArray(d.places) || !Array.isArray(d.criteria)) throw new Error('biçim'); D = d;
+      if (!d || !Array.isArray(d.places) || !Array.isArray(d.criteria)) throw new Error('biçim'); D = d; if (window.Ust && d.site) Ust.logo(d.site.logo);
       var q = new URLSearchParams(location.search), k = q.get('sira');
       if (SAYFA === 'yontem') { yontem(); if (window.Ust) Ust.yereDon(true); return; }
       if (SAYFA === 'harita') { haritaHazir().catch(function () {}); if (q.get('yer')) haritaGoster(q.get('yer'), q.get('sube') ? Number(q.get('sube')) : null); return; }

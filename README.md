@@ -64,9 +64,13 @@ Oranları değiştirmek için `db/tadim.json` dosyasındaki `max` değerlerini d
 - **En iyi fiyat performans:** fiyattan söz eden Google yorumlarının yüzde kaçı memnun. En az 10 yorum gerekir. 100 puanı etkilemez.
 - Diğerleri: ilgili kriterin puanı ya da Google'daki yorum sayısı.
 
+## Logo
+
+Panelde **Ayarlar** bölümünde logonun çizim ya da gerçek görüntülü hali seçilir; site, panel ve misafir sayfası birlikte değişir.
+
 ## Paylaşım görselleri
 
-Panelde **Paylaş**: liste, mekan ya da tek hamburger seç; hikaye, gönderi, kare ya da yatay biçimde indir. Canlı sitede telefondan doğrudan Instagram'a gönderilebilir.
+Panelde **Paylaş**: liste, mekan ya da tek hamburger seç; hikaye, gönderi, kare ya da yatay biçimde indir. Logonun türü ve hali her görsel için ayrıca seçilir. Canlı sitede telefondan doğrudan Instagram'a gönderilebilir.
 
 ## Bilgisayardaki veriler ve yedek
 

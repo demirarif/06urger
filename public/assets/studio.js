@@ -1,5 +1,5 @@
 /* 06urger paylaşım ekranı: listeyi, mekanı ya da tek bir hamburgeri istenen biçimde görsele çevirir, indirir, paylaşır.
-   Sayfaya yerleşir:   var s = Studio.mount(kutu, { data, site, kind, key, slug, burger, format, theme, logo, count });  s.destroy();
+   Sayfaya yerleşir:   var s = Studio.mount(kutu, { data, site, kind, key, slug, burger, format, theme, logo, hal, count });  s.destroy();
      data    /api/public/benchmark yanıtı; verilmezse site + '/api/public/benchmark' okunur
      kind    'liste' | 'mekan' | 'hamburger' (eski adlar da olur: benchmark, podium, criterion, place)
      key     liste anahtarı (genel, burger, smash …), slug: mekan, burger: { ad, slug } ya da hamburgerin adı
@@ -11,6 +11,7 @@
   var KINDS = [['liste', 'Liste'], ['mekan', 'Mekan'], ['hamburger', 'Hamburger']];
   var OLD = { benchmark: 'liste', podium: 'liste', criterion: 'liste', place: 'mekan', burger: 'hamburger' };
   var COUNTS = [[3, 'İlk 3'], [5, 'İlk 5'], [10, 'İlk 10'], [0, 'Hepsi']];
+  var HALLER = { cizim: 'Çizim', gercek: 'Gerçek görüntülü' }; // logonun camları
   var serial = 0, modal = null;
 
   function esc(s) {
@@ -40,7 +41,7 @@
       kind: KINDS.some(function (k) { return k[0] === kind; }) ? kind : 'liste',
       key: o.key || (o.kind === 'criterion' && o.criterion) || 'genel', slug: o.slug || '', burger: '',
       count: o.kind === 'podium' ? 3 : COUNTS.some(function (c) { return c[0] === Number(o.count); }) && o.count != null && o.count !== '' ? Number(o.count) : 10,
-      kapak: null, format: C.FORMATS[o.format] ? o.format : 'post', theme: C.THEMES[o.theme] ? o.theme : 'mavi', logo: C.LOGOS[o.logo] ? o.logo : 'durbun-yazi', ara: ''
+      kapak: null, format: C.FORMATS[o.format] ? o.format : 'post', theme: C.THEMES[o.theme] ? o.theme : 'mavi', logo: C.LOGOS[o.logo] ? o.logo : 'durbun-yazi', hal: HALLER[o.hal] ? o.hal : '', ara: ''
     };
     var data = null, slides = [], canvases = [], rendering = Promise.resolve();
 
@@ -94,8 +95,9 @@
         var t = C.THEMES[k]; return [k, '<i class="st-renk" style="background:' + t.bg + '"></i>' + esc(t.label)];
       }), st.theme));
       h += field('logo', 'Logo', seg('logo', Object.keys(C.LOGOS).map(function (k) {
-        return [k, (window.Brand ? Brand.kucuk(k) : '') + '<span>' + esc(C.LOGOS[k].label) + '</span>'];
-      }), st.logo, 'st-logolar" style="--zemin:' + C.THEMES[st.theme].bg + ';--yazi:' + C.THEMES[st.theme].text + ';--ad:' + (st.theme === 'acik' ? C.THEMES.mavi.bg : C.THEMES[st.theme].text)));
+        return [k, (window.Brand ? Brand.kucuk(k, { hal: st.hal, version: C.THEMES[st.theme].logo }) : '') + '<span>' + esc(C.LOGOS[k].label) + '</span>'];
+      }), st.logo, 'st-logolar" style="--zemin:' + C.THEMES[st.theme].bg + ';--yazi:' + C.THEMES[st.theme].text + ';--ad:' + (st.theme === 'mavi' ? C.THEMES.mavi.text : C.THEMES.mavi.bg)) +
+        (st.logo === 'yazi' ? '' : '<span class="gizli" id="' + id + 'hal">Logonun görüntüsü</span>' + seg('hal', Object.keys(HALLER).map(function (k) { return [k, HALLER[k]]; }), st.hal, 'st-haller')));
       return h;
     }
     function refresh() { // seçenekleri yeniden yazar; odak ve listedeki yer durur
@@ -133,7 +135,7 @@
         }
         wrap.appendChild(fig);
       });
-      var look = { format: st.format, theme: st.theme, logo: st.logo, data: data }, cvs = canvases, sl = slides;
+      var look = { format: st.format, theme: st.theme, logo: st.logo, hal: st.hal, data: data }, cvs = canvases, sl = slides;
       rendering = C.ready().then(function () {
         if (dead || my !== token) return;
         return Promise.all(sl.map(function (s, i) { return C.render(cvs[i], s, look); }));
@@ -198,6 +200,7 @@
     })).then(function (d) {
       if (dead) return;
       data = d;
+      if (!st.hal) st.hal = d.site && HALLER[d.site.logo] ? d.site.logo : 'cizim'; // önce sitede seçili olan
       var ps = (d.places || []).slice().sort(function (a, b) { return (a.rank || 999) - (b.rank || 999); }), bl = C.burgers(d), want = o.burger, hit;
       if (!ps.some(function (p) { return p.slug === st.slug; })) st.slug = ps[0] ? ps[0].slug : '';
       if (!C.categories(d).some(function (c) { return c[0] === st.key; })) st.key = 'genel';
@@ -235,7 +238,7 @@
     document.body.style.overflow = 'hidden';
     root.className = 'st-root';
     root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Paylaşım görselleri');
-    root.innerHTML = '<div class="st-panel"><header class="st-head"><div class="st-title">' + (window.Brand && Brand.amblem ? '<img class="st-amblem" src="/assets/logo/amblem-tek-parca.webp" alt="06urger" width="647" height="420">' : '') + '<span class="st-title-t">Paylaş</span></div>' +
+    root.innerHTML = '<div class="st-panel"><header class="st-head"><div class="st-title">' + (window.Brand ? Brand.logo({ koyu: true }) : '') + '<span class="st-title-t">Paylaş</span></div>' +
       '<button type="button" class="st-close cam koyu" aria-label="Paylaşım ekranını kapat"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></header><div class="st-body"></div></div>';
     document.body.appendChild(root);
     root.addEventListener('click', function (e) { if (e.target === root || (e.target.closest && e.target.closest('.st-close'))) close(); });
@@ -256,7 +259,7 @@
   function fromQuery() {
     var p = new URLSearchParams(location.search), k = p.get('studyo');
     if (!k) return false;
-    open({ kind: k, slug: p.get('slug'), key: p.get('kriter'), format: p.get('format'), theme: p.get('tema'), logo: p.get('logo'), count: p.get('adet') });
+    open({ kind: k, slug: p.get('slug'), key: p.get('kriter'), format: p.get('format'), theme: p.get('tema'), logo: p.get('logo'), hal: p.get('hal'), count: p.get('adet') });
     return true;
   }
   window.Studio = { mount: mount, open: open, close: close, fromQuery: fromQuery };

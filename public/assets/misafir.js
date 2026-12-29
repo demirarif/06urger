@@ -50,11 +50,9 @@
   }
   function odak(sec) { var e = $(sec, kok); if (e) e.focus({ preventScroll: true }); }
 
-  function amblem(l) { return '<span class="amblem koyu" role="img" aria-label="06urger" style="--l:' + l + 'px"><img src="/assets/logo/amblem-tek-parca.webp" alt="" width="647" height="420"><b aria-hidden="true">06urger</b></span>'; }
-
   /* ---- 1. giriş ---- */
   function giris() {
-    ciz('<form class="ms-form cam koyu" novalidate>' + amblem(104) + '' +
+    ciz('<form class="ms-form cam koyu" novalidate>' + Brand.logo({ height: 62, koyu: true }) +
       '<h1 tabindex="-1">Hamburgeri sen de puanla.</h1>' +
       '<p class="ms-uyari" role="status">' + esc(S.uyari) + '</p>' +
       '<div class="ms-alan"><label for="kod">Misafir kodu</label><input id="kod" name="kod" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="60" enterkeyhint="next" aria-describedby="kod-hata"><p class="ms-hata" id="kod-hata" role="alert"></p></div>' +
@@ -107,7 +105,7 @@
     }).join('');
   }
   function liste() {
-    ciz(ust('<img class="ms-kucuklogo" src="/assets/logo/amblem-tek-parca.webp" alt="06urger" width="647" height="420">') +
+    ciz(ust(Brand.logo({ height: 40, koyu: true })) +
       '<div class="ms-ic"><h1 tabindex="-1">Nerede yedin?</h1><p class="ms-alt"><span>Merhaba ' + esc(S.ad) + '.</span> <span>Puanlayacağın mekanı seç.</span></p></div>' +
       '<div class="ms-ara"><label class="gizli" for="ara">Mekan ara</label><input id="ara" type="search" placeholder="Mekan ara" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" value="' + esc(S.ara) + '"></div>' +
       '<ul class="ms-liste">' + satirlar() + '</ul>', 'ms-secim');
@@ -190,7 +188,7 @@
 
   function tamam() {
     var p = S.gonderilen;
-    ciz(ust('<img class="ms-kucuklogo" src="/assets/logo/amblem-tek-parca.webp" alt="06urger" width="647" height="420">') +
+    ciz(ust(Brand.logo({ height: 40, koyu: true })) +
       '<div class="ms-son"><h1 tabindex="-1">Teşekkürler ' + esc(S.ad) + '.</h1>' +
       '<p class="ms-sonpuan"><b>' + fmt(p.benim.puan) + '</b><span>' + esc(p.name) + (p.benim.burger ? '<br>' + esc(p.benim.burger) : '') + '</span></p>' +
       '<p><span>Notların kaydedildi.</span> <span>Arif onaylayınca sitedeki puana katılır.</span></p>' +
@@ -210,6 +208,7 @@
 
   function basla() {
     api('GET', '/api/misafir/durum').then(function (r) {
+      Brand.hal(r.logo);
       if (!r.misafir) return giris();
       S.ad = r.misafir.ad; return yukle().then(yonlendir);
     }).catch(function (h) {

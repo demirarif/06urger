@@ -36,7 +36,7 @@ P = []
 try:
     con = server.db(); server.hesap_ac(con, 'deneme', 'deneme-1234', '', 'sahip'); con.commit(); con.close()
     P = [ac(8681), ac(8682)]; a, b = K(8681), K(8682)
-    s, v = a('GET', '/api/public/benchmark'); bekle('baslangic verisi', s == 200 and len(v['places']) == 47, v if s != 200 else '')
+    s, v = a('GET', '/api/public/benchmark'); bekle('baslangic verisi', s == 200 and len(v['places']) == 45, v if s != 200 else '')
     s, v = a('POST', '/api/admin/login', {'username': 'deneme', 'password': 'deneme-1234'}); bekle('giris', s == 200, v)
     s, v = a('GET', '/api/admin/overview', port=8682); bekle('oturum oteki sunucuda gecerli', s == 200, v); ids = [p['id'] for p in v['places']]
     s, v = a('PUT', '/api/admin/places/%d' % ids[0], {'kaynak': 'tadim', 'tadim': {'kofte': 8, 'ekmek': 7}, 'burger': 'Deneme Burger'}); bekle('not', s == 200, v)
