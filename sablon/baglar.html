@@ -1,0 +1,23 @@
+{{#aciklama}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="06urger">
+<meta property="og:title" content="{{baslik}}">
+<meta property="og:description" content="{{aciklama}}">
+<meta property="og:locale" content="tr_TR">
+{{#adres}}
+<meta property="og:url" content="{{adres}}">
+{{/adres}}
+<meta property="og:image" content="https://06urger.com/assets/img/paylasim-06.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="06urger logosu, bir burger ve şu soru: Bu burger nereden görünüyor?">
+<meta name="twitter:card" content="summary_large_image">
+{{/aciklama}}
+<link rel="icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+{{#veri}}
+<link rel="preload" href="/api/public/benchmark" as="fetch" crossorigin>
+{{/veri}}
+{{stiller}}
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/uploads/*"}}]},"eagerness":"moderate"}]}</script>
