@@ -208,10 +208,17 @@ function sabitle() {
   window.setInterval = (f, t, ...a) => (t >= 3000 ? 0 : s(f, t, ...a));
 }
 
-/* sayfada çalışır: yazı tipi, resim ve düzen durulana kadar bekler */
+/* sayfada çalışır: yazı tipi, resim, düzen ve süren geçişler durulana kadar bekler (sonu olmayan hareketler sayılmaz) */
 async function durul() {
   const uyu = (ms) => new Promise((r) => setTimeout(r, ms));
   await document.fonts.ready;
+  const suren = () =>
+    document
+      .getAnimations()
+      .some(
+        (a) =>
+          a.playState === 'running' && a.timeline === document.timeline && a.effect.getComputedTiming().endTime < 9000
+      );
   let once = '';
   for (let i = 0, ayni = 0; i < 60 && ayni < 4; i++) {
     await uyu(100);
@@ -221,7 +228,7 @@ async function durul() {
       document.documentElement.scrollHeight +
       '/' +
       [...document.images].filter((x) => x.loading !== 'lazy' && !x.complete).length;
-    ayni = simdi === once ? ayni + 1 : 0;
+    ayni = simdi === once && !suren() ? ayni + 1 : 0;
     once = simdi;
   }
 }
@@ -386,6 +393,25 @@ async function al() {
   process.exit(kotu ? 1 : 0);
 }
 
+// özel değişkenin yazılışı (#FFF ya da #fff, .5 ya da 0.5, boşluk) görünüşü değiştirmez
+const duz = (d) =>
+  String(d)
+    .toLowerCase()
+    .replace(/(^|[^\d.])0+(?=\.\d)/g, '$1')
+    .replace(/\s*([,()/])\s*/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+// kayıttaki "özellik:değer" satırları; birkaç satıra yayılmış değer öncekine eklenir
+function ozellikler(z) {
+  const m = new Map();
+  let son;
+  for (const r of (z || '').split('\n').filter(Boolean)) {
+    const t = /^(-{0,2}[a-z][\w-]*):(.*)$/i.exec(r);
+    if (t) m.set((son = t[1]), t[2]);
+    else if (son) m.set(son, m.get(son) + ' ' + r);
+  }
+  return m;
+}
 function kiyas() {
   const a = path.resolve(CIKTI, secenek('eski', 'eski'));
   const b = path.resolve(CIKTI, secenek('yeni', 'yeni'));
@@ -426,17 +452,10 @@ function kiyas() {
           const s = x.stiller[e[k]],
             t = y.stiller[y.ogeler[i][k]];
           if (s === t) continue;
-          const oku = (z) =>
-            new Map(
-              (z || '')
-                .split('\n')
-                .filter(Boolean)
-                .map((r) => [r.slice(0, r.indexOf(':')), r.slice(r.indexOf(':') + 1)])
-            );
-          const S = oku(s),
-            U = oku(t);
+          const S = ozellikler(s),
+            U = ozellikler(t);
           for (const [p, d] of S)
-            if (U.get(p) !== d) {
+            if (U.get(p) !== d && !(p.startsWith('--') && duz(U.get(p)) === duz(d))) {
               const n = `${e[0]}${['', '', '::before', '::after'][k]} { ${p}: ${d.slice(0, 80)} → ${String(U.get(p)).slice(0, 80)} }`;
               fark.set(n, (fark.get(n) || 0) + 1);
             }
