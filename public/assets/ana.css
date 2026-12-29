@@ -38,7 +38,7 @@ h1 { position: absolute; left: var(--kenar); top: 44%; translate: 0 -50%; font: 
 
 /* açılış: kehribar perde eriyip kuleyi bırakır */
 .perde { display: none; }
-.js .perde { position: absolute; z-index: 5; inset: 0; display: grid; place-items: center; background: var(--kehribar); color: var(--murekkep); font: 400 clamp(24px, 2.6vw, 40px)/1 var(--baslik); }
+.js .perde { position: absolute; z-index: 5; inset: 0; display: block; background: var(--kehribar); }
 .js .perde[hidden] { display: none; }
 .js:not(.acildi) body::-webkit-scrollbar-track { background: var(--kehribar); } /* perde kalkana kadar çubuğun yatağı da kehribar */
 
