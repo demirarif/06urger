@@ -12,6 +12,7 @@
    --hareket             hareketler açık (verilmezse "hareketi azalt")
    --port 10100          Chrome'un hata ayıklama kapısı
    --eksik               yalnızca kayıt klasöründe henüz olmayan haller (yarıda kalan kaydı sürdürür)
+   --varsa eski          yalnızca adı verilen kayıtta bulunan haller
    --kilit <klasör>      sıra klasörü; aynı anda tek Chrome açılsın diye bütün araçlar aynısını kullanır (GOZ_KILIT)
 
    Kayıtlar yinelenebilir olsun diye: hareket kapalı, fare yok, üç saniye ve üzeri zamanlayıcılar çalışmaz (nöbetleşen iki
@@ -334,7 +335,9 @@ async function al() {
   const kok = path.join(CIKTI, secenek('ad', 'yeni'));
   fs.mkdirSync(kok, { recursive: true });
   const kalan = [];
-  const kayitli = (hal, boy) => var_mi('eksik') && fs.existsSync(path.join(kok, hal.ad + '@' + boy + '.txt'));
+  const kayitli = (hal, boy) =>
+    (var_mi('eksik') && fs.existsSync(path.join(kok, hal.ad + '@' + boy + '.txt'))) ||
+    (var_mi('varsa') && !fs.existsSync(path.join(CIKTI, secenek('varsa'), hal.ad + '@' + boy + '.txt')));
   for (const boy of boylar)
     for (const hal of HALLER) if ((!hal.boy || hal.boy.includes(boy)) && !kayitli(hal, boy)) kalan.push([hal, boy, 0]);
   const toplam = kalan.length;

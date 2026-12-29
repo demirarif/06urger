@@ -1,5 +1,6 @@
 /* Harita sayfası: haritayı kurar, düğmeleri bağlar, noktaya basınca mekan detayını açar. Adres: /harita, /harita?yer=<mekan>&sube=<n>.
    Tuvalin içini harita.js çizer.
+   @verir Bench
    @gerek ortak/ust ortak/ortak liste/detay harita/harita */
 (function () {
   'use strict';
