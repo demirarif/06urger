@@ -1,0 +1,8 @@
+# yalnızca stiller ve betikler biçimlendirilir; sayfalar elle, Python kendi düzeninde
+*.html
+*.md
+*.json
+yedekler/
+data/
+public/tasarim/
+araclar/listeler/
