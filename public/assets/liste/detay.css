@@ -137,7 +137,7 @@
 }
 .d-ust {
   --y: clamp(20px, 3vw, 44px);
-  padding: var(--bosluk-detay-ust);
+  padding: 22px var(--y) 40px;
   background: var(--mavi);
   color: var(--sut);
 }

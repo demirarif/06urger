@@ -239,7 +239,6 @@
   --bosluk-kat: clamp(20px, 1.8vw, 32px) var(--kenar) 10px; /* .kat */
   --boy-paylas: 50px; /* .paylas */
   --bosluk-liste: 0 var(--kenar) 156px; /* .satirlar */
-  --bosluk-detay-ust: 22px var(--y) 40px; /* .d-ust */
   --bosluk-detay-ic: 6px clamp(20px, 3vw, 44px) 44px; /* .d-ic */
   --bosluk-detay-blok: 30px 0 32px; /* .d-blok */
   --bosluk-yontem: clamp(36px, 3.6vw, 72px) clamp(28px, 3.4vw, 72px) clamp(48px, 4.6vw, 90px) var(--kenar); /* .yontem */

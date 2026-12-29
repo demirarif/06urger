@@ -200,14 +200,21 @@ def betikler():
 @denetim("jetonlar")
 def jetonlar():
     """var(--ad) diye okunan her değer bir yerde tanımlı mı, jeton dosyalarında kullanılmayan kalmış mı"""
-    out, tanim, okunan = [], set(), {}
+    out, tanim, okunan, kok, kokte = [], set(), {}, set(), []
     for y in dosyalar("public/*.html", "public/assets/**/*.css", "public/assets/**/*.js", "sablon/*.html"):
         s = re.sub(r"(?s)/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m[0]), oku(y)) if y.endswith(".css") else oku(y)
         tanim |= set(re.findall(r"(--[\w-]+)\s*:", s)) | set(re.findall(r"['\"](--[\w-]+)['\"]", s))
+        if y.endswith(".css"):
+            for m in re.finditer(r":root\s*\{([^}]*)\}", s):
+                for t in re.finditer(r"(--[\w-]+)\s*:([^;]*);", m[1]):
+                    kok.add(t[1])
+                    kokte.append((y, satir(s, m.start(1) + t.start()), t[1], re.findall(r"var\(\s*(--[\w-]+)", t[2])))
         for m in re.finditer(r"var\(\s*(--[\w-]+)\s*(,?)", s):
             okunan.setdefault(m[1], []).append((y, satir(s, m.start()), m[2]))
     for k, yerler in okunan.items():
         out += ["%s:%d: %s hiçbir yerde tanımlı değil" % (y, n, k) for y, n, yedek in yerler if k not in tanim and not yedek]
+    # :root'taki bir değer yalnızca :root'ta duran başka bir değere bakabilir; yerel olanı görmez, kural sessizce düşer
+    out += ["%s:%d: %s, :root'ta olmayan %s değerine bakıyor" % (y, n, k, v) for y, n, k, vl in kokte for v in vl if v not in kok]
     for y in dosyalar("public/assets/**/jeton.css"):
         s = re.sub(r"(?s)/\*.*?\*/", "", oku(y))
         out += ["%s: %s kullanılmıyor" % (y, k) for k in sorted(set(re.findall(r"(--(?:y|bosluk|boy)-[\w-]+)\s*:", s))) if k not in okunan]
