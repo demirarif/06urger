@@ -6,7 +6,7 @@
    Pencerede açılır:   Studio.open({ aynı seçenekler });  Studio.close();
    Çizim cards.js'tedir. Renk ve yazılar ortak/jeton.css'ten gelir; panele bağlı değildir.
    @verir Studio
-   @gerek ortak/brand paylas/cards */
+   @gerek ortak/brand ortak/ortak paylas/cards */
 (function () {
   'use strict';
 
@@ -26,18 +26,8 @@
   var serial = 0,
     modal = null;
 
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-  function norm(s) {
-    return String(s || '')
-      .toLocaleLowerCase('tr-TR')
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f’'`]/g, '')
-      .replace(/ı/g, 'i');
-  }
+  var esc = Ortak.esc,
+    norm = Ortak.sade; // aramada karşılaştırmak için
   function wait(ms) {
     return new Promise(function (r) {
       setTimeout(r, ms);

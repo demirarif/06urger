@@ -2,7 +2,7 @@
    DOM arayüzü yoktur (bkz. studio.js). Önce Cards.ready(), sonra Cards.render(tuval, slayt, { format, theme, logo, hal, data }); hal: logonun camları, cizim ya da gercek.
    Slaytlar: Cards.slides('liste', { key, count, kapak, format }, data), Cards.slides('mekan', { slug }, data), Cards.slides('hamburger', { burger }, data)
    @verir Cards
-   @gerek ortak/brand */
+   @gerek ortak/brand ortak/ortak ortak/veri */
 (function () {
   'use strict';
 
@@ -52,19 +52,7 @@
     'durbun-yazi': { label: 'Dürbün + yazı', en: 1.3 },
     'daire-yazi': { label: 'Daire + yazı', en: 1.3 }
   };
-  // Liste adları ve sırası benchmark sayfasındakilerle aynıdır (ortak/veri.js, KAT)
-  var TITLES = {
-    genel: 'En iyi hamburgerci',
-    burger: 'En iyi hamburger',
-    ozgunluk: 'En özgün',
-    smash: 'En iyi smash',
-    fiyat: 'En iyi fiyat performans',
-    et: 'En iyi et',
-    denge: 'En dengeli',
-    memnuniyet: 'En istikrarlı',
-    liste: 'En çok önerilen',
-    hacim: 'En çok yorumlanan'
-  };
+  var TITLES = Veri.KAT; // liste adları ve sırası benchmark sayfasındakilerle aynıdır
   var FREE = ['genel', 'burger', 'smash', 'fiyat']; // AI kriteri olmayan listeler
   var EMPTY = {
     genel: 'Yayında mekan yok.',
@@ -72,18 +60,12 @@
     smash: 'Smash burger yapan mekan işaretlenmemiş.',
     fiyat: 'Yeterince fiyat yorumu olan mekan yok.'
   };
-  var MIN_FIYAT = 10; // bundan az fiyat yorumu olan mekan fiyat listesine girmez
-  // cubuk.webp satırları ve detay-katman.webp içindeki yerler: [y, boy, dolu kısmın solu, sağı]
-  var TEXTURE = { et: 0, denge: 1, ozgunluk: 2, memnuniyet: 3, liste: 4, hacim: 5 };
-  var LAYERS = [
-    ['hacim', 0, 78, 0.1, 0.92],
-    ['denge', 86, 320, 0.032, 0.969],
-    ['ozgunluk', 414, 120, 0.014, 0.988],
-    ['et', 542, 142, 0.031, 0.972],
-    ['liste', 692, 46, 0.034, 0.965],
-    ['memnuniyet', 746, 87, 0.001, 0.999],
-    ['toplam', 841, 121, 0.046, 0.953]
-  ];
+  var MIN_FIYAT = Veri.FIYAT_ESIK; // bundan az fiyat yorumu olan mekan fiyat listesine girmez
+  var TEXTURE = Veri.DOKU; // cubuk.webp satırları
+  // detay-katman.webp içindeki yerler, yukarıdan aşağı: [katman, y, boy, dolu kısmın solu, sağı]
+  var LAYERS = Object.keys(Veri.KATMAN).map(function (k) {
+    return [k].concat(Veri.KATMAN[k]);
+  });
   var FILES = {
     bar: '/assets/img/cubuk.webp',
     real: '/assets/img/detay-katman.webp',
@@ -93,30 +75,14 @@
   };
   var HEAD = 'Gloock, Georgia, serif',
     TEXT = 'Newsreader, Georgia, serif';
-  var MONTHS = [
-    'Ocak',
-    'Şubat',
-    'Mart',
-    'Nisan',
-    'Mayıs',
-    'Haziran',
-    'Temmuz',
-    'Ağustos',
-    'Eylül',
-    'Ekim',
-    'Kasım',
-    'Aralık'
-  ];
+  var whole = Ortak.tam;
 
   function fmt(n) {
     return (Math.round((Number(n) || 0) * 10) / 10).toFixed(1).replace('.', ',');
   }
-  function whole(n) {
-    return Number(n || 0).toLocaleString('tr-TR');
-  }
   function edition(data) {
     var m = /^(\d{4})-(\d{2})/.exec((data && data.site && data.site.updated_at) || '');
-    return m ? MONTHS[Number(m[2]) - 1] + ' ' + m[1] : '';
+    return m ? Ortak.AYLAR[Number(m[2]) - 1] + ' ' + m[1] : '';
   }
   function handle(data) {
     var h = String((data && data.site && data.site.instagram) || '')
@@ -164,36 +130,11 @@
         return a.rank - b.rank || String(a.name).localeCompare(String(b.name), 'tr');
       });
   }
-  /* Sayıya gelen iyelik eki okunuşa göre: 14’ü, 10’u, 6’sı, 90’ı */
-  function ek(n) {
-    var bir = ['', '’i', '’si', '’ü', '’ü', '’i', '’sı', '’si', '’i', '’u'],
-      on = ['', '’u', '’si', '’u', '’ı', '’si', '’ı', '’i', '’i', '’ı'];
-    n = Math.round(Number(n) || 0);
-    if (!n) return '’ı';
-    return n % 10 ? bir[n % 10] : n % 100 ? on[(n % 100) / 10] : n % 1000 ? '’ü' : n % 1e6 ? '’i' : '’u';
-  }
-  function score(p, k) {
-    return Number(p.scores && p.scores[k]) || 0;
-  }
-
-  /* mekanın altı burger katmanı: [{ k: katman anahtarı, ad, puan, max }]; ortak/veri.js'teki ile aynıdır */
+  /* mekanın altı burger katmanı (ortak/veri.js); adlardaki tire ve şapkalı harf görsele geçmez */
   function dilimler(D, p) {
-    if (tasted(p) && D.tadim) {
-      var g = {},
-        out = [];
-      D.tadim.forEach(function (c) {
-        var d = g[c.katman];
-        if (!d) {
-          d = g[c.katman] = { k: c.katman, ad: plain(c.grup || c.label), puan: 0, max: 0 };
-          out.push(d);
-        }
-        d.puan += ((Number(p.tadim[c.key]) || 0) * c.max) / 10;
-        d.max += c.max;
-      });
-      return out;
-    }
-    return (D.criteria || []).map(function (c) {
-      return { k: c.key, ad: plain(c.label), puan: score(p, c.key), max: c.max };
+    return Veri.dilimler(D, p).map(function (d) {
+      d.ad = plain(d.ad);
+      return d;
     });
   }
   function tasted(p) {
@@ -1038,7 +979,7 @@
           iyi: iyi,
           n: n,
           value: n ? '%' + Math.round((iyi / n) * 100) : '',
-          note: whole(n) + ' yorumun ' + whole(iyi) + ek(iyi) + ' olumlu',
+          note: whole(n) + ' yorumun ' + Ortak.ekli(iyi) + ' olumlu',
           parts: [['fiyat', n ? iyi / n : 0]],
           general: p.rank
         };
@@ -1077,7 +1018,8 @@
       };
     });
   }
-  /* Benchmark sayfasındaki sıralamanın aynısı; yorum hacmi yorum sayısına göre dizilir */
+  /* Benchmark sayfasındaki sıralamanın aynısı; yorum hacmi yorum sayısına göre dizilir.
+     Veri.sirala ile ayrı durur: burada satır görsele hazır gelir (yazı, parça, tadım işareti) ve yalnızca sırası olan mekanlar girer. İkisinin aynı sırayı verdiğini tests/birim/veri.test.js dener */
   function leaders(data, key) {
     if (key === 'genel')
       return ranked(data).map(function (p) {
@@ -1120,7 +1062,7 @@
       })[0] || null
     );
   }
-  /* Paylaşılabilen listeler: [anahtar, ad] */
+  /* Paylaşılabilen listeler: [anahtar, ad]. Veri.katlar’dan farkı: verisi olmayan smash ve fiyat listesi de sayılır, boş kare çizilir */
   function categories(data) {
     var crit = (data && data.criteria) || [],
       known = Object.keys(TITLES).filter(function (k) {

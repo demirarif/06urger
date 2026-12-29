@@ -13,7 +13,10 @@ const dosyalar = fs
 const baslik = (ad) => {
   const m = /^\/\*[\s\S]*?\*\//.exec(fs.readFileSync(path.join(ASSETS, ad + '.js'), 'utf8'));
   const oku = (k) =>
-    (((m && m[0].match(new RegExp('@' + k + ' +([^\\n*]+)'))) || [])[1] || '').trim().split(/\s+/).filter(Boolean);
+    (((m && m[0].match(new RegExp('^[\\s/*]*@' + k + ' +([^\\n*]+)', 'm'))) || [])[1] || '')
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
   return { verir: oku('verir'), gerek: oku('gerek') };
 };
 const B = Object.fromEntries(dosyalar.map((ad) => [ad, baslik(ad)]));

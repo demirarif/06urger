@@ -2,7 +2,7 @@
    Paylas.ac({ kind, slug, criterion, data })   ekranı açar; açılamazsa bildirim gösterir
    Paylas.yukle()                               dosyaları önceden indirir (adreste ?studyo varsa)
    @verir Paylas
-   @gerek ortak/ortak */
+   @gerek ortak/ortak ortak/veri */
 (function () {
   'use strict';
   // sırayla yüklenir; kontrol.py bu sırayı dosyaların @gerek satırlarıyla karşılaştırır

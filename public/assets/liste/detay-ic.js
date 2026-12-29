@@ -12,16 +12,7 @@
     guvenli = Ortak.guvenli,
     sinir = Ortak.sinir;
 
-  // detay-katman.webp içindeki yerler (790 x 970): [y, boy, sol, sağ]; sol ve sağ, katmanın dolu kısmı (0..1)
-  var KATMAN = {
-    hacim: [0, 78, 0.1, 0.92],
-    denge: [86, 320, 0.032, 0.969],
-    ozgunluk: [414, 120, 0.014, 0.988],
-    et: [542, 142, 0.031, 0.972],
-    liste: [692, 46, 0.034, 0.965],
-    memnuniyet: [746, 87, 0.001, 0.999],
-    toplam: [841, 121, 0.046, 0.953]
-  };
+  var KATMAN = Veri.KATMAN; // detay-katman.webp içindeki yerler
   function katHtml(anahtar, o, i, ad, v, max) {
     var k = KATMAN[anahtar],
       y = k ? (k[0] / (970 - k[1])) * 100 : 0;

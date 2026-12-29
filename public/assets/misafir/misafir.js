@@ -1,5 +1,5 @@
 /* 06urger misafir sayfası: giriş, mekan seçimi, puanlama. Kriterler ve oranlar API'den gelir.
-   @gerek ortak/brand */
+   @gerek ortak/brand ortak/ortak */
 (function () {
   'use strict';
   var kok = document.getElementById('ms');
@@ -11,18 +11,14 @@
   function $$(s, r) {
     return Array.prototype.slice.call((r || document).querySelectorAll(s));
   }
-  function esc(t) {
-    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
+  var esc = Ortak.esc;
   function yuvarla(n) {
     return Math.round(n * 10 + 1e-6) / 10;
   }
   function fmt(n) {
     return yuvarla(n).toLocaleString('tr-TR', { maximumFractionDigits: 1 });
   }
-  // arama Türkçe harfe takılmasın: "sogan" yazan "Soğan"ı bulur
+  // arama Türkçe harfe takılmasın: "sogan" yazan "Soğan"ı bulur. Taslağın telefondaki adı da bundan çıkar (anahtar), bu yüzden Ortak.sade ile birleşmez: o kesme işaretini de siler, eski taslaklar bulunamazdı
   function sade(t) {
     return String(t)
       .toLocaleLowerCase('tr')

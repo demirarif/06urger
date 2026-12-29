@@ -1,0 +1,214 @@
+/* Panelin çekirdeği: durum (S), sunucuyla konuşma (api), bildirim, sık kullanılan bulucular. Panelin öteki dosyaları buradan alır, kendi dışa açtıklarını da Panel'e ekler.
+   Bir dosya, kendinden önce yüklenen (başındaki gerek satırında yazan) dosyaların işlevlerini en üstte adıyla alır; sonra yüklenenleri P.ad() diye çağırır.
+   Yeni ekran: kendi dosyasını aç (panel/<ekran>.js, @gerek panel/cekirdek panel/kabuk), kabuk.js'te NAV'a ve route()'a ekle, admin.js'in gerek satırına yaz, python araclar/sayfa.py çalıştır.
+   @verir Panel
+   @gerek ortak/ortak ortak/brand */
+(function () {
+  'use strict';
+
+  var app = document.getElementById('app');
+  var vz = document.getElementById('vz');
+  var S = {
+    user: null,
+    site: '',
+    ov: null,
+    draft: null,
+    draftId: null,
+    dirty: false,
+    filter: { q: '', status: 'hepsi' },
+    slotFilter: 'hepsi',
+    visit: null,
+    lastHash: '' // kaydedilmemiş taslaktan çıkarken sormak için son adres (kabuk.js, route)
+  };
+  var esc = Ortak.esc;
+  function fmt(n) {
+    return (Math.round((Number(n) || 0) * 10) / 10).toFixed(1).replace('.', ',');
+  }
+  function num(v) {
+    var n = parseFloat(String(v).replace(',', '.'));
+    return isFinite(n) ? n : 0;
+  }
+  function fmtDate(d) {
+    if (!d) return '';
+    var p = String(d).slice(0, 10).split('-');
+    return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : d;
+  }
+  function $(sel, root) {
+    return (root || document).querySelector(sel);
+  }
+  function $$(sel, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  }
+  function logo(h, koyu) {
+    return window.Brand ? Brand.logo({ height: h, koyu: koyu }) : '<strong class="ad-logo-fallback">06urger</strong>';
+  }
+
+  function sahip() {
+    return !!S.user && S.user.rol === 'sahip';
+  }
+  function adim() {
+    return S.user ? S.user.ad || S.user.username || '' : '';
+  }
+
+  function toast(msg, kind) {
+    var t = document.createElement('div');
+    t.className = 'ad-toast' + (kind ? ' is-' + kind : '');
+    t.textContent = msg;
+    $('#toasts').appendChild(t);
+    setTimeout(function () {
+      t.classList.add('is-out');
+    }, 3600);
+    setTimeout(function () {
+      t.remove();
+    }, 4100);
+  }
+
+  function api(method, path, body) {
+    var opt = { method: method, credentials: 'same-origin', headers: {} };
+    if (method !== 'GET') opt.headers['X-Requested-With'] = '06urger';
+    if (body !== undefined) {
+      opt.headers['Content-Type'] = 'application/json';
+      opt.body = JSON.stringify(body);
+    }
+    return fetch(path, opt).then(function (r) {
+      return r.text().then(function (txt) {
+        var j = {};
+        try {
+          j = txt ? JSON.parse(txt) : {};
+        } catch (e) {
+          j = {};
+        }
+        if (r.status === 401 && !/\/(login|setup)$/.test(path)) {
+          S.user = null;
+          window.Panel.renderAuth('login');
+          throw new Error(j.error || 'Oturum kapandı, tekrar giriş yap.');
+        }
+        if (r.status === 403 && j.kod === 'sifre_degis') {
+          if (S.user) S.user.sifre_degis = true;
+          window.Panel.renderSifre();
+        }
+        if (!r.ok) throw new Error(j.error || 'İstek başarısız (' + r.status + ')');
+        if (method !== 'GET' && /^\/api\/admin\/(places|puan|media|settings)/.test(path)) siteyiTazele();
+        return j;
+      });
+    });
+  }
+  /* Açık site listeyi yayın ağının sakladığı kopyadan okur; kayıttan sonra kopya hemen yenilenir, değişiklik ilk ziyaretçiyi beklemez */
+  var tazele = 0;
+  function siteyiTazele() {
+    clearTimeout(tazele);
+    tazele = setTimeout(function () {
+      fetch((S.site || '') + '/api/public/benchmark', {
+        credentials: 'omit',
+        cache: 'no-store',
+        keepalive: true
+      }).catch(function () {});
+    }, 300);
+  }
+  function fail(e) {
+    toast(e && e.message ? e.message : 'Bir şeyler ters gitti.', 'hata');
+  }
+
+  function loadOverview() {
+    return api('GET', '/api/admin/overview').then(function (ov) {
+      ov.criteria = ov.criteria || [];
+      ov.slots = ov.slots || [];
+      ov.places = ov.places || [];
+      ov.settings = ov.settings || {};
+      ov.tadim = ov.tadim || [];
+      if (window.Brand) Brand.hal(ov.settings.logo);
+      S.ov = ov;
+      return ov;
+    });
+  }
+  function place(id) {
+    return (
+      (S.ov.places || []).filter(function (p) {
+        return String(p.id) === String(id);
+      })[0] || null
+    );
+  }
+  function slotsOrdered() {
+    var s = S.ov.slots.slice();
+    return s
+      .filter(function (x) {
+        return x.required;
+      })
+      .concat(
+        s.filter(function (x) {
+          return !x.required;
+        })
+      );
+  }
+  function slot(key) {
+    return (
+      S.ov.slots.filter(function (s) {
+        return s.key === key;
+      })[0] || { key: key, label: key, kind: 'photo', tips: [] }
+    );
+  }
+  function missing(p) {
+    return (p && p.missing) || [];
+  }
+  function kisa(n) {
+    return String(Math.round(n * 10) / 10).replace('.', ',');
+  }
+  function placeMedia(p, key) {
+    return ((p && p.media) || []).filter(function (m) {
+      return m.slot === key;
+    });
+  }
+  function norm(s) {
+    return String(s || '').toLocaleLowerCase('tr-TR');
+  }
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function (res, rej) {
+      var a = document.createElement('textarea');
+      a.value = t;
+      a.style.position = 'fixed';
+      a.style.opacity = '0';
+      document.body.appendChild(a);
+      a.select();
+      try {
+        document.execCommand('copy') ? res() : rej();
+      } catch (e) {
+        rej(e);
+      }
+      a.remove();
+    });
+  }
+
+  function bugun() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  } // buradaki gün: gece yarısından sonra bir önceki güne kaymaz
+
+  window.Panel = {
+    S: S,
+    esc: esc,
+    fmt: fmt,
+    num: num,
+    fmtDate: fmtDate,
+    $: $,
+    $$: $$,
+    place: place,
+    kisa: kisa,
+    toast: toast,
+    api: api,
+    fail: fail,
+    loadOverview: loadOverview,
+    slotsOrdered: slotsOrdered,
+    slot: slot,
+    placeMedia: placeMedia,
+    app: app,
+    logo: logo,
+    sahip: sahip,
+    adim: adim,
+    missing: missing,
+    norm: norm,
+    vz: vz,
+    copyText: copyText,
+    bugun: bugun
+  };
+})();

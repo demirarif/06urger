@@ -74,6 +74,16 @@
   function doku(k, i) {
     return DOKU[k] != null ? DOKU[k] : i % 6;
   }
+  // detay-katman.webp içindeki yerler (790 x 970), yukarıdan aşağı: [y, boy, sol, sağ]; sol ve sağ, katmanın dolu kısmı (0..1)
+  var KATMAN = {
+    hacim: [0, 78, 0.1, 0.92],
+    denge: [86, 320, 0.032, 0.969],
+    ozgunluk: [414, 120, 0.014, 0.988],
+    et: [542, 142, 0.031, 0.972],
+    liste: [692, 46, 0.034, 0.965],
+    memnuniyet: [746, 87, 0.001, 0.999],
+    toplam: [841, 121, 0.046, 0.953]
+  };
   var IKON = {
     genel: 0,
     burger: 1,
@@ -200,6 +210,7 @@
     KAT: KAT,
     IKON: IKON,
     DOKU: DOKU,
+    KATMAN: KATMAN,
     FIYAT_ESIK: FIYAT_ESIK,
     AI: AI,
     kriter: kriter,

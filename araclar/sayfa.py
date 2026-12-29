@@ -67,7 +67,7 @@ def basligi(ad):
         raise Hata("betik yok: assets/%s.js" % ad)
     m = re.match(r"\s*/\*(.*?)\*/", oku(yol), re.S)
     ilk = m[1] if m else ""
-    al = lambda k: [x for s in re.findall(r"@%s[ \t]+([^\n]*)" % k, ilk) for x in s.split()]  # noqa: E731
+    al = lambda k: [x for s in re.findall(r"(?m)^[ \t*]*@%s[ \t]+([^\n]*)" % k, ilk) for x in s.split()]  # noqa: E731
     return al("verir"), al("gerek")
 
 
