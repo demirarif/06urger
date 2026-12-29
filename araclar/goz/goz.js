@@ -401,6 +401,27 @@ const duz = (d) =>
     .replace(/\s*([,()/])\s*/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
+/* Saate bağlı ayrıntılar fark sayılmaz: menüdeki izin "hemen" sınıfı (yazı tipi ne zaman geldiyse ona göre kalır) ve
+   biten bir geçişin son yarım noktası (transform: none ile matrix(1, 0, 0, 1, 0, 0.3) aynı yerdir) */
+const izsiz = (h) => h.replace(/class="menu-iz[^"]*"/g, 'class="menu-iz"');
+const saatli = (ad, p, s, t) => {
+  if (ad.startsWith('span.menu-iz') && p.startsWith('transition')) return true;
+  if (p === 'opacity') return Math.abs(s - t) < 0.02;
+  if (p === 'clip-path') {
+    // yıldızların dolma geçişi: kalıp aynı, yüzdeler en çok 0.05 ayrı
+    const oku = (d) => (String(d).match(/[\d.]+/g) || []).map(Number);
+    const a = oku(s),
+      b = oku(t);
+    const kalip = (d) => String(d).replace(/[\d.]+/g, '#');
+    return kalip(s) === kalip(t) && a.every((x, i) => Math.abs(x - b[i]) < 0.05);
+  }
+  if (p !== 'transform') return false;
+  const sayi = (m) =>
+    m === 'none' ? [1, 0, 0, 1, 0, 0] : (String(m).match(/^matrix\((.*)\)$/) || ['', ''])[1].split(',').map(Number);
+  const a = sayi(s),
+    b = sayi(t);
+  return a.length === 6 && b.length === 6 && a.every((x, i) => Math.abs(x - b[i]) < (i < 4 ? 0.002 : 0.7));
+};
 // kayıttaki "özellik:değer" satırları; birkaç satıra yayılmış değer öncekine eklenir
 function ozellikler(z) {
   const m = new Map();
@@ -435,6 +456,8 @@ function kiyas() {
     const x = JSON.parse(fs.readFileSync(path.join(a, f)));
     const y = JSON.parse(fs.readFileSync(path.join(b, f)));
     const ad = f.slice(0, -5);
+    x.html = izsiz(x.html);
+    y.html = izsiz(y.html);
     if (x.html !== y.html) {
       yapi++;
       const p = x.html.split('\n'),
@@ -455,7 +478,7 @@ function kiyas() {
           const S = ozellikler(s),
             U = ozellikler(t);
           for (const [p, d] of S)
-            if (U.get(p) !== d && !(p.startsWith('--') && duz(U.get(p)) === duz(d))) {
+            if (U.get(p) !== d && !(p.startsWith('--') && duz(U.get(p)) === duz(d)) && !saatli(e[0], p, d, U.get(p))) {
               const n = `${e[0]}${['', '', '::before', '::after'][k]} { ${p}: ${d.slice(0, 80)} → ${String(U.get(p)).slice(0, 80)} }`;
               fark.set(n, (fark.get(n) || 0) + 1);
             }
