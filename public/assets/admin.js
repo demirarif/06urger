@@ -22,7 +22,7 @@
   }
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
-  function logo(h, v) { return window.Brand ? Brand.svg({ height: h, version: v }) : '<strong class="ad-logo-fallback">06urger</strong>'; }
+  function logo(h, v) { return window.Brand ? Brand.svg({ height: h, version: v, tur: 'tam' }) : '<strong class="ad-logo-fallback">06urger</strong>'; }
 
   function sahip() { return !!S.user && S.user.rol === 'sahip'; }
   function adim() { return S.user ? S.user.ad || S.user.username || '' : ''; }
@@ -120,10 +120,10 @@
   function renderAuth(mode) {
     closeVisit(true);
     var setup = mode === 'setup';
-    studyoKapat(); app.className = 'ad-auth';
+    studyoKapat(); app.className = 'ad-auth isinli';
     app.innerHTML =
-      '<form class="ad-authcard" id="authform" autocomplete="on">' +
-      '<div class="ad-authlogo">' + logo(78) + '</div>' +
+      '<form class="ad-authcard cam" id="authform" autocomplete="on">' +
+      '<div class="ad-authlogo">' + logo(136) + '</div>' +
       '<h1>' + (setup ? 'İlk kurulum' : 'Yönetim girişi') + '</h1>' +
       '<p class="ad-soluk">' + (setup ? 'İlk yönetici hesabını oluştur. Şifre en az 8 karakter olmalı.' : 'Mekan ekle, puanla, çekimleri yükle.') + '</p>' +
       '<label class="ad-field"><span>Kullanıcı adı</span><input name="username" required autocomplete="username" autocapitalize="none"></label>' +
@@ -147,9 +147,9 @@
   }
   function renderSifre() {
     closeVisit(true); S.ov = null;
-    studyoKapat(); app.className = 'ad-auth';
+    studyoKapat(); app.className = 'ad-auth isinli';
     app.innerHTML =
-      '<form class="ad-authcard" id="sifreform"><div class="ad-authlogo">' + logo(78) + '</div><h1>Yeni şifreni belirle</h1>' +
+      '<form class="ad-authcard cam" id="sifreform"><div class="ad-authlogo">' + logo(136) + '</div><h1>Yeni şifreni belirle</h1>' +
       '<p class="ad-soluk">Merhaba ' + esc(adim()) + '. Sana verilen ilk şifre yalnızca bu giriş içindi.</p>' +
       '<input type="text" name="username" value="' + esc(S.user && S.user.username || '') + '" autocomplete="username" hidden>' +
       '<label class="ad-field"><span>Yeni şifre</span><input name="yeni" type="password" required minlength="8" autocomplete="new-password"><small>En az 8 karakter.</small></label>' +
@@ -179,7 +179,7 @@
   function renderShell() {
     app.className = 'ad-shell';
     app.innerHTML =
-      '<aside class="ad-side"><a class="ad-brand" href="#/pano" aria-label="06urger yönetim">' + logo(66, 'mavi') + '<span>Yönetim</span></a>' +
+      '<aside class="ad-side"><a class="ad-brand" href="#/pano" aria-label="06urger yönetim">' + logo(122, 'mavi') + '<span>Yönetim</span></a>' +
       '<nav class="ad-nav" aria-label="Bölümler">' + NAV.filter(function (n) { return !n.sahip || sahip(); }).map(function (n) {
         return '<a href="#/' + n.id + '" data-nav="' + n.id + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">' + n.icon + '</svg><span' + (n.kisa ? ' data-kisa="' + n.kisa + '"' : '') + '><span>' + n.label + '</span></span></a>';
       }).join('') + '</nav>' +
@@ -449,7 +449,7 @@
       return '<div class="ad-media" data-slot="' + s.key + '"><div class="ad-mediahead"><h3>' + esc(s.label) + '</h3>' +
         (ok ? '<span class="ad-badge ad-badge--ok">Tamam</span>' : (s.required ? '<span class="ad-badge ad-badge--eksik">Eksik</span>' : '<span class="ad-badge">İsteğe bağlı</span>')) + '</div>' +
         (s.hint ? '<p class="ad-soluk ad-kucuk">' + esc(s.hint) + '</p>' : '') +
-        '<label class="ad-drop" data-drop="' + s.key + '"><input type="file" hidden accept="' + (s.kind === 'video' ? 'video/*' : 'image/*') + '" data-up="' + s.key + '">' +
+        '<label class="ad-drop" data-drop="' + s.key + '"><input type="file" hidden accept="' + KABUL[s.kind] + '" data-up="' + s.key + '">' +
         '<span>' + (s.kind === 'video' ? 'Video' : 'Fotoğraf') + ' seç ya da buraya sürükle</span></label>' +
         '<div class="ad-prog" hidden><i></i></div>' +
         '<div class="ad-thumbs">' + files.map(function (m) {
@@ -488,7 +488,7 @@
       '<div class="ad-grid">' + area('Artılar', 'artilar', d, 3, 'Maddeleri noktalı virgülle ayır') + area('Eksiler', 'eksiler', d, 3, 'Maddeleri noktalı virgülle ayır') + '</div></section>' +
       '<section class="ad-card"><div class="ad-cardhead"><h2>Konumlar</h2><button type="button" class="ad-btn ad-btn--kucuk" id="br-add">Konum ekle</button></div><div id="branches">' + branchRows(d) + '</div></section>' +
       '<section class="ad-card"><h2>Medya</h2>' + (p ? '<div class="ad-mediagrid" id="media">' + mediaCards(p) + '</div>' : '<p class="ad-bos">Medya yüklemek için önce mekanı kaydet.</p>') + '</section>' +
-      '<div class="ad-savebar"><span class="ad-dirty" id="dirty">' + (S.dirty ? 'Kaydedilmemiş değişiklik var' : '') + '</span>' +
+      '<div class="ad-savebar cam"><span class="ad-dirty" id="dirty">' + (S.dirty ? 'Kaydedilmemiş değişiklik var' : '') + '</span>' +
       (p ? '<button type="button" class="ad-btn ad-btn--tehlike" id="btn-del">Sil</button>' : '') +
       '<button type="submit" class="ad-btn ad-btn--ana">Kaydet</button></div></form>');
 
@@ -612,6 +612,7 @@
       img.src = url;
     });
   }
+  var KABUL = { photo: 'image/jpeg,image/png,image/webp', video: 'video/*' }; // image/* yazılırsa iPhone HEIC gönderir; böyle yazılınca JPEG'e kendisi çevirir
   var MIMES = { photo: ['image/jpeg', 'image/png', 'image/webp'], video: ['video/mp4', 'video/quicktime', 'video/webm'] };
   function upload(placeId, s, file, onProgress) {
     var type = file.type;
@@ -703,6 +704,10 @@
               ((s.tips || []).length ? '<ul>' + s.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') + '</details>';
           }).join('') + '</article>';
       }).join('') + '</div>' : '<p class="ad-bos">Eksik zorunlu içerik yok.</p>'));
+    var sg = $('.ad-seg--kaydir'), sb = sg.querySelector('.is-on');
+    function sk() { sg.classList.toggle('sol', sg.scrollLeft > 8); sg.classList.toggle('sag', sg.scrollWidth - sg.clientWidth - sg.scrollLeft > 8); } // sığmayan süzgeçlerin devamı kenarda erir
+    if (sb) sg.scrollLeft = sb.offsetLeft - (sg.clientWidth - sb.offsetWidth) / 2;
+    sk(); sg.addEventListener('scroll', sk, { passive: true });
     $$('[data-sf]').forEach(function (b) { b.addEventListener('click', function () { S.slotFilter = b.getAttribute('data-sf'); viewShots(); }); });
     $('#copy').addEventListener('click', function () {
       var txt = '06urger çekim listesi\n\n' + shotGroups().map(function (g) {
@@ -875,7 +880,7 @@
         var lab = st.t === 'slot' ? st.s.label : (st.t === 'puan' ? 'Puanla' : 'Yorumunu yaz');
         return '<li><a href="#/ziyaret/' + p.id + '/' + (i + 1) + '" class="' + (i + 1 === n ? 'is-on ' : '') + (ok ? 'is-ok' : '') + '" title="' + esc(lab) + '" aria-label="' + (i + 1) + '. adım: ' + esc(lab) + (ok ? ' (tamam)' : '') + '">' + (ok ? '✓' : i + 1) + '</a></li>';
       }).join('') + '</ol>' +
-      '<div class="vz-body">' + body + '</div><div class="vz-foot">' + foot + '</div>';
+      '<div class="vz-body">' + body + '</div><div class="vz-foot cam">' + foot + '</div>';
     $('[data-vx]', vz).addEventListener('click', function () { location.hash = '#/mekan/' + p.id; });
     vz.scrollTop = 0;
   }
@@ -905,7 +910,7 @@
     $('#vnew').addEventListener('submit', function (e) {
       e.preventDefault();
       var name = e.target.name.value.trim(); if (!name) return;
-      api('POST', '/api/admin/places', { name: name, ziyaret_tarihi: new Date().toISOString().slice(0, 10) }).then(function (r) {
+      api('POST', '/api/admin/places', { name: name, ziyaret_tarihi: bugun() }).then(function (r) {
         return loadOverview().then(function () {
           if (r.place && r.place.id) location.hash = '#/ziyaret/' + r.place.id;
           else toast('Mekan oluşturuldu; listeden seç.', 'ok'), draw();
@@ -913,6 +918,8 @@
       }).catch(fail);
     });
   }
+
+  function bugun() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); } // buradaki gün: gece yarısından sonra bir önceki güne kaymaz
 
   function visitStep(p, steps, n) {
     var st = steps[n - 1], v = S.visit;
@@ -922,14 +929,14 @@
       vzFrame(p, steps, n,
         '<div class="vz-kicker"><span class="ad-kind">' + (video ? 'Video' : 'Fotoğraf') + '</span>' + (s.required ? '<span class="ad-badge ad-badge--eksik">Zorunlu</span>' : '<span class="ad-badge">İsteğe bağlı</span>') + (files.length ? '<span class="ad-badge ad-badge--ok">✓ ' + files.length + ' dosya yüklü</span>' : '') + '</div>' +
         '<h1 class="vz-h">' + esc(s.label) + '</h1>' + (s.hint ? '<p class="vz-hint">' + esc(s.hint) + '</p>' : '') +
-        '<div class="vz-guide"><div class="vz-phone' + (video ? ' is-video' : '') + '" aria-hidden="true"><i class="vz-rec"></i><svg viewBox="0 0 64 48" width="56"><path d="M8 22c0-10 11-16 24-16s24 6 24 16z" fill="var(--cheddar)"/><rect x="6" y="24" width="52" height="8" rx="4" fill="var(--visne-parlak)"/><path d="M8 35h48c0 5-4 8-8 8H16c-4 0-8-3-8-8z" fill="var(--cheddar-koyu)"/></svg><em>' + (video ? '9:16 dikey' : '4:5 dikey') + '</em></div>' +
+        '<div class="vz-guide"><div class="vz-phone' + (video ? ' is-video' : '') + '" aria-hidden="true"><i class="vz-rec"></i><svg viewBox="0 0 64 48" width="56"><path d="M8 22c0-10 11-16 24-16s24 6 24 16z" fill="var(--kehribar)"/><rect x="6" y="24" width="52" height="8" rx="4" fill="var(--murekkep)"/><path d="M8 35h48c0 5-4 8-8 8H16c-4 0-8-3-8-8z" fill="var(--kehribar)"/></svg><em>' + (video ? '9:16 dikey' : '4:5 dikey') + '</em></div>' +
         '<ul class="vz-tips">' + (s.tips || []).map(function (t, i) {
           return '<li><label><input type="checkbox" id="tip' + i + '"><i></i><span>' + esc(t) + '</span></label></li>';
         }).join('') + '</ul></div>' +
         '<div class="vz-preview" id="vprev" hidden></div>' +
         '<div class="vz-actions" id="vact">' +
-        '<label class="ad-btn ad-btn--ana ad-btn--dev"><input type="file" hidden id="vcam" accept="' + (video ? 'video/*' : 'image/*') + '" capture="environment">Şimdi çek</label>' +
-        '<label class="ad-btn ad-btn--dev"><input type="file" hidden id="vgal" accept="' + (video ? 'video/*' : 'image/*') + '">Galeriden seç</label></div>' +
+        '<label class="ad-btn ad-btn--ana ad-btn--dev"><input type="file" hidden id="vcam" accept="' + KABUL[s.kind] + '" capture="environment">Şimdi çek</label>' +
+        '<label class="ad-btn ad-btn--dev"><input type="file" hidden id="vgal" accept="' + KABUL[s.kind] + '">Galeriden seç</label></div>' +
         (files.length ? '<div class="ad-thumbs vz-thumbs">' + files.map(function (m) {
           return '<figure class="ad-thumb">' + (m.kind === 'video' ? '<video src="' + esc(m.url) + '" preload="metadata" muted playsinline></video>' : '<img src="' + esc(m.url) + '" alt="">') + '</figure>';
         }).join('') + '</div>' : ''),
@@ -968,7 +975,7 @@
         if (!notVar(v.d) && !p.tadim) { toast('Not vermedin, puan değişmedi.'); goStep(p, n + 1); return; }
         if (p.status === 'yayinda' && ortBos(v.d) && !confirm(bosUyari(v.d) + ' Mekan yayında, puan hemen listeye geçer. Yine de kaydedilsin mi?')) return;
         var body = { tadim: notVar(v.d) ? v.d.tadim : null, burger: v.d.burger.trim(), kaynak: 'tadim' };
-        if (!v.d.ziyaret_tarihi) body.ziyaret_tarihi = new Date().toISOString().slice(0, 10);
+        if (!v.d.ziyaret_tarihi) body.ziyaret_tarihi = bugun();
         api('PUT', '/api/admin/places/' + p.id, body).then(function () { v.saved.puan = true; syncDraft(p.id, { tadim: Object.assign({}, v.d.tadim), burger: v.d.burger, kaynak: 'tadim' }); return loadOverview(); }).then(function () { toast('Puan kaydedildi.', 'ok'); goStep(p, n + 1); }).catch(fail);
       });
     } else {
@@ -1026,7 +1033,7 @@
     return gir();
   }).catch(function (e) {
     if (S.user === null && $('#authform')) return;
-    studyoKapat(); app.className = 'ad-auth';
-    app.innerHTML = '<div class="ad-authcard"><h1>Panel yüklenemedi</h1><p class="ad-soluk">' + esc(e.message) + '</p><button class="ad-btn ad-btn--ana" type="button" onclick="location.reload()">Tekrar dene</button></div>';
+    studyoKapat(); app.className = 'ad-auth isinli';
+    app.innerHTML = '<div class="ad-authcard cam"><h1>Panel yüklenemedi</h1><p class="ad-soluk">' + esc(e.message) + '</p><button class="ad-btn ad-btn--ana" type="button" onclick="location.reload()">Tekrar dene</button></div>';
   });
 })();

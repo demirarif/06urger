@@ -2,9 +2,10 @@
 """Canlı sitenin veritabanını indirir ya da bu bilgisayardakini canlıya koyar. Proje klasöründe:
 
     vercel env run -e production -- python araclar/yayin/veri.py indir    yedekler/canli-<tarih>.db olarak indirir
-    vercel env run -e production -- python araclar/yayin/veri.py yukle    data/06urger.db dosyasını canlıya koyar
+    vercel env run -e production -- python araclar/yayin/veri.py yukle --canlidaki-silinsin
+                                                                          data/06urger.db dosyasını canlıya koyar
 
-yukle canlıdaki notların ve hesapların yerine geçer; önce indir ile yedek al. psycopg gerekir (requirements.txt).
+yukle canlıdaki notların, şifrelerin ve kodların yerine geçer; site açıldıktan sonra kullanılmaz. psycopg gerekir (requirements.txt).
 Neon'daki eski sürümler silinmez: son 100 kayıt ve son 60 günün her gününden birer kopya durur (depo tablosu).
 """
 import os
@@ -25,8 +26,8 @@ def ozet(con):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    is_ = sys.argv[1] if len(sys.argv) == 2 else ""
-    if is_ not in ("indir", "yukle"):
+    is_ = " ".join(sys.argv[1:])
+    if is_ not in ("indir", "yukle --canlidaki-silinsin"):
         raise SystemExit(__doc__)
     surum, veri = bulut.cek()
     if is_ == "indir":

@@ -294,6 +294,7 @@ def get_settings(con):
             out[r["key"]] = json.loads(r["value"])
         except ValueError:
             out[r["key"]] = r["value"]
+    out["instagram"] = out.get("instagram") or "06urger"  # sitenin hesabı; panelde değiştirilir
     return out
 
 
@@ -726,6 +727,20 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
 
+    def yok(self):
+        """Bilinmeyen adres: sitenin kendi sayfası (Vercel aynı dosyayı kendisi gösterir)."""
+        try:
+            with open(os.path.join(PUBLIC, "404.html"), "rb") as f:
+                govde = f.read()
+        except OSError:
+            return self.send_plain(404, "Bulunamadı")
+        self.send_response(404)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(govde)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(govde)
+
     def send_file(self, full, ranged=False, cache="no-cache"):
         ext = os.path.splitext(full)[1].lower()
         ctype = STATIC_MIME.get(ext) or mimetypes.guess_type(full)[0] or "application/octet-stream"
@@ -957,8 +972,8 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send_plain(404, "Bulunamadı")
                 return self.send_file(full, ranged=True, cache="private, max-age=3600")
             full = safe_join(PUBLIC, path.lstrip("/")) if path.startswith("/") and not path.startswith("//") else None
-            if not full:
-                return self.send_plain(404, "Bulunamadı")
+            if not full or not os.path.isfile(full):
+                return self.send_plain(404, "Bulunamadı") if path.startswith("/assets/") else self.yok()
             return self.send_file(full)
         except (ConnectionError, BrokenPipeError):
             self.close_connection = True

@@ -21,7 +21,7 @@
       });
     }
     pencere.setAttribute('aria-label', SORU[hangi]);
-    pencere.innerHTML = '<div class="ny-ic"><button class="ny-kapat" type="button" aria-label="Kapat"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6"/></svg></button><div class="ny-sutunlar">' +
+    pencere.innerHTML = '<div class="ny-ic"><button class="ny-kapat cam koyu" type="button" aria-label="Kapat"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><div class="ny-sutunlar">' +
       ['ai', 'biz'].map(function (k) { return '<section class="ny-sutun ny-' + k + '" data-k="' + k + '"><h2>' + SORU[k] + '</h2>' + liste(veri, k) + '</section>'; }).join('') +
       '</div><p class="ny-son"><a href="/nasil-puanliyoruz">Ayrıntılı anlatım</a></p></div>';
     sec(hangi === 'biz' ? 'biz' : 'ai'); if (!pencere.open) pencere.showModal(); pencere.scrollTop = 0; // odak tuzağı, Escape ve odağın geri dönmesi <dialog>'dan gelir

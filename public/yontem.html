@@ -12,40 +12,49 @@
 <meta property="og:title" content="Nasıl puanlıyoruz · 06urger">
 <meta property="og:description" content="AI, Google yorumlarına bakarak altı kriterle puanladı. Biz gidip tattığımız yerlere on kriterle puan vereceğiz.">
 <meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://06urger.com/nasil-puanliyoruz">
+<link rel="canonical" href="https://06urger.com/nasil-puanliyoruz">
+<meta property="og:image" content="https://06urger.com/assets/img/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="06urger logosu, bir burger ve şu soru: Bu burger nereden görünüyor?">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/temel.css">
 <link rel="stylesheet" href="/assets/bench.css">
 <link rel="stylesheet" href="/assets/neye.css">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/uploads/*"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body data-sayfa="yontem">
 <div id="sayfa">
 <a class="atla" href="#ai">İçeriğe geç</a>
-<header class="bant">
-  <div class="b-ust">
-    <a class="b-logo" href="/" aria-label="06urger ana sayfa"><img src="/assets/logo/yazi-mavi.svg" alt="" width="1295" height="595"></a>
-    <button class="menu-dugme" id="menu-dugme" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
-    <nav class="menu" id="menu" aria-label="Ana menü">
-      <a href="/">Ana sayfa</a>
-      <a href="/benchmark">Benchmark</a>
-      <a href="/harita">Harita</a>
-      <a href="/nasil-puanliyoruz" aria-current="page">Nasıl puanlıyoruz</a>
-    </nav>
-  </div>
+<header class="ust" id="ust">
+  <a class="logo koyu" id="logo" href="/" aria-label="06urger ana sayfa" data-cam><img class="l-t l-a" src="/assets/logo/tam-acik.svg" alt="" width="1295" height="1150"><img class="l-t l-m" src="/assets/logo/tam-mavi.svg" alt="" width="1295" height="1150"><img class="l-k l-a" src="/assets/logo/kuleli-acik.svg" alt="" width="1295" height="1150"><img class="l-k l-m" src="/assets/logo/kuleli-mavi.svg" alt="" width="1295" height="1150"></a>
+  <button class="menu-dugme cam koyu" id="menu-dugme" type="button" aria-expanded="false" aria-controls="menu" data-cam><span>Menü</span><i aria-hidden="true"></i></button>
+  <nav class="menu cam koyu" id="menu" aria-label="Ana menü" data-cam>
+    <a href="/">Ana sayfa</a>
+    <a href="/benchmark">Benchmark</a>
+    <a href="/harita">Harita</a>
+    <a href="/nasil-puanliyoruz" aria-current="page">Nasıl puanlıyoruz</a>
+  </nav>
+</header>
+<div class="bant" data-zemin="mavi">
   <div class="h-ust">
     <h1>Nasıl puanlıyoruz</h1>
   </div>
-</header>
+</div>
 
 <main id="ana">
   <noscript><p class="js-yok">Kriterleri görmek için tarayıcında JavaScript açık olmalı.</p></noscript>
   <div class="ikili">
-  <section class="yontem" id="ai" aria-labelledby="ai-baslik">
+  <section class="yontem" id="ai" data-zemin="acik" aria-labelledby="ai-baslik">
     <h2 id="ai-baslik">AI neye göre puanladı?</h2>
     <p class="y-metin" id="ai-metin"></p>
     <div class="y-alt"><div id="ai-liste"></div><p class="y-son">Gittiğimiz yerde AI etiketi kalkar, bizim puanımız geçerli olur.</p></div>
   </section>
-  <section class="yontem y-biz" id="biz" aria-labelledby="biz-baslik">
+  <section class="yontem y-biz" id="biz" data-zemin="lacivert" aria-labelledby="biz-baslik">
     <h2 id="biz-baslik">Biz neye göre puanlayacağız?</h2>
     <p class="y-metin">Mekanlara tek tek gidip bu kriterlere not vereceğiz. Fiyatın payı küçük, çünkü ayrı bir fiyat performans listesi var.</p>
     <div id="biz-liste"></div>
@@ -53,22 +62,26 @@
   </div>
 
   <nav class="gecis" aria-label="Devamı">
-    <a href="/benchmark"><span>Listeye git</span><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h42M34 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3"/></svg></a>
+    <a href="/benchmark" data-zemin="kehribar"><span>Listeye git</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15.500M13 5.500l6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
   </nav>
 </main>
 
-<footer class="alt">
-  <img class="alt-logo" src="/assets/logo/yazi-mavi.svg" alt="06urger" width="1295" height="595" loading="lazy">
-  <nav aria-label="Alt menü">
+<footer class="alt" data-zemin="mavi">
+  <a class="alt-logo" href="/" aria-label="06urger ana sayfa"><span><img src="/assets/logo/isin-mavi.svg" alt="" width="1295" height="1150" loading="lazy"><img src="/assets/logo/kuleli-mavi.svg" alt="" width="1295" height="1150" loading="lazy"></span></a>
+  <div class="alt-yan">
+    <p class="alt-soru">Bu burger nereden görünüyor?</p>
+    <a class="insta cam koyu" href="https://www.instagram.com/06urger/" target="_blank" rel="noopener" aria-label="Instagram: @06urger"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="insta-z" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFDC98"/><stop offset=".48" stop-color="#FFC24A"/><stop offset="1" stop-color="#F6A821"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#insta-z)"/><path d="M13 .9h22A12.1 12.1 0 0 1 47.1 13" fill="none" stroke="#FFF6DF" stroke-width="1.4" stroke-linecap="round" opacity=".9"/><rect x="11.2" y="11.2" width="25.6" height="25.6" rx="8" fill="none" stroke="#0D4E92" stroke-width="3.6"/><circle cx="24" cy="24" r="6.1" fill="none" stroke="#0D4E92" stroke-width="3.6"/><circle cx="31.4" cy="16.7" r="2.1" fill="#0D4E92"/></svg><span>@06urger</span></a>
+    <nav aria-label="Alt menü">
       <a href="/">Ana sayfa</a>
       <a href="/benchmark">Benchmark</a>
       <a href="/harita">Harita</a>
       <a href="/nasil-puanliyoruz" aria-current="page">Nasıl puanlıyoruz</a>
-      <span id="alt-insta"></span>
-  </nav>
+    </nav>
+  </div>
 </footer>
 </div>
 
+<script src="/assets/ust.js"></script>
 <script src="/assets/neye.js"></script>
 <script src="/assets/bench.js"></script>
 </body>

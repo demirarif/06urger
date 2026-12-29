@@ -232,8 +232,8 @@
     document.body.style.overflow = 'hidden';
     root.className = 'st-root';
     root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Paylaşım görselleri');
-    root.innerHTML = '<div class="st-panel"><header class="st-head"><div class="st-title">' + (window.Brand && Brand.svg ? Brand.svg({ height: 52, version: 'mavi' }) : '') + '<span class="st-title-t">Paylaş</span></div>' +
-      '<button type="button" class="st-close" aria-label="Paylaşım ekranını kapat"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></header><div class="st-body"></div></div>';
+    root.innerHTML = '<div class="st-panel"><header class="st-head"><div class="st-title">' + (window.Brand && Brand.svg ? Brand.svg({ height: 66, version: 'mavi', tur: 'tam' }) : '') + '<span class="st-title-t">Paylaş</span></div>' +
+      '<button type="button" class="st-close cam koyu" aria-label="Paylaşım ekranını kapat"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></header><div class="st-body"></div></div>';
     document.body.appendChild(root);
     root.addEventListener('click', function (e) { if (e.target === root || (e.target.closest && e.target.closest('.st-close'))) close(); });
     document.addEventListener('keydown', onKey, true);

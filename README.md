@@ -1,8 +1,14 @@
 # 06urger
 
-Ankara'nın burgercilerini 100 üzerinden puanlayan site: ana sayfa, listeler, harita, puanlama anlatımı, paylaşım görselleri, yönetim paneli ve misafir puan sayfası. Yalnızca Python standart kütüphanesiyle çalışır; kurulum gerekmez (Python 3.11 ve üzeri).
+Ankara'nın burgercilerini 100 üzerinden puanlayan site: ana sayfa, listeler, harita, puanlama anlatımı, paylaşım görselleri, yönetim paneli ve misafir puan sayfası.
 
-## Başlatma
+**Canlı:** https://06urger.com
+
+Bilgisayarda yalnızca Python standart kütüphanesiyle çalışır; kurulum gerekmez (Python 3.11 ve üzeri).
+
+## Bilgisayarda başlatma
+
+Buradaki kopya denemek içindir. Canlı sitenin verisi ayrıdır: burada verilen puan siteye gitmez, sitede verilen puan buraya gelmez.
 
 - **Bilgisayarda:** `baslat.bat` dosyasına çift tıkla. Site `http://127.0.0.1:8606` adresinde açılır, tarayıcı kendiliğinden gelir. Durdurmak için pencerede `Ctrl+C`.
 - **Telefonda (aynı Wi-Fi):** `baslat-telefon.bat` çalıştır, yazdığı `http://192.168.x.x:8606` adresini telefonda aç. Windows Güvenlik Duvarı sorarsa özel ağlar için izin ver. Bağlantı şifresizdir, yalnızca güvendiğin ağda kullan.
@@ -15,8 +21,8 @@ Ankara'nın burgercilerini 100 üzerinden puanlayan site: ana sayfa, listeler, h
 | `/harita` | Mekanların haritası |
 | `/nasil-puanliyoruz` | AI neye göre puanladı, biz neye göre puanlayacağız |
 | `/m/<mekan>` | Bir mekanın puan dökümü |
-| `/admin` | Yönetim paneli (`http://yonetim.localhost:8606` da açar) |
-| `/misafir` | Misafir puan sayfası |
+| `/admin` | Yönetim paneli (`http://yonetim.localhost:8606` da açar); canlı sitede ayrı bir adrestedir |
+| `/misafir` | Misafir puan sayfası; canlı sitede panelin adresindedir |
 
 ## Hesaplar ve misafirler
 
@@ -27,9 +33,9 @@ Ankara'nın burgercilerini 100 üzerinden puanlayan site: ana sayfa, listeler, h
 | Misafir | kod ve adı | mekanlara not verir, başkasının notunu görmez |
 
 - İlk şifreyle girince panel açılmadan önce yeni şifre istenir. Şifreler veritabanında yalnızca özet olarak durur.
-- Dört misafir kodu vardır. Kodları kapatmak, yenilemek ve misafir notlarını görmek için panelde **Misafirler** bölümü.
+- Panelde **Misafirler** bölümü kodları gösterir. Kod eklenir, elle değiştirilir, yenilenir, kapatılır ya da silinir; misafirlerin notları da oradadır.
 - Misafirin notu kendiliğinden puana katılmaz; sahip hesabı “Ortalamaya kat” derse katılır. Misafir notunu sonradan değiştirirse yeniden onay bekler.
-- Hesapları ilk kez açmak: `python araclar/hesap/kur.py`. Şifre unutulursa: `python araclar/hesap/kur.py --sifre ugur`.
+- Hesapları ilk kez açmak: `python araclar/hesap/kur.py`. Şifre unutulursa: `python araclar/hesap/kur.py --sifre ugur` (canlı site için aşağıya bak).
 
 ## Bir mekanı ziyaret edince
 
@@ -55,14 +61,14 @@ Oranları değiştirmek için `db/tadim.json` dosyasındaki `max` değerlerini d
 - **En iyi hamburgerci:** toplam puan. Gidilmemiş yerde AI puanı, gidilmiş yerde sizin puanınız.
 - **En iyi hamburger:** mekanlarda yediğiniz hamburgerler, tek tek. Köfte, ekmek, denge, sos ve malzeme notlarından hesaplanır; beşi de doluysa listeye girer. Not verildikçe dolar.
 - **En iyi smash:** menüsünde smash burger olan mekanlar, toplam puana göre. Mekan sayfasındaki “Smash burger yapıyor” anahtarıyla değişir.
-- **En iyi fiyat performans:** fiyattan söz eden Google yorumlarının yüzde kaçı memnun. En az 10 yorum gerekir. 100 puanı etkilemez. Nasıl çıkarıldığı: `araclar/listeler/ozet.md`.
+- **En iyi fiyat performans:** fiyattan söz eden Google yorumlarının yüzde kaçı memnun. En az 10 yorum gerekir. 100 puanı etkilemez.
 - Diğerleri: ilgili kriterin puanı ya da Google'daki yorum sayısı.
 
 ## Paylaşım görselleri
 
-Panelde **Paylaş**: liste, mekan ya da tek hamburger seç; hikaye, gönderi, kare ya da yatay biçimde indir. Telefonda, site HTTPS ile açıldığında doğrudan Instagram'a gönderilebilir.
+Panelde **Paylaş**: liste, mekan ya da tek hamburger seç; hikaye, gönderi, kare ya da yatay biçimde indir. Canlı sitede telefondan doğrudan Instagram'a gönderilebilir.
 
-## Veriler ve yedek
+## Bilgisayardaki veriler ve yedek
 
 Her şey `data/` klasöründedir: `data/06urger.db` (tek dosyalık SQLite veritabanı: mekanlar, puanlar, hesaplar, misafir kodları, kimin hangi mekana ne verdiği) ve `data/uploads/` (fotoğraf, video). `yedekle.bat` bu klasörün zip kopyasını `yedekler/` içine alır. `data/` silinirse site Aralık 2026 verisiyle yeniden kurulur; hesaplar, notlar ve yüklenen dosyalar geri gelmez.
 
@@ -71,18 +77,17 @@ Her şey `data/` klasöründedir: `data/06urger.db` (tek dosyalık SQLite verita
 | Yol | Ne |
 |---|---|
 | `server.py` | Sunucu: sayfalar, API, yüklemeler |
+| `bulut.py`, `api/index.py`, `vercel.json` | Canlı site: veritabanını ve dosyaları bulutta tutan katman, Vercel ayarları |
 | `db/seed.json`, `db/tadim.json` | İlk veri; tadım kriterleri ve oranları |
 | `public/` | Sayfalar, görseller, yazı tipleri |
-| `public/tasarim/` | Tasarım denemeleri ve logo dosyaları |
-| `araclar/` | Hesap kurma; logo, burger katmanları, harita ve listeleri üreten kodlar |
-| `tests/` | Sahte sunucu, örnek veriler, hesap denetimi |
-| `CONTRACT.md` | Teknik sözleşme; kodu değiştirmeden önce okunur |
+| `araclar/` | Hesap kurma, canlı veriyi indirme; logo, burger katmanları, simgeler ve haritayı üreten kodlar |
+| `tests/` | Sahte sunucu, örnek veriler, hesap ve bulut denetimi |
 
-## İnternete açmak için
+## Canlı site (Vercel)
 
-- Python çalıştıran ve **kalıcı diski olan** bir barındırma gerekir: veritabanı ve videolar `data/` klasöründe durur. Diski her yayında sıfırlayan ya da sunucusuz çalışan servisler uymaz.
-- Sunucu `--host 0.0.0.0` ile çalışır, `--data` kalıcı diski gösterir. İki ortam ayarı verilir:
-  - `VEKIL=1`: önünde HTTPS veren bir vekil var (barındırma servislerinin hepsinde var).
-  - `ALAN=ornek.com`: panel `https://yonetim.ornek.com`, misafir sayfası `https://yonetim.ornek.com/misafir` olur; sitenin kendi adresinde panel kapanır. Alan adında `ornek.com`, `www` ve `yonetim` kayıtları sunucuyu göstermeli.
-- **HTTPS** gerekir: telefon kamerası ve Paylaş düğmesi HTTPS ister. Büyük videolar için yükleme sınırı en az 600 MB olmalı.
-- İlk şifreler siteyi açmadan önce değiştirilmeli.
+- `main` dalına gönderilen her değişiklik bir iki dakikada kendiliğinden yayına girer.
+- Sayfalar Vercel'den, `/api/...` istekleri aynı yerdeki Python işlevinden gelir. Veritabanı Neon'da, fotoğraf ve videolar Vercel Blob'da durur; yayına almak bunlara dokunmaz.
+- **Yedek:** `vercel env run -e production -- python araclar/yayin/veri.py indir` canlı veritabanını `yedekler/canli-<tarih>.db` olarak indirir. Fotoğraf ve videolar Vercel Blob'da kalır. Neon'da ayrıca son 100 kayıt ve son 60 günün birer kopyası durur.
+- **Şifre unutulursa:** `vercel env run -e production -- python araclar/hesap/kur.py --sifre ugur`
+- Bu komutlar için `pip install -r requirements.txt` ve `vercel login` gerekir. Bağlantı bilgileri Vercel'in ortam değişkenlerindedir (`DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `BLOB_READ_WRITE_TOKEN`, `ALAN`); hiçbir dosyaya yazılmaz.
+- Ücretsiz planların yer sınırı vardır; dolarsa eski büyük videoları panelden silmek yeter. Tek dosya en çok 600 MB olabilir.

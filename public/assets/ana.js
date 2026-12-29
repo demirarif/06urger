@@ -20,23 +20,24 @@
   var EV = { cekil: [0.16, 0.60], ac: [0.30, 1.36], bas: [0.74, 1.62], ilk: 1.66, adim: 0.38, topla: [4.34, 4.90], son: 4.64, uzun: 5.1 };
   var GRUP = [['k1', 'k2'], ['ekmek', 'sos', 'alt'], ['ch1', 'ch2'], ['marul'], ['domates'], ['susam']]; // kriterlerin katmanları (sıra: ac-kriter)
 
-  /* ---------- menü (dik ekran) ---------- */
-  var menu = $('menu'), md = $('menu-dugme');
-  function menuAyar(ac) { menu.classList.toggle('acik', ac); md.setAttribute('aria-expanded', String(ac)); md.textContent = ac ? 'Kapat' : 'Menü'; kok.style.overflow = ac ? 'hidden' : ''; durum(); }
-  md.addEventListener('click', function () { menuAyar(md.getAttribute('aria-expanded') !== 'true'); });
-  menu.addEventListener('click', function (e) { if (e.target.closest('a')) menuAyar(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && md.getAttribute('aria-expanded') === 'true') { menuAyar(false); md.focus(); } });
+  /* sahnedeki kule ile burgerin yeri, ilk logonun boyuna göre onaylandı: logo büyüse de aynı boşluk ayrılır */
+  var logo = $('logo'), ust = $('ust');
+  function logoAlt() { var W = window.innerWidth, dik = W / window.innerHeight < 0.86; return dik ? 12 + sinir(W * 0.3, 112, 180) * 595 / 1295 : 18 + sinir(W * 0.11, 118, 190) * 595 / 1295; }
 
   /* ---------- kaydırma ---------- */
-  var kayma = 0, q = 0, once = 0, donuyor = false, tema = document.querySelector('meta[name="theme-color"]');
+  var kayma = 0, q = 0, once = 0, donuyor = false, maske = '';
   function yer() { return window.scrollY / Math.max(hero.offsetHeight, 1); }
   function erime() { return sinir(yer() / 0.88, 0, 1) * 0.55; }
   function sinif(el, ad, var_) { if (el.classList.contains(ad) !== var_) el.classList.toggle(ad, var_); }
   function durum() {
-    var S = sahne && sahne.durum, m = menu.classList.contains('acik') || kayma > 0.12, l = $('logo'), t = kayma > 0.12 ? '#0D4E92' : '#F2F0EB';
-    if (!m && S) m = S.guc > 0.4 && Math.hypot(S.fare.x - l.offsetLeft - l.offsetWidth / 2, S.fare.y - l.offsetTop - l.offsetHeight / 2) < (hero.classList.contains('eridi') ? 0.19 : 0.14) * S.H;
-    sinif(hero, 'eridi', m); sinif(hero, 'ust-acik', kayma > 0.15); sinif(hero, 'alt-acik', kayma > 0.38 && q < 0.15);
-    if (tema.getAttribute('content') !== t) { tema.setAttribute('content', t); kok.style.background = kayma > 0.12 ? t : ''; }
+    var S = sahne && sahne.durum, m = kayma > 0.12, z = m ? 'mavi' : sahne ? 'sahne' : 'acik', y = '';
+    sinif(hero, 'alt-acik', kayma > 0.38 && q < 0.15);
+    if (hero.getAttribute('data-zemin') !== z) { hero.setAttribute('data-zemin', z); if (window.Ust) Ust.tazele(); }
+    if (!m && S && S.guc > 0.02) { // ilk ekranda delik logonun üstünden geçerken logo da o kadar mavi dünyaya geçer
+      var r = 0.186 * (0.4 + 0.6 * S.guc) * S.H * 0.95, x = S.fare.x - logo.offsetLeft, yy = S.fare.y - logo.offsetTop;
+      if (!S.dik && x > -r && yy > -r && x < logo.offsetWidth + r && yy < logo.offsetHeight + r) y = r.toFixed(0) + 'px at ' + x.toFixed(0) + 'px ' + yy.toFixed(0) + 'px';
+    }
+    if (y !== maske) { maske = y; sinif(logo, 'delik', !!y); logo.style.setProperty('--delik', y || '0px at 0 0'); }
   }
 
   /* ---------- açılan burger ---------- */
@@ -48,9 +49,9 @@
   }
   function olc() { // yazıların yeri: çizgi ve burgerin sığacağı alan buradan çıkar
     capa = null; alan = null; if (!sahne) return;
-    var W = hero.clientWidth, H = hero.clientHeight, l = $('logo');
-    if (sahne.durum.dik) alan = { ust: l.offsetTop + l.offsetHeight + 4, alt: Math.min(kr.offsetTop, bas.offsetTop) - 16, en: W * 0.9 };
-    else alan = { ust: Math.max(0.10 * H, l.offsetTop + 20), alt: 0.975 * H, en: W * 0.36 };
+    var W = hero.clientWidth, H = hero.clientHeight;
+    if (sahne.durum.dik) alan = { ust: logoAlt() + 4, alt: Math.min(kr.offsetTop, bas.offsetTop) - 16, en: W * 0.9 };
+    else alan = { ust: Math.max(0.10 * H, 38), alt: 0.975 * H, en: W * 0.36 };
   }
   function ciz(k) { // sayıdan katmanlara uzanan, köşeleri pahlı çizgi
     var c = sahne.kutular(); if (!c || sahne.durum.dik) return;
@@ -104,38 +105,41 @@
   window.addEventListener('scroll', uyan, { passive: true });
 
   /* henüz görünmeyen bir bağlantıya klavyeyle gelinirse sahne o ana kayar */
-  hero.addEventListener('focusin', function (e) { if (sahne && e.target.closest('.kars .gelen') && !hero.classList.contains('alt-acik')) window.scrollTo(0, hero.offsetHeight); else if (sahne && e.target.closest('.ust .gelen') && !hero.classList.contains('ust-acik')) window.scrollTo(0, hero.offsetHeight); });
+  hero.addEventListener('focusin', function (e) { if (sahne && e.target.closest('.kars .gelen') && !hero.classList.contains('alt-acik')) window.scrollTo(0, hero.offsetHeight); });
+  ust.addEventListener('focusin', function (e) { if (sahne && !logo.contains(e.target) && !ust.classList.contains('toplu')) window.scrollTo(0, hero.offsetHeight); });
 
   /* ---------- açılış ---------- */
+  var kalan = 2; function yerlesti() { if (window.Ust) Ust.yereDon(--kalan <= 0); } // sahne ve liste yerleşince, yenilenen sayfa kaldığı yere döner
   function gecis(ms, gecik, f) { var t0 = 0; function a(t) { if (!t0) t0 = t + gecik; var k = sinir((t - t0) / ms, 0, 1); f(k); if (k < 1) requestAnimationFrame(a); } requestAnimationFrame(a); }
   function perdeAc() { $('perde').hidden = true; }
+  function duranHal() { kok.classList.add('duran-hal'); hero.setAttribute('data-zemin', 'acik'); $('acilim').setAttribute('data-zemin', 'mavi'); if (window.Ust) Ust.tazele(); } // sahne yoksa kule açık, katmanlar mavi zeminde durur
   function yaziHazir() { return Promise.race([document.fonts.load("400 100px 'Gloock'", SORU.concat(CEVAP).join(' ')).catch(function () {}), new Promise(function (r) { setTimeout(r, 4000); })]); }
   kriterler();
   yaziHazir().then(function () {
     if (!window.Kule) throw new Error('kule.js yüklenemedi');
     return Kule.baslat({
       tuval: tuval, renkler: { gok: '#F2F0EB', ates: '#0D4E92', vurgu: '#FFBE3D', krem: '#FFFEFA', murekkep: '#1B1D24' }, yazi: YAZI, metin: metin(), burger: 'sef', katman: window.Katman,
-      bosluk: function () { return { ust: $('logo').offsetTop + $('logo').offsetHeight + 10, alt: document.querySelector('.tanitim').offsetHeight }; },
-      kayip: function () { kok.classList.remove('canli'); kok.classList.add('duran-hal'); sahne = null; }
+      bosluk: function () { return { ust: logoAlt() + 10, alt: document.querySelector('.tanitim').offsetHeight }; },
+      kayip: function () { kok.classList.remove('canli'); sahne = null; duranHal(); }
     });
   }).then(function (s) {
-    var S = s.durum, ortada = yer() > 0.05; sahne = s; kok.classList.add('canli'); if (location.hash === '#ilk5') $('ilk5').scrollIntoView();
+    var S = s.durum, ortada = yer() > 0.05; sahne = s; kok.classList.add('canli'); if (location.hash === '#ilk5') $('ilk5').scrollIntoView(); yerlesti();
     kayma = erime(); q = Math.max(0, yer() - 1); S.perde = 1.35; S.giris = 0; s.kaydir(kayma); olc(); s.baslat(); uyan();
     window.addEventListener('resize', function () { setTimeout(function () { olc(); uyan(); }, 160); });
     setInterval(function () { if (!document.hidden && S.gorunur && q < EV.cekil[1]) { cevap = (cevap + 1) % CEVAP.length; s.metin(metin()); } }, 2000);
-    if (ortada || yer() > 0.05) { perdeAc(); S.perde = -1; S.giris = 1; hero.classList.add('acildi'); return; } // sayfa ortasından açıldıysa perde beklenmez
+    if (ortada || yer() > 0.05) { perdeAc(); S.perde = -1; S.giris = 1; kok.classList.add('acildi'); return; } // sayfa ortasından açıldıysa perde beklenmez
     setTimeout(function () {
       perdeAc();
       gecis(2000, 0, function (k) { S.perde = 1.35 - 2.1 * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2); });
       gecis(1800, 550, function (k) { S.giris = 1 - Math.pow(1 - k, 3); });
-      setTimeout(function () { hero.classList.add('acildi'); }, 1150);
+      setTimeout(function () { kok.classList.add('acildi'); }, 1150);
     }, 120);
-  }).catch(function (e) { perdeAc(); kok.classList.add('duran-hal'); hero.classList.add('acildi'); if (window.console) console.info('06urger: duran görsel gösteriliyor (' + (e && e.message) + ')'); });
+  }).catch(function (e) { perdeAc(); kok.classList.add('acildi'); duranHal(); yerlesti(); if (window.console) console.info('06urger: duran görsel gösteriliyor (' + (e && e.message) + ')'); });
 
   /* ---------- veri ---------- */
   var tablo = $('tablo');
   function veri() {
-    fetch('/api/public/benchmark', { headers: { Accept: 'application/json' } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(yaz).catch(function () {
+    fetch('/api/public/benchmark', { headers: { Accept: 'application/json' } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(yaz).then(yerlesti).catch(function () {
       tablo.innerHTML = '<li class="tablo-hata">Liste açılamadı.<br><button class="dugme" type="button">Yeniden dene</button></li>'; tablo.querySelector('button').addEventListener('click', veri);
     });
   }
@@ -161,7 +165,6 @@
     var en = Math.max.apply(null, d.criteria.concat(d.tadim).map(function (c) { return c.max; })); oranlar($('ar-ai'), d.criteria, en); oranlar($('ar-biz'), d.tadim, en);
     if (st.places_examined && st.reviews_total) $('ar-buyuk').textContent = 'Ankara’daki ' + tam(st.places_examined) + ' hamburgercinin ' + tam(st.reviews_total) + ' Google yorumunda verilen yıldızları ve en yeni yorumların metnini yapay zekayla analiz ettik.';
     var gun = tarih(site.updated_at || st.date); $('ar-tarih').textContent = gun ? ' Son\u00a0güncelleme:\u00a0' + gun.replace(/ /g, '\u00a0') + '.' : '';
-    var h = (site.instagram || '').replace(/^@/, '').trim(); if (/^[\w.]+$/.test(h)) $('alt-insta').innerHTML = '<a href="https://www.instagram.com/' + esc(h) + '/" target="_blank" rel="noopener">Instagram</a>';
   }
   /* göz tablosu: her satır bir öncekinden küçük, uzun ad satıra sığacak kadar küçülür */
   var ORAN = [1, 0.79, 0.63, 0.51, 0.42];

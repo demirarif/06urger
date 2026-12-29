@@ -1,7 +1,7 @@
 /* 06urger logosu. Çizimin tek kaynağı /assets/logo/*.svg dosyalarıdır; burada yalnızca sayfaya ya da tuvale yerleştirilir.
    Sürümler: acik (açık zemin), mavi (mavi zemin), koyu (koyu zemin), erkek (tek renk koyu), disi (tek renk beyaz).
    Türler: yazi (yalnızca yazı), tam, kuleli. Tür verilmezse yazi.
-   Sayfada: Brand.svg({ height, version }). Tuvalde: Brand.ready() bitince Brand.draw(ctx, x, y, h, { version });
+   Sayfada: Brand.svg({ height, version, tur }). Tuvalde: Brand.ready() bitince Brand.draw(ctx, x, y, h, { version });
    öteki türler için önce Brand.load(version, tur), sonra Brand.draw(ctx, x, y, h, { version, tur }). */
 (function () {
   'use strict';
@@ -12,8 +12,8 @@
 
   function svg(o) {
     o = o || {};
-    var v = pick(o.version), one = v === 'erkek' || v === 'disi', h = o.height || 40;
-    return '<img class="logo-06urger" src="' + src(v) + '" alt="06urger" width="' + Math.round(h * (one ? 1255 / 541 : 1295 / 595)) + '" height="' + h + '">';
+    var v = pick(o.version), one = v === 'erkek' || v === 'disi', h = o.height || 40, buyuk = o.tur === 'tam' || o.tur === 'kuleli';
+    return '<img class="logo-06urger" src="' + src(v, o.tur) + '" alt="06urger" width="' + Math.round(h * (buyuk ? 1295 / 1150 : one ? 1255 / 541 : 1295 / 595)) + '" height="' + h + '">';
   }
 
   // SVG'yi çizim yollarına ayırır; tuvalde her boyda keskin kalır

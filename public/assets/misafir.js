@@ -44,7 +44,7 @@
 
   function ciz(html, sinif) {
     kok.className = 'ms ' + sinif;
-    document.body.className = sinif + '-sayfa';
+    document.body.className = sinif.split(' ')[0] + '-sayfa';
     kok.innerHTML = html;
     window.scrollTo(0, 0);
   }
@@ -52,12 +52,12 @@
 
   /* ---- 1. giriş ---- */
   function giris() {
-    ciz('<form class="ms-form" novalidate><img class="ms-logo" src="/assets/logo/yazi-mavi.svg" alt="06urger" width="1295" height="595">' +
+    ciz('<form class="ms-form cam koyu" novalidate><img class="ms-logo" src="/assets/logo/tam-mavi.svg" alt="06urger" width="1295" height="1150">' +
       '<h1 tabindex="-1">Hamburgeri sen de puanla.</h1>' +
       '<p class="ms-uyari" role="status">' + esc(S.uyari) + '</p>' +
       '<div class="ms-alan"><label for="kod">Misafir kodu</label><input id="kod" name="kod" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="60" enterkeyhint="next" aria-describedby="kod-hata"><p class="ms-hata" id="kod-hata" role="alert"></p></div>' +
       '<div class="ms-alan"><label for="ad">Adın</label><input id="ad" name="ad" type="text" autocomplete="given-name" autocapitalize="words" maxlength="40" enterkeyhint="go" aria-describedby="ad-not ad-hata"><p class="ms-hata" id="ad-hata" role="alert"></p><p class="ms-ipucu" id="ad-not">Adını yalnızca Arif görür.</p></div>' +
-      '<button class="dugme" type="submit">Başla</button></form>', 'ms-giris');
+      '<button class="dugme" type="submit">Başla</button></form>', 'ms-giris isinli');
     S.uyari = '';
     var f = $('form', kok), dug = $('button', f);
     function hata(alan, t) { $('#' + alan + '-hata').textContent = t; if (t) { f[alan].setAttribute('aria-invalid', 'true'); f[alan].focus(); } else f[alan].removeAttribute('aria-invalid'); }
@@ -105,7 +105,7 @@
     }).join('');
   }
   function liste() {
-    ciz(ust('<img class="ms-kucuklogo" src="/assets/logo/yazi-mavi.svg" alt="06urger" width="1295" height="595">') +
+    ciz(ust('<img class="ms-kucuklogo" src="/assets/logo/tam-mavi.svg" alt="06urger" width="1295" height="1150">') +
       '<div class="ms-ic"><h1 tabindex="-1">Nerede yedin?</h1><p class="ms-alt"><span>Merhaba ' + esc(S.ad) + '.</span> <span>Puanlayacağın mekanı seç.</span></p></div>' +
       '<div class="ms-ara"><label class="gizli" for="ara">Mekan ara</label><input id="ara" type="search" placeholder="Mekan ara" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" value="' + esc(S.ara) + '"></div>' +
       '<ul class="ms-liste">' + satirlar() + '</ul>', 'ms-secim');
@@ -134,7 +134,7 @@
       '<div class="ms-alan"><label for="burger">Hangi hamburgeri yedin? <small>İsteğe bağlı</small></label><input id="burger" type="text" maxlength="60" autocomplete="off" placeholder="Prime Burger" value="' + esc(d.burger) + '"></div>' +
       '<div class="ms-notlar">' + S.tadim.map(function (c) { return kriter(c, d); }).join('') + '</div>' +
       '<div class="ms-alan"><label for="yorum">Kısa yorumun <small>İsteğe bağlı</small></label><textarea id="yorum" rows="3" maxlength="500">' + esc(d.yorum) + '</textarea></div>' +
-      '<div class="ms-cubuk"><p class="ms-hata" role="alert"></p><p class="ms-toplam"><b></b><span>/ 100</span><small></small></p><button class="dugme" type="submit">Gönder</button></div></form>', 'ms-puanlama');
+      '<div class="ms-cubuk cam koyu"><p class="ms-hata" role="alert"></p><p class="ms-toplam"><b></b><span>/ 100</span><small></small></p><button class="dugme" type="submit">Gönder</button></div></form>', 'ms-puanlama');
     bagCikis();
     var f = $('form', kok), dug = $('.ms-cubuk .dugme', f), hata = $('.ms-cubuk .ms-hata', f);
 
@@ -188,7 +188,7 @@
 
   function tamam() {
     var p = S.gonderilen;
-    ciz(ust('<img class="ms-kucuklogo" src="/assets/logo/yazi-mavi.svg" alt="06urger" width="1295" height="595">') +
+    ciz(ust('<img class="ms-kucuklogo" src="/assets/logo/tam-mavi.svg" alt="06urger" width="1295" height="1150">') +
       '<div class="ms-son"><h1 tabindex="-1">Teşekkürler ' + esc(S.ad) + '.</h1>' +
       '<p class="ms-sonpuan"><b>' + fmt(p.benim.puan) + '</b><span>' + esc(p.name) + (p.benim.burger ? '<br>' + esc(p.benim.burger) : '') + '</span></p>' +
       '<p><span>Notların kaydedildi.</span> <span>Arif onaylayınca sitedeki puana katılır.</span></p>' +

@@ -1,6 +1,6 @@
 /* 06urger haritası: yollar OpenStreetMap verisinden (harita.json, ODbL), iğneler mekanların Google Haritalar konumundan.
    Kural sloganın kendisi: puanı yüksek olan daha uzaktan görünür. Uzakta yalnızca en iyilerin adı yazar, yaklaştıkça diğerleri çıkar.
-   window.Harita.kur({kutu, tuval, yerler, ac}) -> Promise<{odakla(slug, sube), yakinlas(kat)}> */
+   window.Harita.kur({kutu, tuval, yerler, ac, pay, engel}) -> Promise<{odakla(slug, sube), yakinlas(kat)}> */
 (function () {
   'use strict';
   var RENK = { zemin: '#0D4E92', su: '#2C74BE', park: '#125AA3', yol: ['rgba(255,254,250,.62)', 'rgba(255,254,250,.40)', 'rgba(255,254,250,.25)', 'rgba(255,254,250,.15)'], yer: 'rgba(255,254,250,.74)', igne: '#FFBE3D', murekkep: '#1B1D24', sut: '#FFFEFA' };
@@ -18,16 +18,17 @@
       o.yerler.forEach(function (p) { (p.branches || []).forEach(function (b, i) { if (typeof b.lat === 'number' && typeof b.lng === 'number') igne.push({ p: p, b: b, i: i, x: (b.lng - K[0]) * K[2], y: (K[1] - b.lat) * K[3], t: Math.pow((p.total - pmin) / Math.max(pmax - pmin, 1), 1.6), k: 0 }); }); });
       igne.sort(function (a, b) { return b.p.total - a.p.total || a.i - b.i; });
       if (!igne.length) throw new Error('konum yok');
-      var W = 1, H = 1, dpr = 1, G = { x: K[4] / 2, y: K[5] / 2, s: 0.05 }, enAz = 0.02, EN = 0.95, anim = null, bekle = false, uzerinde = null, giris = 0, girisT = 0, kutular = [], ILK = 0.05;
+      var W = 1, H = 1, dpr = 1, G = { x: K[4] / 2, y: K[5] / 2, s: 0.05 }, enAz = 0.02, EN = 0.95, anim = null, bekle = false, uzerinde = null, giris = 0, girisT = 0, kutular = [], ILK = 0.05, engel = []; // engel: üstünde ad yazılmayacak kutular (düğmeler, kaynak yazısı)
 
-      function sahne() { // bütün iğneleri alan ilk bakış; başlığın altı boş kalır
+      function sahne() { // bütün iğneleri alan ilk bakış; pay() başlığa ve çubuğa ayrılan kenarları verir
+        var P = o.pay ? o.pay() : { ust: 0, alt: 0, sol: 0, sag: 0 };
         var xs = igne.map(function (n) { return n.x; }).sort(function (a, b) { return a - b; }), ys = igne.map(function (n) { return n.y; }).sort(function (a, b) { return a - b; });
-        var x0 = xs[0], x1 = xs[xs.length - 1], y0 = ys[0], y1 = ys[ys.length - 1], kb = W < 700 ? 30 : 60, s = Math.min((W - 2 * kb) / (x1 - x0), (H - 2 * kb - 10) / (y1 - y0));
-        enAz = s * 0.72; return { x: (x0 + x1) / 2, y: (y0 + y1) / 2, s: s };
+        var x0 = xs[0], x1 = xs[xs.length - 1], y0 = ys[0], y1 = ys[ys.length - 1], kb = W < 700 ? 30 : 60, s = Math.min((W - P.sol - P.sag - 2 * kb) / (x1 - x0), (H - P.ust - P.alt - 2 * kb + 20) / (y1 - y0));
+        enAz = s * 0.72; return { x: (x0 + x1) / 2 - (P.sol - P.sag) / 2 / s, y: (y0 + y1) / 2 - (P.ust - P.alt) / 2 / s, s: s };
       }
       function boyut(ilk) {
         var r = tuval.getBoundingClientRect(), oran = r.width / Math.max(W, 1); W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, 2); tuval.width = Math.round(W * dpr); tuval.height = Math.round(H * dpr);
-        var g = sahne(); ILK = g.s; if (ilk) G = g; else G.s = sinir(G.s * (oran || 1), enAz, EN); iste();
+        engel = o.engel ? o.engel() : []; var g = sahne(); ILK = g.s; if (ilk) G = g; else G.s = sinir(G.s * (oran || 1), enAz, EN); iste();
       }
       function sinirla(g) { g.s = sinir(g.s, enAz, EN); g.x = sinir(g.x, K[4] * 0.12, K[4] * 0.88); g.y = sinir(g.y, K[5] * 0.12, K[5] * 0.88); return g; }
       function ex(X) { return (X - G.x) * G.s + W / 2; } function ey(Y) { return (Y - G.y) * G.s + H / 2; }
@@ -45,7 +46,7 @@
         c.setTransform(dpr, 0, 0, dpr, 0, 0); c.textBaseline = 'middle';
 
         // iğneler: önce yer ayrılır (en iyiden başlayarak), sonra tersten çizilir ki en iyi en üstte kalsın
-        var dolu = [], yazi = [], buyu = Math.pow(sinir(s / 0.06, 0.6, 6), 0.22), esik = 12 * Math.pow(s / ILK, 1.55); // esik: bu uzaklıktan adı okunan son sıra
+        var dolu = [], yazi = engel.slice(), buyu = Math.pow(sinir(s / 0.06, 0.6, 6), 0.22), esik = 12 * Math.pow(s / ILK, 1.55); // esik: bu uzaklıktan adı okunan son sıra
         for (i = 0; i < igne.length; i++) {
           var n = igne[i]; n.X = ex(n.x); n.Y = ey(n.y); n.gor = giris >= 1 ? 1 : sinir((giris * 1.5 - i / igne.length) / 0.5, 0, 1); n.r = (6.5 + 11 * n.t) * buyu * (n === uzerinde ? 1.12 : 1);
           n.ic = n.X > -40 && n.X < W + 40 && n.Y > -40 && n.Y < H + 40; n.ad = null; if (!n.ic) continue;
@@ -54,8 +55,11 @@
         }
         kutular = dolu.slice();
         for (i = 0; i < igne.length; i++) {
-          n = igne[i]; if (!n.ic || (n.ezik && n !== uzerinde)) continue; var b = 14.5 + 7.5 * n.t; c.font = '400 ' + b + 'px Gloock'; var en = c.measureText(n.p.name).width, h = b * 0.72, aday = [[n.X + n.r + 6, 1], [n.X - n.r - 6 - en, -1]];
-          for (var j = 0; j < 2; j++) { var q = [aday[j][0] - 2, n.Y - h, aday[j][0] + en + 2, n.Y + h]; if (q[2] > W - 4 || q[0] < 4) continue; var baska = kutular.filter(function (z, zi) { return !(Math.abs((z[0] + z[2]) / 2 - n.X) < 0.5 && Math.abs((z[1] + z[3]) / 2 - n.Y) < 0.5); }); if (n === uzerinde || (!carpisir(baska, q) && !carpisir(yazi, q))) { n.ad = [aday[j][0], b]; yazi.push(q); break; } }
+          n = igne[i]; if (!n.ic || (n.ezik && n !== uzerinde)) continue; var b = 14.5 + 7.5 * n.t, sec = n === uzerinde, ag = 0; if (sec) { c.font = '600 15px Newsreader'; ag = c.measureText(altSatir(n)).width; } c.font = '400 ' + b + 'px Gloock';
+          var en = c.measureText(n.p.name).width, gen = Math.max(en, ag), h = b * 0.72, ek = sec ? 22 : 0; // seçili iğnenin adının altında bir de puan satırı var
+          var aday = [[n.X + n.r + 6, n.Y, 0], [n.X - n.r - 6 - gen, n.Y, 1], [n.X - gen / 2, n.Y + n.r + h * 0.86, 0.5], [n.X - gen / 2, n.Y - n.r - h * 0.8 - ek, 0.5]]; // sağ, sol, alt, üst; alttaki ve üstteki ad yandaki iğnenin adı sanılmasın diye daha çok boşluk ister
+          for (var j = 0; j < 4; j++) { var q = [aday[j][0] - 2, aday[j][1] - h, aday[j][0] + gen + 2, aday[j][1] + h + ek]; if (q[2] > W - 4 || q[0] < 4) continue; var baska = kutular.filter(function (z, zi) { return !(Math.abs((z[0] + z[2]) / 2 - n.X) < 0.5 && Math.abs((z[1] + z[3]) / 2 - n.Y) < 0.5); }); if (sec ? !carpisir(engel, q) : !carpisir(baska, j < 2 ? q : [q[0] - 26, q[1], q[2] + 26, q[3]]) && !carpisir(yazi, q)) { yazi.push(q); break; } }
+          if (j > 3 && sec) j = n.X > W / 2 ? 1 : 0; if (j < 4) n.ad = [aday[j][0] + (gen - en) * aday[j][2], b, aday[j][1], aday[j][0] + (gen - ag) * aday[j][2]];
         }
         // semt adları: iğne ve mekan adlarına değmeyenler
         var yerK = []; c.textAlign = 'center'; c.fillStyle = RENK.yer;
@@ -68,18 +72,25 @@
         if (uzerinde) igneCiz(uzerinde);
         if (dk) iste();
       }
+      function altSatir(n) { return puan(n.p.total) + ' puan' + (n.b.name && n.p.branches.length > 1 ? ' · ' + n.b.name : ''); }
       function igneCiz(n) {
         if (!n.ic || n.gor <= 0) return; var r = n.r * (n.gor < 1 ? 1 - Math.pow(1 - n.gor, 3) : 1), ust = n === uzerinde;
-        c.beginPath(); c.arc(n.X, n.Y, r + 1.6, 0, 7); c.fillStyle = RENK.zemin; c.fill(); c.beginPath(); c.arc(n.X, n.Y, r, 0, 7); c.fillStyle = ust ? RENK.sut : RENK.igne; c.fill();
-        if (n.r >= 10 && n.gor > 0.6) { c.fillStyle = RENK.murekkep; c.font = '400 ' + (n.r * (n.p.rank > 9 ? 0.92 : 1.08)).toFixed(1) + 'px Gloock'; c.textAlign = 'center'; c.fillText(n.p.rank, n.X, n.Y + n.r * 0.06); c.textAlign = 'left'; }
+        if (n.r < 10) { c.beginPath(); c.arc(n.X, n.Y, r + 1.6, 0, 7); c.fillStyle = RENK.zemin; c.fill(); c.beginPath(); c.arc(n.X, n.Y, r, 0, 7); c.fillStyle = ust ? RENK.sut : RENK.igne; c.fill(); }
+        else { // emaye jeton: altında gölge, üstten ışık, ince sıcak beyaz kenar
+          var y = n.Y - (ust ? 3 : 0), g = c.createRadialGradient(n.X, n.Y + r * 0.42, r * 0.5, n.X, n.Y + r * 0.42, r * 1.5); g.addColorStop(0, 'rgba(3,20,44,.62)'); g.addColorStop(1, 'rgba(3,20,44,0)'); c.fillStyle = g; c.beginPath(); c.arc(n.X, n.Y + r * 0.42, r * 1.5, 0, 7); c.fill();
+          g = c.createLinearGradient(0, y - r, 0, y + r); if (ust) { g.addColorStop(0, '#FFFFFF'); g.addColorStop(1, '#E9E4D8'); } else { g.addColorStop(0, '#FFDF9F'); g.addColorStop(0.46, '#FFC24A'); g.addColorStop(1, '#F29F16'); }
+          c.beginPath(); c.arc(n.X, y, r, 0, 7); c.fillStyle = g; c.fill(); c.lineWidth = 1.5; c.strokeStyle = 'rgba(255,250,236,.92)'; c.stroke();
+          if (r > 5) { c.beginPath(); c.arc(n.X, y, r - 2.6, 3.5, 5.6); c.lineWidth = 1.6; c.strokeStyle = 'rgba(255,255,255,.75)'; c.stroke(); } // iğne yeni belirirken yarıçap küçük, ışık çizgisi sonra gelir
+        }
+        if (n.r >= 10 && n.gor > 0.6) { c.fillStyle = RENK.murekkep; c.font = '400 ' + (n.r * (n.p.rank > 9 ? 0.92 : 1.08)).toFixed(1) + 'px Gloock'; c.textAlign = 'center'; c.fillText(n.p.rank, n.X, n.Y + n.r * 0.06 - (ust ? 3 : 0)); c.textAlign = 'left'; }
         if (n.ad && n.gor > 0.75) {
-          c.font = '400 ' + n.ad[1] + 'px Gloock'; c.lineWidth = 4; c.strokeStyle = RENK.zemin; c.lineJoin = 'round'; c.strokeText(n.p.name, n.ad[0], n.Y + 1); c.fillStyle = ust ? RENK.igne : RENK.sut; c.fillText(n.p.name, n.ad[0], n.Y + 1);
-          if (ust) { var alt = puan(n.p.total) + ' puan' + (n.b.name && n.p.branches.length > 1 ? ' · ' + n.b.name : ''); c.font = '600 15px Newsreader'; var y2 = n.Y + n.ad[1] * 0.72 + 10, x2 = Math.min(n.ad[0], W - c.measureText(alt).width - 8); c.strokeText(alt, x2, y2); c.fillStyle = RENK.sut; c.fillText(alt, x2, y2); }
+          c.font = '400 ' + n.ad[1] + 'px Gloock'; c.lineWidth = 4; c.strokeStyle = RENK.zemin; c.lineJoin = 'round'; c.strokeText(n.p.name, n.ad[0], n.ad[2] + 1); c.fillStyle = ust ? RENK.igne : RENK.sut; c.fillText(n.p.name, n.ad[0], n.ad[2] + 1);
+          if (ust) { var alt = altSatir(n), y2 = n.ad[2] + n.ad[1] * 0.72 + 10; c.font = '600 15px Newsreader'; c.strokeText(alt, n.ad[3], y2); c.fillStyle = RENK.sut; c.fillText(alt, n.ad[3], y2); }
         }
       }
       function git(b, sure, son) { b = sinirla({ x: b.x, y: b.y, s: b.s }); anim = { a: { x: G.x, y: G.y, s: G.s }, b: b, t0: performance.now(), sure: sure || 420, son: son }; iste(); }
       function kat(f, X, Y) { var s = sinir(G.s * f, enAz, EN); X = X == null ? W / 2 : X; Y = Y == null ? H / 2 : Y; var wx = G.x + (X - W / 2) / G.s, wy = G.y + (Y - H / 2) / G.s; return { s: s, x: wx - (X - W / 2) / s, y: wy - (Y - H / 2) / s }; }
-      function bul(X, Y, pay) { var en = null, ed = 1e9; igne.forEach(function (n) { if (!n.ic) return; var d = Math.hypot(n.X - X, n.Y - Y) - n.r; if (d < pay && d < ed - 0.5) { ed = d; en = n; } if (n.ad && !en) { c.font = '400 ' + n.ad[1] + 'px Gloock'; var w = c.measureText(n.p.name).width; if (X > n.ad[0] - 3 && X < n.ad[0] + w + 3 && Math.abs(Y - n.Y) < n.ad[1] * 0.7) { en = n; ed = 0; } } }); return en; }
+      function bul(X, Y, pay) { var en = null, ed = 1e9; igne.forEach(function (n) { if (!n.ic) return; var d = Math.hypot(n.X - X, n.Y - Y) - n.r; if (d < pay && d < ed - 0.5) { ed = d; en = n; } if (n.ad && !en) { c.font = '400 ' + n.ad[1] + 'px Gloock'; var w = c.measureText(n.p.name).width; if (X > n.ad[0] - 3 && X < n.ad[0] + w + 3 && Math.abs(Y - n.ad[2]) < n.ad[1] * 0.7) { en = n; ed = 0; } } }); return en; }
 
       // sürükle, iki parmakla yakınlaştır, Ctrl + tekerlek; tek parmakla dikey hareket sayfayı kaydırır
       var parmak = {}, son = null, tasindi = 0;

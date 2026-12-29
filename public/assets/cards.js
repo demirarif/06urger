@@ -265,7 +265,7 @@
         by = y + (rowH - bh) / 2 - (note && !under ? nz * .6 : 0);
       } else {
         bh = Math.round(Math.min(big ? 52 : 36, rowH * (note ? .15 : .2))); bx = X + rw; bw = W - rw; room = W - rw - vw - 30 - yw;
-        base = y + rowH * (note ? .36 : .47); by = under && note ? base + nz * 1.2 + rowH * .09 : base + rowH * (note ? .105 : .13);
+        base = y + rowH * (note ? .36 : .47); by = under && note ? base + nz * 1.2 + rowH * .09 : base + Math.max(rowH * (note ? .105 : .13), ns * (note ? .42 : .5)); // harflerin kuyruğu çubuğa değmesin
       }
       head(ctx, ns);
       var vb = wide ? y + rowH / 2 + rise(ctx) / 2 : base;
