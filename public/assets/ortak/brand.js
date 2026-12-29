@@ -2,7 +2,8 @@
    Sayfada: Brand.logo({ height, koyu, sari, hal }), stili ortak/bilesen.css'te (.marka). height 06'nın yüksekliği; verilmezse --l stilden gelir. Seçim düğmelerinde: Brand.kucuk(tur, { hal, version }).
    Tuvalde: Brand.load(tur, { hal, version }) bitince Brand.draw(ctx, x, y, h, { tur, hal, version }).
    Brand.hal(h): camların hali, cizim ya da gercek. Panelde seçilir, sunucudan gelir; verilince hatırlanır.
-   tur: yazi, durbun (yalnızca 06), daire, durbun-yazi (logonun tamamı), daire-yazi. version (zemin): acik, mavi, erkek (kehribar) */
+   tur: yazi, durbun (yalnızca 06), daire, durbun-yazi (logonun tamamı), daire-yazi. version (zemin): acik, mavi, erkek (kehribar)
+   @verir Brand */
 (function () {
   'use strict';
   var RENK = { acik: '#0D4E92', mavi: '#FFFEFA', erkek: '#0D4E92' },

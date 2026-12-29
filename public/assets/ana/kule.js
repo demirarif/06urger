@@ -2,7 +2,8 @@
    Kütüphanesiz WebGL2. Üç geçiş: iz (sıvı alan) → maske (iz + akan perde) → görüntü.
    Kullanım: Kule.baslat({tuval, renkler, yazi, metin, burger, bosluk, ilerleme, katman}) → Promise<sahne>. WebGL yoksa reddeder, sayfa duran görselle kalır.
    katman: Katman (katman.js) verilirse burger sahne.katman({...}) ile katmanlarına ayrılır.
-   metin: {a: {sol, sag}, b: {sol, sag}, hiza, ic, olcu}; a kule, b burger görünürken yazılan satırlar. */
+   metin: {a: {sol, sag}, b: {sol, sag}, hiza, ic, olcu}; a kule, b burger görünürken yazılan satırlar.
+   @verir Kule */
 (function () {
   'use strict';
 

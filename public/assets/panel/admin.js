@@ -1,4 +1,5 @@
-/* 06urger yönetim paneli. Klasik script, bağımlılık yok. */
+/* 06urger yönetim paneli. Klasik script, bağımlılık yok.
+   @gerek ortak/brand paylas/cards paylas/studio */
 (function () {
   'use strict';
 

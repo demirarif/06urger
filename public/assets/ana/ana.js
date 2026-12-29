@@ -1,45 +1,22 @@
 /* 06urger ana sayfa: giriş sahnesi, katmanlarına ayrılan burger, ilk 5 ve araştırma.
-   Çizimi kule.js ile katman.js yapar; burası kaydırmayı evrelere çevirir ve yazıları yerleştirir. Veri: GET /api/public/benchmark */
+   Çizimi kule.js ile katman.js yapar; burası kaydırmayı evrelere çevirir ve yazıları yerleştirir. Veri: GET /api/public/benchmark
+   @verir Ornek
+   @gerek ortak/ust ortak/ortak ana/katman ana/kule */
 (function () {
   'use strict';
-  function $(i) {
-    return document.getElementById(i);
-  }
-  function sinir(x, a, b) {
-    return x < a ? a : x > b ? b : x;
-  }
+  var $ = Ortak.id,
+    sinir = Ortak.sinir,
+    esc = Ortak.esc,
+    tam = Ortak.tam;
   function ara(x, a) {
     return sinir((x - a[0]) / (a[1] - a[0]), 0, 1);
   }
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
   function puan(n) {
-    return Number(n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    return Ortak.sayi(n || 0);
   }
-  function tam(n) {
-    return Number(n || 0).toLocaleString('tr-TR');
-  }
-  var AYLAR = [
-    'Ocak',
-    'Şubat',
-    'Mart',
-    'Nisan',
-    'Mayıs',
-    'Haziran',
-    'Temmuz',
-    'Ağustos',
-    'Eylül',
-    'Ekim',
-    'Kasım',
-    'Aralık'
-  ];
   function tarih(s) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || '');
-    return m ? Number(m[3]) + ' ' + AYLAR[Number(m[2]) - 1] + ' ' + m[1] : '';
-  }
+    return /^\d{4}-\d{2}-\d{2}/.test(s || '') ? Ortak.tarih(s) : '';
+  } // günü bilinmeyen tarih yazılmaz
 
   var kok = document.documentElement,
     hero = $('hero'),
@@ -477,11 +454,7 @@
   /* ---------- veri ---------- */
   var tablo = $('tablo');
   function veri() {
-    fetch('/api/public/benchmark', { headers: { Accept: 'application/json' } })
-      .then(function (r) {
-        if (!r.ok) throw new Error(r.status);
-        return r.json();
-      })
+    Ortak.al()
       .then(yaz)
       .then(yerlesti)
       .catch(function () {

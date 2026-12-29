@@ -1,6 +1,7 @@
 /* 06urger haritası: yollar OpenStreetMap verisinden (harita.json, ODbL), iğneler mekanların Google Haritalar konumundan.
    Kural sloganın kendisi: puanı yüksek olan daha uzaktan görünür. Uzakta yalnızca en iyilerin adı yazar, yaklaştıkça diğerleri çıkar.
-   window.Harita.kur({kutu, tuval, yerler, ac, pay, engel}) -> Promise<{odakla(slug, sube), yakinlas(kat)}> */
+   window.Harita.kur({kutu, tuval, yerler, ac, pay, engel}) -> Promise<{odakla(slug, sube), yakinlas(kat)}>
+   @verir Harita */
 (function () {
   'use strict';
   var RENK = {
@@ -522,7 +523,6 @@
       tuval.style.cursor = 'grab';
 
       boyut(true);
-      var eski = 0;
       new ResizeObserver(function () {
         var r = tuval.getBoundingClientRect();
         if (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1) boyut(Math.abs(r.width - W) > 200);

@@ -1,16 +1,13 @@
 /* "AI neye göre puanladı?" ve "Biz neye göre puanlayacağız?": açılan pencere ve kriter listeleri. Stil: neye.css
    Neye.ac(veri, 'ai' | 'biz')      pencereyi açar; veri: GET /api/public/benchmark yanıtı
-   Neye.liste(veri, 'ai' | 'biz', aciklama)   kriter satırlarının HTML'i; iki listenin çubukları aynı ölçektedir */
+   Neye.liste(veri, 'ai' | 'biz', aciklama)   kriter satırlarının HTML'i; iki listenin çubukları aynı ölçektedir
+   @verir Neye
+   @gerek ortak/ortak ortak/veri */
 (function () {
   'use strict';
-  var DOKU = { et: 0, denge: 1, ozgunluk: 2, memnuniyet: 3, liste: 4, hacim: 5 },
+  var esc = Ortak.esc,
     SORU = { ai: 'AI neye göre puanladı?', biz: 'Biz neye göre puanlayacağız?' },
     pencere = null;
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
-    });
-  }
   function kriterler(veri, k) {
     return (k === 'ai' ? veri.criteria : veri.tadim) || [];
   }
@@ -33,7 +30,7 @@
             ';--w:' +
             ((c.max / en) * 100).toFixed(2) +
             '%;--n:' +
-            (DOKU[c.katman || c.key] || 0) +
+            (Veri.DOKU[c.katman || c.key] || 0) +
             ((c.katman || c.key) === 'hacim' ? ';--x:-10px' : '') +
             '"><b>' +
             esc(c.max) +

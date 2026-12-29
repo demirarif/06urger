@@ -70,7 +70,7 @@
   background: url(/assets/img/kategori-3.webp?1) calc(var(--n) * var(--ik) * -1) 0 / calc(var(--ik) * 11) auto;
 }
 
-/* En istikrarlı: iki oyuncu aynı yerde nöbetleşir, sırayı bench.js değiştirir; hareket istemeyen yumuşak geçiş görür */
+/* En istikrarlı: iki oyuncu aynı yerde nöbetleşir, sırayı kategori.js değiştirir; hareket istemeyen yumuşak geçiş görür */
 .iki::before,
 .iki::after {
   content: '';

@@ -3,7 +3,8 @@
    window.Ust.pul(mekan): mekanın yuvarlak logosu
    window.Ust.logo(hal): sitedeki logonun hali, cizim ya da gercek (panelde seçilir, /api/public/benchmark yanıtında site.logo)
    window.Ust.tazele(): zemin kaydırma olmadan değişince (ana sayfa sahnesi) çağrılır
-   window.Ust.yereDon(bitti): içerik yerleşince çağrılır, yenilenen sayfayı kaldığı yere götürür */
+   window.Ust.yereDon(bitti): içerik yerleşince çağrılır, yenilenen sayfayı kaldığı yere götürür
+   @verir Ust */
 (function () {
   'use strict';
   var d = document,

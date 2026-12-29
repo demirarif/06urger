@@ -1,4 +1,5 @@
-/* 06urger misafir sayfası: giriş, mekan seçimi, puanlama. Kriterler ve oranlar API'den gelir. */
+/* 06urger misafir sayfası: giriş, mekan seçimi, puanlama. Kriterler ve oranlar API'den gelir.
+   @gerek ortak/brand */
 (function () {
   'use strict';
   var kok = document.getElementById('ms');

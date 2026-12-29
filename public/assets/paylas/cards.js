@@ -1,6 +1,8 @@
 /* 06urger paylaşım görselleri: sitedeki renkler, yazılar ve burger katmanlarıyla tuvale çizilir.
    DOM arayüzü yoktur (bkz. studio.js). Önce Cards.ready(), sonra Cards.render(tuval, slayt, { format, theme, logo, hal, data }); hal: logonun camları, cizim ya da gercek.
-   Slaytlar: Cards.slides('liste', { key, count, kapak, format }, data), Cards.slides('mekan', { slug }, data), Cards.slides('hamburger', { burger }, data) */
+   Slaytlar: Cards.slides('liste', { key, count, kapak, format }, data), Cards.slides('mekan', { slug }, data), Cards.slides('hamburger', { burger }, data)
+   @verir Cards
+   @gerek ortak/brand */
 (function () {
   'use strict';
 
@@ -50,7 +52,7 @@
     'durbun-yazi': { label: 'Dürbün + yazı', en: 1.3 },
     'daire-yazi': { label: 'Daire + yazı', en: 1.3 }
   };
-  // Liste adları ve sırası benchmark sayfasındakilerle aynıdır (bench.js, KAT)
+  // Liste adları ve sırası benchmark sayfasındakilerle aynıdır (ortak/veri.js, KAT)
   var TITLES = {
     genel: 'En iyi hamburgerci',
     burger: 'En iyi hamburger',
@@ -174,7 +176,7 @@
     return Number(p.scores && p.scores[k]) || 0;
   }
 
-  /* mekanın altı burger katmanı: [{ k: katman anahtarı, ad, puan, max }]; bench.js'teki ile aynıdır */
+  /* mekanın altı burger katmanı: [{ k: katman anahtarı, ad, puan, max }]; ortak/veri.js'teki ile aynıdır */
   function dilimler(D, p) {
     if (tasted(p) && D.tadim) {
       var g = {},

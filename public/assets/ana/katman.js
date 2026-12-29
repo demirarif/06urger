@@ -1,7 +1,8 @@
 /* 06urger katman sahnesi: kule.js'in çizdiği burgeri aynı tuvalde katmanlarına ayırır.
    Kapalı hâli ekrandaki burgerin kendisidir: katmanların görünen yüzü o görselden kesildi, altta kalan yerleri tamamlandı.
    Kule.baslat({..., katman: Katman}) ile bağlanır; sayfa sahne.katman({ac, sec, sonuk, alan}) ile sürer.
-   ac: 0 kapalı, 1 açık · sec: altı kriterin vurgusu (0..1) · sonuk: seçilmeyenlerin maviye dönmesi · alan: {ust, alt} açık burgerin sığacağı yer (piksel) */
+   ac: 0 kapalı, 1 açık · sec: altı kriterin vurgusu (0..1) · sonuk: seçilmeyenlerin maviye dönmesi · alan: {ust, alt} açık burgerin sığacağı yer (piksel)
+   @verir Katman */
 (function () {
   'use strict';
 
