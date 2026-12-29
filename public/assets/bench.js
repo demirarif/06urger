@@ -1191,7 +1191,7 @@
     if (!studyoSoz) {
       var l = document.createElement('link');
       l.rel = 'stylesheet';
-      l.href = '/assets/studio.css';
+      l.href = '/assets/paylas/studio.css';
       document.head.appendChild(l);
       studyoSoz = js('/assets/brand.js')
         .then(function () {

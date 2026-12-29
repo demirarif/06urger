@@ -1,0 +1,13 @@
+/* 06urger yönetim panelinin kendi renkleri ve ölçüleri; ortak olanlar ortak/jeton.css'te. */
+:root {
+  --soluk: rgba(27, 29, 36, 0.76);
+  --duman: rgba(27, 29, 36, 0.08);
+  --duman-2: rgba(27, 29, 36, 0.15);
+  --cizgi-2: rgba(27, 29, 36, 0.4);
+  --yesil: #35701f;
+  --kirmizi: #b2301a;
+  --r: 14px;
+  --gecis: 160ms ease;
+  --kart: 0 0 0 1px rgba(27, 29, 36, 0.06), 0 18px 34px -26px rgba(8, 38, 72, 0.5);
+  font-synthesis: none; /* Gloock tek kalınlıkta: sahte kalın üretilmesin */
+}

@@ -4,7 +4,7 @@
      kind    'liste' | 'mekan' | 'hamburger' (eski adlar da olur: benchmark, podium, criterion, place)
      key     liste anahtarı (genel, burger, smash …), slug: mekan, burger: { ad, slug } ya da hamburgerin adı
    Pencerede açılır:   Studio.open({ aynı seçenekler });  Studio.close();
-   Çizim cards.js'tedir. Renk ve yazılar temel.css'ten gelir; panele bağlı değildir. */
+   Çizim cards.js'tedir. Renk ve yazılar ortak/jeton.css'ten gelir; panele bağlı değildir. */
 (function () {
   'use strict';
 

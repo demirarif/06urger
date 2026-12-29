@@ -1,4 +1,4 @@
-/* Puanlama kriterleri: açılan pencere (Neye.ac) ve /nasil-puanliyoruz sayfasındaki listeler. Renkler temel.css'te. */
+/* Puanlama kriterleri: açılan pencere (Neye.ac) ve /nasil-puanliyoruz sayfasındaki listeler. Renkler ortak/jeton.css'te. */
 .ny-i {
   --p: 4px;
   display: inline-grid;

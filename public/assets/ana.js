@@ -53,7 +53,7 @@
     return { a: { sol: SORU }, b: { sol: SORU, sag: [CEVAP[cevap]] }, hiza: 'son', olcu: CEVAP };
   }
 
-  /* Evreler, ekran boyu cinsinden: 0, kulenin bütünüyle eridiği andır. ana.css'teki .yol boyu = 2 + uzun */
+  /* Evreler, ekran boyu cinsinden: 0, kulenin bütünüyle eridiği andır. giris.css'teki .yol boyu = 2 + uzun */
   var EV = {
     cekil: [0.16, 0.6],
     ac: [0.3, 1.36],

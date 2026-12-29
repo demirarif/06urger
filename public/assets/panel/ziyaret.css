@@ -1,0 +1,399 @@
+/* Ziyaret modu: mekandayken telefonla adım adım çekim ve puanlama. */
+.vz-canli small {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.vz-canli p span {
+  display: block;
+}
+
+/* ---------- Ziyaret modu ---------- */
+.vz {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  background: var(--tuy);
+}
+.vz > * {
+  flex-shrink: 0;
+  width: min(620px, 100%);
+  margin-inline: auto;
+}
+.vz-top {
+  display: grid;
+  grid-template-columns: 46px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: max(12px, env(safe-area-inset-top)) 16px 10px;
+}
+.vz-x {
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--kabarik);
+  box-shadow: var(--kabarik-g);
+  font-size: 17px;
+  cursor: pointer;
+}
+.vz-x:active {
+  transform: scale(0.94);
+}
+.vz-title {
+  display: grid;
+  min-width: 0;
+}
+.vz-title b {
+  font: 400 20px/1.55 var(--baslik);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vz-count {
+  font: 400 22px/1 var(--baslik);
+}
+.vz-bar {
+  height: 12px;
+  width: min(588px, calc(100% - 32px));
+  border-radius: 999px;
+  background: rgba(27, 29, 36, 0.1);
+  box-shadow: var(--cukur);
+  overflow: hidden;
+}
+.vz-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--kehribar-y);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.7);
+  transition: width 400ms var(--cik);
+}
+.vz-dots {
+  list-style: none;
+  display: flex;
+  gap: 6px;
+  margin-block: 0;
+  padding: 12px 16px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.vz-dots li {
+  flex: 0 1 38px;
+  min-width: 30px;
+}
+.vz-dots a {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 38px;
+  border-radius: 999px;
+  background: var(--duman);
+  font-weight: 700;
+  text-decoration: none;
+}
+.vz-dots a.is-ok {
+  background: linear-gradient(180deg, #4c8f31, #35701f);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.35);
+  color: var(--sut);
+}
+.vz-dots a.is-on {
+  box-shadow: inset 0 0 0 3px var(--mavi);
+}
+.vz-body {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 16px 24px;
+}
+.vz-kicker {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.vz-kicker .ad-kind {
+  margin: 0;
+}
+.vz-h {
+  font-size: clamp(36px, 10vw, 56px);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.vz-hint {
+  font-size: 19px;
+}
+.vz-guide {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  padding: 20px;
+  border-radius: var(--pencere);
+  background: var(--sut);
+  box-shadow: var(--kart);
+}
+.vz-phone {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  aspect-ratio: 4 / 5;
+  border: 4px solid var(--murekkep);
+  border-radius: 14px;
+  background: var(--mavi);
+  color: var(--sut);
+}
+.vz-phone.is-video {
+  aspect-ratio: 9 / 16;
+}
+.vz-phone em {
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 600;
+}
+.vz-rec {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff6a4d;
+  animation: vz-blink 1.2s steps(2) infinite;
+}
+.vz-phone.is-video .vz-rec {
+  display: block;
+}
+@keyframes vz-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+.vz-tips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.vz-tips label {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 7px 0;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.vz-tips input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.vz-tips i {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--cizgi-2);
+  border-radius: 9px;
+  font-style: normal;
+  transition: background var(--gecis);
+}
+.vz-tips input:checked + i {
+  background: var(--yesil);
+  border-color: var(--yesil);
+}
+.vz-tips input:checked + i::after {
+  content: '✓';
+  color: var(--sut);
+  font-weight: 800;
+  font-size: 16px;
+}
+.vz-tips input:checked ~ span {
+  color: var(--soluk);
+  text-decoration: line-through;
+}
+.vz-tips input:focus-visible + i {
+  outline: 3px solid var(--mavi);
+  outline-offset: 2px;
+}
+.vz-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.vz-actions .ad-btn--dev {
+  min-height: 60px;
+  padding: 0 14px;
+  font-size: min(23px, 4.4vw);
+}
+.vz-preview {
+  padding: 10px;
+  border-radius: var(--pencere);
+  background: var(--sut);
+  box-shadow: var(--kart);
+  overflow: hidden;
+}
+.vz-preview img,
+.vz-preview video {
+  display: block;
+  width: 100%;
+  max-height: 46vh;
+  border-radius: var(--kutu);
+  object-fit: contain;
+  background: var(--murekkep);
+}
+.vz-upmsg {
+  margin: 8px 0 0;
+  font-weight: 700;
+}
+.vz-upmsg.is-ok {
+  color: var(--yesil);
+}
+.vz-upmsg.is-hata {
+  color: var(--kirmizi);
+}
+.vz-thumbs {
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+}
+.vz-foot {
+  position: sticky;
+  z-index: 3;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  width: min(604px, calc(100% - 16px));
+  margin-bottom: 10px;
+  padding: 9px;
+  border-radius: 38px;
+}
+.vz-foot.cam {
+  background-color: rgba(248, 246, 241, 0.6);
+}
+.vz-foot .ad-btn {
+  min-height: 58px;
+  font-size: 18px;
+}
+.vz-canli {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 24px 10px;
+  border-radius: 29px;
+  background: linear-gradient(180deg, #155ba6, var(--mavi) 60%);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.24);
+  color: var(--sut);
+  font-weight: 700;
+  text-align: right;
+}
+.vz-canli span {
+  line-height: 1.3;
+}
+.vz-canli p {
+  margin: 0;
+  line-height: 1.3;
+}
+.vz-canli > div {
+  text-align: left;
+}
+.vz-canli b {
+  font: 400 40px/1.1 var(--baslik);
+  color: var(--kehribar);
+}
+.vz .ad-totalbox {
+  position: static;
+}
+.vz .ad-not button,
+.vz .ad-not input[type='range'] {
+  min-height: 60px;
+}
+.vz .ad-not .ad-scoredesc {
+  font-size: 17px;
+}
+.vz-pick {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.vz-pick a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--cizgi);
+  text-decoration: none;
+}
+.vz-pick a:hover b {
+  color: var(--mavi);
+}
+.vz-pick b {
+  flex: 1;
+  min-width: 0;
+  font: 400 21px/1.3 var(--baslik);
+  overflow-wrap: anywhere;
+}
+.vz-new {
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+  border-radius: var(--pencere);
+  background: var(--sut);
+  box-shadow: var(--kart);
+}
+.vz-miss {
+  padding: 20px 24px;
+  border-radius: var(--pencere);
+  background: rgba(178, 48, 26, 0.09);
+}
+.vz-miss h2 {
+  margin-bottom: 8px;
+  font-size: 22px;
+}
+.vz-miss ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.vz-miss a {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid var(--cizgi);
+  font-weight: 700;
+  text-decoration: none;
+}
+.vz-miss a span {
+  color: var(--mavi);
+}
+.vz-allok {
+  padding: 17px 26px;
+  border-radius: var(--pencere);
+  background: rgba(53, 112, 31, 0.12);
+  color: var(--yesil);
+  font-weight: 700;
+}
+@media (max-width: 400px) {
+  .vz-guide {
+    grid-template-columns: 84px minmax(0, 1fr);
+    padding: 14px;
+    gap: 14px;
+  }
+}

@@ -1,5 +1,5 @@
 /* 06urger logosu: 06 dürbün, yanında urger.
-   Sayfada: Brand.logo({ height, koyu, sari, hal }), stili temel.css'te (.marka). height 06'nın yüksekliği; verilmezse --l stilden gelir. Seçim düğmelerinde: Brand.kucuk(tur, { hal, version }).
+   Sayfada: Brand.logo({ height, koyu, sari, hal }), stili ortak/bilesen.css'te (.marka). height 06'nın yüksekliği; verilmezse --l stilden gelir. Seçim düğmelerinde: Brand.kucuk(tur, { hal, version }).
    Tuvalde: Brand.load(tur, { hal, version }) bitince Brand.draw(ctx, x, y, h, { tur, hal, version }).
    Brand.hal(h): camların hali, cizim ya da gercek. Panelde seçilir, sunucudan gelir; verilince hatırlanır.
    tur: yazi, durbun (yalnızca 06), daire, durbun-yazi (logonun tamamı), daire-yazi. version (zemin): acik, mavi, erkek (kehribar) */
@@ -10,7 +10,7 @@
     soz = {},
     secili = 'cizim',
     harfler = null;
-  /* ölçüler 06'nın yüksekliğine göre: 06'nın eni, logonun tamamının eni ve boyu (g'nin kuyruğuyla); temel.css'teki .marka ile aynı */
+  /* ölçüler 06'nın yüksekliğine göre: 06'nın eni, logonun tamamının eni ve boyu (g'nin kuyruğuyla); bilesen.css'teki .marka ile aynı */
   var O = { en: 1.6278, tam: 4.339, boy: 1.2153, birim: 259.5, x: 127.5, y: 156 };
   /* "urger", yazı tipinden bağımsız çizim */
   var URGER =

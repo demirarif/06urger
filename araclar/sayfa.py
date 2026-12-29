@@ -26,8 +26,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLIC = os.path.join(ROOT, "public")
 SABLON = os.path.join(ROOT, "sablon")
-ORTAK_STIL = ["temel"]
-PANEL_STIL = ["temel"]
+ORTAK_STIL = ["ortak/jeton", "ortak/taban", "ortak/bilesen", "ortak/kabuk"]
+PANEL_STIL = ORTAK_STIL[:3]  # panelde ve misafir sayfasında sitenin üst çubuğu ve alt bölümü yok
 ISARET = re.compile(r"(<!-- ortak:([\w-]+)([^>]*?) -->\n)(.*?)(<!-- /ortak:\2 -->)", re.S)
 
 

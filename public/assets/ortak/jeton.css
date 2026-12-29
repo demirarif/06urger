@@ -1,0 +1,53 @@
+/* 06urger jetonları: renkler, iki yazı ailesi, ölçüler, yüzeyler. Her sayfa önce bunu yükler; bir rengi ya da ölçüyü değiştirmenin yeri burasıdır.
+   Gloock ve Newsreader SIL Open Font License, sitede barındırılır.
+   Köşe düzeni: çubuk, düğme, satır ve arama kutusu tam yuvarlak (999px); pencere --pencere, pencerenin içindeki kutu --kutu.
+   Yazı düzeni: yan boşluk yüksekliğin en az beşte ikisi, yazı dikeyde ortada; satırın üstüne gelince uçtaki yazılar --ic kadar içeri kayar. */
+@font-face {
+  font-family: 'Gloock';
+  src: url(/assets/fonts/gloock.woff2) format('woff2');
+  font-weight: 400;
+  size-adjust: 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader';
+  src: url(/assets/fonts/newsreader.woff2) format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+:root {
+  --tuy: #f2f0eb;
+  --mavi: #0d4e92;
+  --kehribar: #ffbe3d;
+  --sut: #fffefa;
+  --murekkep: #1b1d24;
+  --lacivert: #083866;
+  --cizgi: rgba(27, 29, 36, 0.18);
+  /* kriterlerin renkleri: burgerdeki katmanı */
+  --k-et: #5b2a1c;
+  --k-denge: #ce7e31;
+  --k-ozgunluk: #ffbe3d;
+  --k-memnuniyet: #5f9a2b;
+  --k-liste: #d13b22;
+  --k-hacim: #1b1d24;
+  --baslik: Gloock, Georgia, serif;
+  --metin: Newsreader, Georgia, serif;
+  --kenar: max(20px, 2.22vw);
+  --ic: clamp(10px, 1.7vw, 34px);
+  --pencere: 34px;
+  --kutu: 24px;
+  --cik: cubic-bezier(0.16, 1, 0.3, 1);
+  /* yüzeyler: kabarık (beyaz, mavi, kehribar) ve çukur; ışık hep üstten gelir */
+  --kabarik: linear-gradient(180deg, #fff, #f2efe8);
+  --kabarik-g:
+    inset 0 1px 0 #fff, 0 0 0 1px rgba(27, 29, 36, 0.1), 0 1px 2px rgba(8, 38, 72, 0.15),
+    0 7px 14px -8px rgba(8, 38, 72, 0.3);
+  --mavi-y: linear-gradient(180deg, #2c78c6, #145ca4 48%, #0c4782);
+  --mavi-g:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42), inset 0 -2px 1px rgba(2, 16, 36, 0.3), 0 1px 3px rgba(2, 16, 36, 0.32),
+    0 8px 16px -8px rgba(2, 16, 36, 0.5);
+  --kehribar-y: linear-gradient(180deg, #ffd98f, #ffc24a 48%, #fab332);
+  --kehribar-g:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.8), inset 0 -2px 1px rgba(160, 90, 0, 0.22), 0 1px 3px rgba(40, 24, 0, 0.3);
+  --cukur: inset 0 1.5px 3px rgba(27, 29, 36, 0.2), inset 0 0 0 1px rgba(27, 29, 36, 0.06), 0 1px 0 #fff;
+}

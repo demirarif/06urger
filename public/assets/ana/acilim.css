@@ -1,0 +1,413 @@
+/* Ana sayfa, katmanlarına ayrılan burger: altı kriter, hesap, çizgi, kapanış sorusu. Katmanları katman.js çizer. */
+
+/* ---------- katmanlarına ayrılan burger ---------- */
+
+/* sahne çalışmıyorsa düz bölüm olarak okunur */
+.acilim {
+  display: grid;
+  grid-template-columns: minmax(220px, 34vw) 1fr;
+  gap: 40px clamp(28px, 6vw, 110px);
+  align-items: center;
+  padding: clamp(56px, 8vw, 120px) var(--kenar);
+  background: var(--mavi);
+  color: var(--sut);
+}
+.ac-duran {
+  grid-row: 1 / span 2;
+  width: 100%;
+  height: auto;
+}
+.js:not(.duran-hal) .ac-duran,
+.ac-kriter.ac-yuz {
+  display: none;
+} /* duran görsel yalnızca sahne yoksa iner */
+.ac-bas h2 {
+  font-size: clamp(40px, 4.3vw, 84px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.ac-bas p span {
+  display: block;
+}
+.ac-bas p {
+  margin-top: 20px;
+  font-size: clamp(19px, 1.55vw, 27px);
+  line-height: 1.34;
+  text-wrap: pretty;
+}
+.ac-kriter {
+  display: grid;
+  gap: 22px;
+}
+.ac-kriter li {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  column-gap: 14px;
+}
+.ac-kriter b {
+  grid-row: 1 / span 2;
+  font: 400 54px/1 var(--baslik);
+  color: var(--kehribar);
+}
+.ac-kriter h3 {
+  font-size: 27px;
+  line-height: 1.3;
+}
+.ac-hesap,
+.ac-cizgi {
+  display: none;
+}
+.canli .acilim {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: block;
+  padding: 0;
+  background: none;
+  pointer-events: none;
+}
+.canli .ac-duran {
+  display: none;
+}
+.canli .ac-bas,
+.canli .ac-kriter li,
+.canli .ac-yuz,
+.canli .ac-son span,
+.canli .ac-son em {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(34px);
+  transition:
+    opacity 0.32s,
+    transform 0.7s var(--cik),
+    visibility 0s 0.32s;
+}
+.canli .ac-bas.gor,
+.canli .ac-kriter li.gor,
+.canli .ac-yuz.gor,
+.canli .ac-son.gor span,
+.canli .ac-son.gor em {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.4s 0.1s,
+    transform 0.9s 0.06s var(--cik),
+    visibility 0s;
+}
+.canli .ac-bas.gec,
+.canli .ac-kriter li.gec,
+.canli .ac-yuz.gec {
+  transform: translateY(-34px);
+}
+.canli .ac-bas,
+.canli .ac-kriter {
+  position: absolute;
+  left: var(--kenar);
+  top: 53%;
+  translate: 0 -50%;
+  width: min(29vw, 520px);
+}
+.canli .ac-bas {
+  width: min(31.5vw, 640px);
+}
+.canli .ac-kriter {
+  display: grid;
+  gap: 0;
+}
+.canli .ac-yuz {
+  display: block;
+}
+.canli .ac-yuz b {
+  font-size: clamp(116px, min(13.6vw, 26svh), 270px);
+}
+.canli .ac-kriter li {
+  grid-area: 1 / 1;
+  display: block;
+  align-self: center;
+}
+.canli .ac-kriter b {
+  display: block;
+  font-size: clamp(140px, min(17vw, 31svh), 330px);
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  margin-left: -0.03em;
+  width: max-content;
+}
+.canli .ac-kriter h3 {
+  margin-top: 0.52em;
+  font-size: clamp(31px, 3.05vw, 58px);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.canli .ac-kriter p {
+  margin-top: 10px;
+  max-width: 30ch;
+  font-size: clamp(18px, 1.42vw, 25px);
+  line-height: 1.34;
+  text-wrap: pretty;
+}
+
+/* hesap: altı satır, toplamı 100 */
+.canli .ac-hesap {
+  display: block;
+  position: absolute;
+  right: var(--kenar);
+  top: 53%;
+  translate: 0 -50%;
+  width: min(24vw, 400px);
+  font-size: clamp(17px, 1.36vw, 23px);
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.canli .ac-hesap.gor {
+  opacity: 1;
+}
+.ac-hesap div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0.42em 0;
+  border-top: 1px solid rgba(255, 254, 250, 0.24);
+}
+.ac-hesap div > * {
+  opacity: 0.5;
+  transition:
+    opacity 0.3s,
+    color 0.3s;
+}
+.ac-hesap b {
+  font: 400 1.32em/1 var(--baslik);
+}
+.ac-hesap .oldu > * {
+  opacity: 1;
+}
+.ac-hesap .simdi > * {
+  opacity: 1;
+  color: var(--kehribar);
+}
+.canli .gor.ac-hesap div {
+  pointer-events: auto;
+}
+.ac-hesap .ac-toplam {
+  align-items: flex-end;
+  border-top-width: 2px;
+  border-color: var(--sut);
+  padding-top: 0.7em;
+}
+.ac-hesap .ac-toplam > * {
+  opacity: 1;
+}
+.ac-hesap .ac-toplam b {
+  font-size: clamp(58px, 5.6vw, 104px);
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  color: var(--kehribar);
+  min-width: 2em;
+  text-align: right;
+}
+
+/* sayıdan katmana giden çizgi */
+.canli .ac-cizgi {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.canli .ac-cizgi.gor {
+  opacity: 1;
+}
+.ac-cizgi path {
+  fill: none;
+  stroke: var(--sut);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.ac-cizgi.gor path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.7s 0.12s var(--cik);
+}
+
+/* burger kapanırken: girişteki soru ve cevapla aynı düzen */
+.ac-son {
+  grid-column: 1 / -1;
+  font: 400 clamp(30px, 4vw, 70px)/1.25 var(--baslik);
+}
+.ac-son em {
+  display: block;
+  font-style: normal;
+  color: var(--kehribar);
+}
+html:not(.canli) .ac-son em br {
+  display: none;
+}
+.canli .ac-son {
+  font-size: min(4.5vw, 9.4svh);
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.canli .ac-son span,
+.canli .ac-son em {
+  position: absolute;
+  top: 45%;
+  translate: 0 -50%;
+}
+.canli .ac-son span {
+  left: var(--kenar);
+}
+.canli .ac-son em {
+  right: var(--kenar);
+  text-align: right;
+}
+
+/* ---------- dik ekran: motor da aynı oranda dik düzene geçer ---------- */
+@media (max-aspect-ratio: 86/100) {
+  .acilim {
+    grid-template-columns: 1fr;
+  }
+  .ac-duran {
+    grid-row: auto;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  .canli .ac-bas,
+  .canli .ac-kriter {
+    top: auto;
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    left: 20px;
+    right: 20px;
+    width: auto;
+    translate: none;
+    min-height: 128px;
+    align-content: end;
+  }
+  .canli .ac-bas h2 {
+    font-size: clamp(34px, 10.4vw, 80px);
+  }
+  .canli .ac-bas p {
+    margin-top: 10px;
+    font-size: clamp(18px, 2.7vw, 25px);
+  }
+  .canli .ac-kriter li,
+  .canli .ac-yuz {
+    align-self: end;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 16px;
+    align-items: end;
+  }
+  .canli .ac-kriter b {
+    grid-row: 1 / span 2;
+    align-self: end;
+    font-size: clamp(88px, 27vw, 200px);
+    line-height: 0.8;
+    min-width: 1.08em;
+  }
+  .canli .ac-kriter h3 {
+    margin: 0;
+    font-size: clamp(23px, 6.4vw, 48px);
+  }
+  .canli .ac-kriter p {
+    margin-top: 5px;
+    font-size: clamp(16.5px, 2.5vw, 24px);
+    line-height: 1.26;
+  }
+  .canli .ac-hesap {
+    left: 20px;
+    right: 20px;
+    width: auto;
+    top: auto;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    translate: none;
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+  }
+  .ac-hesap div {
+    flex: var(--p) 1 0;
+    height: 12px;
+    padding: 0;
+    border: 0;
+    background: rgba(255, 254, 250, 0.26);
+    transition: background 0.3s;
+  }
+  .ac-hesap div > * {
+    display: none;
+  }
+  .ac-hesap .oldu {
+    background: var(--sut);
+  }
+  .ac-hesap .simdi {
+    background: var(--kehribar);
+  }
+  .ac-hesap .ac-toplam {
+    flex: 0 0 auto;
+    height: auto;
+    background: none;
+    margin-left: 12px;
+    padding: 0;
+  }
+  .ac-hesap .ac-toplam b {
+    display: block;
+    font-size: 34px;
+    min-width: 1.75em;
+  }
+  .canli .ac-cizgi {
+    display: none;
+  }
+  .canli .ac-son {
+    font-size: clamp(36px, 10.4vw, 92px);
+    white-space: normal;
+  }
+  .canli .ac-son span,
+  .canli .ac-son em {
+    left: 16px;
+    right: 16px;
+    width: auto;
+    text-align: center;
+    translate: none;
+    top: 11.5svh;
+    text-wrap: balance;
+  }
+  .canli .ac-son em {
+    top: auto;
+    bottom: calc(2.6svh + env(safe-area-inset-bottom));
+  }
+  .ac-son em br {
+    display: none;
+  }
+}
+@media (max-aspect-ratio: 86/100) and (max-height: 720px) {
+  .canli .ac-kriter p {
+    font-size: 16px;
+  }
+}
+@media (min-aspect-ratio: 86/100) and (max-aspect-ratio: 3/2) {
+  .canli .ac-bas {
+    width: 26vw;
+  }
+  .canli .ac-yuz b {
+    font-size: clamp(100px, min(11.6vw, 26svh), 270px);
+  }
+} /* burger kenara yaklaşınca başlık üç satıra iner */
+@media (min-aspect-ratio: 86/100) and (max-height: 459px) {
+  .canli .ac-hesap {
+    top: 50%;
+    font-size: 15px;
+  }
+  .ac-hesap div {
+    padding: 0.26em 0;
+  }
+  .ac-hesap .ac-toplam b {
+    font-size: 46px;
+  }
+} /* yan tutulan telefon: sahne 460 pikselden kısalmaz, düğme ekranda kalsın */

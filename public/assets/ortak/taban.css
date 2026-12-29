@@ -1,0 +1,158 @@
+/* Taban: sıfırlama, gövde yazısı, odak halkası, ekran okuyucu yardımcıları, kaydırma çubuğu, sayfalar arası geçiş. Bütün sayfalarda yüklenir. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--tuy);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  color: var(--murekkep);
+  font: 500 19px/1.45 var(--metin);
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ol,
+ul {
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--baslik);
+  font-weight: 400;
+}
+a {
+  color: inherit;
+}
+img,
+svg,
+canvas,
+video {
+  max-width: 100%;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 3px solid var(--mavi);
+  outline-offset: 4px;
+}
+.atla {
+  position: fixed;
+  z-index: 90;
+  left: 12px;
+  top: 12px;
+  padding: 12px 18px;
+  background: var(--murekkep);
+  color: var(--sut);
+  transform: translateY(-200%);
+}
+.atla:focus {
+  transform: none;
+}
+.gizli {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@property --cubuk {
+  syntax: '*';
+  inherits: false;
+}
+
+/* kaydırma çubuğu: krem yol, yuvarlak mavi tutamak; üstüne gelince içi kehribar. Yalnızca fareli ekranlarda, telefonda tarayıcınınki kalır */
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+  }
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: var(--tuy);
+  }
+  body::-webkit-scrollbar-track {
+    --cubuk: inherit;
+    background: var(--cubuk, var(--tuy));
+  } /* sayfanın çubuğu: yatağı bulunduğu bölümün rengini alır (ust.js) */
+  ::-webkit-scrollbar-thumb {
+    min-height: 56px;
+    min-width: 56px;
+    border: 3px solid var(--tuy);
+    border-radius: 9px;
+    background: linear-gradient(90deg, #2a78c8, var(--mavi) 45%, #0b467f);
+  }
+  ::-webkit-scrollbar-thumb:hover,
+  ::-webkit-scrollbar-thumb:active {
+    background: linear-gradient(90deg, #ffd98f, var(--kehribar) 45%, #f3a81f);
+  }
+  body::-webkit-scrollbar-thumb,
+  body::-webkit-scrollbar-thumb:hover,
+  body::-webkit-scrollbar-thumb:active {
+    border-color: transparent;
+    background-clip: padding-box;
+  }
+  body[data-cubuk='mavi']::-webkit-scrollbar-thumb:not(:hover):not(:active) {
+    background: linear-gradient(90deg, #8dc1f3, #4c93db) padding-box;
+  }
+  body[data-cubuk='kehribar']::-webkit-scrollbar-thumb:hover,
+  body[data-cubuk='kehribar']::-webkit-scrollbar-thumb:active {
+    background: linear-gradient(90deg, #3a3d47, var(--murekkep)) padding-box;
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: var(--mavi) var(--tuy);
+    }
+  } /* Firefox; Chrome'da verilirse yukarıdakiler çalışmaz */
+
+  /* pencere açılınca sayfanın çubuğu kalkar, yeri boş tutulur: sayfa yana kaymaz, iki çubuk yan yana durmaz */
+  body:has(> .detay.acik) {
+    overflow: hidden;
+  }
+  body:has(> .detay.acik, > .st-root, > .vz:not([hidden])) {
+    padding-right: 16px;
+  }
+  body:has(> .detay.acik, > .st-root, > .neye[open]) :is(.ust, .dock) {
+    right: 16px;
+  }
+  body:has(> .vz) {
+    overflow-y: scroll;
+  } /* yönetimde kısa ekranda da çubuğun yeri durur */
+}
+
+/* sayfalar arası geçiş: yumuşak solma; menüdeki kehribar izi ust.js eski yerinden yenisine kaydırır.
+   Açan kural her sayfanın <head> bölümünde de durur: yalnızca burada olunca Harita ve Nasıl puanlıyoruz geçişi atlıyordu. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-group(*) {
+  animation-duration: 0.38s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.24s;
+}

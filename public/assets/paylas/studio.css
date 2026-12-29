@@ -1,4 +1,4 @@
-/* 06urger paylaşım ekranı. Bütün sınıflar st- ile başlar; renk ve yazı değişkenleri temel.css'tedir.
+/* 06urger paylaşım ekranı. Bütün sınıflar st- ile başlar; renk ve yazı değişkenleri ortak/jeton.css'tedir.
    Düzen, içinde durduğu kutunun enine bakar (container); panelde, pencerede ve açık sitede aynı çalışır. */
 .st-kok {
   container: st / inline-size;
