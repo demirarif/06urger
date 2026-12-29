@@ -64,6 +64,7 @@
     }).join(''));
   }
   function evre() { // q'nun düştüğü an
+    var S = sahne.durum; if (kayma < 0.5495 || S.perde > -0.7 || S.giris < 1) return ''; // baştaki soru ekrandan çekilmeden sıradaki yazı gelmez
     if (q >= EV.bas[0] && q < EV.bas[1]) return 'bas';
     if (q >= EV.ilk && q < EV.ilk + 6 * EV.adim) return sinir(Math.floor((q - EV.ilk) / EV.adim), 0, 5);
     if (q >= EV.ilk + 6 * EV.adim && q < EV.topla[0]) return 'hepsi';
@@ -110,7 +111,7 @@
 
   /* ---------- açılış ---------- */
   var kalan = 2; function yerlesti() { if (window.Ust) Ust.yereDon(--kalan <= 0); } // sahne ve liste yerleşince, yenilenen sayfa kaldığı yere döner
-  function gecis(ms, gecik, f) { var t0 = 0; function a(t) { if (!t0) t0 = t + gecik; var k = sinir((t - t0) / ms, 0, 1); f(k); if (k < 1) requestAnimationFrame(a); } requestAnimationFrame(a); }
+  function gecis(ms, gecik, f) { var g = -gecik, o = 0; function a(t) { if (o) g += (t - o) * (yer() > 0.6 ? 8 : 1); o = t; var k = sinir(g / ms, 0, 1); f(k); if (k < 1) requestAnimationFrame(a); } requestAnimationFrame(a); } // açılış sürerken aşağı kaydırılırsa kalanı hızla biter, yoksa sorunun üstüne sonraki yazı biner
   function perdeAc() { $('perde').hidden = true; }
   function duranHal() { kok.classList.add('duran-hal'); hero.setAttribute('data-zemin', 'acik'); $('acilim').setAttribute('data-zemin', 'mavi'); if (window.Ust) Ust.tazele(); } // sahne yoksa kule açık, katmanlar mavi zeminde durur
   function yaziHazir() { return Promise.race([document.fonts.load("400 100px 'Gloock'", SORU.concat(CEVAP).join(' ')).catch(function () {}), new Promise(function (r) { setTimeout(r, 4000); })]); }
@@ -123,7 +124,7 @@
       kayip: function () { kok.classList.remove('canli'); sahne = null; duranHal(); }
     });
   }).then(function (s) {
-    var S = s.durum, ortada = yer() > 0.05; sahne = s; kok.classList.add('canli'); if (location.hash === '#ilk5') $('ilk5').scrollIntoView(); yerlesti();
+    var S = s.durum, ortada = yer() > 0.05; sahne = s; kok.classList.add('canli', 'kurulur'); requestAnimationFrame(function () { requestAnimationFrame(function () { kok.classList.remove('kurulur'); }); }); if (location.hash === '#ilk5') $('ilk5').scrollIntoView(); yerlesti();
     kayma = erime(); q = Math.max(0, yer() - 1); S.perde = 1.35; S.giris = 0; s.kaydir(kayma); olc(); s.baslat(); uyan();
     window.addEventListener('resize', function () { setTimeout(function () { olc(); uyan(); }, 160); });
     setInterval(function () { if (!document.hidden && S.gorunur && q < EV.cekil[1]) { cevap = (cevap + 1) % CEVAP.length; s.metin(metin()); } }, 2000);
