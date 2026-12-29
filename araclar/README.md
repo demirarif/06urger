@@ -3,7 +3,7 @@
 Sitedeki dosyaları üreten kodlar. Günlük kullanımda gerekmez; bir görseli ya da listeyi yeniden üretmek için saklanır.
 
 - `hesap/`: hesapları ve misafir kodlarını açan `kur.py`; şifre unutulunca yeni ilk şifre de verir.
-- Logonun (dürbün amblem), simgelerin, kategori ikonlarının ve mekan logolarının kaynakları ile kodu bu depoda değil, yayıncının bilgisayarındaki `yedekler/` klasöründe.
+- Logonun, simgelerin, kategori ikonlarının ve mekan logolarının kaynakları ile kodu bu depoda değil, yayıncının bilgisayarındaki `yedekler/` klasöründe.
 - `onizleme/`: bağlantı paylaşılınca çıkan görselin kaynağı (`paylasim.html`).
 - `katman/`: burgerin katman görselleri, `k1.py` … `k8.py` sırasıyla. Yazıldığı geçici klasörün yollarını taşır; yeniden çalıştırmak için yollar düzeltilir.
 - `harita/`: OpenStreetMap sorguları (`*.ql`) ve bunları `public/assets/harita.json` dosyasına çeviren `h2.py`.
