@@ -393,7 +393,8 @@ async function al() {
   process.exit(kotu ? 1 : 0);
 }
 
-// özel değişkenin yazılışı (#FFF ya da #fff, .5 ya da 0.5, boşluk) görünüşü değiştirmez
+/* Özel değişkenler (--...) öğe öğe karşılaştırılmaz: kendileri görünmez, kullanıldıkları yer zaten hesaplanmış stilde
+   ortaya çıkar. Değişen ve kalkanların adı sonda bir kez yazılır. Yazılış farkı (#FFF ya da #fff, .5 ya da 0.5, boşluk) sayılmaz. */
 const duz = (d) =>
   String(d)
     .toLowerCase()
@@ -447,6 +448,7 @@ function kiyas() {
   let yapi = 0,
     stil = 0,
     eksik = 0;
+  const degisken = new Set();
   for (const f of dosyalar) {
     if (!fs.existsSync(path.join(b, f))) {
       eksik++;
@@ -478,7 +480,9 @@ function kiyas() {
           const S = ozellikler(s),
             U = ozellikler(t);
           for (const [p, d] of S)
-            if (U.get(p) !== d && !(p.startsWith('--') && duz(U.get(p)) === duz(d)) && !saatli(e[0], p, d, U.get(p))) {
+            if (p.startsWith('--')) {
+              if (duz(U.get(p)) !== duz(d)) degisken.add(p + (U.has(p) ? '' : ' (kalktı)'));
+            } else if (U.get(p) !== d && !saatli(e[0], p, d, U.get(p))) {
               const n = `${e[0]}${['', '', '::before', '::after'][k]} { ${p}: ${d.slice(0, 80)} → ${String(U.get(p)).slice(0, 80)} }`;
               fark.set(n, (fark.get(n) || 0) + 1);
             }
@@ -491,6 +495,7 @@ function kiyas() {
       [...fark].slice(0, 12).forEach(([n, k]) => console.log('   ' + n + (k > 1 ? '  x' + k : '')));
     }
   }
+  if (degisken.size) console.log('değeri değişen özel değişkenler: ' + [...degisken].sort().slice(0, 40).join(', '));
   console.log(`${dosyalar.length} hal karşılaştırıldı: yapısı farklı ${yapi}, stili farklı ${stil}, eksik ${eksik}`);
   const r = spawnSync(
     process.platform === 'win32' ? 'python' : 'python3',
