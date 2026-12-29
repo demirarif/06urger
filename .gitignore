@@ -12,4 +12,5 @@ yedekler/
 /public/tasarim/
 *.rar
 __pycache__/
+node_modules/
 *.pyc

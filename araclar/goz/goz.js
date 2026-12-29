@@ -13,6 +13,7 @@
    --port 10100          Chrome'un hata ayıklama kapısı
    --eksik               yalnızca kayıt klasöründe henüz olmayan haller (yarıda kalan kaydı sürdürür)
    --varsa eski          yalnızca adı verilen kayıtta bulunan haller
+   GOZ_KIM, GOZ_SIFRE    panel hallerini açan deneme hesabı (ortam değişkeni; hiçbir dosyaya yazılmaz)
    --kilit <klasör>      sıra klasörü; aynı anda tek Chrome açılsın diye bütün araçlar aynısını kullanır (GOZ_KILIT)
 
    Kayıtlar yinelenebilir olsun diye: hareket kapalı, fare yok, üç saniye ve üzeri zamanlayıcılar çalışmaz (nöbetleşen iki
@@ -292,8 +293,11 @@ async function halAl(T, hal, boy, kok, adres) {
   };
   if (hal.oturum && T.oturum !== u.port) {
     await git('/misafir');
+    if (!process.env.GOZ_KIM || !process.env.GOZ_SIFRE)
+      throw new Error('panel halleri için deneme hesabı ortamdan okunur: GOZ_KIM ve GOZ_SIFRE');
+    const kim = JSON.stringify({ username: process.env.GOZ_KIM, password: process.env.GOZ_SIFRE });
     const s = await T.E(
-      `fetch('/api/admin/login', {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Requested-With': '06urger'}, body: JSON.stringify({username: '${process.env.GOZ_KIM || 'deneme'}', password: '${process.env.GOZ_SIFRE || 'deneme-1234'}'})}).then((r) => r.status)`
+      `fetch('/api/admin/login', {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Requested-With': '06urger'}, body: ${JSON.stringify(kim)}}).then((r) => r.status)`
     );
     if (s !== 200) throw new Error('deneme hesabıyla girilemedi: ' + s);
     T.oturum = u.port;
