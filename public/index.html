@@ -15,7 +15,7 @@
 <meta property="og:locale" content="tr_TR">
 <meta property="og:url" content="https://06urger.com/">
 <link rel="canonical" href="https://06urger.com/">
-<meta property="og:image" content="https://06urger.com/assets/img/paylasim.jpg">
+<meta property="og:image" content="https://06urger.com/assets/img/paylasim-amblem.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="06urger logosu, bir burger ve şu soru: Bu burger nereden görünüyor?">
@@ -30,7 +30,7 @@
 <body data-sayfa="ana">
 <a class="atla" href="#ilk5">Listeye geç</a>
 <header class="ust" id="ust">
-  <a class="logo" id="logo" href="#ana" aria-label="06urger, sayfa başı" data-cam><span class="l-a"><span><i class="arka tam"></i><img class="arka" src="/assets/logo/isin-acik.svg" alt="" width="1295" height="1150"><i></i><img src="/assets/logo/on-acik.svg" alt="" width="1295" height="1150"></span></span><span class="l-m"><span><i class="arka tam"></i><img class="arka" src="/assets/logo/isin-mavi.svg" alt="" width="1295" height="1150"><i></i><img src="/assets/logo/kuleli-mavi.svg" alt="" width="1295" height="1150"></span></span></a>
+  <a class="logo" id="logo" href="#ana" aria-label="06urger, sayfa başı" data-cam><span class="am"><span class="am-ic"><img class="am-sehir" src="/assets/logo/amblem-sehir-k.webp" alt="" width="571" height="371"><img class="am-kule" src="/assets/logo/amblem-kule-k.webp" alt="" width="493" height="320"></span><img src="/assets/logo/amblem-halka-k.webp" alt="" width="493" height="320"><img class="am-kule am-anten" src="/assets/logo/amblem-kule-k.webp" alt="" width="493" height="320"></span><span class="ad l-a">06urger</span><span class="ad l-m" aria-hidden="true">06urger</span></a>
   <button class="menu-dugme cam" id="menu-dugme" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menüyü aç" data-cam><svg viewBox="0 0 32 32" aria-hidden="true"><g class="mb-ust"><path fill="var(--ekmek)" d="M3.2 11.7C3.2 6.3 8.7 3 16 3s12.8 3.3 12.8 8.7a1.4 1.4 0 0 1-1.4 1.4H4.6a1.4 1.4 0 0 1-1.4-1.4z"/><g fill="#FFFEFA"><ellipse cx="10.7" cy="8.5" rx="1.25" ry=".85" transform="rotate(-24 10.7 8.5)"/><ellipse cx="16" cy="6.5" rx="1.25" ry=".85"/><ellipse cx="21.3" cy="8.5" rx="1.25" ry=".85" transform="rotate(24 21.3 8.5)"/></g></g><g class="mb-ic"><rect fill="#1B1D24" x="2.2" y="17.8" width="27.6" height="4.5" rx="2.25"/><path fill="#FFFEFA" d="M2.4 15h27.2c.7 0 .9.7.4 1.1l-3 2.3h-5.6l-3.2 3.1a1.1 1.1 0 0 1-1.5 0l-3.2-3.1H5l-3-2.3C1.5 15.7 1.7 15 2.4 15z"/></g><path class="mb-alt" fill="var(--ekmek)" d="M4.4 24.2h23.2a1.2 1.2 0 0 1 1.2 1.2c0 2.3-1.9 3.9-4.7 3.9H7.9c-2.8 0-4.7-1.6-4.7-3.9a1.2 1.2 0 0 1 1.2-1.2z"/><path class="mb-x" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M8.5 8.5l15 15M23.5 8.5l-15 15"/></svg></button>
   <nav class="menu cam" id="menu" aria-label="Ana menü" data-cam>
     <a href="/benchmark">Benchmark</a>
@@ -96,16 +96,15 @@
       <p class="ar-buyuk" id="ar-buyuk">Ankara’daki hamburgercilerin Google yorumlarında verilen yıldızları ve en yeni yorumların metnini yapay zekayla analiz ettik.</p>
       <p>Bu sıralama bir başlangıç. Mekanlara tek tek gidip kendi puanımızı vereceğiz; gittiğimiz yerin puanı bizimkiyle değişecek.<span id="ar-tarih"></span></p>
     </div>
-    <div class="ar-iki">
-      <div class="ar-neye"><h3>AI neye göre puanladı?</h3><p>Google yorumlarına bakarak, altı kriterde.</p><ol id="ar-ai"></ol></div>
-      <div class="ar-neye ar-biz"><h3>Biz neye göre puanlayacağız?</h3><p>Mekana gidip tadarak, on kriterde.</p><ol id="ar-biz"></ol></div>
-      <a class="dugme mavi" href="/nasil-puanliyoruz">Nasıl puanlıyoruz</a>
+    <div class="ar-iki" id="ar-iki">
+      <div class="ar-kart" data-zemin="sut"><h3>AI neye göre puanladı?</h3><p>Google yorumlarına bakarak, altı kriterde.</p><ol id="ar-ai"></ol></div>
+      <div class="ar-kart ar-biz" data-zemin="lacivert"><h3>Biz neye göre puanlayacağız?</h3><p>Mekana gidip tadarak, on kriterde.</p><ol id="ar-biz"></ol><a class="dugme" href="/nasil-puanliyoruz">Nasıl puanlıyoruz</a></div>
     </div>
   </section>
 </main>
 
 <footer class="alt" data-zemin="mavi">
-  <a class="alt-logo" href="/" aria-label="06urger ana sayfa"><span><img src="/assets/logo/isin-mavi.svg" alt="" width="1295" height="1150" loading="lazy"><img src="/assets/logo/kuleli-mavi.svg" alt="" width="1295" height="1150" loading="lazy"></span></a>
+  <a class="alt-logo" href="/" aria-label="06urger ana sayfa"><span class="am"><span class="am-ic"><img class="am-sehir" src="/assets/logo/amblem-sehir.webp" alt="" width="1001" height="650" loading="lazy"><img class="am-kule" src="/assets/logo/amblem-kule.webp" alt="" width="862" height="560" loading="lazy"></span><img src="/assets/logo/amblem-halka.webp" alt="" width="862" height="560" loading="lazy"><img class="am-kule am-anten" src="/assets/logo/amblem-kule.webp" alt="" width="862" height="560" loading="lazy"></span><span class="ad">06urger</span></a>
   <div class="alt-yan">
     <p class="alt-soru">Bu burger nereden görünüyor?</p>
     <a class="insta cam koyu" href="https://www.instagram.com/06urger/" target="_blank" rel="noopener" aria-label="Instagram: @06urger"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="insta-z" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFDC98"/><stop offset=".48" stop-color="#FFC24A"/><stop offset="1" stop-color="#F6A821"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#insta-z)"/><path d="M7.7 7.7a23.1 23.1 0 0 1 32.6 0" fill="none" stroke="#FFF6DF" stroke-width="1.4" stroke-linecap="round" opacity=".9"/><rect x="12.4" y="12.4" width="23.2" height="23.2" rx="7.3" fill="none" stroke="#0D4E92" stroke-width="3.4"/><circle cx="24" cy="24" r="5.5" fill="none" stroke="#0D4E92" stroke-width="3.4"/><circle cx="30.7" cy="17.4" r="1.95" fill="#0D4E92"/></svg><span>@06urger</span></a>

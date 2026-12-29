@@ -55,8 +55,8 @@ input:focus, select:focus, textarea:focus { outline: 0; box-shadow: 0 0 0 3px va
 .ad-side { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 28px; padding: 24px 16px; background: var(--mavi); color: var(--sut); }
 .ad-side :focus-visible { outline-color: var(--kehribar); }
 .ad-brand { display: grid; gap: 8px; padding: 0 10px; text-decoration: none; }
-.ad-brand img { margin-left: -4px; }
-.ad-brand span { font: 400 24px/1.3 var(--baslik); }
+.ad-brand { justify-items: start; }
+.ad-brand > span:last-child { font: 400 24px/1.3 var(--baslik); }
 .ad-nav { display: grid; gap: 4px; }
 .ad-nav a { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 20px; font-weight: 700; font-size: 18px; text-decoration: none; border-radius: 999px; transition: background-color var(--gecis); -webkit-tap-highlight-color: transparent; }
 .ad-nav a:hover { background-color: rgba(255, 254, 250, .14); }

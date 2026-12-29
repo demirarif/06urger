@@ -28,7 +28,7 @@
 .st-iki .st-sekil { margin: 0 auto 0 0; }
 .st-iki .st-b { display: grid; grid-template-columns: 32px 1fr; }
 .st-renk { width: 24px; height: 24px; margin-left: -5px; border-radius: 50%; box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, .45), inset 0 -2px 2px rgba(0, 0, 0, .16), 0 0 0 2px var(--sut), 0 0 0 3px var(--cizgi); }
-.st-logolar { display: grid; grid-template-columns: repeat(3, 1fr); }
+.st-logolar { display: grid; grid-template-columns: repeat(4, 1fr); }
 .st-logolar .st-b { flex-direction: column; justify-content: flex-end; gap: 9px; min-height: 110px; padding: 11px 6px 11px; border-radius: var(--kutu); background: var(--zemin); color: var(--yazi); }
 .st-logolar .st-b img { display: block; width: auto; margin: auto; }
 .st-logolar .st-b:hover, .st-logolar .st-b.st-on { background: var(--zemin); color: var(--yazi); }
@@ -97,7 +97,7 @@
 @keyframes st-gel { from { transform: translateY(26px) scale(.975); } }
 .st-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 18px 12px 30px; background: var(--mavi); color: var(--sut); }
 .st-title { display: flex; align-items: center; gap: 20px; min-width: 0; }
-.st-title img { display: block; margin-left: -4px; }
+.st-title img { display: block; width: auto; height: 60px; margin: 3px 0; }
 .st-title-t { font: 400 28px/1.2 var(--baslik); }
 .st-close { flex: none; display: grid; place-items: center; width: 50px; height: 50px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; transition: transform .3s cubic-bezier(.3, 1.5, .5, 1); }
 .st-close:hover { transform: scale(1.07); } .st-close:active { transform: scale(.93); }

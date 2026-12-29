@@ -40,7 +40,7 @@
       kind: KINDS.some(function (k) { return k[0] === kind; }) ? kind : 'liste',
       key: o.key || (o.kind === 'criterion' && o.criterion) || 'genel', slug: o.slug || '', burger: '',
       count: o.kind === 'podium' ? 3 : COUNTS.some(function (c) { return c[0] === Number(o.count); }) && o.count != null && o.count !== '' ? Number(o.count) : 10,
-      kapak: null, format: C.FORMATS[o.format] ? o.format : 'post', theme: C.THEMES[o.theme] ? o.theme : 'mavi', logo: C.LOGOS[o.logo] ? o.logo : 'yazi', ara: ''
+      kapak: null, format: C.FORMATS[o.format] ? o.format : 'post', theme: C.THEMES[o.theme] ? o.theme : 'mavi', logo: C.LOGOS[o.logo] ? o.logo : 'amblem', ara: ''
     };
     var data = null, slides = [], canvases = [], rendering = Promise.resolve();
 
@@ -235,7 +235,7 @@
     document.body.style.overflow = 'hidden';
     root.className = 'st-root';
     root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Paylaşım görselleri');
-    root.innerHTML = '<div class="st-panel"><header class="st-head"><div class="st-title">' + (window.Brand && Brand.svg ? Brand.svg({ height: 66, version: 'mavi', tur: 'kuleli' }) : '') + '<span class="st-title-t">Paylaş</span></div>' +
+    root.innerHTML = '<div class="st-panel"><header class="st-head"><div class="st-title">' + (window.Brand && Brand.amblem ? '<img class="st-amblem" src="/assets/logo/amblem-tek-parca.webp" alt="06urger" width="647" height="420">' : '') + '<span class="st-title-t">Paylaş</span></div>' +
       '<button type="button" class="st-close cam koyu" aria-label="Paylaşım ekranını kapat"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></header><div class="st-body"></div></div>';
     document.body.appendChild(root);
     root.addEventListener('click', function (e) { if (e.target === root || (e.target.closest && e.target.closest('.st-close'))) close(); });

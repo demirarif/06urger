@@ -21,7 +21,7 @@
   var GRUP = [['k1', 'k2'], ['ekmek', 'sos', 'alt'], ['ch1', 'ch2'], ['marul'], ['domates'], ['susam']]; // kriterlerin katmanları (sıra: ac-kriter)
 
   /* sahnedeki kule ile burgerin yeri, ilk logonun boyuna göre onaylandı: logo büyüse de aynı boşluk ayrılır */
-  var logo = $('logo'), ust = $('ust');
+  var logo = $('logo'), ad = logo.querySelector('.ad'), ust = $('ust');
   function logoAlt() { var W = window.innerWidth, dik = W / window.innerHeight < 0.86; return dik ? 12 + sinir(W * 0.3, 112, 180) * 595 / 1295 : 18 + sinir(W * 0.11, 118, 190) * 595 / 1295; }
 
   /* ---------- kaydırma ---------- */
@@ -35,7 +35,7 @@
     if (hero.getAttribute('data-zemin') !== z) { hero.setAttribute('data-zemin', z); if (window.Ust) Ust.tazele(); }
     if (!m && S && S.guc > 0.02) { // ilk ekranda delik logonun üstünden geçerken logo da o kadar mavi dünyaya geçer
       var r = 0.186 * (0.4 + 0.6 * S.guc) * S.H * 0.95, x = S.fare.x - logo.offsetLeft, yy = S.fare.y - logo.offsetTop;
-      if (!S.dik && x > -r && yy > -r && x < logo.offsetWidth + r && yy < logo.offsetHeight + r) y = r.toFixed(0) + 'px at ' + x.toFixed(0) + 'px ' + yy.toFixed(0) + 'px';
+      if (!S.dik && x > -r && yy > -r && x < logo.offsetWidth + r && yy < logo.offsetHeight + r) y = r.toFixed(0) + 'px at ' + (x - ad.offsetLeft).toFixed(0) + 'px ' + (yy - ad.offsetTop).toFixed(0) + 'px';
     }
     if (y !== maske) { maske = y; sinif(logo, 'delik', !!y); logo.style.setProperty('--delik', y || '0px at 0 0'); }
   }
@@ -145,8 +145,8 @@
   }
   function tattik(p) { return p.kaynak === 'tadim' && p.tadim ? ' <small class="tattik">Tattık</small>' : ''; }
   function ai(p) { return tattik(p) ? '' : ' <small class="et-ai">AI<span class="gizli"> puanı</span></small>'; } // henüz gitmediğimiz yerin puanı yapay zekanın
-  /* kriterler ve oranları; iki listede çubuklar aynı ölçekte */
-  function oranlar(kutu, kriter, en) { kutu.innerHTML = kriter.map(function (c) { return '<li><b>' + c.max + '</b><span>' + esc(c.label) + '</span><i style="--o:' + (c.max / en).toFixed(4) + '" aria-hidden="true"></i></li>'; }).join(''); }
+  /* kriterler ve oranları: iki kartta satır sayısı eşit, çubuklar aynı ölçekte (--m puan) */
+  function oranlar(kutu, kriter) { kutu.innerHTML = kriter.map(function (c) { return '<li style="--m:' + Number(c.max) + '"><b>' + esc(c.max) + '</b><span>' + esc(c.label) + '</span><i aria-hidden="true"></i></li>'; }).join(''); }
   function yaz(d) {
     var l = d.places.filter(function (p) { return p.rank != null; }), b = l[0], st = d.stats || {}, site = d.site || {};
     if (b) {
@@ -157,12 +157,12 @@
       var li = kr.querySelector('[data-k="' + c.key + '"]'); if (!li) return; li.querySelector('b').textContent = c.max; li.querySelector('h3').textContent = c.label; if (c.desc) li.querySelector('p').textContent = c.desc;
     });
     kriterler(); adim = null; olc();
-    tablo.innerHTML = l.slice(0, 5).map(function (p, i) { return '<li><a' + (KUYRUK.test(p.name) ? ' class="kuy"' : '') + ' href="/m/' + encodeURIComponent(p.slug) + '"><i>' + (i + 1) + '</i><strong><span>' + esc(p.name) + '</span>' + tattik(p) + '</strong><em>' + puan(p.total) + ai(p) + '</em></a></li>'; }).join('');
+    tablo.innerHTML = l.slice(0, 5).map(function (p, i) { return '<li><a' + (KUYRUK.test(p.name) ? ' class="kuy"' : '') + ' href="/m/' + encodeURIComponent(p.slug) + '"><i>' + (i + 1) + '</i>' + Ust.pul(p) + '<strong><span>' + esc(p.name) + '</span>' + tattik(p) + '</strong><em>' + puan(p.total) + ai(p) + '</em></a></li>'; }).join('');
     tabloOlc();
     $('ilk5-not').textContent = l.length + ' mekanın tamamı benchmark sayfasında.';
     $('ilk5-etiket').hidden = !tablo.querySelector('.et-ai');
     if (st.tasted > 0) $('ilk5-kim').innerHTML = '<span>İlk puanlar AI analizi.</span> <span>Şimdiye kadar ' + tam(st.tasted) + ' mekanı tattık.</span>';
-    var en = Math.max.apply(null, d.criteria.concat(d.tadim).map(function (c) { return c.max; })); oranlar($('ar-ai'), d.criteria, en); oranlar($('ar-biz'), d.tadim, en);
+    oranlar($('ar-ai'), d.criteria); oranlar($('ar-biz'), d.tadim); $('ar-iki').style.setProperty('--sat', Math.max(d.criteria.length, Math.ceil(d.tadim.length / 2)));
     if (st.places_examined && st.reviews_total) $('ar-buyuk').textContent = 'Ankara’daki ' + tam(st.places_examined) + ' hamburgercinin ' + tam(st.reviews_total) + ' Google yorumunda verilen yıldızları ve en yeni yorumların metnini yapay zekayla analiz ettik.';
     var gun = tarih(site.updated_at || st.date); $('ar-tarih').textContent = gun ? ' Son\u00a0güncelleme:\u00a0' + gun.replace(/ /g, '\u00a0') + '.' : '';
   }
@@ -170,11 +170,11 @@
   var ORAN = [1, 0.79, 0.63, 0.51, 0.42], KUYRUK = /[gjpqyçğş]/; // kuyruklu harf varsa satırın altında daha çok yer kalır
   function tabloOlc() {
     var x = document.createElement('canvas').getContext('2d'), a = tablo.querySelectorAll('a'); if (!a.length) return;
-    var dik = window.innerWidth / window.innerHeight < 0.86, W = tablo.clientWidth, taban = dik ? W * 0.172 : Math.min(W * 0.127, Math.max(window.innerHeight, 640) * 0.137), once = 1e9;
+    var dik = window.innerWidth / window.innerHeight < 0.86, W = tablo.clientWidth, taban = dik ? W * 0.172 : Math.min(W * 0.127, Math.max(window.innerHeight, 640) * 0.137), lg = dik ? 42 : taban * 0.88, once = 1e9; tablo.style.setProperty('--lk1', lg.toFixed(1) + 'px');
     x.font = '400 100px Gloock';
     Array.prototype.forEach.call(a, function (s, i) {
-      var ad = s.querySelector('strong span'), et = s.querySelector('.tattik'), en = x.measureText(ad.textContent).width * (1 - 0.0) - 2.5 * ad.textContent.length, yer = W - (dik ? 3.3 : 5) * parseFloat(getComputedStyle(s).fontSize) - 0.04 * window.innerWidth - (et && !dik ? 2 * et.offsetWidth + 28 : 0); // etiket adın sağında durur, ad ortada kalsın diye iki yandan pay
-      var b = Math.min(taban * ORAN[i], yer / Math.max(en, 1) * 100, once * 0.88); once = b; s.style.setProperty('--b', b.toFixed(1) + 'px');
+      var ad = s.querySelector('strong span'), et = s.querySelector('.tattik'), en = x.measureText(ad.textContent).width * (1 - 0.0) - 2.5 * ad.textContent.length, yer = W - (dik ? 3.3 : 2.8) * parseFloat(getComputedStyle(s).fontSize) - (dik ? 0.06 * window.innerWidth + lg + 12 : 0.09 * window.innerWidth + 2 * lg) - (et && !dik ? 2 * et.offsetWidth + 28 : 0); // etiket adın sağında durur, ad ortada kalsın diye iki yandan pay
+      var b = Math.min(taban * ORAN[i], yer / Math.max(en, 1) * 100, once * 0.88); once = b; s.style.setProperty('--b', b.toFixed(1) + 'px'); s.style.setProperty('--lg', Math.max(lg * ORAN[i], dik ? 28 : 46).toFixed(1) + 'px');
     });
   }
   window.addEventListener('resize', tabloOlc); document.fonts.ready.then(tabloOlc); document.fonts.load('400 100px Gloock').then(tabloOlc, function () {});

@@ -22,7 +22,7 @@
   }
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
-  function logo(h, v, tur) { return window.Brand ? Brand.svg({ height: h, version: v, tur: tur || 'tam' }) : '<strong class="ad-logo-fallback">06urger</strong>'; }
+  function logo(h, koyu) { return window.Brand ? Brand.amblem({ height: h, koyu: koyu }) : '<strong class="ad-logo-fallback">06urger</strong>'; }
 
   function sahip() { return !!S.user && S.user.rol === 'sahip'; }
   function adim() { return S.user ? S.user.ad || S.user.username || '' : ''; }
@@ -130,7 +130,7 @@
     studyoKapat(); app.className = 'ad-auth isinli';
     app.innerHTML =
       '<form class="ad-authcard cam" id="authform" autocomplete="on">' +
-      '<div class="ad-authlogo">' + logo(136) + '</div>' +
+      '<div class="ad-authlogo">' + logo(104) + '</div>' +
       '<h1>' + (setup ? 'İlk kurulum' : 'Yönetim girişi') + '</h1>' +
       '<p class="ad-soluk">' + (setup ? 'İlk yönetici hesabını oluştur. Şifre en az 8 karakter olmalı.' : 'Mekan ekle, puanla, çekimleri yükle.') + '</p>' +
       '<label class="ad-field"><span>Kullanıcı adı</span><input name="username" required autocomplete="username" autocapitalize="none"></label>' +
@@ -156,7 +156,7 @@
     closeVisit(true); S.ov = null;
     studyoKapat(); app.className = 'ad-auth isinli';
     app.innerHTML =
-      '<form class="ad-authcard cam" id="sifreform"><div class="ad-authlogo">' + logo(136) + '</div><h1>Yeni şifreni belirle</h1>' +
+      '<form class="ad-authcard cam" id="sifreform"><div class="ad-authlogo">' + logo(104) + '</div><h1>Yeni şifreni belirle</h1>' +
       '<p class="ad-soluk">Merhaba ' + esc(adim()) + '. Sana verilen ilk şifre yalnızca bu giriş içindi.</p>' +
       '<input type="text" name="username" value="' + esc(S.user && S.user.username || '') + '" autocomplete="username" hidden>' +
       '<label class="ad-field"><span>Yeni şifre</span><input name="yeni" type="password" required minlength="8" autocomplete="new-password"><small>En az 8 karakter.</small></label>' +
@@ -186,7 +186,7 @@
   function renderShell() {
     app.className = 'ad-shell';
     app.innerHTML =
-      '<aside class="ad-side"><a class="ad-brand" href="#/pano" aria-label="06urger yönetim">' + logo(122, 'mavi', 'kuleli') + '<span>Yönetim</span></a>' +
+      '<aside class="ad-side"><a class="ad-brand" href="#/pano" aria-label="06urger yönetim">' + logo(98, true) + '<span>Yönetim</span></a>' +
       '<nav class="ad-nav" aria-label="Bölümler">' + NAV.filter(function (n) { return !n.sahip || sahip(); }).map(function (n) {
         return '<a href="#/' + n.id + '" data-nav="' + n.id + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">' + n.icon + '</svg><span' + (n.kisa ? ' data-kisa="' + n.kisa + '"' : '') + '><span>' + n.label + '</span></span></a>';
       }).join('') + '</nav>' +

@@ -33,6 +33,9 @@ with open(os.path.join(ROOT, "db", "tadim.json"), encoding="utf-8") as _f:
     TADIM = json.load(_f)
 if sum(c["max"] for c in TADIM) != 100:
     raise SystemExit("db/tadim.json: oranların toplamı 100 olmalı.")
+# Arif'in onayladığı mekan logoları: public/assets/logo/mekan/<slug>.webp; değer, logonun durduğu yuvarlağın tonu (acik, koyu).
+with open(os.path.join(ROOT, "db", "logolar.json"), encoding="utf-8") as _f:
+    LOGOLAR = json.load(_f)
 BURGER = tuple(c["key"] for c in TADIM if c.get("burger"))  # tek bir hamburgerin puanını oluşturan kriterler
 DATA = os.path.join(ROOT, "data")
 UPLOADS = os.path.join(DATA, "uploads")
@@ -401,7 +404,7 @@ def build_places(con, user=None):
              "ziyaret_tarihi": r["ziyaret_tarihi"] or "", "updated_at": (r["updated_at"] or "")[:10],
              "google": jload(r["google"], None), "branches": jload(r["branches"], []),
              "smash": bool(r["smash"]), "fiyat": jload(r["fiyat"], None),
-             "cover": cover, "media": m}
+             "logo": LOGOLAR.get(r["slug"]), "cover": cover, "media": m}
         if gecerli and r["status"] == "yayinda":
             burgerler.append((p, katilan))
         if user:

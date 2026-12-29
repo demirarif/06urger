@@ -15,7 +15,7 @@
     acik: { label: 'Açık', logo: 'acik', bg: '#F2F0EB', text: '#1B1D24', soft: 'rgba(27,29,36,.76)', faint: 'rgba(27,29,36,.09)', line: 'rgba(27,29,36,.2)', accent: '#0D4E92' },
     kehribar: { label: 'Kehribar', logo: 'erkek', bg: '#FFBE3D', text: '#1B1D24', soft: 'rgba(27,29,36,.82)', faint: 'rgba(27,29,36,.12)', line: 'rgba(27,29,36,.28)', accent: '#0D4E92' }
   };
-  var LOGOS = { yazi: { label: 'Yazı' }, tam: { label: 'Tam' }, kuleli: { label: 'Kuleli' } };
+  var LOGOS = { amblem: { label: 'Dürbün' }, yazi: { label: 'Yazı' }, tam: { label: 'Tam' }, kuleli: { label: 'Kuleli' } };
   // Liste adları ve sırası benchmark sayfasındakilerle aynıdır (bench.js, KAT)
   var TITLES = { genel: 'En iyi hamburgerci', burger: 'En iyi hamburger', ozgunluk: 'En özgün', smash: 'En iyi smash', fiyat: 'En iyi fiyat performans', et: 'En iyi et', denge: 'En dengeli', memnuniyet: 'En istikrarlı', liste: 'En çok önerilen', hacim: 'En çok yorumlanan' };
   var FREE = ['genel', 'burger', 'smash', 'fiyat']; // AI kriteri olmayan listeler
@@ -529,9 +529,9 @@
 
   var SIDE = { list: 520, why: 600, place: 720, cover: 860, burger: 800, empty: 1200 }; // yatayda soldaki sütunun eni
   function paint(canvas, slide, o, photo) {
-    var key = FORMATS[o.format] ? o.format : 'post', F = FORMATS[key], T = THEMES[o.theme] || THEMES.mavi, story = key === 'hikaye', kare = key === 'kare', yan = key === 'yatay', tur = LOGOS[o.logo] ? o.logo : 'yazi', ctx = canvas.getContext('2d');
+    var key = FORMATS[o.format] ? o.format : 'post', F = FORMATS[key], T = THEMES[o.theme] || THEMES.mavi, story = key === 'hikaye', kare = key === 'kare', yan = key === 'yatay', tur = LOGOS[o.logo] ? o.logo : 'amblem', ctx = canvas.getContext('2d');
     canvas.width = F.w; canvas.height = F.h;
-    var L = { W: F.w, H: F.h, pad: yan ? 72 : 64, T: T, fmt: key, yan: yan, tur: tur, logo: Math.round((kare ? 88 : 112) * (tur === 'yazi' ? 1 : 1.55)), safeTop: story ? 210 : 0, safeBottom: story ? 300 : 0 };
+    var L = { W: F.w, H: F.h, pad: yan ? 72 : 64, T: T, fmt: key, yan: yan, tur: tur, logo: Math.round((kare ? 88 : 112) * (tur === 'yazi' ? 1 : tur === 'amblem' ? 1.3 : 1.55)), safeTop: story ? 210 : 0, safeBottom: story ? 300 : 0 };
     L.sw = yan ? SIDE[slide.type] || 600 : L.W - L.pad * 2; // başlığın eni
     L.x = yan ? L.pad + L.sw + 80 : L.pad; L.w = L.W - L.pad - L.x; // içeriğin yeri
     L.logoAlt = (yan ? 60 : L.safeTop + 52) + L.logo;
@@ -546,7 +546,7 @@
   function render(canvas, slide, o) {
     o = o || {};
     var c = slide && slide.type === 'place' && slide.place && slide.place.cover, url = c && c.kind !== 'video' && c.url;
-    var th = THEMES[o.theme] || THEMES.mavi, logo = window.Brand && Brand.load ? Brand.load(th.logo, LOGOS[o.logo] ? o.logo : 'yazi') : null;
+    var th = THEMES[o.theme] || THEMES.mavi, logo = window.Brand && Brand.load ? Brand.load(th.logo, LOGOS[o.logo] ? o.logo : 'amblem') : null;
     return Promise.all([url ? image(url) : null, logo]).then(function (r) {
       var im = r[0];
       try { paint(canvas, slide, o, im); } catch (e) { if (window.console) console.error('Cards.render', e); if (im) paint(canvas, slide, o, null); }

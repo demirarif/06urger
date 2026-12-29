@@ -113,7 +113,7 @@
     var ol = $('satirlar'); ol.innerHTML = '';
     D.places.forEach(function (p, i) {
       var li = document.createElement('li'), g = p.google, dl = {}; dilimler(D, p).forEach(function (d) { dl[d.k] = d; }); li.className = 'satir' + (/[gjpqyçğş]/.test(p.name) ? ' kuy' : '');
-      li.innerHTML = '<a href="/m/' + encodeURIComponent(p.slug) + '" data-slug="' + esc(p.slug) + '"><span class="s-no"></span><strong class="s-ad">' + esc(p.name) + (tadildi(p) ? ' <em class="s-tat">Tattık</em>' : '') + (p.semt ? '<small>' + esc(p.semt) + '</small>' : '') + '</strong><span class="s-cubuk" aria-hidden="true">' +
+      li.innerHTML = '<a href="/m/' + encodeURIComponent(p.slug) + '" data-slug="' + esc(p.slug) + '"><span class="s-no"></span>' + Ust.pul(p) + '<strong class="s-ad">' + esc(p.name) + (tadildi(p) ? ' <em class="s-tat">Tattık</em>' : '') + (p.semt ? '<small>' + esc(p.semt) + '</small>' : '') + '</strong><span class="s-cubuk" aria-hidden="true">' +
         D.criteria.map(function (c, n) { return '<i class="doku" data-k="' + esc(c.key) + '" style="--n:' + doku(c.key, n) + ';--k:' + (i % 7) + '"></i>'; }).join('') + '<i class="f-cubuk" data-k="fiyat"></i></span>' +
         '<span class="s-g s-f">' + (fiyatYaz(p) || 'Fiyat yorumu yok') + '</span><span class="s-g">' + (g && g.rating ? '<em>Google </em>' + sayi(g.rating) + (g.reviews != null ? ' <small>' + tam(g.reviews) + ' yorum</small>' : '') : '') + '</span><small class="et-ai">AI</small><b class="s-puan"></b></a>';
       satirlar[p.slug] = { li: li, p: p, dl: dl, no: li.querySelector('.s-no'), ad: li.querySelector('.s-ad'), puan: li.querySelector('.s-puan'), ai: li.querySelector('.et-ai'), cubuk: li.querySelectorAll('.s-cubuk i') };
@@ -124,8 +124,8 @@
     ol.classList.remove('fiyat'); if (!L.length) { ol.innerHTML = '<li class="bos"><span class="bos-burger"></span>Bu liste henüz boş.<br><small>Mekanlarda yediğimiz hamburgerleri tek tek puanladıkça dolacak.</small></li>'; return; }
     L.forEach(function (b, i) {
       if (!i || L[i - 1].puan !== b.puan) no = i + 1; if (q && sade(b.ad + ' ' + b.place).indexOf(q) < 0) return;
-      var yer = W - (dar ? 185 : 330), boy = Math.min(alt + (ust - alt) * Math.pow((b.puan - az) / Math.max(en - az, 0.001), 2), yer / olcek.measureText(b.ad).width * 98);
-      h += '<li class="satir tek" style="--b:' + Math.max(boy, dar ? 23 : 28).toFixed(1) + 'px"><a href="/m/' + encodeURIComponent(b.slug) + '" data-slug="' + esc(b.slug) + '" aria-label="' + no + '. ' + esc(b.ad) + ', ' + esc(b.place) + ', ' + sayi(b.puan) + ' puan"><span class="s-no">' + no + '</span><strong class="s-ad">' + esc(b.ad) + '<small>' + esc(b.place) + '</small></strong><b class="s-puan">' + sayi(b.puan) + '</b></a></li>';
+      var yer = W - (dar ? 200 : 430), boy = Math.min(alt + (ust - alt) * Math.pow((b.puan - az) / Math.max(en - az, 0.001), 2), yer / olcek.measureText(b.ad).width * 98);
+      h += '<li class="satir tek" style="--b:' + Math.max(boy, dar ? 23 : 28).toFixed(1) + 'px"><a href="/m/' + encodeURIComponent(b.slug) + '" data-slug="' + esc(b.slug) + '" aria-label="' + no + '. ' + esc(b.ad) + ', ' + esc(b.place) + ', ' + sayi(b.puan) + ' puan"><span class="s-no">' + no + '</span>' + Ust.pul(bul(b.slug)) + '<strong class="s-ad">' + esc(b.ad) + '<small>' + esc(b.place) + '</small></strong><b class="s-puan">' + sayi(b.puan) + '</b></a></li>';
     });
     ol.innerHTML = h || '<li class="bos">“' + esc(arama.trim()) + '” için sonuç yok.</li>';
   }
@@ -202,7 +202,7 @@
   function detayHtml(p) {
     var sirali = ['hacim', 'denge', 'ozgunluk', 'et', 'liste', 'memnuniyet'], kr = dilimler(D, p).sort(function (a, b) { return sirali.indexOf(a.k) - sirali.indexOf(b.k); }), a = maddeler(p.artilar), e = maddeler(p.eksiler), g = p.google, h, k;
     h = '<div class="d-tepe"><div class="d-ozet cam koyu" aria-hidden="true"><span>' + esc(p.name) + '</span><b>' + sayi(p.total) + '</b></div><button class="d-kapat cam koyu" type="button" id="d-kapat" aria-label="Kapat"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="d-ust">' +
-      '<p class="d-sira"><span>' + (p.rank != null ? esc(p.rank) + '. sıra' : 'Taslak') + ' ' + (tadildi(p) ? '<em class="s-tat">Tattık</em> Puanı biz verdik' : AI + ' Google yorumlarının analizi, biz tadınca değişecek') + '</span></p>' +
+      '<p class="d-sira">' + Ust.pul(p) + '<span>' + (p.rank != null ? esc(p.rank) + '. sıra' : 'Taslak') + ' ' + (tadildi(p) ? '<em class="s-tat">Tattık</em> Puanı biz verdik' : AI + ' Google yorumlarının analizi, biz tadınca değişecek') + '</span></p>' +
       '<div class="d-bas"><h2 id="d-ad">' + esc(p.name) + '</h2><b class="d-puan">' + sayi(p.total) + '</b></div>' +
       (p.etiket || p.semt ? '<p class="d-adres">' + [p.etiket, p.semt].filter(Boolean).map(esc).join(' · ') + '</p>' : '') + (p.smash ? '<p class="d-adres">Menüsünde smash burger var.</p>' : '') + (p.adres ? '<p class="d-adres">' + esc(p.adres) + '</p>' : '') + (p.ziyaret_tarihi ? '<p class="d-adres">Ziyaret: ' + esc(tarih(p.ziyaret_tarihi)) + '</p>' : '') +
       (p.cover && p.cover.kind === 'photo' && guvenli(p.cover.url) ? '<img class="d-kapak" src="' + esc(p.cover.url) + '" alt="' + esc(p.name) + '">' : '') +
