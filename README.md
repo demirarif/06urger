@@ -86,7 +86,7 @@ Her şey `data/` klasöründedir: `data/06urger.db` (tek dosyalık SQLite verita
 ## Canlı site (Vercel)
 
 - `main` dalına gönderilen her değişiklik bir iki dakikada kendiliğinden yayına girer.
-- Sayfalar Vercel'den, `/api/...` istekleri aynı yerdeki Python işlevinden gelir. Veritabanı Neon'da, fotoğraf ve videolar Vercel Blob'da durur; yayına almak bunlara dokunmaz.
+- Sayfalar Vercel'den, `/api/...` istekleri aynı yerdeki Python işlevinden gelir. Veritabanı Neon'da, fotoğraf ve videolar Vercel Blob'da durur; yayına almak bunlara dokunmaz. Sitedeki liste Vercel'in sakladığı son kopyadan hemen gelir; panelde kaydedilen değişiklik birkaç saniye içinde sitede görünür.
 - **Yedek:** `vercel env run -e production -- python araclar/yayin/veri.py indir` canlı veritabanını `yedekler/canli-<tarih>.db` olarak indirir. Fotoğraf ve videolar Vercel Blob'da kalır. Neon'da ayrıca son 100 kayıt ve son 60 günün birer kopyası durur.
 - **Şifre unutulursa:** `vercel env run -e production -- python araclar/hesap/kur.py --sifre ugur`
 - Bu komutlar için `pip install -r requirements.txt` ve `vercel login` gerekir. Bağlantı bilgileri Vercel'in ortam değişkenlerindedir (`DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `BLOB_READ_WRITE_TOKEN`, `ALAN`); hiçbir dosyaya yazılmaz.

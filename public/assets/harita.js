@@ -50,7 +50,7 @@
         for (i = 0; i < igne.length; i++) {
           var n = igne[i]; n.X = ex(n.x); n.Y = ey(n.y); n.gor = giris >= 1 ? 1 : sinir((giris * 1.5 - i / igne.length) / 0.5, 0, 1); n.r = (6.5 + 11 * n.t) * buyu * (n === uzerinde ? 1.12 : 1);
           n.ic = n.X > -40 && n.X < W + 40 && n.Y > -40 && n.Y < H + 40; n.ad = null; if (!n.ic) continue;
-          n.ezik = carpisir(dolu, [n.X - n.r * 0.55, n.Y - n.r * 0.55, n.X + n.r * 0.55, n.Y + n.r * 0.55]); // üstüne daha iyi biri oturmuşsa küçük nokta olur
+          n.ezik = carpisir(dolu, [n.X - n.r * 0.7, n.Y - n.r * 0.7, n.X + n.r * 0.7, n.Y + n.r * 0.7]); // üstüne daha iyi biri oturmuşsa küçük nokta olur
           if (n.p.rank > esik && n !== uzerinde) n.ezik = true; if (n.ezik) n.r = Math.min(n.r, 5); dolu.push([n.X - n.r * 0.8, n.Y - n.r * 0.8, n.X + n.r * 0.8, n.Y + n.r * 0.8]);
         }
         kutular = dolu.slice();
@@ -90,6 +90,10 @@
       }
       function git(b, sure, son) { b = sinirla({ x: b.x, y: b.y, s: b.s }); anim = { a: { x: G.x, y: G.y, s: G.s }, b: b, t0: performance.now(), sure: sure || 420, son: son }; iste(); }
       function kat(f, X, Y) { var s = sinir(G.s * f, enAz, EN); X = X == null ? W / 2 : X; Y = Y == null ? H / 2 : Y; var wx = G.x + (X - W / 2) / G.s, wy = G.y + (Y - H / 2) / G.s; return { s: s, x: wx - (X - W / 2) / s, y: wy - (Y - H / 2) / s }; }
+      function orta() { // düğme, ekrandaki iğnelerin ortasına yakınlaşır; şehir sağdayken soldaki boşluğa değil
+        var l = igne.filter(function (n) { return n.X > 0 && n.X < W && n.Y > 0 && n.Y < H; }), t = { x: 0, y: 0 }; if (!l.length) return { x: W / 2, y: H / 2 };
+        l.forEach(function (n) { t.x += n.X / l.length; t.y += n.Y / l.length; }); return t;
+      }
       function bul(X, Y, pay) { var en = null, ed = 1e9; igne.forEach(function (n) { if (!n.ic) return; var d = Math.hypot(n.X - X, n.Y - Y) - n.r; if (d < pay && d < ed - 0.5) { ed = d; en = n; } if (n.ad && !en) { c.font = '400 ' + n.ad[1] + 'px Gloock'; var w = c.measureText(n.p.name).width; if (X > n.ad[0] - 3 && X < n.ad[0] + w + 3 && Math.abs(Y - n.ad[2]) < n.ad[1] * 0.7) { en = n; ed = 0; } } }); return en; }
 
       // sürükle, iki parmakla yakınlaştır, Ctrl + tekerlek; tek parmakla dikey hareket sayfayı kaydırır
@@ -112,7 +116,7 @@
       boyut(true); var eski = 0; new ResizeObserver(function () { var r = tuval.getBoundingClientRect(); if (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1) boyut(Math.abs(r.width - W) > 200); }).observe(tuval);
       var goz = new IntersectionObserver(function (g) { if (g[0].isIntersecting) { goz.disconnect(); girisT = performance.now(); iste(); } }, { threshold: 0.25 }); goz.observe(tuval);
       return {
-        yakinlas: function (f) { git(kat(f), 380); },
+        yakinlas: function (f) { if (f < 1 && G.s > ILK * 1.02 && G.s * f < ILK * 1.3) { git(sahne(), 420); return; } var m = orta(); git(kat(f, m.x, m.y), 380); }, // uzaklaşırken ilk bakışa oturur
         odakla: function (slug, sube) { var n = igne.filter(function (q) { return q.p.slug === slug && (sube == null || q.i === sube); })[0]; if (!n) return false; giris = 1; uzerinde = n; git({ x: n.x, y: n.y, s: Math.max(G.s, 0.26) }, 1100, function () { uzerinde = n; }); return true; },
         durum: function () { return { x: G.x, y: G.y, s: G.s, W: W, H: H, igne: igne.map(function (n) { return { slug: n.p.slug, x: n.X, y: n.Y, r: n.r, ad: !!n.ad }; }) }; }
       };

@@ -34,6 +34,7 @@
   }
   function iste() { if (!bekle) { bekle = true; requestAnimationFrame(tazele); } }
   window.addEventListener('scroll', iste, { passive: true }); window.addEventListener('resize', iste); window.addEventListener('load', iste);
+  if (window.ResizeObserver) new ResizeObserver(iste).observe(govde); // liste ve yazılar sonradan yerleşip sayfayı uzatınca renkler yeniden ölçülür
   logo.addEventListener('transitionend', iste); // logo küçülürken altındaki zemin değişmiş olabilir
 
   /* ---------- yenilenince kaldığın yere dönme: liste ve sahne sonradan yerleştiği için tarayıcı kendi başına bulamıyor ---------- */

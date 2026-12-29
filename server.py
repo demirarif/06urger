@@ -1021,9 +1021,13 @@ class Handler(BaseHTTPRequestHandler):
         m = self.command
         parts = [p for p in path.split("/") if p][1:]  # 'api' sonrası
         if m in ("GET", "HEAD") and parts == ["public", "benchmark"]:
-            if BULUT:  # herkese aynı yanıt; Vercel kısa süre saklar, yeni puan en geç bir dakikada görünür
-                return self.send_json(200, public_benchmark(con), [("Vercel-CDN-Cache-Control", "max-age=20, stale-while-revalidate=40")],
-                                      "public, max-age=0, must-revalidate")
+            if BULUT:
+                # Herkese aynı yanıt. Vercel son kopyayı saklar ve hemen verir, yenisini arkada ister: kimse sunucunun uyanmasını beklemez.
+                # Panel her kayıttan sonra bu adresi bir kez ister (admin.js, siteyiTazele); kopya o anda yenilenir.
+                ek = [("Vercel-CDN-Cache-Control", "max-age=1, stale-while-revalidate=2592000, stale-if-error=2592000")]
+                if ALAN:
+                    ek.append(("Access-Control-Allow-Origin", "https://yonetim." + ALAN))
+                return self.send_json(200, public_benchmark(con), ek, "public, max-age=0, must-revalidate")
             return self.send_json(200, public_benchmark(con))
         # ALAN varken panel ve misafir uçları sitenin kendi adresinde kapalıdır
         if not parts or parts[0] not in ("admin", "misafir") or ALAN and not self.panel_adresi() and not (BULUT and self.adres().endswith(".vercel.app")):

@@ -183,4 +183,5 @@ h1 { position: absolute; left: var(--kenar); top: 44%; translate: 0 -50%; font: 
 @media (min-aspect-ratio: 86/100) and (max-aspect-ratio: 3/2) { .canli .ac-bas { width: 26vw; } .canli .ac-yuz b { font-size: clamp(100px, min(11.6vw, 26svh), 270px); } } /* burger kenara yaklaşınca başlık üç satıra iner */
 @media (min-aspect-ratio: 86/100) and (max-height: 620px) { .tanitim .ikinci { display: none; } }
 @media (min-aspect-ratio: 86/100) and (max-height: 459px) { .canli .tanitim p, .canli .zirve { display: none; } .canli .tanitim { bottom: calc(480px - 100svh); } .canli .ac-hesap { top: 50%; font-size: 15px; } .ac-hesap div { padding: .26em 0; } .ac-hesap .ac-toplam b { font-size: 46px; } } /* yan tutulan telefon: sahne 460 pikselden kısalmaz, düğme ekranda kalsın */
+@media (max-height: 459px) { .ilk5 { padding-top: 104px; } } /* yan tutulan telefon */
 @media (max-width: 600px) { .ilk5 { padding-top: 112px; } .arastirma { padding-top: 104px; } .ilk5-ust { gap: 26px; } .ilk5-yan { justify-items: start; text-align: left; } }

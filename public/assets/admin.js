@@ -50,9 +50,16 @@
         }
         if (r.status === 403 && j.kod === 'sifre_degis') { if (S.user) S.user.sifre_degis = true; renderSifre(); }
         if (!r.ok) throw new Error(j.error || ('İstek başarısız (' + r.status + ')'));
+        if (method !== 'GET' && /^\/api\/admin\/(places|puan|media|settings)/.test(path)) siteyiTazele();
         return j;
       });
     });
+  }
+  /* Açık site listeyi yayın ağının sakladığı kopyadan okur; kayıttan sonra kopya hemen yenilenir, değişiklik ilk ziyaretçiyi beklemez */
+  var tazele = 0;
+  function siteyiTazele() {
+    clearTimeout(tazele);
+    tazele = setTimeout(function () { fetch((S.site || '') + '/api/public/benchmark', { credentials: 'omit', cache: 'no-store', keepalive: true }).catch(function () {}); }, 300);
   }
   function fail(e) { toast(e && e.message ? e.message : 'Bir şeyler ters gitti.', 'hata'); }
 

@@ -139,6 +139,7 @@ html:not(.js) .ust { position: relative; flex-wrap: wrap; background: var(--mavi
   body:has(> .vz) { overflow-y: scroll; } /* yönetimde kısa ekranda da çubuğun yeri durur */
 }
 
-/* sayfalar arası geçiş: yumuşak solma; menüdeki kehribar izi ust.js eski yerinden yenisine kaydırır */
+/* sayfalar arası geçiş: yumuşak solma; menüdeki kehribar izi ust.js eski yerinden yenisine kaydırır.
+   Açan kural her sayfanın <head> bölümünde de durur: yalnızca burada olunca Harita ve Nasıl puanlıyoruz geçişi atlıyordu. */
 @view-transition { navigation: auto; }
 ::view-transition-group(*) { animation-duration: .38s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); } ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .24s; }

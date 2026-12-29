@@ -66,7 +66,7 @@ input:focus, select:focus, textarea:focus { outline: 0; box-shadow: 0 0 0 3px va
 .ad-main { width: 100%; max-width: 1240px; padding: 34px clamp(16px, 4vw, 52px) 80px; outline: 0; }
 .ad-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
 .ad-head h1 { font-size: clamp(38px, 4.6vw, 62px); line-height: 1.24; letter-spacing: -.02em; overflow-wrap: anywhere; }
-.ad-head p { margin: 2px 0 0; }
+.ad-head p { margin: 10px 0 0; } /* başlığın kuyruklu harfleri yazıya değmesin */
 .ad-headact { display: flex; gap: 8px; flex-wrap: wrap; }
 
 .ad-card { margin-bottom: 18px; padding: 24px 26px; border-radius: 28px; background: var(--sut); box-shadow: var(--kart); }

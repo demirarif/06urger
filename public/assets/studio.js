@@ -123,7 +123,7 @@
       wrap.innerHTML = '';
       slides.forEach(function (s, i) {
         var fig = document.createElement('figure'), cv = document.createElement('canvas'), cap;
-        fig.className = 'st-kare'; cv.width = F.w; cv.height = F.h;
+        fig.className = 'st-kare'; cv.width = F.w; cv.height = F.h; cv.style.background = C.THEMES[st.theme].bg; // resimler inene kadar kart kendi renginde durur
         cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', n > 1 ? n + ' karenin ' + (i + 1) + '. karesi' : 'Hazırlanan görsel');
         fig.appendChild(cv); canvases.push(cv);
         if (n > 1) {
@@ -138,6 +138,9 @@
         if (dead || my !== token) return;
         return Promise.all(sl.map(function (s, i) { return C.render(cvs[i], s, look); }));
       });
+      var yazi = 'Görseller hazırlanıyor.', gec = setTimeout(function () { if (my === token) say(yazi); }, 300); // yavaş bağlantıda beklediğini söyler
+      function bitti() { clearTimeout(gec); if (my === token && q('.st-durum').textContent === yazi) say(''); }
+      rendering.then(bitti, bitti);
     }
 
     /* ---------- indir, paylaş ---------- */

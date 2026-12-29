@@ -185,11 +185,11 @@
   $('h-eksi').addEventListener('click', function () { haritaHazir().then(function (h) { h.yakinlas(1 / 1.9); }, function () {}); });
   }
   function haritaGoster(slug, sube) { haritaHazir().then(function (h) { if (!h.odakla(slug, sube)) bildir('Bu mekan haritada yok.'); }, function () {}); }
-  function haritaEngel() { // düğmelerin ve kaynak yazısının altına ad yazılmaz
-    var t = $('h-tuval').getBoundingClientRect(); return ['.h-dugme', '.h-kaynak'].map(function (s) { var r = document.querySelector(s).getBoundingClientRect(); return [r.left - t.left - 6, r.top - t.top - 4, r.right - t.left + 6, r.bottom - t.top + 4]; });
+  function haritaEngel() { // başlığın, düğmelerin ve kaynak yazısının altına ad yazılmaz
+    var t = $('h-tuval').getBoundingClientRect(); return ['.h-dugme', '.h-kaynak', '#h-ust h1', '#h-ust p'].map(function (s) { var r = document.querySelector(s).getBoundingClientRect(); return [r.left - t.left - 6, r.top - t.top - 4, r.right - t.left + 6, r.bottom - t.top + 4]; });
   }
   function haritaPay() { // ilk bakışta iğneler başlığın ve çubuğun altında kalmasın
-    var u = $('h-ust'), dar = window.innerWidth <= 760; return dar ? { ust: u.offsetTop + u.offsetHeight + 4, alt: 64, sol: 0, sag: 0 } : { ust: 84, alt: 24, sol: Math.min(u.offsetWidth * 0.62, window.innerWidth * 0.2), sag: 0 };
+    var u = $('h-ust'), dar = window.innerWidth <= 760 && window.innerHeight > 459; return dar ? { ust: u.offsetTop + u.offsetHeight + 4, alt: 64, sol: 0, sag: 0 } : { ust: 84, alt: 24, sol: Math.min(u.offsetWidth * 0.62, window.innerWidth * 0.2), sag: 0 };
   }
 
   /* ---------- detay ---------- */
@@ -305,7 +305,7 @@
 
   /* ---------- açılış ---------- */
   function yukle() {
-    fetch('/api/public/benchmark', { headers: { Accept: 'application/json' } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+    fetch('/api/public/benchmark').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       if (!d || !Array.isArray(d.places) || !Array.isArray(d.criteria)) throw new Error('biçim'); D = d;
       var q = new URLSearchParams(location.search), k = q.get('sira');
       if (SAYFA === 'yontem') { yontem(); if (window.Ust) Ust.yereDon(true); return; }
