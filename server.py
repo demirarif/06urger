@@ -433,12 +433,13 @@ def build_places(con, user=None):
     return criteria, slots, out, burger_listesi(burgerler)
 
 
-def site_stats(st, n, tasted):
+def site_stats(st, places, tasted):
+    """Sayfalardaki mekan ve yorum sayıları. Hepsi listedeki mekanlardan toplanır; mekan eklenip çıkınca her sayfada birlikte değişir."""
     research = st.get("research") if isinstance(st.get("research"), dict) else {}
-    stats = {"places": n, "tasted": tasted}
-    for k in ("places_examined", "reviews_total", "date"):  # okunan yorum sayıları bilerek dışarı verilmez
-        if k in research:
-            stats[k] = research[k]
+    yorum = [int((p["google"] or {}).get("reviews") or 0) for p in places]
+    stats = {"places": len(places), "tasted": tasted, "places_examined": sum(1 for n in yorum if n), "reviews_total": sum(yorum)}
+    if "date" in research:
+        stats["date"] = research["date"]
     return stats
 
 
@@ -448,7 +449,7 @@ def public_benchmark(con):
     upd = max([p["updated_at"] for p in places] or [""])
     return {"site": {"title": "06urger", "tagline": st.get("tagline", ""), "instagram": st.get("instagram", ""),
                      "updated_at": upd},
-            "stats": site_stats(st, len(places), sum(1 for p in places if p["tadim"])),
+            "stats": site_stats(st, places, sum(1 for p in places if p["tadim"])),
             "criteria": criteria, "tadim": TADIM, "places": places, "burgerler": burgerler}
 
 
@@ -457,7 +458,7 @@ def admin_overview(con, user):
     st = get_settings(con)
     yayinda = [p for p in places if p["status"] == "yayinda"]
     return {"criteria": criteria, "tadim": TADIM, "slots": slots, "burgerler": burgerler,
-            "stats": site_stats(st, len(yayinda), sum(1 for p in yayinda if p["tattik"])),
+            "stats": site_stats(st, yayinda, sum(1 for p in yayinda if p["tattik"])),
             "settings": {"tagline": st.get("tagline", ""), "instagram": st.get("instagram", "")}, "places": places}
 
 

@@ -15,7 +15,8 @@
     acik: { label: 'Açık', logo: 'acik', bg: '#F2F0EB', text: '#1B1D24', soft: 'rgba(27,29,36,.76)', faint: 'rgba(27,29,36,.09)', line: 'rgba(27,29,36,.2)', accent: '#0D4E92' },
     kehribar: { label: 'Kehribar', logo: 'erkek', bg: '#FFBE3D', text: '#1B1D24', soft: 'rgba(27,29,36,.82)', faint: 'rgba(27,29,36,.12)', line: 'rgba(27,29,36,.28)', accent: '#0D4E92' }
   };
-  var LOGOS = { amblem: { label: 'Dürbün' }, yazi: { label: 'Yazı' }, tam: { label: 'Tam' }, kuleli: { label: 'Kuleli' } };
+  // en: tuvaldeki yükseklik katsayısı. Sıra, seçim düğmelerinin sırasıdır (üç küçük, iki geniş düğme)
+  var LOGOS = { yazi: { label: 'Yazı', en: 0.6 }, durbun: { label: 'Dürbün', en: 1.3 }, daire: { label: 'Daire', en: 1.3 }, 'durbun-yazi': { label: 'Dürbün + yazı', en: 1.3 }, 'daire-yazi': { label: 'Daire + yazı', en: 1.3 } };
   // Liste adları ve sırası benchmark sayfasındakilerle aynıdır (bench.js, KAT)
   var TITLES = { genel: 'En iyi hamburgerci', burger: 'En iyi hamburger', ozgunluk: 'En özgün', smash: 'En iyi smash', fiyat: 'En iyi fiyat performans', et: 'En iyi et', denge: 'En dengeli', memnuniyet: 'En istikrarlı', liste: 'En çok önerilen', hacim: 'En çok yorumlanan' };
   var FREE = ['genel', 'burger', 'smash', 'fiyat']; // AI kriteri olmayan listeler
@@ -178,13 +179,13 @@
   /* ---------- üst ve alt satır ---------- */
   function chrome(ctx, L, slide, data) {
     var T = L.T, y = L.yan ? 60 : L.safeTop + 52, base = L.H - L.safeBottom - (L.yan ? 68 : 58), ed = edition(data), yer = 'Ankara' + (ed ? ', ' + ed : ''), h = handle(data), n = slide.total > 1 ? slide.index + ' / ' + slide.total : '';
-    if (window.Brand && Brand.draw) Brand.draw(ctx, L.pad - 10, y, L.logo, { version: T.logo, tur: L.tur });
+    if (window.Brand) Brand.draw(ctx, L.pad - 3, y, L.logo, { version: T.logo, tur: L.tur });
     if (L.yan) {
       text(ctx, 34, 600); put(ctx, yer, L.pad, base - 54, T.text);
       if (n) put(ctx, n, L.pad + L.sw, base - 54, T.text, 'right');
     } else {
-      text(ctx, 32, 600); put(ctx, yer, L.W - L.pad, y + (L.tur === 'yazi' ? L.logo * .46 : 44), T.text, 'right');
-      if (slide.type === 'cover') { text(ctx, 28, 500); put(ctx, slide.source, L.W - L.pad, y + (L.tur === 'yazi' ? L.logo * .46 : 44) + 40, T.soft, 'right'); return; }
+      text(ctx, 32, 600); put(ctx, yer, L.W - L.pad, y + (L.tur === 'yazi' ? L.logo * .88 : 44), T.text, 'right');
+      if (slide.type === 'cover') { text(ctx, 28, 500); put(ctx, slide.source, L.W - L.pad, y + (L.tur === 'yazi' ? L.logo * .88 : 44) + 40, T.soft, 'right'); return; }
       text(ctx, 32, 600); if (n) put(ctx, n, L.W - L.pad, base, T.text, 'right');
     }
     if (h) { text(ctx, L.yan ? 36 : 32, 600); put(ctx, h, L.pad, base, T.text); }
@@ -529,14 +530,14 @@
 
   var SIDE = { list: 520, why: 600, place: 720, cover: 860, burger: 800, empty: 1200 }; // yatayda soldaki sütunun eni
   function paint(canvas, slide, o, photo) {
-    var key = FORMATS[o.format] ? o.format : 'post', F = FORMATS[key], T = THEMES[o.theme] || THEMES.mavi, story = key === 'hikaye', kare = key === 'kare', yan = key === 'yatay', tur = LOGOS[o.logo] ? o.logo : 'amblem', ctx = canvas.getContext('2d');
+    var key = FORMATS[o.format] ? o.format : 'post', F = FORMATS[key], T = THEMES[o.theme] || THEMES.mavi, story = key === 'hikaye', kare = key === 'kare', yan = key === 'yatay', tur = LOGOS[o.logo] ? o.logo : 'durbun-yazi', ctx = canvas.getContext('2d');
     canvas.width = F.w; canvas.height = F.h;
-    var L = { W: F.w, H: F.h, pad: yan ? 72 : 64, T: T, fmt: key, yan: yan, tur: tur, logo: Math.round((kare ? 88 : 112) * (tur === 'yazi' ? 1 : tur === 'amblem' ? 1.3 : 1.55)), safeTop: story ? 210 : 0, safeBottom: story ? 300 : 0 };
+    var L = { W: F.w, H: F.h, pad: yan ? 72 : 64, T: T, fmt: key, yan: yan, tur: tur, logo: Math.round((kare ? 88 : 112) * LOGOS[tur].en), safeTop: story ? 210 : 0, safeBottom: story ? 300 : 0 };
     L.sw = yan ? SIDE[slide.type] || 600 : L.W - L.pad * 2; // başlığın eni
     L.x = yan ? L.pad + L.sw + 80 : L.pad; L.w = L.W - L.pad - L.x; // içeriğin yeri
     L.logoAlt = (yan ? 60 : L.safeTop + 52) + L.logo;
     L.sb = L.H - 210; // yatayda sol sütundaki yazının son satırı
-    L.top = yan ? 72 : L.logoAlt + (kare ? 26 : 52);
+    L.top = yan ? 72 : L.logoAlt + (kare ? 26 : 52) + (tur === 'yazi' ? 22 : 0);
     L.bottom = yan ? L.H - 72 : L.H - L.safeBottom - 58 - (kare ? 46 : 62);
     ctx.textBaseline = 'alphabetic'; ctx.imageSmoothingQuality = 'high';
     ctx.fillStyle = T.bg; ctx.fillRect(0, 0, F.w, F.h);
@@ -546,7 +547,7 @@
   function render(canvas, slide, o) {
     o = o || {};
     var c = slide && slide.type === 'place' && slide.place && slide.place.cover, url = c && c.kind !== 'video' && c.url;
-    var th = THEMES[o.theme] || THEMES.mavi, logo = window.Brand && Brand.load ? Brand.load(th.logo, LOGOS[o.logo] ? o.logo : 'amblem') : null;
+    var logo = window.Brand ? Brand.load(LOGOS[o.logo] ? o.logo : 'durbun-yazi') : null;
     return Promise.all([url ? image(url) : null, logo]).then(function (r) {
       var im = r[0];
       try { paint(canvas, slide, o, im); } catch (e) { if (window.console) console.error('Cards.render', e); if (im) paint(canvas, slide, o, null); }
@@ -556,7 +557,7 @@
   function ready() {
     var fonts = document.fonts && document.fonts.load ? [document.fonts.load('400 40px Gloock', 'Ağş7'), document.fonts.load('500 24px Newsreader', 'Ağş7'), document.fonts.load('600 24px Newsreader', 'Ağş7')] : [];
     var pics = Object.keys(FILES).map(function (k) { return image(FILES[k]).then(function (im) { art[k] = im; }); });
-    var all = Promise.all(fonts.concat(pics, window.Brand && Brand.ready ? [Brand.ready()] : [])).catch(function () {});
+    var all = Promise.all(fonts.concat(pics)).catch(function () {});
     return Promise.race([all, new Promise(function (r) { setTimeout(r, 8000); })]);
   }
 

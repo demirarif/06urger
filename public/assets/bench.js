@@ -51,7 +51,9 @@
       var c = kriter(key); return '<button type="button" class="sekme" data-sira="' + esc(key) + '" aria-pressed="' + (key === sira) + '"><i aria-hidden="true" style="--n:' + (IKON[key] == null ? 1 : IKON[key]) + '"></i><span>' + esc(KAT[key] || c.short || c.label) + '</span></button>';
     }).join('');
     dockIz(true); kaydir(false); sekmeOk(); dockGor();
+    if (olcer) { olcer.disconnect(); Array.prototype.forEach.call($('sekmeler').querySelectorAll('.sekme'), function (b) { olcer.observe(b); }); }
   }
+  var olcer = window.ResizeObserver && new ResizeObserver(function () { dockIz(true); kaydir(false); sekmeOk(); }); // düğmenin eni yazıya bağlı: yazı tipi gelince ve ekran değişince yeniden ölçülür
   function seciliSekme() { return $('sekmeler').querySelector('[aria-pressed="true"]'); }
   function dockIz(hemen) { var b = seciliSekme(), z = $('dock-iz'); if (!b || !z) return; if (hemen) z.classList.add('hemen'); z.style.setProperty('--x', b.offsetLeft + 'px'); z.style.setProperty('--w', b.offsetWidth + 'px'); if (hemen) { z.getBoundingClientRect(); requestAnimationFrame(function () { z.classList.remove('hemen'); }); } }
   function kaydir(yumusak) { var s = $('sekmeler'), b = seciliSekme(); if (b && s.scrollWidth > s.clientWidth + 1) s.scrollTo({ left: b.offsetLeft - (s.clientWidth - b.offsetWidth) / 2, behavior: yumusak ? 'smooth' : 'auto' }); }
@@ -200,10 +202,10 @@
     return '<div class="kt' + (anahtar === 'toplam' ? ' kt-toplam' : '') + '">' + (k ? '<div class="kt-g" style="aspect-ratio:790/' + k[1] + ';--y:' + y.toFixed(3) + '%"><i style="--i:' + i + ';--d:' + ((k[2] + (k[3] - k[2]) * sinir(o, 0, 1)) * 100 * (o > 0 ? 1 : 0)).toFixed(2) + '"></i></div>' : '<div></div>') + '<div><p>' + esc(ad) + '</p><b>' + sayi(v) + ' <small>/ ' + esc(max) + '</small></b></div></div>';
   }
   function detayHtml(p) {
-    var sirali = ['hacim', 'denge', 'ozgunluk', 'et', 'liste', 'memnuniyet'], kr = dilimler(D, p).sort(function (a, b) { return sirali.indexOf(a.k) - sirali.indexOf(b.k); }), a = maddeler(p.artilar), e = maddeler(p.eksiler), g = p.google, h, k;
+    var sirali = ['hacim', 'denge', 'ozgunluk', 'et', 'liste', 'memnuniyet'], kr = dilimler(D, p).sort(function (a, b) { return sirali.indexOf(a.k) - sirali.indexOf(b.k); }), a = maddeler(p.artilar), e = maddeler(p.eksiler), g = p.google, h, k, insta = (p.instagram || '').replace(/^@/, '').trim(); if (!/^[\w.]+$/.test(insta)) insta = '';
     h = '<div class="d-tepe"><div class="d-ozet cam koyu" aria-hidden="true"><span>' + esc(p.name) + '</span><b>' + sayi(p.total) + '</b></div><button class="d-kapat cam koyu" type="button" id="d-kapat" aria-label="Kapat"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="d-ust">' +
       '<p class="d-sira">' + Ust.pul(p) + '<span>' + (p.rank != null ? esc(p.rank) + '. sıra' : 'Taslak') + ' ' + (tadildi(p) ? '<em class="s-tat">Tattık</em> Puanı biz verdik' : AI + ' Google yorumlarının analizi, biz tadınca değişecek') + '</span></p>' +
-      '<div class="d-bas"><h2 id="d-ad">' + esc(p.name) + '</h2><b class="d-puan">' + sayi(p.total) + '</b></div>' +
+      '<div class="d-bas"><h2 id="d-ad">' + esc(p.name) + '</h2><b class="d-puan">' + sayi(p.total) + '</b>' + (insta ? '<a class="insta cam koyu" href="https://www.instagram.com/' + esc(insta) + '/" target="_blank" rel="noopener" aria-label="Instagram: @' + esc(insta) + '"><img src="/assets/img/insta.svg" width="34" height="34" alt=""><span>@' + esc(insta) + '</span></a>' : '') + '</div>' +
       (p.etiket || p.semt ? '<p class="d-adres">' + [p.etiket, p.semt].filter(Boolean).map(esc).join(' · ') + '</p>' : '') + (p.smash ? '<p class="d-adres">Menüsünde smash burger var.</p>' : '') + (p.adres ? '<p class="d-adres">' + esc(p.adres) + '</p>' : '') + (p.ziyaret_tarihi ? '<p class="d-adres">Ziyaret: ' + esc(tarih(p.ziyaret_tarihi)) + '</p>' : '') +
       (p.cover && p.cover.kind === 'photo' && guvenli(p.cover.url) ? '<img class="d-kapak" src="' + esc(p.cover.url) + '" alt="' + esc(p.name) + '">' : '') +
       '<div class="d-burger">' + kr.map(function (c, i) { return katHtml(c.k, c.puan / c.max, i, c.ad, c.puan, c.max); }).join('') + katHtml('toplam', p.total / 100, kr.length, 'Toplam', p.total, 100) + '</div></div><div class="d-ic">';
@@ -225,8 +227,8 @@
     }).join('') + '</ul></section>';
     var med = (p.media || []).filter(function (m) { return guvenli(m.url); });
     if (med.length) h += '<section class="d-blok"><h3>Fotoğraf ve video</h3><div class="d-galeri">' + med.map(function (m) { return '<figure>' + (m.kind === 'video' ? '<video controls preload="metadata" playsinline src="' + esc(m.url) + '"></video>' : '<img loading="lazy" src="' + esc(m.url) + '" alt="' + esc(p.name + ', ' + (m.slot_label || 'fotoğraf')) + '">') + (m.slot_label ? '<figcaption>' + esc(m.slot_label) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>';
-    var insta = (p.instagram || '').replace(/^@/, '').trim(), veri = g && tarih(g.as_of);
-    h += '<div class="d-eylem"><button class="dugme mavi" type="button" id="d-paylas">Skor kartını paylaş</button>' + (/^[\w.]+$/.test(insta) ? '<a class="bag" href="https://www.instagram.com/' + esc(insta) + '/" target="_blank" rel="noopener">Instagram: @' + esc(insta) + '</a>' : '') + '</div>';
+    var veri = g && tarih(g.as_of);
+    h += '<div class="d-eylem"><button class="dugme mavi" type="button" id="d-paylas">Skor kartını paylaş</button></div>';
     if (veri) h += '<p class="dipnot">Google verisi: ' + esc(veri) + '.</p>';
     return h + '</div>';
   }
@@ -311,8 +313,7 @@
       if (SAYFA === 'yontem') { yontem(); if (window.Ust) Ust.yereDon(true); return; }
       if (SAYFA === 'harita') { haritaHazir().catch(function () {}); if (q.get('yer')) haritaGoster(q.get('yer'), q.get('sube') ? Number(q.get('sube')) : null); return; }
       if (k && katlar().indexOf(k) >= 0) sira = k;
-      var yorum = d.places.reduce(function (t, p) { return t + (Number(p.google && p.google.reviews) || 0); }, 0);
-      $('b-ozet').textContent = tam(d.places.length) + ' burgerci, ' + tam(yorum) + ' Google yorumuna göre.';
+      $('b-ozet').textContent = tam(d.places.length) + ' burgerci, ' + tam(d.stats.reviews_total) + ' Google yorumuna göre.';
       if (d.stats && d.stats.tasted) { $('b-not').firstElementChild.textContent = 'Şimdiye kadar ' + tam(d.stats.tasted) + ' mekanı tattık.'; $('b-not').lastElementChild.textContent = 'Kalanların puanı AI analizi.'; }
       sekmeler(); not(); kurSatirlar(); diz(false); dockGor(); yolIsle(); if (window.Ust) Ust.yereDon(); if (q.get('studyo')) studyoYukle().catch(function () {});
       document.fonts.load('400 100px Gloock', 'Aş1').then(function () { Object.keys(satirlar).forEach(function (s) { satirlar[s].en = 0; }); boy(); kaydir(false); sekmeOk(); dockIz(true); if (window.Ust) Ust.yereDon(true); }, function () {});

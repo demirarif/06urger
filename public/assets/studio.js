@@ -40,7 +40,7 @@
       kind: KINDS.some(function (k) { return k[0] === kind; }) ? kind : 'liste',
       key: o.key || (o.kind === 'criterion' && o.criterion) || 'genel', slug: o.slug || '', burger: '',
       count: o.kind === 'podium' ? 3 : COUNTS.some(function (c) { return c[0] === Number(o.count); }) && o.count != null && o.count !== '' ? Number(o.count) : 10,
-      kapak: null, format: C.FORMATS[o.format] ? o.format : 'post', theme: C.THEMES[o.theme] ? o.theme : 'mavi', logo: C.LOGOS[o.logo] ? o.logo : 'amblem', ara: ''
+      kapak: null, format: C.FORMATS[o.format] ? o.format : 'post', theme: C.THEMES[o.theme] ? o.theme : 'mavi', logo: C.LOGOS[o.logo] ? o.logo : 'durbun-yazi', ara: ''
     };
     var data = null, slides = [], canvases = [], rendering = Promise.resolve();
 
@@ -94,8 +94,8 @@
         var t = C.THEMES[k]; return [k, '<i class="st-renk" style="background:' + t.bg + '"></i>' + esc(t.label)];
       }), st.theme));
       h += field('logo', 'Logo', seg('logo', Object.keys(C.LOGOS).map(function (k) {
-        return [k, (window.Brand && Brand.src ? '<img src="' + Brand.src(C.THEMES[st.theme].logo, k) + '" alt="" height="' + (k === 'yazi' ? 32 : 60) + '">' : '') + '<span>' + esc(C.LOGOS[k].label) + '</span>'];
-      }), st.logo, 'st-logolar" style="--zemin:' + C.THEMES[st.theme].bg + ';--yazi:' + C.THEMES[st.theme].text));
+        return [k, (window.Brand ? Brand.kucuk(k) : '') + '<span>' + esc(C.LOGOS[k].label) + '</span>'];
+      }), st.logo, 'st-logolar" style="--zemin:' + C.THEMES[st.theme].bg + ';--yazi:' + C.THEMES[st.theme].text + ';--ad:' + (st.theme === 'acik' ? C.THEMES.mavi.bg : C.THEMES[st.theme].text)));
       return h;
     }
     function refresh() { // seçenekleri yeniden yazar; odak ve listedeki yer durur

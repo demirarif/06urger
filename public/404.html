@@ -14,7 +14,7 @@
 <style>
 .yok { --isin-y: 44%; display: grid; align-content: center; justify-items: center; gap: clamp(26px, 4.4vh, 44px); min-height: 100vh; min-height: 100svh; padding: calc(var(--lh) + 46px) var(--kenar) 60px; color: var(--sut); text-align: center; }
 .yok { position: relative; } .yok > * { position: relative; } .yok::before { content: ''; position: absolute; inset: 0; background: radial-gradient(62% 40% at 50% 52%, rgba(15, 82, 152, .95) 34%, rgba(15, 82, 152, 0)); } /* yazının arkasında ışınlar söner */
-.yok h1 { max-width: 11em; font-size: clamp(42px, 7.6vw, 132px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.yok h1 { max-width: 11em; font-size: clamp(min(42px, 12.4vw), 7.6vw, 132px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
 .yok p { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; } .yok .dugme { text-decoration: none; } .yok .dugme:focus-visible { outline-color: var(--sut); }
 </style>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/uploads/*"}}]},"eagerness":"moderate"}]}</script>

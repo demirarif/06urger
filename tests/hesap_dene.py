@@ -65,7 +65,8 @@ try:
     for k in ('cheddar1111', 'tursu2222'): con.execute("insert into misafir_kod(kod,created_at) values(?,'x')", (k,))
     con.commit()
     s, o = a('GET', '/api/admin/overview'); yer = {x['slug']: x for x in o['places']}; F = yer['fourway']; Y = yer['frydam']
-    bekle('genel bakis', set(('criteria', 'tadim', 'slots', 'burgerler', 'stats', 'settings', 'places')) <= set(o) and o['burgerler'] == [] and o['stats']['tasted'] == 0 and o['stats']['places'] == 47, o['stats'])
+    bekle('genel bakis', set(('criteria', 'tadim', 'slots', 'burgerler', 'stats', 'settings', 'places')) <= set(o) and o['burgerler'] == [] and o['stats']['tasted'] == 0 and o['stats']['places'] == 45, o['stats'])
+    b = a('GET', '/api/public/benchmark')[1]; bekle('sayilar listeden toplanir', b['stats']['places'] == len(b['places']) == 45 and b['stats']['reviews_total'] == sum(p['google']['reviews'] for p in b['places']) == o['stats']['reviews_total'] and not {'frydam', 'piel-roja'} & {p['slug'] for p in b['places']}, b['stats'])
     bekle('mekan alanlari', F['tadim'] is None and F['ortalama'] is None and F['puanlar'] == [] and F['burger'] == '', F)
     g = K(P); bekle('misafir durum', g('GET', '/api/misafir/durum') == (200, {'misafir': None, 'site': ''}))
     bekle('oturumsuz', g('GET', '/api/misafir/mekanlar')[0] == 401)
@@ -74,7 +75,7 @@ try:
     bekle('bos kod', g('POST', '/api/misafir/giris', {'kod': '', 'ad': 'Ali'})[0] == 401)
     s, v = g('POST', '/api/misafir/giris', {'kod': ' TURŞU 2222', 'ad': '  Ali   Can '}); bekle('kod gevsek yazim', s == 200 and v == {'misafir': {'ad': 'Ali Can'}}, v)
     bekle('misafir cerezi', g.son.startswith('mid=') and 'HttpOnly' in g.son and 'Max-Age=172800' in g.son, g.son)
-    s, v = g('GET', '/api/misafir/mekanlar'); bekle('misafir mekanlar', s == 200 and len(v['places']) == 47 and len(v['tadim']) == 10 and set(v['places'][0]) == {'id', 'name', 'slug', 'benim'}, v if s != 200 else '')
+    s, v = g('GET', '/api/misafir/mekanlar'); bekle('misafir mekanlar', s == 200 and len(v['places']) == 45 and len(v['tadim']) == 10 and set(v['places'][0]) == {'id', 'name', 'slug', 'benim'}, v if s != 200 else '')
     fid, yid = F['id'], Y['id']
     bekle('notsuz', g('PUT', '/api/misafir/puan/%d' % fid, {'notlar': {}})[0] == 400)
     bekle('bilinmeyen kriter', g('PUT', '/api/misafir/puan/%d' % fid, {'notlar': {'xx': 3}})[0] == 400)
