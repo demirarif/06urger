@@ -45,7 +45,7 @@
   function fiyatSay(p) { return p.fiyat ? (Number(p.fiyat.iyi) || 0) + (Number(p.fiyat.kotu) || 0) : 0; }
   function katVar(k) { return k === 'genel' || k === 'burger' || (k === 'smash' ? D.places.some(function (p) { return p.smash; }) : k === 'fiyat' ? D.places.some(fiyatSay) : !!kriter(k)); }
   function katlar() { return Object.keys(KAT).concat(D.criteria.map(function (c) { return c.key; }).filter(function (k) { return !KAT[k]; })).filter(katVar); }
-  var IKON = { genel: 0, burger: 1, ozgunluk: 2, smash: 3, fiyat: 4, et: 5, denge: 6, memnuniyet: 7, liste: 8, hacim: 9 }; // kategori.webp içindeki sıra
+  var IKON = { genel: 0, burger: 1, ozgunluk: 2, smash: 3, fiyat: 4, et: 5, denge: 6, memnuniyet: 7, liste: 8, hacim: 9 }; // kategori-1.webp içindeki sıra
   function sekmeler() {
     $('sekmeler').innerHTML = '<span class="dock-iz hemen" id="dock-iz" aria-hidden="true"></span>' + katlar().map(function (key) {
       var c = kriter(key); return '<button type="button" class="sekme" data-sira="' + esc(key) + '" aria-pressed="' + (key === sira) + '"><i aria-hidden="true" style="--n:' + (IKON[key] == null ? 1 : IKON[key]) + '"></i><span>' + esc(KAT[key] || c.short || c.label) + '</span></button>';
