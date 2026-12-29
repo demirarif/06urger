@@ -85,7 +85,7 @@
   bottom: 28px;
   padding: 9px 20px;
   border-radius: 999px;
-  font-size: 14.5px;
+  font-size: var(--y-harita-kaynak);
   line-height: 1.3;
 }
 .h-kaynak a {
@@ -96,7 +96,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  font: 400 28px/1.4 var(--baslik);
+  font: 400 var(--y-uyari)/1.4 var(--baslik);
 }
 
 /* ---------- dar ekran ---------- */
@@ -106,7 +106,7 @@
     bottom: 16px;
     max-width: calc(100% - 100px);
     padding: 8px 22px;
-    font-size: 13.5px;
+    font-size: var(--y-harita-kaynak-dar);
   }
   .h-dugme {
     right: 14px;

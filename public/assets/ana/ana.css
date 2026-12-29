@@ -4,7 +4,7 @@
 .ilk5 {
   position: relative;
   z-index: 1;
-  padding: clamp(146px, 9vw, 174px) var(--kenar) clamp(56px, 7vw, 120px);
+  padding: var(--bosluk-ilk5);
   background: var(--tuy);
 }
 .ilk5-ust {
@@ -16,7 +16,7 @@
   flex-wrap: wrap;
 }
 .ilk5-ust h2 {
-  font-size: clamp(76px, min(11.5vw, 17svh), 210px);
+  font-size: var(--y-ilk5-baslik);
   line-height: 0.8;
   letter-spacing: -0.035em;
   margin-left: -0.03em;
@@ -28,12 +28,12 @@
   text-align: right;
 }
 .ilk5-ust p {
-  font: 400 clamp(23px, 2.2vw, 36px)/1.34 var(--baslik);
+  font: 400 var(--y-ilk5-alt)/1.34 var(--baslik);
   max-width: 14ch;
 }
 .ilk5-ust .ilk5-kim {
   max-width: none;
-  font: 500 clamp(18px, 1.4vw, 23px)/1.34 var(--metin);
+  font: 500 var(--y-ilk5-kim)/1.34 var(--metin);
 }
 .ilk5-kim span {
   display: block;
@@ -58,7 +58,7 @@
   gap: 0 2vw;
   padding: calc(var(--b) * var(--pu) + 5px) 0 calc(var(--b) * var(--pa) + 5px);
   text-decoration: none;
-  font-size: clamp(22px, 2.1vw, 36px);
+  font-size: var(--y-ilk5-satir);
   position: relative;
   transition:
     background 0.25s,
@@ -89,7 +89,7 @@
   gap: 0.42em;
 }
 .et-ai {
-  font-size: clamp(14px, 0.95vw, 17px);
+  font-size: var(--y-ilk5-etiket);
 }
 .tablo strong {
   display: block;
@@ -108,7 +108,7 @@
   padding: 0.3em 0.7em 0.36em;
   background: var(--kehribar);
   color: var(--murekkep);
-  font: 600 clamp(15px, 1.1vw, 19px)/1 var(--metin);
+  font: 600 var(--y-ilk5-tattik)/1 var(--metin);
   letter-spacing: 0;
   clip-path: polygon(
     var(--p) 0,
@@ -169,7 +169,7 @@
 .tablo-hata {
   padding: 60px 0;
   text-align: center;
-  font: 400 28px/1.4 var(--baslik);
+  font: 400 var(--y-uyari)/1.4 var(--baslik);
 }
 .tablo-hata .dugme {
   margin-top: 20px;
@@ -185,12 +185,12 @@ html:not(.js) .tablo-bekle span {
   margin-top: clamp(30px, 3.4vw, 54px);
 }
 .ilk5-alt .dugme {
-  min-height: 76px;
+  min-height: var(--boy-ilk5-dugme);
   padding: 0 50px 1px;
-  font-size: clamp(25px, 2.1vw, 36px);
+  font-size: var(--y-ilk5-dugme);
 }
 .ilk5-alt p {
-  font-size: clamp(18px, 1.4vw, 23px);
+  font-size: var(--y-ilk5-not);
   max-width: 34ch;
 }
 .ilk5-alt .ilk5-etiket {
@@ -211,23 +211,23 @@ html:not(.js) .tablo-bekle span {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
   gap: 30px clamp(28px, 5vw, 96px);
-  padding: clamp(60px, 8.4vw, 140px) var(--kenar) clamp(40px, 4.2vw, 84px);
+  padding: var(--bosluk-arastirma);
   background: var(--kehribar);
 }
 .arastirma h2 {
-  font-size: clamp(42px, 4.6vw, 86px);
+  font-size: var(--y-arastirma-baslik);
   line-height: 1.18;
   letter-spacing: -0.02em;
 }
 .ar-buyuk {
-  font: 400 clamp(27px, 3.1vw, 58px)/1.36 var(--baslik);
+  font: 400 var(--y-arastirma-buyuk)/1.36 var(--baslik);
   letter-spacing: -0.012em;
   text-wrap: pretty;
 }
 .ar-metin p + p {
   margin-top: clamp(20px, 2.2vw, 36px);
   max-width: 52ch;
-  font-size: clamp(19px, 1.5vw, 26px);
+  font-size: var(--y-arastirma-metin);
   line-height: 1.4;
   text-wrap: pretty;
 }
@@ -246,7 +246,7 @@ html:not(.js) .tablo-bekle span {
 }
 .ar-kart {
   position: relative;
-  padding: clamp(28px, 2.5vw, 54px) clamp(26px, 2.6vw, 56px) clamp(30px, 2.7vw, 58px);
+  padding: var(--bosluk-kart);
   border-radius: var(--pencere);
   background: var(--sut);
   --cubuk-r: var(--mavi);
@@ -260,14 +260,14 @@ html:not(.js) .tablo-bekle span {
   --cubuk-r: var(--kehribar);
 }
 .ar-kart h3 {
-  font-size: clamp(25px, 2.05vw, 44px);
+  font-size: var(--y-kart-baslik);
   line-height: 1.24;
   letter-spacing: -0.012em;
   text-wrap: balance;
 }
 .ar-kart p {
   margin-top: 5px;
-  font-size: clamp(17.5px, 1.15vw, 24px);
+  font-size: var(--y-kart-alt);
 }
 .ar-kart ol {
   margin-top: clamp(22px, 2vw, 42px);
@@ -283,7 +283,7 @@ html:not(.js) .tablo-bekle span {
   grid-template-columns: 1.24em minmax(0, 1fr);
   align-items: center;
   column-gap: 0.38em;
-  font: 400 clamp(29px, 2.15vw, 46px)/1 var(--baslik);
+  font: 400 var(--y-kart-sayi)/1 var(--baslik);
 }
 .ar-kart li b {
   grid-row: 1 / span 2;
@@ -291,7 +291,7 @@ html:not(.js) .tablo-bekle span {
   letter-spacing: -0.02em;
 }
 .ar-kart li span {
-  font: 600 clamp(17.5px, 1.1vw, 23px)/1.2 var(--metin);
+  font: 600 var(--y-kart-kriter)/1.2 var(--metin);
 }
 .ar-kart li i {
   height: clamp(13px, 0.94vw, 20px);
@@ -324,7 +324,7 @@ html:not(.js) .ar-kart .dugme {
     grid-template-columns: 1fr;
   }
   .ar-kart li {
-    font-size: 32px;
+    font-size: var(--y-kart-sayi-orta);
   }
 }
 @media (max-width: 700px) {
@@ -333,7 +333,7 @@ html:not(.js) .ar-kart .dugme {
     margin-top: 4px;
   }
   .ar-kart {
-    padding: 27px 20px 28px;
+    padding: var(--bosluk-kart-dar);
   }
   .ar-biz ol {
     display: grid;
@@ -341,7 +341,7 @@ html:not(.js) .ar-kart .dugme {
     grid-auto-flow: row;
   }
   .ar-kart li {
-    font-size: 28px;
+    font-size: var(--y-kart-sayi-dar);
   }
   .ar-kart .dugme {
     position: static;
@@ -363,7 +363,7 @@ html:not(.js) .ar-kart .dugme {
   }
   .tablo a {
     grid-template-columns: 0.9em var(--lk1, 0) minmax(0, 1fr) 2.25em;
-    font-size: clamp(19px, 5vw, 30px);
+    font-size: var(--y-ilk5-satir-dar);
     padding: calc(var(--b) * var(--pu) + 7px) 0 calc(var(--b) * var(--pa) + 7px);
   }
   .ilk5-alt .dugme {

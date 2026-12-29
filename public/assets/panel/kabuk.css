@@ -30,7 +30,7 @@
   justify-items: start;
 }
 .ad-brand > span:last-child {
-  font: 400 24px/1.3 var(--baslik);
+  font: 400 var(--y-p-marka-alt)/1.3 var(--baslik);
 }
 .ad-nav {
   display: grid;
@@ -43,7 +43,7 @@
   min-height: 50px;
   padding: 0 20px;
   font-weight: 700;
-  font-size: 18px;
+  font-size: var(--y-p-menu);
   text-decoration: none;
   border-radius: 999px;
   transition: background-color var(--gecis);
@@ -71,7 +71,7 @@
 .ad-main {
   width: 100%;
   max-width: 1240px;
-  padding: 34px clamp(16px, 4vw, 52px) 80px;
+  padding: var(--bosluk-p-sayfa);
   outline: 0;
 }
 .ad-head {
@@ -83,7 +83,7 @@
   margin-bottom: 26px;
 }
 .ad-head h1 {
-  font-size: clamp(38px, 4.6vw, 62px);
+  font-size: var(--y-p-baslik);
   line-height: 1.24;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
@@ -98,14 +98,14 @@
 }
 .ad-card {
   margin-bottom: 18px;
-  padding: 24px 28px;
+  padding: var(--bosluk-p-kart);
   border-radius: var(--pencere);
   background: var(--sut);
   box-shadow: var(--kart);
 }
 .ad-card h2 {
   margin-bottom: 14px;
-  font-size: 26px;
+  font-size: var(--y-p-kart-baslik);
 }
 .ad-cardhead {
   display: flex;
@@ -169,14 +169,14 @@
     min-height: 58px;
     padding: 6px 2px;
     border-radius: var(--kutu);
-    font-size: min(14.5px, 3.4vw);
+    font-size: var(--y-p-menu-dar);
     line-height: 1.2;
     text-align: center;
   }
   .ad-main {
-    padding: 20px 14px 170px;
+    padding: var(--bosluk-p-sayfa-dar);
   }
   .ad-card {
-    padding: 20px 18px;
+    padding: var(--bosluk-p-kart-dar);
   }
 }

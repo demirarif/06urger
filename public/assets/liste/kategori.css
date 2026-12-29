@@ -46,7 +46,7 @@
   border-radius: 999px;
   background: none;
   color: inherit;
-  font: 600 clamp(13px, 0.95vw, 15.5px)/1.2 var(--metin);
+  font: 600 var(--y-kategori)/1.2 var(--metin);
   white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -161,7 +161,7 @@
     --yan: 20px;
     min-width: 92px;
     padding: 3px var(--yan) 12px;
-    font-size: 14px;
+    font-size: var(--y-kategori-dar);
   }
   .sekmeler {
     padding: 6px;

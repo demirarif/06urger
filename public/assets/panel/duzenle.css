@@ -21,14 +21,14 @@
 }
 .ad-fiyat legend {
   padding: 0 0 6px;
-  font: 400 21px/1.3 var(--baslik);
+  font: 400 var(--y-p-fiyat-baslik)/1.3 var(--baslik);
 }
 .ad-fiyat .ad-field {
   width: 150px;
 }
 .ad-fiyat small {
   flex-basis: 100%;
-  font-size: 16px;
+  font-size: var(--y-p-fiyat-not);
   color: var(--soluk);
 }
 .ad-switches {
@@ -75,7 +75,7 @@
   justify-self: start;
 }
 .ad-form > small {
-  font-size: 16px;
+  font-size: var(--y-p-form-not);
   color: var(--soluk);
 }
 

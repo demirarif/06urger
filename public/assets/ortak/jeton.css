@@ -51,3 +51,196 @@
     inset 0 1.5px 0 rgba(255, 255, 255, 0.8), inset 0 -2px 1px rgba(160, 90, 0, 0.22), 0 1px 3px rgba(40, 24, 0, 0.3);
   --cukur: inset 0 1.5px 3px rgba(27, 29, 36, 0.2), inset 0 0 0 1px rgba(27, 29, 36, 0.06), 0 1px 0 #fff;
 }
+
+/* ---------- yazı boyları: hepsi burada ----------
+   Adlar göreve göredir, değere göre değil; boyu burada değiştir, sayfanın kuralına dokunma. Yanındaki not kullanıldığı seçicidir.
+   -dar telefonda ya da dik ekranda, -orta ara genişlikte, -kisa ve -yatik alçak ekranda geçerli olan boydur. */
+:root {
+  /* her sayfa */
+  --y-metin: 19px; /* body */
+
+  /* ortak parçalar */
+  --y-dugme: clamp(21px, 1.6vw, 26px); /* .dugme */
+  --y-insta: clamp(20px, 1.5vw, 25px); /* .insta */
+  --y-etiket: 15px; /* .et-ai */
+  --y-etiket-tattik: 16px; /* .s-tat */
+
+  /* menü ve alt bölüm */
+  --y-menu: clamp(17px, 1.1vw, 20px); /* .menu a */
+  --y-menu-dar: min(23px, 5.9vw); /* .menu a · (max-width: 760px) */
+  --y-alt-soru: clamp(34px, 4.3vw, 84px); /* .alt-soru */
+  --y-alt-soru-dar: clamp(32px, 9.4vw, 60px); /* .alt-soru · (max-width: 760px) */
+  --y-alt-bag: clamp(18px, 1.3vw, 22px); /* .alt nav a */
+
+  /* iç sayfalar */
+  --y-gecis: clamp(32px, 3.9vw, 76px); /* .gecis a */
+  --y-uyari: 28px; /* .js-yok, .tablo-bekle, .tablo-hata, .bekle, .bos, .hata, .h-yok */
+  --y-sayfa-baslik: clamp(48px, 5.4vw, 104px); /* .h-ust h1 */
+  --y-sayfa-baslik-dar: min(48px, 13vw); /* .h-ust h1 · (max-width: 640px) */
+  --y-sayfa-alt: clamp(19px, 1.5vw, 29px); /* .h-ust p */
+
+  /* ana sayfa: giriş */
+  --y-tanitim: clamp(18px, 1.4vw, 24px); /* .tanitim p */
+  --y-tanitim-dar: clamp(17px, 2.6vw, 24px); /* .tanitim p · (max-aspect-ratio: 86/100) */
+  --y-zirve-not: clamp(17px, 1.3vw, 21px); /* .zirve span */
+  --y-zirve-ad: clamp(26px, 2.3vw, 40px); /* .zirve strong */
+  --y-zirve-puan: clamp(56px, 5.6vw, 100px); /* .zirve b */
+  --y-soru: clamp(38px, 4.7vw, 92px); /* h1 */
+  --y-soru-dar: min(12vw, 5.6svh); /* h1 · (max-aspect-ratio: 86/100) */
+  --y-tanitim-dugme-dar: 22px; /* .tanitim .dugme · (max-aspect-ratio: 86/100) */
+
+  /* ana sayfa: açılan burger */
+  --y-acilim-baslik: clamp(40px, 4.3vw, 84px); /* .ac-bas h2 */
+  --y-acilim-baslik-dar: clamp(34px, 10.4vw, 80px); /* .canli .ac-bas h2 · (max-aspect-ratio: 86/100) */
+  --y-acilim-metin: clamp(19px, 1.55vw, 27px); /* .ac-bas p */
+  --y-acilim-metin-dar: clamp(18px, 2.7vw, 25px); /* .canli .ac-bas p · (max-aspect-ratio: 86/100) */
+  --y-kriter-sayi-duz: 54px; /* .ac-kriter b */
+  --y-kriter-ad-duz: 27px; /* .ac-kriter h3 */
+  --y-yuz: clamp(116px, min(13.6vw, 26svh), 270px); /* .canli .ac-yuz b */
+  --y-yuz-orta: clamp(
+    100px,
+    min(11.6vw, 26svh),
+    270px
+  ); /* .canli .ac-yuz b · (min-aspect-ratio: 86/100) and (max-aspect-ratio: 3/2) */
+  --y-kriter-sayi: clamp(140px, min(17vw, 31svh), 330px); /* .canli .ac-kriter b */
+  --y-kriter-sayi-dar: clamp(88px, 27vw, 200px); /* .canli .ac-kriter b · (max-aspect-ratio: 86/100) */
+  --y-kriter-ad: clamp(31px, 3.05vw, 58px); /* .canli .ac-kriter h3 */
+  --y-kriter-ad-dar: clamp(23px, 6.4vw, 48px); /* .canli .ac-kriter h3 · (max-aspect-ratio: 86/100) */
+  --y-kriter-metin: clamp(18px, 1.42vw, 25px); /* .canli .ac-kriter p */
+  --y-kriter-metin-dar: clamp(16.5px, 2.5vw, 24px); /* .canli .ac-kriter p · (max-aspect-ratio: 86/100) */
+  --y-kriter-metin-kisa: 16px; /* .canli .ac-kriter p · (max-aspect-ratio: 86/100) and (max-height: 720px) */
+  --y-hesap: clamp(17px, 1.36vw, 23px); /* .canli .ac-hesap */
+  --y-hesap-yatik: 15px; /* .canli .ac-hesap · (min-aspect-ratio: 86/100) and (max-height: 459px) */
+  --y-hesap-toplam: clamp(58px, 5.6vw, 104px); /* .ac-hesap .ac-toplam b */
+  --y-hesap-toplam-dar: 34px; /* .ac-hesap .ac-toplam b · (max-aspect-ratio: 86/100) */
+  --y-hesap-toplam-yatik: 46px; /* .ac-hesap .ac-toplam b · (min-aspect-ratio: 86/100) and (max-height: 459px) */
+  --y-son-duz: clamp(30px, 4vw, 70px); /* .ac-son */
+  --y-son: min(4.5vw, 9.4svh); /* .canli .ac-son */
+  --y-son-dar: clamp(36px, 10.4vw, 92px); /* .canli .ac-son · (max-aspect-ratio: 86/100) */
+
+  /* ana sayfa: ilk 5 ve araştırma */
+  --y-ilk5-baslik: clamp(76px, min(11.5vw, 17svh), 210px); /* .ilk5-ust h2 */
+  --y-ilk5-alt: clamp(23px, 2.2vw, 36px); /* .ilk5-ust p */
+  --y-ilk5-kim: clamp(18px, 1.4vw, 23px); /* .ilk5-ust .ilk5-kim */
+  --y-ilk5-satir: clamp(22px, 2.1vw, 36px); /* .tablo a */
+  --y-ilk5-satir-dar: clamp(19px, 5vw, 30px); /* .tablo a · (max-aspect-ratio: 86/100) */
+  --y-ilk5-etiket: clamp(14px, 0.95vw, 17px); /* .et-ai */
+  --y-ilk5-tattik: clamp(15px, 1.1vw, 19px); /* .tattik */
+  --y-ilk5-dugme: clamp(25px, 2.1vw, 36px); /* .ilk5-alt .dugme */
+  --y-ilk5-not: clamp(18px, 1.4vw, 23px); /* .ilk5-alt p */
+  --y-arastirma-baslik: clamp(42px, 4.6vw, 86px); /* .arastirma h2 */
+  --y-arastirma-buyuk: clamp(27px, 3.1vw, 58px); /* .ar-buyuk */
+  --y-arastirma-metin: clamp(19px, 1.5vw, 26px); /* .ar-metin p + p */
+  --y-kart-baslik: clamp(25px, 2.05vw, 44px); /* .ar-kart h3 */
+  --y-kart-alt: clamp(17.5px, 1.15vw, 24px); /* .ar-kart p */
+  --y-kart-sayi: clamp(29px, 2.15vw, 46px); /* .ar-kart li */
+  --y-kart-sayi-orta: 32px; /* .ar-kart li · (max-width: 1100px) */
+  --y-kart-sayi-dar: 28px; /* .ar-kart li · (max-width: 700px) */
+  --y-kart-kriter: clamp(17.5px, 1.1vw, 23px); /* .ar-kart li span */
+
+  /* benchmark: kategori çubuğu */
+  --y-kategori: clamp(13px, 0.95vw, 15.5px); /* .sekme */
+  --y-kategori-dar: 14px; /* .sekme · (max-width: 760px) */
+
+  /* benchmark: başlık, arama, liste */
+  --y-liste-baslik: clamp(60px, 8.8vw, 184px); /* .b-baslik */
+  --y-liste-baslik-dar: 13.9vw; /* .b-baslik · (max-width: 640px) */
+  --y-liste-not: clamp(20px, 1.8vw, 38px); /* .b-not */
+  --y-liste-not-dar: min(20px, 5.4vw); /* .b-not · (max-width: 640px) */
+  --y-liste-soru: clamp(15.5px, 1.14vw, 23px); /* .b-soru */
+  --y-liste-soru-dar: 17px; /* .b-soru · (max-width: 640px) */
+  --y-liste-ozet: clamp(16px, 1.2vw, 25px); /* #b-ozet */
+  --y-liste-ozet-dar: min(17px, 4.35vw); /* #b-ozet · (max-width: 640px) */
+  --y-ara: 19px; /* .ara input */
+  --y-ara-dar: 17px; /* .ara input · (max-width: 380px) */
+  --y-kat-aciklama: clamp(18px, 1.3vw, 22px); /* .kat p */
+  --y-kat-aciklama-dar: 18px; /* .kat p · (max-width: 640px) */
+  --y-kat-ai: clamp(17px, 1.2vw, 20px); /* .kat .kat-ai */
+  --y-paylas: clamp(17px, 1.15vw, 19px); /* .paylas */
+  --y-satir-sira: 22px; /* .s-no */
+  --y-satir-sira-dar: 20px; /* .s-no · (max-width: 900px) */
+  --y-satir-alt: 16px; /* .s-ad small */
+  --y-satir-google: 18px; /* .s-g */
+  --y-satir-google-dar: 16.5px; /* .s-g · (max-width: 900px) */
+  --y-satir-google-alt: 15.5px; /* .s-g small */
+  --y-satir-google-alt-dar: 16.5px; /* .s-g small · (max-width: 900px) */
+  --y-satir-fiyat: 17px; /* .fiyat .s-f */
+  --y-satir-fiyat-dar: 16.5px; /* .fiyat .s-f · (max-width: 900px) */
+  --y-liste-ara-baslik: clamp(22px, 1.8vw, 30px); /* .az-bas h2 */
+  --y-satir-puan: clamp(29px, 2.5vw, 42px); /* .s-puan */
+  --y-satir-puan-dar: 31px; /* .s-puan · (max-width: 900px) */
+  --y-uyari-alt: 20px; /* .bos small */
+
+  /* mekan detayı */
+  --y-detay-ozet: 22px; /* .d-ozet */
+  --y-detay-ozet-dar: 20px; /* .d-ozet · (max-width: 640px) */
+  --y-detay-sira: 19px; /* .d-sira */
+  --y-detay-sira-dar: 15.5px; /* .d-sira · (max-width: 640px) */
+  --y-detay-ad: clamp(44px, 5.4vw, 82px); /* .d-bas h2 */
+  --y-detay-ad-dar: 46px; /* .d-bas h2 · (max-width: 640px) */
+  --y-detay-puan: clamp(76px, 7.6vw, 112px); /* .d-puan */
+  --y-detay-puan-dar: 80px; /* .d-puan · (max-width: 640px) */
+  --y-detay-insta: 19px; /* .d-bas .insta */
+  --y-detay-insta-dar: 17.5px; /* .d-bas .insta · (max-width: 640px) */
+  --y-detay-kriter: 18px; /* .kt p */
+  --y-detay-kriter-dar: 16.5px; /* .kt p · (max-width: 640px) */
+  --y-detay-kriter-puan: 33px; /* .kt b */
+  --y-detay-kriter-puan-dar: 27px; /* .kt b · (max-width: 640px) */
+  --y-detay-kriter-tam: 17px; /* .kt b small */
+  --y-detay-baslik: clamp(27px, 2.3vw, 36px); /* .d-blok h3 */
+  --y-detay-madde: 19px; /* .d-ae li */
+  --y-detay-yorum: clamp(23px, 2vw, 30px); /* .d-yorum p */
+  --y-detay-google: 84px; /* .g-puan b */
+  --y-detay-google-satir: 17px; /* .g-sat */
+  --y-detay-tadim-puan: 25px; /* .d-tadim b */
+  --y-detay-tadim-tam: 16.5px; /* .d-tadim small */
+  --y-detay-konum-not: 16.5px; /* .d-konum small */
+  --y-detay-konum-adres: 17px; /* .d-konum p */
+  --y-bag: 18px; /* .bag */
+  --y-detay-resim-alti: 16.5px; /* .d-galeri figcaption */
+  --y-dipnot: 16.5px; /* .dipnot */
+
+  /* harita */
+  --y-harita-kaynak: 14.5px; /* .h-kaynak */
+  --y-harita-kaynak-dar: 13.5px; /* .h-kaynak · (max-width: 640px) */
+
+  /* nasıl puanlıyoruz */
+  --y-yontem-baslik: clamp(28px, 2.6vw, 58px); /* .yontem h2 */
+  --y-yontem-baslik-dar: min(36px, 10.4vw); /* .yontem h2 · (max-width: 640px) */
+  --y-yontem-metin: clamp(18px, 1.3vw, 24px); /* .y-metin */
+  --y-yontem-son: clamp(25px, 2.5vw, 50px); /* .y-son */
+
+  /* kriter listeleri ve penceresi */
+  --y-neye-ad: clamp(21px, 1.6vw, 32px); /* .ny-liste h3 */
+  --y-neye-metin: clamp(17px, 1.15vw, 21px); /* .ny-liste p */
+  --y-neye-kisa-sayi: 27px; /* .ny-liste.kisa b */
+  --y-neye-kisa-ad: 18px; /* .ny-liste.kisa h3 */
+  --y-neye-kisa-ad-dar: 16.5px; /* .ny-liste.kisa h3 · (max-width: 1020px) */
+  --y-neye-baslik: 29px; /* .ny-sutun h2 */
+  --y-neye-baslik-dar: min(26px, 6.2vw); /* .ny-sutun h2 · (max-width: 1020px) */
+  --y-neye-bag: 20px; /* .ny-son a */
+
+  /* bölüm boşlukları ve kontrol boyları */
+  --boy-dugme: 58px; /* .dugme */
+  --boy-insta: 60px; /* .insta */
+  --bosluk-alt: clamp(52px, 6.4vw, 110px) var(--kenar) clamp(30px, 3.2vw, 52px); /* .alt */
+  --bosluk-gecis: 24px var(--kenar) 28px; /* .gecis a */
+  --boy-gecis: clamp(130px, 14vw, 250px); /* .gecis a */
+  --boy-gecis-dar: 124px; /* .gecis a · (max-width: 640px) */
+  --bosluk-sayfa-baslik: clamp(10px, 1.2vw, 24px) var(--kenar) clamp(14px, 1.5vw, 28px); /* .h-ust */
+  --bosluk-acilim: clamp(56px, 8vw, 120px) var(--kenar); /* .acilim */
+  --bosluk-ilk5: clamp(146px, 9vw, 174px) var(--kenar) clamp(56px, 7vw, 120px); /* .ilk5 */
+  --boy-ilk5-dugme: 76px; /* .ilk5-alt .dugme */
+  --bosluk-arastirma: clamp(60px, 8.4vw, 140px) var(--kenar) clamp(40px, 4.2vw, 84px); /* .arastirma */
+  --bosluk-kart: clamp(28px, 2.5vw, 54px) clamp(26px, 2.6vw, 56px) clamp(30px, 2.7vw, 58px); /* .ar-kart */
+  --bosluk-kart-dar: 27px 20px 28px; /* .ar-kart · (max-width: 700px) */
+  --bosluk-liste-baslik: clamp(18px, 2vw, 40px) var(--kenar) clamp(24px, 2.6vw, 48px); /* .b-baslik */
+  --boy-ara: 50px; /* .ara */
+  --bosluk-kat: clamp(20px, 1.8vw, 32px) var(--kenar) 10px; /* .kat */
+  --boy-paylas: 50px; /* .paylas */
+  --bosluk-liste: 0 var(--kenar) 156px; /* .satirlar */
+  --bosluk-detay-ust: 22px var(--y) 40px; /* .d-ust */
+  --bosluk-detay-ic: 6px clamp(20px, 3vw, 44px) 44px; /* .d-ic */
+  --bosluk-detay-blok: 30px 0 32px; /* .d-blok */
+  --bosluk-yontem: clamp(36px, 3.6vw, 72px) clamp(28px, 3.4vw, 72px) clamp(48px, 4.6vw, 90px) var(--kenar); /* .yontem */
+}

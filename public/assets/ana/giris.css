@@ -125,7 +125,7 @@
   width: min(34vw, 470px);
 }
 .tanitim p {
-  font-size: clamp(18px, 1.4vw, 24px);
+  font-size: var(--y-tanitim);
   line-height: 1.34;
   margin-bottom: 20px;
   text-wrap: pretty;
@@ -141,14 +141,14 @@
   text-align: right;
 }
 .zirve span {
-  font-size: clamp(17px, 1.3vw, 21px);
+  font-size: var(--y-zirve-not);
   margin-bottom: 9px;
 }
 .zirve strong {
-  font: 400 clamp(26px, 2.3vw, 40px)/1.15 var(--baslik);
+  font: 400 var(--y-zirve-ad)/1.15 var(--baslik);
 }
 .zirve b {
-  font: 400 clamp(56px, 5.6vw, 100px)/1 var(--baslik);
+  font: 400 var(--y-zirve-puan)/1 var(--baslik);
   letter-spacing: -0.02em;
   margin: 6px 0 -0.12em;
 }
@@ -162,7 +162,7 @@ h1 {
   left: var(--kenar);
   top: 44%;
   translate: 0 -50%;
-  font: 400 clamp(38px, 4.7vw, 92px)/1.08 var(--baslik);
+  font: 400 var(--y-soru)/1.08 var(--baslik);
   letter-spacing: -0.02em;
   width: min-content;
 }
@@ -217,7 +217,7 @@ h1 {
   }
   .tanitim p {
     color: var(--murekkep);
-    font-size: clamp(17px, 2.6vw, 24px);
+    font-size: var(--y-tanitim-dar);
     margin-bottom: 13px;
   }
   .canli .tanitim .gelen {
@@ -238,7 +238,7 @@ h1 {
   }
   .tanitim .dugme {
     width: 100%;
-    font-size: 22px;
+    font-size: var(--y-tanitim-dugme-dar);
     --ust-r: #2f7fd0;
     --orta-r: #1561ab;
     --alt-r: #0b4680;
@@ -258,7 +258,7 @@ h1 {
     width: min-content;
     margin: 0 auto;
     text-align: center;
-    font-size: min(12vw, 5.6svh);
+    font-size: var(--y-soru-dar);
   }
   .duran {
     --b: min(74vw, 34.2svh);

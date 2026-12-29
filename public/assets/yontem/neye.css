@@ -40,7 +40,7 @@
   letter-spacing: -0.02em;
 }
 .ny-liste h3 {
-  font-size: clamp(21px, 1.6vw, 32px);
+  font-size: var(--y-neye-ad);
   line-height: 1.25;
 }
 .ny-liste i,
@@ -72,7 +72,7 @@
   );
 }
 .ny-liste p {
-  font-size: clamp(17px, 1.15vw, 21px);
+  font-size: var(--y-neye-metin);
   line-height: 1.36;
   text-wrap: balance;
 }
@@ -93,11 +93,11 @@
 .ny-liste.kisa b {
   grid-row: 1;
   margin: 0;
-  font-size: 27px;
+  font-size: var(--y-neye-kisa-sayi);
   line-height: 1.15;
 }
 .ny-liste.kisa h3 {
-  font: 600 18px/1.2 var(--metin);
+  font: 600 var(--y-neye-kisa-ad)/1.2 var(--metin);
 }
 .ny-liste.kisa i {
   grid-column: 3;
@@ -181,7 +181,7 @@
   max-width: calc(100% + 52px);
   margin: 0 0 18px -26px;
   padding: 12px 26px 11px;
-  font-size: 29px;
+  font-size: var(--y-neye-baslik);
   line-height: 1.2;
   letter-spacing: -0.01em;
   border-radius: 999px;
@@ -211,7 +211,7 @@
   align-items: center;
   min-height: 44px;
   font-weight: 700;
-  font-size: 20px;
+  font-size: var(--y-neye-bag);
   text-decoration-color: var(--kehribar);
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
@@ -265,7 +265,7 @@ body:has(> .neye[open]) {
     max-width: 100%;
     margin-left: 0;
     padding: 10px 20px 9px;
-    font-size: min(26px, 6.2vw);
+    font-size: var(--y-neye-baslik-dar);
   }
   .ny-sutun:not(.secili) h2 {
     padding-inline: 0;
@@ -274,7 +274,7 @@ body:has(> .neye[open]) {
     grid-template-columns: 38px 146px minmax(0, 1fr);
   }
   .ny-liste.kisa h3 {
-    font-size: 16.5px;
+    font-size: var(--y-neye-kisa-ad-dar);
   }
   .ny-son {
     padding: 12px 20px 22px;

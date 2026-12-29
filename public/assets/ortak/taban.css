@@ -11,7 +11,7 @@ html {
 body {
   margin: 0;
   color: var(--murekkep);
-  font: 500 19px/1.45 var(--metin);
+  font: 500 var(--y-metin)/1.45 var(--metin);
   -webkit-font-smoothing: antialiased;
 }
 h1,

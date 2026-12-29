@@ -17,7 +17,7 @@
   color: var(--sut);
 }
 .ad-hero h2 {
-  font-size: clamp(32px, 3.6vw, 46px);
+  font-size: var(--y-p-pano-baslik);
   letter-spacing: -0.01em;
 }
 .ad-hero p {
@@ -55,14 +55,14 @@
   box-shadow: var(--kart);
 }
 .ad-stat b {
-  font: 400 44px/1.1 var(--baslik);
+  font: 400 var(--y-p-pano-sayi)/1.1 var(--baslik);
 }
 .ad-stat.is-uyari b {
   color: var(--kirmizi);
 }
 .ad-stat.is-kucuk b {
   padding: 13px 0;
-  font-size: 27px;
+  font-size: var(--y-p-pano-yazi);
 }
 .ad-kodlar li,
 .ad-mnotlar li {
@@ -83,7 +83,7 @@
   gap: 2px;
 }
 .ad-kod {
-  font: 400 27px/1.3 var(--baslik);
+  font: 400 var(--y-p-kod)/1.3 var(--baslik);
 }
 .is-kapali .ad-kod {
   text-decoration: line-through;
@@ -102,7 +102,7 @@
 }
 .ad-kodform input.ad-kod {
   max-width: 420px;
-  font: 400 27px/1.3 var(--baslik);
+  font: 400 var(--y-p-kod)/1.3 var(--baslik);
 }
 .ad-kodis .ad-btn,
 .ad-mis .ad-btn {
@@ -179,7 +179,7 @@
   border-radius: var(--kutu);
   background: var(--mavi);
   color: var(--sut);
-  font: 700 17px/1.2 var(--metin);
+  font: 700 var(--y-p-logo-secim)/1.2 var(--metin);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -241,7 +241,7 @@
 .ad-tipbox summary::after {
   content: '+';
   margin-left: auto;
-  font-size: 24px;
+  font-size: var(--y-p-ipucu-ok);
   line-height: 1;
   color: var(--mavi);
 }
@@ -268,7 +268,7 @@
     padding: 16px 20px;
   }
   .ad-stat.is-kucuk b {
-    font-size: 22px;
+    font-size: var(--y-p-pano-yazi-dar);
   }
   .ad-hero {
     padding: 24px 20px;

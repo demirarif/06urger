@@ -26,7 +26,7 @@
 .ad-rank {
   flex: none;
   width: 34px;
-  font-size: 21px;
+  font-size: var(--y-p-satir-sira);
   line-height: 1.2;
 }
 .ad-rowmain {
@@ -36,7 +36,7 @@
   gap: 6px;
 }
 .ad-rowname {
-  font: 400 21px/1.3 var(--baslik);
+  font: 400 var(--y-p-satir-ad)/1.3 var(--baslik);
   text-decoration: none;
   overflow-wrap: anywhere;
 }
@@ -44,7 +44,7 @@ a.ad-rowname:hover {
   color: var(--mavi);
 }
 .ad-total {
-  font-size: 26px;
+  font-size: var(--y-p-satir-puan);
   line-height: 1.2;
 }
 .ad-chips {
@@ -60,7 +60,7 @@ a.ad-rowname:hover {
   padding: 2px 12px 3px;
   border-radius: 999px;
   background: var(--duman);
-  font-size: 15.5px;
+  font-size: var(--y-p-etiket);
   font-weight: 600;
   white-space: nowrap;
 }

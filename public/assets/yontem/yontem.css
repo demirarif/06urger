@@ -13,7 +13,7 @@
   display: grid;
   grid-row: span 3;
   grid-template-rows: subgrid;
-  padding: clamp(36px, 3.6vw, 72px) clamp(28px, 3.4vw, 72px) clamp(48px, 4.6vw, 90px) var(--kenar);
+  padding: var(--bosluk-yontem);
 }
 .y-biz {
   padding-left: clamp(28px, 3.4vw, 72px);
@@ -22,7 +22,7 @@
   color: var(--sut);
 }
 .yontem h2 {
-  font-size: clamp(28px, 2.6vw, 58px);
+  font-size: var(--y-yontem-baslik);
   line-height: 1.2;
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -30,7 +30,7 @@
 .y-metin {
   margin: 10px 0 clamp(26px, 2.6vw, 50px);
   max-width: 60ch;
-  font-size: clamp(18px, 1.3vw, 24px);
+  font-size: var(--y-yontem-metin);
   line-height: 1.42;
   text-wrap: balance;
 }
@@ -42,7 +42,7 @@
 } /* listelerin kendisi neye.css'te */
 .y-son {
   max-width: 21ch;
-  font: 400 clamp(25px, 2.5vw, 50px)/1.24 var(--baslik);
+  font: 400 var(--y-yontem-son)/1.24 var(--baslik);
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
@@ -64,7 +64,7 @@
 }
 @media (max-width: 640px) {
   .yontem h2 {
-    font-size: min(36px, 10.4vw);
+    font-size: var(--y-yontem-baslik-dar);
     white-space: normal;
     text-wrap: balance;
   }

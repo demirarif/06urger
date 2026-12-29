@@ -6,6 +6,31 @@
   --kirmizi: #a82a15;
   --yan: max(20px, env(safe-area-inset-left));
 }
+
+/* ---------- yazı boyları: hepsi burada ----------
+   Adlar göreve göredir, değere göre değil; boyu burada değiştir, sayfanın kuralına dokunma. Yanındaki not kullanıldığı seçicidir.
+   -dar telefonda ya da dik ekranda, -orta ara genişlikte, -kisa ve -yatik alçak ekranda geçerli olan boydur. */
+:root {
+  --y-m-baslik: clamp(34px, 9vw, 52px); /* .ms h1 */
+  --y-m-alan-ad: 21px; /* .ms-alan label */
+  --y-m-alan-not: 16px; /* .ms-alan small */
+  --y-m-alan: 20px; /* .ms input[type='text'],  … */
+  --y-m-ust-bag: 18px; /* .ms-cikis, .ms-geri */
+  --y-m-mekan: 21px; /* .ms-ad */
+  --y-m-mekan-puan: 23px; /* .ms-benim */
+  --y-m-etiket: 16px; /* .ms-taslak */
+  --y-m-kriter: 23px; /* .ms-not label */
+  --y-m-kriter-sayi: 32px; /* .ms-sayi */
+  --y-m-kriter-bos: 18px; /* .is-bos .ms-sayi */
+  --y-m-kriter-not: 17px; /* .ms-acik */
+  --y-m-kriter-dugme: 28px; /* .ms-ayar button */
+  --y-m-pay: 17px; /* .ms-pay */
+  --y-m-sil: 17px; /* .ms-sil */
+  --y-m-toplam: 36px; /* .ms-toplam b */
+  --y-m-toplam-not: 16px; /* .ms-toplam small */
+  --y-m-son: 23px; /* .ms-sonpuan */
+  --y-m-son-puan: 76px; /* .ms-sonpuan b */
+}
 .ms {
   min-height: 100vh;
   min-height: 100dvh;
@@ -16,7 +41,7 @@ noscript {
   padding: 40px 20px;
 }
 .ms h1 {
-  font-size: clamp(34px, 9vw, 52px);
+  font-size: var(--y-m-baslik);
   line-height: 1.12;
   overflow-wrap: anywhere;
   text-wrap: balance;
@@ -35,7 +60,7 @@ textarea {
   gap: 8px;
 }
 .ms-alan label {
-  font: 400 21px/1.3 var(--baslik);
+  font: 400 var(--y-m-alan-ad)/1.3 var(--baslik);
 }
 .ms-alan label {
   display: flex;
@@ -44,7 +69,7 @@ textarea {
   gap: 2px 12px;
 }
 .ms-alan small {
-  font: 500 16px/1 var(--metin);
+  font: 500 var(--y-m-alan-not)/1 var(--metin);
   color: var(--soluk);
   white-space: nowrap;
 }
@@ -61,7 +86,7 @@ textarea {
   box-shadow:
     inset 0 1.5px 3px rgba(27, 29, 36, 0.16),
     0 0 0 1px rgba(27, 29, 36, 0.1);
-  font-size: 20px;
+  font-size: var(--y-m-alan);
   -webkit-appearance: none;
   appearance: none;
 }
@@ -161,7 +186,7 @@ textarea {
   padding: 0;
   border: 0;
   background: none;
-  font-size: 18px;
+  font-size: var(--y-m-ust-bag);
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
@@ -246,11 +271,11 @@ textarea {
 }
 .ms-ad {
   min-width: 0;
-  font: 400 21px/1.25 var(--baslik);
+  font: 400 var(--y-m-mekan)/1.25 var(--baslik);
   overflow-wrap: anywhere;
 }
 .ms-benim {
-  font: 400 23px/1 var(--baslik);
+  font: 400 var(--y-m-mekan-puan)/1 var(--baslik);
   color: var(--mavi);
 }
 .ms-taslak {
@@ -258,7 +283,7 @@ textarea {
   border-radius: 999px;
   background: var(--kehribar-y);
   box-shadow: var(--kehribar-g);
-  font-size: 16px;
+  font-size: var(--y-m-etiket);
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
@@ -301,22 +326,22 @@ textarea {
   border-bottom: 1px solid var(--cizgi);
 }
 .ms-not label {
-  font: 400 23px/1.25 var(--baslik);
+  font: 400 var(--y-m-kriter)/1.25 var(--baslik);
 }
 /* satır yüksekliği 0: not verilince satır kaymasın */
 .ms-sayi {
   text-align: right;
-  font: 400 32px/0 var(--baslik);
+  font: 400 var(--y-m-kriter-sayi)/0 var(--baslik);
   color: var(--mavi);
 }
 .is-bos .ms-sayi {
-  font: 500 18px/0 var(--metin);
+  font: 500 var(--y-m-kriter-bos)/0 var(--metin);
   color: var(--soluk);
 }
 .ms-acik {
   grid-column: 1 / -1;
   margin-top: 2px;
-  font-size: 17px;
+  font-size: var(--y-m-kriter-not);
   color: var(--soluk);
 }
 .ms-ayar {
@@ -333,7 +358,7 @@ textarea {
   border-radius: 999px;
   background: var(--kabarik);
   box-shadow: var(--kabarik-g);
-  font: 700 28px/1 var(--metin);
+  font: 700 var(--y-m-kriter-dugme)/1 var(--metin);
   cursor: pointer;
   touch-action: manipulation;
   transition: transform 0.2s var(--cik);
@@ -354,7 +379,7 @@ textarea {
   outline-offset: 2px;
 }
 .ms-pay {
-  font-size: 17px;
+  font-size: var(--y-m-pay);
   color: var(--soluk);
   align-self: center;
   min-height: 44px;
@@ -366,7 +391,7 @@ textarea {
   padding: 0;
   border: 0;
   background: none;
-  font-size: 17px;
+  font-size: var(--y-m-sil);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -469,12 +494,12 @@ textarea {
   align-items: baseline;
 }
 .ms-toplam b {
-  font: 400 36px/1 var(--baslik);
+  font: 400 var(--y-m-toplam)/1 var(--baslik);
   font-variant-numeric: tabular-nums;
 }
 .ms-toplam small {
   grid-column: 1 / -1;
-  font-size: 16px;
+  font-size: var(--y-m-toplam-not);
   line-height: 1.2;
 }
 
@@ -499,12 +524,12 @@ textarea {
   display: flex;
   align-items: center;
   gap: 18px;
-  font: 400 23px/1.3 var(--baslik);
+  font: 400 var(--y-m-son)/1.3 var(--baslik);
   overflow-wrap: anywhere;
 }
 .ms-sonpuan b {
   flex: none;
-  font-size: 76px;
+  font-size: var(--y-m-son-puan);
   font-weight: 400;
   line-height: 1;
   color: var(--kehribar);

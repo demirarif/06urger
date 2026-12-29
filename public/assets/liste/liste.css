@@ -2,12 +2,12 @@
 
 /* sağdaki not: üstü "Benchmark" harflerinin tepesine, son satırı taban çizgisine oturur (Gloock: tepe .99, taban .98; satır payları aşağıda düşülür) */
 .b-baslik {
-  --h: clamp(60px, 8.8vw, 184px);
+  --h: var(--y-liste-baslik);
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 6px 32px;
-  padding: clamp(18px, 2vw, 40px) var(--kenar) clamp(24px, 2.6vw, 48px);
+  padding: var(--bosluk-liste-baslik);
 }
 .b-baslik h1 {
   font-size: var(--h);
@@ -27,7 +27,7 @@
 }
 .b-not {
   margin-top: -0.13em;
-  font: 400 clamp(20px, 1.8vw, 38px)/1.3 var(--baslik);
+  font: 400 var(--y-liste-not)/1.3 var(--baslik);
   text-align: right;
 }
 .b-not span {
@@ -37,7 +37,7 @@
   display: flex;
   gap: clamp(14px, 1.3vw, 28px);
   font-weight: 600;
-  font-size: clamp(15.5px, 1.14vw, 23px);
+  font-size: var(--y-liste-soru);
   line-height: 1.3;
 }
 .b-soru a,
@@ -64,7 +64,7 @@
 }
 #b-ozet {
   margin-bottom: -0.34em;
-  font-size: clamp(16px, 1.2vw, 25px);
+  font-size: var(--y-liste-ozet);
   line-height: 1.35;
 }
 .ara {
@@ -73,7 +73,7 @@
   align-items: center;
   gap: 10px;
   width: clamp(210px, 17vw, 330px);
-  height: 50px;
+  height: var(--boy-ara);
   padding: 0 21px;
   border-radius: 999px;
   background: rgba(27, 29, 36, 0.06);
@@ -102,7 +102,7 @@
   border: 0;
   background: none;
   color: inherit;
-  font: 500 19px/1 var(--metin);
+  font: 500 var(--y-ara)/1 var(--metin);
   outline: 0;
   border-radius: 0;
   -webkit-appearance: none;
@@ -116,7 +116,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 14px 30px;
-  padding: clamp(20px, 1.8vw, 32px) var(--kenar) 10px;
+  padding: var(--bosluk-kat);
 }
 .kat-sag {
   flex: none;
@@ -125,7 +125,7 @@
   gap: 12px;
 }
 .kat p {
-  font-size: clamp(18px, 1.3vw, 22px);
+  font-size: var(--y-kat-aciklama);
   line-height: 1.4;
   text-wrap: balance;
 }
@@ -136,7 +136,7 @@
 }
 .kat .kat-ai {
   margin-top: 5px;
-  font-size: clamp(17px, 1.2vw, 20px);
+  font-size: var(--y-kat-ai);
 }
 .kat-ai .et-ai {
   margin-right: 4px;
@@ -156,13 +156,13 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  height: 50px;
+  height: var(--boy-paylas);
   padding: 0 24px 0 20px;
   border: 0;
   border-radius: 999px;
   background: linear-gradient(180deg, #fff, #f4f1ea);
   color: var(--mavi);
-  font: 700 clamp(17px, 1.15vw, 19px)/1 var(--metin);
+  font: 700 var(--y-paylas)/1 var(--metin);
   white-space: nowrap;
   cursor: pointer;
   box-shadow:
@@ -196,7 +196,7 @@
 
 /* ---------- liste: puan yükseldikçe ad uzaktan okunur ---------- */
 .satirlar {
-  padding: 0 var(--kenar) 156px;
+  padding: var(--bosluk-liste);
 }
 .satir {
   --lk1: clamp(52px, 3.7vw, 72px);
@@ -262,7 +262,7 @@
   transform: translateX(calc(var(--ic) * -0.8));
 }
 .s-no {
-  font: 400 22px/1 var(--baslik);
+  font: 400 var(--y-satir-sira)/1 var(--baslik);
 }
 .s-ad {
   min-width: 0;
@@ -273,7 +273,7 @@
 .s-ad small {
   display: block;
   margin-top: 7px;
-  font: 500 16px/1.2 var(--metin);
+  font: 500 var(--y-satir-alt)/1.2 var(--metin);
   letter-spacing: 0;
 }
 .s-cubuk {
@@ -308,7 +308,7 @@
   );
 }
 .s-g {
-  font-size: 18px;
+  font-size: var(--y-satir-google);
   line-height: 1.2;
 }
 .s-g em {
@@ -317,7 +317,7 @@
 }
 .s-g small {
   display: block;
-  font-size: 15.5px;
+  font-size: var(--y-satir-google-alt);
   opacity: 0.74;
 }
 .s-cubuk .f-cubuk {
@@ -329,7 +329,7 @@
 }
 .fiyat .s-f {
   display: block;
-  font-size: 17px;
+  font-size: var(--y-satir-fiyat);
   line-height: 1.25;
   text-wrap: balance;
 }
@@ -344,7 +344,7 @@
   border-bottom: 1px solid var(--cizgi);
 }
 .az-bas h2 {
-  font-size: clamp(22px, 1.8vw, 30px);
+  font-size: var(--y-liste-ara-baslik);
   line-height: 1.25;
 }
 .satir .et-ai {
@@ -362,7 +362,7 @@
 .s-puan {
   grid-column: -2 / -1;
   justify-self: end;
-  font: 400 clamp(29px, 2.5vw, 42px)/1 var(--baslik);
+  font: 400 var(--y-satir-puan)/1 var(--baslik);
   text-align: right;
   letter-spacing: -0.01em;
 }
@@ -370,13 +370,13 @@
 .bos,
 .hata {
   padding: 70px 0;
-  font: 400 28px/1.4 var(--baslik);
+  font: 400 var(--y-uyari)/1.4 var(--baslik);
   text-align: center;
 }
 .bos small {
   display: block;
   margin-top: 8px;
-  font: 500 20px/1.4 var(--metin);
+  font: 500 var(--y-uyari-alt)/1.4 var(--metin);
 }
 
 /* boş liste: gerçek burger, sitenin mavisinde bir hayal */
@@ -461,7 +461,7 @@
     display: none;
   }
   .fiyat .s-f {
-    font-size: 16.5px;
+    font-size: var(--y-satir-fiyat-dar);
   }
   .s-cubuk {
     grid-column: 2 / -1;
@@ -472,19 +472,19 @@
   .s-g {
     grid-column: 2 / -1;
     grid-row: 3;
-    font-size: 16.5px;
+    font-size: var(--y-satir-google-dar);
   }
   .s-g em {
     display: inline;
   }
   .s-g small {
     display: inline;
-    font-size: 16.5px;
+    font-size: var(--y-satir-google-alt-dar);
   }
   .s-puan {
     grid-column: 3;
     grid-row: 1;
-    font-size: 31px;
+    font-size: var(--y-satir-puan-dar);
   }
   .satir .et-ai {
     grid-column: 2 / -1;
@@ -505,20 +505,20 @@
     grid-column: 4;
   }
   .s-no {
-    font-size: 20px;
+    font-size: var(--y-satir-sira-dar);
   }
 }
 @media (max-width: 640px) {
   .b-baslik {
-    --h: 13.9vw;
+    --h: var(--y-liste-baslik-dar);
   }
   .b-not {
-    font-size: min(20px, 5.4vw);
+    font-size: var(--y-liste-not-dar);
   }
   .b-soru {
     flex-direction: column;
     gap: 0;
-    font-size: 17px;
+    font-size: var(--y-liste-soru-dar);
   }
   .b-soru a {
     display: inline-flex;
@@ -526,14 +526,14 @@
     min-height: 44px;
   }
   #b-ozet {
-    font-size: min(17px, 4.35vw);
+    font-size: var(--y-liste-ozet-dar);
   }
   .kat {
     flex-direction: column;
     align-items: stretch;
   }
   .kat p {
-    font-size: 18px;
+    font-size: var(--y-kat-aciklama-dar);
   }
   .kat-sag {
     gap: 10px;
@@ -553,7 +553,7 @@
     padding: 0 12px;
   }
   .ara input {
-    font-size: 17px;
+    font-size: var(--y-ara-dar);
   }
 }
 @media (hover: none) {

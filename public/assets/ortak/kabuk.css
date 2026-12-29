@@ -127,7 +127,7 @@ body[data-sayfa='ana'] .ust:not(.toplu) .logo {
   align-items: center;
   padding: 0 clamp(15px, 1.35vw, 24px) 1px;
   border-radius: 999px;
-  font: 600 clamp(17px, 1.1vw, 20px)/1 var(--metin);
+  font: 600 var(--y-menu)/1 var(--metin);
   text-decoration: none;
   white-space: nowrap;
   transition: color 0.2s;
@@ -281,7 +281,7 @@ body[data-sayfa='ana'] .ust:not(.toplu) .logo {
   .menu a {
     min-height: 54px;
     padding: 0 19px 1px;
-    font: 400 min(23px, 5.9vw)/1.1 var(--baslik);
+    font: 400 var(--y-menu-dar)/1.1 var(--baslik);
   }
   .menu-iz {
     display: none;
@@ -329,7 +329,7 @@ html:not(.js) .menu {
   grid-template-columns: auto 1fr;
   align-items: end;
   gap: 30px clamp(32px, 6vw, 120px);
-  padding: clamp(52px, 6.4vw, 110px) var(--kenar) clamp(30px, 3.2vw, 52px);
+  padding: var(--bosluk-alt);
   background: var(--mavi);
   color: var(--sut);
 }
@@ -345,7 +345,7 @@ html:not(.js) .menu {
   gap: clamp(20px, 1.9vw, 34px);
 }
 .alt-soru {
-  font: 400 clamp(34px, 4.3vw, 84px)/1.16 var(--baslik);
+  font: 400 var(--y-alt-soru)/1.16 var(--baslik);
   letter-spacing: -0.02em;
   text-align: right;
   text-wrap: balance;
@@ -361,7 +361,7 @@ html:not(.js) .menu {
   align-items: center;
   min-height: 44px;
   font-weight: 600;
-  font-size: clamp(18px, 1.3vw, 22px);
+  font-size: var(--y-alt-bag);
   text-decoration: none;
 }
 .alt nav a[aria-current] {
@@ -388,7 +388,7 @@ html:not(.js) .menu {
     justify-items: center;
   }
   .alt-soru {
-    font-size: clamp(32px, 9.4vw, 60px);
+    font-size: var(--y-alt-soru-dar);
     text-align: center;
   }
   .alt nav {

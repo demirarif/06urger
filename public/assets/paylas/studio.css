@@ -1,9 +1,33 @@
 /* 06urger paylaşım ekranı. Bütün sınıflar st- ile başlar; renk ve yazı değişkenleri ortak/jeton.css'tedir.
    Düzen, içinde durduğu kutunun enine bakar (container); panelde, pencerede ve açık sitede aynı çalışır. */
+
+/* ---------- yazı boyları: hepsi burada ----------
+   Adlar göreve göredir, değere göre değil; boyu burada değiştir, sayfanın kuralına dokunma. Yanındaki not kullanıldığı seçicidir.
+   -dar telefonda ya da dik ekranda, -orta ara genişlikte, -kisa ve -yatik alçak ekranda geçerli olan boydur. */
+:root {
+  --y-st-metin: 18px; /* .st-kok */
+  --y-st-tur: clamp(15px, 4.4cqi, 26px); /* .st-tur */
+  --y-st-alan-ad: 21px; /* .st-ad */
+  --y-st-secim: 17px; /* .st-b */
+  --y-st-secim-alt: 15px; /* .st-b small */
+  --y-st-logo: 20px; /* .st-logolar .lk b */
+  --y-st-logo-dar: 17px; /* .st-logolar .lk b · (max-width: 385px) */
+  --y-st-logo-kucuk: 17px; /* .st-logolar .st-b:nth-child(n + 4) .lk b */
+  --y-st-logo-kucuk-dar: 14px; /* .st-logolar .st-b:nth-child(n + 4) .lk b · (max-width: 385px) */
+  --y-st-ara: 19px; /* .st-ara */
+  --y-st-oge: 18px; /* .st-oge */
+  --y-st-isim-alt: 16px; /* .st-isim small */
+  --y-st-puan: 18px; /* .st-puan */
+  --y-st-dugme: 22px; /* .st-dugme */
+  --y-st-bag: 18px; /* .st-bag */
+  --y-st-durum: 17px; /* .st-durum */
+  --y-st-bos: 24px; /* .st-bos */
+  --y-st-baslik: 28px; /* .st-title-t */
+}
 .st-kok {
   container: st / inline-size;
   color: var(--murekkep);
-  font: 500 18px/1.4 var(--metin);
+  font: 500 var(--y-st-metin)/1.4 var(--metin);
 }
 .st-kok button {
   font-family: inherit;
@@ -36,7 +60,7 @@
   border-radius: 999px;
   background: none;
   color: inherit;
-  font: 400 clamp(15px, 4.4cqi, 26px)/1 var(--baslik);
+  font: 400 var(--y-st-tur)/1 var(--baslik);
   white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.2s;
@@ -70,7 +94,7 @@
   min-width: 0;
 }
 .st-ad {
-  font: 400 21px/1.3 var(--baslik);
+  font: 400 var(--y-st-alan-ad)/1.3 var(--baslik);
 }
 .st-sec {
   display: flex;
@@ -89,7 +113,7 @@
   background: var(--kabarik);
   box-shadow: var(--kabarik-g);
   color: inherit;
-  font: 600 17px/1.15 var(--metin);
+  font: 600 var(--y-st-secim)/1.15 var(--metin);
   white-space: nowrap;
   cursor: pointer;
   transition: transform 0.25s var(--cik);
@@ -118,7 +142,7 @@
 .st-b small {
   display: block;
   margin-top: 3px;
-  font-size: 15px;
+  font-size: var(--y-st-secim-alt);
   font-weight: 500;
 }
 .st-iki {
@@ -186,7 +210,7 @@
   height: 52px;
 }
 .st-logolar .lk b {
-  font: 400 20px/1.2 var(--baslik);
+  font: 400 var(--y-st-logo)/1.2 var(--baslik);
   letter-spacing: 0.02em;
   -webkit-text-stroke: 0.0246em;
   color: var(--ad);
@@ -198,11 +222,11 @@
   height: 46px;
 }
 .st-logolar .st-b:nth-child(n + 4) .lk b {
-  font-size: 17px;
+  font-size: var(--y-st-logo-kucuk);
 }
 @media (max-width: 385px) {
   .st-logolar .lk b {
-    font-size: 17px;
+    font-size: var(--y-st-logo-dar);
   }
   .st-logolar .lk .marka {
     --l: 29px;
@@ -214,7 +238,7 @@
     height: 38px;
   }
   .st-logolar .st-b:nth-child(n + 4) .lk b {
-    font-size: 14px;
+    font-size: var(--y-st-logo-kucuk-dar);
   }
 }
 .st-haller {
@@ -248,7 +272,7 @@
   background: rgba(27, 29, 36, 0.06);
   box-shadow: var(--cukur);
   color: inherit;
-  font: 500 19px/1 var(--metin);
+  font: 500 var(--y-st-ara)/1 var(--metin);
   -webkit-appearance: none;
   appearance: none;
 }
@@ -290,7 +314,7 @@
   border-radius: var(--kutu);
   background: none;
   color: inherit;
-  font: 500 18px/1.25 var(--metin);
+  font: 500 var(--y-st-oge)/1.25 var(--metin);
   text-align: left;
   cursor: pointer;
 }
@@ -317,11 +341,11 @@
 }
 .st-isim small {
   display: block;
-  font-size: 16px;
+  font-size: var(--y-st-isim-alt);
   font-weight: 500;
 }
 .st-puan {
-  font: 400 18px/1 var(--baslik);
+  font: 400 var(--y-st-puan)/1 var(--baslik);
 }
 .st-yok {
   padding: 12px 14px;
@@ -353,7 +377,7 @@
     0 1px 2px rgba(70, 40, 0, 0.46),
     0 14px 26px -12px rgba(70, 40, 0, 0.46);
   color: var(--murekkep);
-  font: 400 22px/1 var(--baslik);
+  font: 400 var(--y-st-dugme)/1 var(--baslik);
   cursor: pointer;
   transition:
     transform 0.28s var(--cik),
@@ -380,7 +404,7 @@
   border: 0;
   background: none;
   color: var(--mavi);
-  font: 700 18px/1 var(--metin);
+  font: 700 var(--y-st-bag)/1 var(--metin);
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
@@ -393,7 +417,7 @@
 .st-durum {
   min-height: 36px;
   padding: 6px 0;
-  font-size: 17px;
+  font-size: var(--y-st-durum);
   font-weight: 700;
 } /* yazı gelince kartlar kaymaz */
 .st-kareler {
@@ -447,7 +471,7 @@
 .st-bos {
   grid-column: 1 / -1;
   padding: 0 0 20px;
-  font: 400 24px/1.35 var(--baslik);
+  font: 400 var(--y-st-bos)/1.35 var(--baslik);
 }
 
 @container st (min-width: 820px) {
@@ -577,7 +601,7 @@
   margin-top: 4px;
 }
 .st-title-t {
-  font: 400 28px/1.2 var(--baslik);
+  font: 400 var(--y-st-baslik)/1.2 var(--baslik);
 }
 .st-close {
   flex: none;

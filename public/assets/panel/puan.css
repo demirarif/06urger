@@ -18,7 +18,7 @@
 }
 .ad-scoredesc {
   margin: 0 0 6px;
-  font-size: 16px;
+  font-size: var(--y-p-kriter-not);
   color: var(--soluk);
 }
 .ad-scorectl {
@@ -29,7 +29,7 @@
 }
 .ad-scorectl input[type='number'] {
   padding: 6px;
-  font: 400 21px/1 var(--baslik);
+  font: 400 var(--y-p-kriter-sayi)/1 var(--baslik);
   text-align: center;
 }
 .ad-kaynak {
@@ -68,7 +68,7 @@
 }
 .ad-kaynak b,
 .ad-ai b {
-  font: 400 22px/1 var(--baslik);
+  font: 400 var(--y-p-kaynak-puan)/1 var(--baslik);
 }
 .ad-kaynak input:checked + span {
   background: var(--mavi-y);
@@ -84,7 +84,7 @@
 }
 .ad-altbaslik {
   margin-bottom: 12px;
-  font-size: 22px;
+  font-size: var(--y-p-altbaslik);
 }
 .ad-notlar {
   display: grid;
@@ -99,7 +99,7 @@
 }
 .ad-notad {
   grid-area: 1 / 1 / 2 / 3;
-  font: 400 21px/1.3 var(--baslik);
+  font: 400 var(--y-p-not-ad)/1.3 var(--baslik);
 }
 .ad-notpuan {
   grid-area: 2 / 1 / 3 / 3;
@@ -114,7 +114,7 @@
   grid-area: 1 / 3 / 3 / 4;
   min-height: 52px;
   padding: 6px;
-  font: 400 24px/1 var(--baslik);
+  font: 400 var(--y-p-not-sayi)/1 var(--baslik);
   text-align: center;
   appearance: textfield;
   -moz-appearance: textfield;
@@ -137,7 +137,7 @@
   border-radius: 999px;
   background: var(--kabarik);
   box-shadow: var(--kabarik-g);
-  font: 700 28px/1 var(--metin);
+  font: 700 var(--y-p-not-dugme)/1 var(--metin);
   cursor: pointer;
   touch-action: manipulation;
   transition: transform 0.2s var(--cik);
@@ -174,7 +174,7 @@
 .ad-ai summary::after {
   content: '+';
   margin-left: auto;
-  font-size: 26px;
+  font-size: var(--y-p-ai-ok);
   line-height: 1;
   color: var(--mavi);
 }
@@ -194,7 +194,7 @@
   text-align: center;
 }
 .ad-totalnum {
-  font: 400 74px/1.1 var(--baslik);
+  font: 400 var(--y-p-toplam)/1.1 var(--baslik);
   letter-spacing: -0.02em;
   color: var(--kehribar);
 }
@@ -208,7 +208,7 @@
 }
 .ad-totalbox small {
   display: block;
-  font-size: 16px;
+  font-size: var(--y-p-toplam-not);
   font-weight: 600;
   line-height: 1.3;
 }
@@ -220,7 +220,7 @@
   display: block;
 }
 .ad-ben {
-  font-size: 16px;
+  font-size: var(--y-p-ben);
   font-weight: 500;
 }
 .ad-scorewrap + .ad-altbaslik {
@@ -236,7 +236,7 @@
   padding: 12px 0;
 }
 .ad-verenler b {
-  font-size: 18px;
+  font-size: var(--y-p-veren-puan);
 }
 [data-rank] {
   white-space: pre-line;
@@ -257,7 +257,7 @@
     padding: 10px 22px;
   }
   .ad-scorewrap .ad-totalnum {
-    font-size: 44px;
+    font-size: var(--y-p-toplam-dar);
   }
   .ad-scorewrap .ad-totalbox {
     text-align: left;

@@ -78,13 +78,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 58px;
+  min-height: var(--boy-dugme);
   padding: 0 34px;
   border: 0;
   border-radius: 999px;
   background: linear-gradient(180deg, var(--ust-r), var(--orta-r) 46%, var(--alt-r));
   color: var(--murekkep);
-  font: 400 clamp(21px, 1.6vw, 26px)/1 var(--baslik);
+  font: 400 var(--y-dugme)/1 var(--baslik);
   text-decoration: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -230,10 +230,10 @@
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  min-height: 60px;
+  min-height: var(--boy-insta);
   padding: 6px 28px 6px 6px;
   border-radius: 999px;
-  font: 400 clamp(20px, 1.5vw, 25px)/1 var(--baslik);
+  font: 400 var(--y-insta)/1 var(--baslik);
   text-decoration: none;
   transition: transform 0.3s var(--cik);
 }
@@ -304,7 +304,7 @@
   background: rgba(120, 128, 145, 0.24);
   background: color-mix(in srgb, currentColor 13%, transparent);
   color: inherit;
-  font: 700 15px/1 var(--metin);
+  font: 700 var(--y-etiket)/1 var(--metin);
   letter-spacing: 0.03em;
   vertical-align: middle;
   clip-path: polygon(
@@ -334,7 +334,7 @@
   padding: 5px 10px 6px;
   background: var(--kehribar);
   color: var(--murekkep);
-  font: 700 16px/1 var(--metin);
+  font: 700 var(--y-etiket-tattik)/1 var(--metin);
   letter-spacing: 0;
   vertical-align: middle;
   clip-path: polygon(

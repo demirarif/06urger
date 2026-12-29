@@ -1,7 +1,7 @@
 /* Panel tabanı: yazı, yükleme ve giriş ekranı, düğmeler, alanlar, anahtar, kaydırma ayarı, bildirim. */
 body {
   min-height: 100vh;
-  font-size: 17px;
+  font-size: var(--y-p-metin);
   background: var(--tuy);
 }
 body.vz-open {
@@ -27,7 +27,7 @@ textarea {
   color: var(--soluk);
 }
 .ad-kucuk {
-  font-size: 16px;
+  font-size: var(--y-p-kucuk);
   margin: 4px 0 10px;
 }
 .ad-link {
@@ -41,7 +41,7 @@ textarea {
   color: var(--murekkep);
 }
 .ad-logo-fallback {
-  font: 400 28px/1 var(--baslik);
+  font: 400 var(--y-p-logo-yazi)/1 var(--baslik);
 }
 
 /* yükleme, giriş */
@@ -82,7 +82,7 @@ textarea {
   background-color: rgba(248, 246, 241, 0.8);
 }
 .ad-authcard h1 {
-  font-size: 34px;
+  font-size: var(--y-p-giris-baslik);
 }
 .ad-authcard p {
   margin: -8px 0 4px;
@@ -123,14 +123,14 @@ button.ad-link {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 46px;
+  min-height: var(--boy-p-dugme);
   padding: 0 20px;
   border: 0;
   border-radius: 999px;
   background: var(--kabarik);
   box-shadow: var(--kabarik-g);
   color: inherit;
-  font: 700 17px/1 var(--metin);
+  font: 700 var(--y-p-dugme)/1 var(--metin);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -167,12 +167,12 @@ button.ad-link {
 .ad-btn--kucuk {
   min-height: 40px;
   padding: 0 17px;
-  font-size: 16px;
+  font-size: var(--y-p-dugme-kucuk);
 }
 .ad-btn--buyuk {
   min-height: 58px;
   padding: 0 32px;
-  font: 400 23px/1 var(--baslik);
+  font: 400 var(--y-p-dugme-buyuk)/1 var(--baslik);
 }
 .ad-btn--blok {
   width: 100%;
@@ -180,7 +180,7 @@ button.ad-link {
 .ad-btn--dev {
   width: 100%;
   min-height: 66px;
-  font: 400 23px/1 var(--baslik);
+  font: 400 var(--y-p-dugme-dev)/1 var(--baslik);
 }
 .ad-btn:focus-visible,
 .ad-btn:has(:focus-visible) {
@@ -196,7 +196,7 @@ button.ad-link {
   font-weight: 700;
 }
 .ad-field small {
-  font-size: 16px;
+  font-size: var(--y-p-alan-not);
   color: var(--soluk);
 }
 input:not([type]),
@@ -209,7 +209,7 @@ input[type='url'],
 select,
 textarea {
   width: 100%;
-  min-height: 50px;
+  min-height: var(--boy-p-alan);
   padding: 9px 21px;
   border: 0;
   border-radius: 999px;
@@ -217,7 +217,7 @@ textarea {
   box-shadow:
     inset 0 1.5px 3px rgba(27, 29, 36, 0.15),
     0 0 0 1px rgba(27, 29, 36, 0.22);
-  font-size: 18px;
+  font-size: var(--y-p-alan);
 }
 textarea {
   padding-block: 13px;
