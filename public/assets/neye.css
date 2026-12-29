@@ -18,7 +18,7 @@
 .ny-liste.kisa i { grid-column: 3; height: 18px; margin: 0; }
 
 /* pencere */
-.neye { width: min(1160px, calc(100vw - 48px)); max-width: none; max-height: calc(100vh - 40px); max-height: calc(100svh - 40px); margin: auto; padding: 0; border: 0; overflow-y: auto; overscroll-behavior: contain; border-radius: 34px; background: var(--tuy); color: var(--murekkep); box-shadow: 0 0 0 1px rgba(255, 254, 250, .16), 0 40px 90px -20px rgba(2, 14, 32, .75); }
+.neye { width: min(1160px, calc(100vw - 48px)); max-width: none; max-height: calc(100vh - 40px); max-height: calc(100svh - 40px); margin: auto; padding: 0; border: 0; overflow-y: auto; overscroll-behavior: contain; border-radius: var(--pencere); background: var(--tuy); color: var(--murekkep); box-shadow: 0 0 0 1px rgba(255, 254, 250, .16), 0 40px 90px -20px rgba(2, 14, 32, .75); }
 .neye::-webkit-scrollbar-track { margin-block: 28px; background: none; }
 .neye[open] { animation: ny-gel .35s var(--cik); }
 .neye::backdrop { background: rgba(8, 26, 52, .44); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
@@ -29,7 +29,7 @@
 .ny-sutunlar { display: grid; grid-template-columns: 1fr 1fr; }
 .ny-sutun { padding: 78px 34px 30px; }
 .ny-biz { background: var(--lacivert); color: var(--sut); }
-.ny-sutun h2 { width: max-content; max-width: 100%; margin: 0 0 18px -20px; padding: 8px 22px 12px 20px; font-size: 29px; line-height: 1.2; letter-spacing: -.01em; border-radius: 999px; }
+.ny-sutun h2 { width: max-content; max-width: calc(100% + 52px); margin: 0 0 18px -26px; padding: 12px 26px 11px; font-size: 29px; line-height: 1.2; letter-spacing: -.01em; border-radius: 999px; }
 .ny-sutun.secili h2 { background: var(--kehribar-y); box-shadow: var(--kehribar-g); color: var(--murekkep); }
 .ny-sutun:not(.secili) { cursor: pointer; } .ny-sutun:not(.secili) .ny-liste { opacity: .62; transition: opacity .2s; } .ny-sutun:not(.secili):hover .ny-liste { opacity: 1; }
 .ny-son { padding: 14px 34px 18px; background: var(--mavi); color: var(--sut); }
@@ -42,7 +42,7 @@ body:has(> .neye[open]) { overflow: hidden; }
   .neye { width: 100vw; height: fit-content; max-height: calc(100vh - 26px); max-height: calc(100dvh - 26px); margin: auto 0 0; border-radius: 30px 30px 0 0; }
   .ny-sutunlar { display: flex; flex-direction: column; } .ny-sutun.secili { order: -1; padding-top: 74px; } .ny-sutun { padding: 26px 20px 30px; } .ny-sutun:not(.secili) .ny-liste { opacity: 1; }
   .ny-kapat.cam.koyu { position: sticky; top: 14px; right: auto; margin: 0 14px -50px auto; background: linear-gradient(180deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .03) 60%) rgba(10, 56, 108, .9); } /* burada krem zeminin üstünde durur */
-  .ny-sutun h2 { margin-left: -10px; padding: 6px 12px 9px 10px; font-size: min(27px, 6.5vw); }
+  .ny-sutun h2 { max-width: 100%; margin-left: 0; padding: 10px 20px 9px; font-size: min(26px, 6.2vw); } .ny-sutun:not(.secili) h2 { padding-inline: 0; }
   .ny-liste.kisa li { grid-template-columns: 38px 146px minmax(0, 1fr); } .ny-liste.kisa h3 { font-size: 16.5px; }
   .ny-son { padding: 12px 20px 22px; }
 }

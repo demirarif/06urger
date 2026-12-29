@@ -157,7 +157,7 @@
       var li = kr.querySelector('[data-k="' + c.key + '"]'); if (!li) return; li.querySelector('b').textContent = c.max; li.querySelector('h3').textContent = c.label; if (c.desc) li.querySelector('p').textContent = c.desc;
     });
     kriterler(); adim = null; olc();
-    tablo.innerHTML = l.slice(0, 5).map(function (p, i) { return '<li><a href="/m/' + encodeURIComponent(p.slug) + '"><i>' + (i + 1) + '</i><strong><span>' + esc(p.name) + '</span>' + tattik(p) + '</strong><em>' + puan(p.total) + ai(p) + '</em></a></li>'; }).join('');
+    tablo.innerHTML = l.slice(0, 5).map(function (p, i) { return '<li><a' + (KUYRUK.test(p.name) ? ' class="kuy"' : '') + ' href="/m/' + encodeURIComponent(p.slug) + '"><i>' + (i + 1) + '</i><strong><span>' + esc(p.name) + '</span>' + tattik(p) + '</strong><em>' + puan(p.total) + ai(p) + '</em></a></li>'; }).join('');
     tabloOlc();
     $('ilk5-not').textContent = l.length + ' mekanın tamamı benchmark sayfasında.';
     $('ilk5-etiket').hidden = !tablo.querySelector('.et-ai');
@@ -167,10 +167,10 @@
     var gun = tarih(site.updated_at || st.date); $('ar-tarih').textContent = gun ? ' Son\u00a0güncelleme:\u00a0' + gun.replace(/ /g, '\u00a0') + '.' : '';
   }
   /* göz tablosu: her satır bir öncekinden küçük, uzun ad satıra sığacak kadar küçülür */
-  var ORAN = [1, 0.79, 0.63, 0.51, 0.42];
+  var ORAN = [1, 0.79, 0.63, 0.51, 0.42], KUYRUK = /[gjpqyçğş]/; // kuyruklu harf varsa satırın altında daha çok yer kalır
   function tabloOlc() {
     var x = document.createElement('canvas').getContext('2d'), a = tablo.querySelectorAll('a'); if (!a.length) return;
-    var dik = window.innerWidth / window.innerHeight < 0.86, W = tablo.clientWidth, taban = dik ? W * 0.172 : Math.min(W * 0.134, Math.max(window.innerHeight, 640) * 0.145), once = 1e9;
+    var dik = window.innerWidth / window.innerHeight < 0.86, W = tablo.clientWidth, taban = dik ? W * 0.172 : Math.min(W * 0.127, Math.max(window.innerHeight, 640) * 0.137), once = 1e9;
     x.font = '400 100px Gloock';
     Array.prototype.forEach.call(a, function (s, i) {
       var ad = s.querySelector('strong span'), et = s.querySelector('.tattik'), en = x.measureText(ad.textContent).width * (1 - 0.0) - 2.5 * ad.textContent.length, yer = W - (dik ? 3.3 : 5) * parseFloat(getComputedStyle(s).fontSize) - 0.04 * window.innerWidth - (et && !dik ? 2 * et.offsetWidth + 28 : 0); // etiket adın sağında durur, ad ortada kalsın diye iki yandan pay

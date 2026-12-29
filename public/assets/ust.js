@@ -1,13 +1,16 @@
-/* 06urger üst çubuğu, dört sayfada ortak: kaydırınca küçülen logo, altındaki zemine göre renk değiştiren cam, menüde kayan
-   kehribar iz, telefon menüsü ve alt bölümdeki iki katmanlı logo. Zemin, bölümlerin data-zemin özniteliğinden okunur.
+/* 06urger üst çubuğu, bütün açık sayfalarda ortak: barsız duran iki katmanlı logo, altındaki zemine göre renk değiştiren cam menü,
+   menüde kayan kehribar iz, telefon menüsü ve alt bölümdeki logo. Zemin, bölümlerin data-zemin özniteliğinden okunur.
    window.Ust.tazele(): zemin kaydırma olmadan değişince (ana sayfa sahnesi) çağrılır
    window.Ust.yereDon(bitti): içerik yerleşince çağrılır, yenilenen sayfayı kaldığı yere götürür */
 (function () {
   'use strict';
   var d = document, kok = d.documentElement, ust = d.getElementById('ust'), logo = d.getElementById('logo'), menu = d.getElementById('menu'), md = d.getElementById('menu-dugme');
   if (!ust) return;
-  var ana = d.body.getAttribute('data-sayfa') === 'ana', tema = d.querySelector('meta[name="theme-color"]'), RENK = { acik: '#F2F0EB', sahne: '#F2F0EB', mavi: '#0D4E92', lacivert: '#083866', kehribar: '#FFBE3D' }, bolge = [], bekle = false;
+  var ana = d.body.getAttribute('data-sayfa') === 'ana', tema = d.querySelector('meta[name="theme-color"]'), RENK = { acik: '#F2F0EB', sahne: '#F2F0EB', mavi: '#0D4E92', lacivert: '#083866', kehribar: '#FFBE3D' }, bolge = [], bekle = false, altlik = '';
   function sinif(el, ad, var_) { if (el.classList.contains(ad) !== var_) el.classList.toggle(ad, var_); }
+
+  /* logonun ve menünün altına gelen yazılar bölümün kendi renginde erir */
+  Array.prototype.forEach.call(d.querySelectorAll('[data-zemin]'), function (b) { if (b.matches('.hero, .harita, .alt, .yok, .gecis a')) return; var e = d.createElement('span'); e.className = 'erime'; e.setAttribute('aria-hidden', 'true'); b.insertBefore(e, b.firstChild); });
 
   /* ---------- zemin ---------- */
   function zemin(x, y) { for (var i = bolge.length - 1; i >= 0; i--) { var r = bolge[i].getBoundingClientRect(); if (x >= r.left && x < r.right && y >= r.top && y < r.bottom) return bolge[i].getAttribute('data-zemin'); } return null; }
@@ -15,10 +18,10 @@
   function tazele() {
     bekle = false; bolge = d.querySelectorAll('[data-zemin]');
     var y = window.scrollY, H = window.innerHeight, camlar = d.querySelectorAll('[data-cam]'), oku = [], i, r, z, ilk;
-    sinif(ust, 'toplu', y > (ana && !kok.classList.contains('duran-hal') ? 0.2 * H : 36));
-    for (i = 0; i < camlar.length; i++) { r = camlar[i].getBoundingClientRect(); z = r.width ? zemin(r.left + r.width / 2, camlar[i] === logo ? r.bottom - 20 : camlar[i] === menu && menu.classList.contains('acik') ? r.top + 24 : r.top + r.height / 2) : null; oku.push(z); }
+    sinif(ust, 'toplu', y > (ana && !kok.classList.contains('duran-hal') ? 0.2 * H : 36)); sinif(kok, 'kaydi', y > 6);
+    for (i = 0; i < camlar.length; i++) { r = camlar[i].getBoundingClientRect(); z = r.width ? zemin(r.left + r.width / 2, camlar[i] === logo ? r.top + r.height * 0.7 : camlar[i] === menu && menu.classList.contains('acik') ? r.top + 24 : r.top + r.height / 2) : null; oku.push(z); }
     ilk = zemin(window.innerWidth / 2, 1);
-    for (i = 0; i < camlar.length; i++) if (oku[i]) sinif(camlar[i], 'koyu', koyu(oku[i]));
+    for (i = 0; i < camlar.length; i++) if (oku[i]) { sinif(camlar[i], 'koyu', koyu(oku[i])); if (camlar[i] === logo && altlik !== oku[i]) { altlik = oku[i]; logo.style.setProperty('--zr', altlik === 'sahne' ? 'transparent' : RENK[altlik]); } }
     cubukBoya(H);
     if (ilk && tema && tema.getAttribute('content') !== RENK[ilk]) { tema.setAttribute('content', RENK[ilk]); if (ana) kok.style.background = RENK[ilk]; }
   }
@@ -67,7 +70,7 @@
 
   /* ---------- telefon menüsü: düğmenin içinden açılan cam pencere ---------- */
   var acikY = 0;
-  function menuAyar(ac) { sinif(menu, 'acik', ac); md.setAttribute('aria-expanded', String(ac)); md.querySelector('span').textContent = ac ? 'Kapat' : 'Menü'; acikY = window.scrollY; tazele(); }
+  function menuAyar(ac) { sinif(menu, 'acik', ac); md.setAttribute('aria-expanded', String(ac)); md.setAttribute('aria-label', ac ? 'Menüyü kapat' : 'Menüyü aç'); acikY = window.scrollY; tazele(); }
   function menuAcik() { return menu.classList.contains('acik'); }
   md.addEventListener('click', function () { menuAyar(!menuAcik()); });
   d.addEventListener('pointerdown', function (e) { if (menuAcik() && !ust.contains(e.target)) menuAyar(false); });
@@ -78,14 +81,30 @@
   window.addEventListener('pageshow', function (e) { if (menuAcik()) menuAyar(false); if (e.persisted) izKoy(yer, true); }); // geri tuşuyla dönülünce menü açık, iz basılan bağlantıda kalmasın
   window.addEventListener('resize', function () { if (menuAcik() && window.innerWidth > 760) menuAyar(false); });
 
-  /* ---------- alt bölümdeki logo: ışınlar arkada, kule önde; imleç gezdikçe derinliği görünür ---------- */
-  var alt = d.querySelector('.alt'), al = alt && alt.querySelector('.alt-logo span'), hx = 0, hy = 0, x = 0, y = 0, donuyor = false;
-  function don() { x += (hx - x) * 0.12; y += (hy - y) * 0.12; al.style.setProperty('--dx', x.toFixed(2) + 'deg'); al.style.setProperty('--dy', y.toFixed(2) + 'deg'); if (Math.abs(hx - x) + Math.abs(hy - y) > 0.02) requestAnimationFrame(don); else donuyor = false; }
-  function egil(a, b) { hx = a; hy = b; if (!donuyor) { donuyor = true; requestAnimationFrame(don); } }
-  if (al) {
-    alt.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; var r = al.getBoundingClientRect(), a = (e.clientX - r.left - r.width / 2) / window.innerWidth, b = (e.clientY - r.top - r.height / 2) / window.innerHeight; egil(Math.max(-14, Math.min(14, -b * 26)), Math.max(-18, Math.min(18, a * 34))); }, { passive: true });
-    alt.addEventListener('pointerleave', function () { egil(0, 0); });
-    if (window.matchMedia('(hover: none)').matches) window.addEventListener('scroll', function () { var r = al.getBoundingClientRect(); if (r.top < window.innerHeight && r.bottom > 0) egil(0, Math.max(-16, Math.min(16, (r.top + r.height / 2 - window.innerHeight * 0.55) / window.innerHeight * 44))); }, { passive: true }); // telefonda kaydırdıkça döner
+  /* ---------- logoların derinliği: ışınlar arkada, kule önde; imleç gezdikçe, telefonda kaydırdıkça hafifçe döner ---------- */
+  var telefon = window.matchMedia('(hover: none)').matches;
+  function sikistir(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function donen(el) {
+    var hx = 0, hy = 0, x = 0, y = 0, donuyor = false;
+    function don() { x += (hx - x) * 0.12; y += (hy - y) * 0.12; el.style.setProperty('--dx', x.toFixed(2) + 'deg'); el.style.setProperty('--dy', y.toFixed(2) + 'deg'); if (Math.abs(hx - x) + Math.abs(hy - y) > 0.02) requestAnimationFrame(don); else donuyor = false; }
+    return function (a, b) { hx = a; hy = b; if (!donuyor) { donuyor = true; requestAnimationFrame(don); } };
+  }
+  var alt = d.querySelector('.alt'), al = alt && alt.querySelector('.alt-logo span'), ustDon = donen(logo), altDon = al && donen(al), sonY = window.scrollY, dur = 0;
+  if (telefon) window.addEventListener('scroll', function () {
+    var y = window.scrollY, hiz = y - sonY, r; sonY = y; ustDon(sikistir(hiz * 0.5, -14, 14), sikistir(hiz * -0.55, -17, 17)); clearTimeout(dur); dur = setTimeout(function () { ustDon(0, 0); }, 110); // kaydırınca eğilir, durunca doğrulur
+    if (al) { r = al.getBoundingClientRect(); if (r.top < window.innerHeight && r.bottom > 0) altDon(0, sikistir((r.top + r.height / 2 - window.innerHeight * 0.55) / window.innerHeight * 44, -16, 16)); }
+  }, { passive: true });
+  else {
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return; var r = logo.getBoundingClientRect(), a = (e.clientX - r.left - r.width / 2) / r.width, b = (e.clientY - r.top - r.height / 2) / r.height;
+      if (Math.abs(a) < 0.6 && Math.abs(b) < 0.6) ustDon(b * -26, a * 34); // üstündeyken imlecin olduğu yana yatar
+      else ustDon(sikistir(5 - e.clientY / window.innerHeight * 14, -9, 5), sikistir(e.clientX / window.innerWidth * 26 - 9, -9, 17));
+    }, { passive: true });
+    kok.addEventListener('pointerleave', function () { ustDon(0, 0); });
+    if (al) {
+      alt.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; var r = al.getBoundingClientRect(), a = (e.clientX - r.left - r.width / 2) / window.innerWidth, b = (e.clientY - r.top - r.height / 2) / window.innerHeight; altDon(sikistir(-b * 26, -14, 14), sikistir(a * 34, -18, 18)); }, { passive: true });
+      alt.addEventListener('pointerleave', function () { altDon(0, 0); });
+    }
   }
 
   tazele(); window.Ust = { tazele: tazele, yereDon: yereDon, menuKapat: function () { if (menuAcik()) menuAyar(false); } };

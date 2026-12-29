@@ -105,7 +105,7 @@
     }).join('');
   }
   function liste() {
-    ciz(ust('<img class="ms-kucuklogo" src="/assets/logo/tam-mavi.svg" alt="06urger" width="1295" height="1150">') +
+    ciz(ust('<img class="ms-kucuklogo" src="/assets/logo/kuleli-mavi.svg" alt="06urger" width="1295" height="1150">') +
       '<div class="ms-ic"><h1 tabindex="-1">Nerede yedin?</h1><p class="ms-alt"><span>Merhaba ' + esc(S.ad) + '.</span> <span>Puanlayacağın mekanı seç.</span></p></div>' +
       '<div class="ms-ara"><label class="gizli" for="ara">Mekan ara</label><input id="ara" type="search" placeholder="Mekan ara" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" value="' + esc(S.ara) + '"></div>' +
       '<ul class="ms-liste">' + satirlar() + '</ul>', 'ms-secim');
@@ -188,7 +188,7 @@
 
   function tamam() {
     var p = S.gonderilen;
-    ciz(ust('<img class="ms-kucuklogo" src="/assets/logo/tam-mavi.svg" alt="06urger" width="1295" height="1150">') +
+    ciz(ust('<img class="ms-kucuklogo" src="/assets/logo/kuleli-mavi.svg" alt="06urger" width="1295" height="1150">') +
       '<div class="ms-son"><h1 tabindex="-1">Teşekkürler ' + esc(S.ad) + '.</h1>' +
       '<p class="ms-sonpuan"><b>' + fmt(p.benim.puan) + '</b><span>' + esc(p.name) + (p.benim.burger ? '<br>' + esc(p.benim.burger) : '') + '</span></p>' +
       '<p><span>Notların kaydedildi.</span> <span>Arif onaylayınca sitedeki puana katılır.</span></p>' +

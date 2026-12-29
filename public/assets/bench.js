@@ -112,7 +112,7 @@
   function kurSatirlar() {
     var ol = $('satirlar'); ol.innerHTML = '';
     D.places.forEach(function (p, i) {
-      var li = document.createElement('li'), g = p.google, dl = {}; dilimler(D, p).forEach(function (d) { dl[d.k] = d; }); li.className = 'satir';
+      var li = document.createElement('li'), g = p.google, dl = {}; dilimler(D, p).forEach(function (d) { dl[d.k] = d; }); li.className = 'satir' + (/[gjpqyçğş]/.test(p.name) ? ' kuy' : '');
       li.innerHTML = '<a href="/m/' + encodeURIComponent(p.slug) + '" data-slug="' + esc(p.slug) + '"><span class="s-no"></span><strong class="s-ad">' + esc(p.name) + (tadildi(p) ? ' <em class="s-tat">Tattık</em>' : '') + (p.semt ? '<small>' + esc(p.semt) + '</small>' : '') + '</strong><span class="s-cubuk" aria-hidden="true">' +
         D.criteria.map(function (c, n) { return '<i class="doku" data-k="' + esc(c.key) + '" style="--n:' + doku(c.key, n) + ';--k:' + (i % 7) + '"></i>'; }).join('') + '<i class="f-cubuk" data-k="fiyat"></i></span>' +
         '<span class="s-g s-f">' + (fiyatYaz(p) || 'Fiyat yorumu yok') + '</span><span class="s-g">' + (g && g.rating ? '<em>Google </em>' + sayi(g.rating) + (g.reviews != null ? ' <small>' + tam(g.reviews) + ' yorum</small>' : '') : '') + '</span><small class="et-ai">AI</small><b class="s-puan"></b></a>';

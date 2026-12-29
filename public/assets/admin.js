@@ -22,7 +22,7 @@
   }
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
-  function logo(h, v) { return window.Brand ? Brand.svg({ height: h, version: v, tur: 'tam' }) : '<strong class="ad-logo-fallback">06urger</strong>'; }
+  function logo(h, v, tur) { return window.Brand ? Brand.svg({ height: h, version: v, tur: tur || 'tam' }) : '<strong class="ad-logo-fallback">06urger</strong>'; }
 
   function sahip() { return !!S.user && S.user.rol === 'sahip'; }
   function adim() { return S.user ? S.user.ad || S.user.username || '' : ''; }
@@ -186,7 +186,7 @@
   function renderShell() {
     app.className = 'ad-shell';
     app.innerHTML =
-      '<aside class="ad-side"><a class="ad-brand" href="#/pano" aria-label="06urger yönetim">' + logo(122, 'mavi') + '<span>Yönetim</span></a>' +
+      '<aside class="ad-side"><a class="ad-brand" href="#/pano" aria-label="06urger yönetim">' + logo(122, 'mavi', 'kuleli') + '<span>Yönetim</span></a>' +
       '<nav class="ad-nav" aria-label="Bölümler">' + NAV.filter(function (n) { return !n.sahip || sahip(); }).map(function (n) {
         return '<a href="#/' + n.id + '" data-nav="' + n.id + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">' + n.icon + '</svg><span' + (n.kisa ? ' data-kisa="' + n.kisa + '"' : '') + '><span>' + n.label + '</span></span></a>';
       }).join('') + '</nav>' +
