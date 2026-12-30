@@ -105,7 +105,9 @@
   justify-content: space-between;
   gap: 12px;
   min-height: 52px;
+  padding-block: 9px;
   font-weight: 700;
+  line-height: 1.35;
   text-decoration: none;
 }
 .pn-bekleyen .ik {
