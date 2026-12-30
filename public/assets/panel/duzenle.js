@@ -39,6 +39,7 @@
     'semt',
     'adres',
     'instagram',
+    'menu',
     'artilar',
     'eksiler',
     'notlar',
@@ -221,11 +222,11 @@
                 '<span>Sitede gör</span></a>'
               : '') +
             '</div>'
-          : '<p class="ed-ilk">Adı ve Google Haritalar linki yeter, kalanını sonra da doldurursun. Fotoğraf ve video kayıttan sonra yüklenir.</p>') +
+          : '') +
         '<form id="edform" class="ad-editor" novalidate>' +
         '<section class="ad-card"><h2>Bilgiler</h2>' +
         (p
-          ? '<div class="ad-grid">' + field('Mekan adı', 'name', d, 'required')
+          ? '<div class="ad-grid ed-bilgi">' + field('Mekan adı', 'name', d, 'required')
           : '<div class="kn-ilk">' +
             field('Mekan adı', 'name', d, 'required') +
             P.konumAlani(d.maps_url) +
@@ -233,6 +234,7 @@
         field('Semt', 'semt', d) +
         field('Adres', 'adres', d) +
         field('Instagram', 'instagram', d, 'placeholder="kullaniciadi" autocapitalize="none"') +
+        field('Menü linki', 'menu', d, 'type="url" placeholder="https://…" autocapitalize="none"') +
         field('Ziyaret tarihi', 'ziyaret_tarihi', d, 'type="date"') +
         field('Etiket', 'etiket', d) +
         field('Google puanı', 'g_rating', d, 'type="number" inputmode="decimal" min="0" max="5" step="0.01"') +
@@ -240,7 +242,7 @@
         '</div><fieldset class="ad-fiyat"><legend>Fiyat yorumları</legend>' +
         field('Memnun', 'f_iyi', d, 'type="number" inputmode="numeric" min="0" step="1"') +
         field('Memnun değil', 'f_kotu', d, 'type="number" inputmode="numeric" min="0" step="1"') +
-        '<small>Google yorumlarında fiyattan söz eden kişi sayısı. Bilinmiyorsa ikisi de boş kalsın.</small></fieldset>' +
+        '</fieldset>' +
         '<div class="ad-switches">' +
         '<label class="ad-switch"><input type="checkbox" data-c="smash"' +
         (d.smash ? ' checked' : '') +
@@ -248,7 +250,7 @@
         '<section class="ad-card" id="logo-kart"></section>' +
         '<section class="ad-card"><h2>Puan</h2>' +
         kaynakSec(d) +
-        '<h3 class="ad-altbaslik">Senin notun</h3><p class="ad-notaciklama">Her kritere 100 üzerinden not ver. Oranlar farklı, toplam kendiliğinden hesaplanır.</p><div class="ad-scorewrap"><div class="ad-notlar">' +
+        '<h3 class="ad-altbaslik">Senin notun</h3><div class="ad-scorewrap"><div class="ad-notlar">' +
         burgerAlan(d) +
         notRows(d) +
         '</div>' +
@@ -265,23 +267,19 @@
         '<section class="ad-card"><h2>Değerlendirme</h2>' +
         area('Bizim yorumumuz', 'notlar', d, 4) +
         '<div class="ad-grid">' +
-        area('Artılar', 'artilar', d, 3, 'Maddeleri noktalı virgülle ayır') +
-        area('Eksiler', 'eksiler', d, 3, 'Maddeleri noktalı virgülle ayır') +
+        area('Artılar', 'artilar', d, 3) +
+        area('Eksiler', 'eksiler', d, 3) +
         '</div></section>' +
-        '<section class="ad-card">' +
+        // şubeler ve dosyalar kayıtlı mekana eklenir; yeni mekanda bu iki kart yoktur
         (p
-          ? '<div class="ad-cardhead"><h2>Şubeler</h2><button type="button" class="dugme ikincil k" id="br-add">' +
+          ? '<section class="ad-card"><div class="ad-cardhead"><h2>Şubeler</h2><button type="button" class="dugme ikincil k" id="br-add">' +
             ik('arti') +
             '<span>Şube ekle</span></button></div><div id="branches">' +
             branchRows(d) +
-            '</div>'
-          : '<h2>Şubeler</h2><p class="ad-bos">İlk konum yukarıdaki linkten gelir. Başka şubesi varsa kaydettikten sonra eklersin.</p>') +
-        '</section>' +
-        '<section class="ad-card"><h2>Medya</h2>' +
-        (p
-          ? '<div class="ad-mediagrid" id="media">' + mediaCards(p) + '</div>'
-          : '<p class="ad-bos">Medya yüklemek için önce mekanı kaydet.</p>') +
-        '</section>' +
+            '</div></section><section class="ad-card"><h2>Medya</h2><div class="ad-mediagrid" id="media">' +
+            mediaCards(p) +
+            '</div></section>'
+          : '') +
         '<div class="ad-savebar cam" id="kayit"' +
         (S.dirty ? '' : ' hidden') +
         '><span class="ad-dirty"><span class="genis">Kaydedilmemiş değişiklik var</span><span class="dar">Kaydedilmedi</span></span>' +
@@ -529,7 +527,7 @@
             return r;
           },
           function () {
-            toast('Mekan eklendi, logosu yüklenemedi. Logoyu bu ekrandan yeniden yükle.', 'hata');
+            toast('Mekan eklendi, logosu yüklenemedi.', 'hata');
             return r;
           }
         );

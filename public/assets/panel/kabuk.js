@@ -240,7 +240,6 @@
       history.replaceState(null, '', S.lastHash); // karar verilene kadar ekran ve adres yerinde kalır
       Sor({
         baslik: 'Değişiklikler kaydedilmedi.',
-        yazi: 'Çıkarsan yazdıkların gider.',
         evet: 'Kaydet',
         hayir: 'Kaydetmeden çık',
         odak: 'evet'

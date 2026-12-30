@@ -121,6 +121,11 @@ def apply_place_fields(con, pid, body, creating=False):
     for f in TEXT_FIELDS:
         if f in body:
             sets.append(f + "=?"); vals.append(str(body[f] if body[f] is not None else "").strip()[:5000])
+    if "menu" in body:
+        link = str(body["menu"] or "").strip()
+        if link and not link.startswith("https://"):
+            raise ApiError(400, "Menü linki https:// ile başlamalı.")
+        sets.append("menu=?"); vals.append(link[:2000])
     if "kaynak" in body:
         if body["kaynak"] not in ("arastirma", "tadim"):
             raise ApiError(400, "Kaynak 'arastirma' ya da 'tadim' olmalı.")

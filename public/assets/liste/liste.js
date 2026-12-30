@@ -43,28 +43,17 @@
     $('b-paylas').hidden = sira === 'burger';
     $('kat-ad').textContent = Veri.KAT[sira] || (k ? k.label : '');
     if (sira === 'genel')
-      h =
-        tam(D.places.length) +
-        ' burgerci, ' +
-        tam(D.stats.reviews_total) +
-        ' Google yorumuna göre. Altı kriterin toplamı, 100 üzerinden.' +
-        bilgi;
-    else if (sira === 'burger') h = 'Mekanlarda yediğimiz hamburgerler, verdiğimiz puana göre.';
+      h = tam(D.places.length) + ' burgerci, ' + tam(D.stats.reviews_total) + ' Google yorumu.' + bilgi;
+    else if (sira === 'burger') h = tam(Veri.burgerler(D).length) + ' hamburger';
     else if (fiyat)
       h =
-        'İncelediğimiz Google yorumlarının en az ' +
-        Veri.FIYAT_ESIK +
-        '’unda fiyatından söz edilen ' +
         sirala().filter(function (x) {
           return !x.az;
-        }).length +
-        ' mekan, memnun olanların oranına göre.';
-    else if (hacim) h = 'Google’daki yorum sayısına göre sıralı.';
+        }).length + ' mekan, fiyattan memnun olanların oranı';
+    else if (hacim) h = 'Google’daki yorum sayısı';
     else
       h =
-        (sira === 'smash'
-          ? 'Menüsünde smash burger olan ' + sirala().length + ' mekan, genel puana göre.'
-          : esc(k.desc || '')) +
+        (sira === 'smash' ? 'Menüsünde smash burger olan ' + sirala().length + ' mekan.' : '') +
         ' <span class="kat-ai">' +
         Veri.AI +
         (sira === 'liste' ? 'Listelerin ve tavsiyelerin analizi.' : 'Google yorumlarının analizi.') +
@@ -158,7 +147,7 @@
     ol.classList.remove('fiyat');
     if (!L.length) {
       ol.innerHTML =
-        '<li class="bos"><img class="bos-burger" src="/assets/img/burger-tek-m.webp" alt="" width="692" height="1384">Bu liste henüz boş.<small>Mekanlarda yediğimiz hamburgerleri tek tek puanladıkça dolacak.</small></li>';
+        '<li class="bos"><img class="bos-burger" src="/assets/img/burger-sef-3-m.webp" alt="" width="692" height="1384">Bu liste henüz boş.</li>';
       return;
     }
     L.forEach(function (b, i) {

@@ -12,10 +12,11 @@
     guvenli = Ortak.guvenli,
     sinir = Ortak.sinir;
 
-  var KATMAN = Veri.KATMAN; // detay-katman.webp içindeki yerler
+  var KATMAN = Veri.KATMAN, // detay-katman-3.webp içindeki yerler
+    RESIM = Veri.KATMAN_RESIM;
   function katHtml(anahtar, o, i, ad, v, max) {
     var k = KATMAN[anahtar],
-      y = k ? (k[0] / (970 - k[1])) * 100 : 0;
+      y = k ? (k[0] / (RESIM[1] - k[1])) * 100 : 0;
     return (
       '<div class="kt' +
       (anahtar === 'toplam' ? ' kt-toplam' : '') +
@@ -23,7 +24,9 @@
       (k ? k[3] : 0) +
       '">' +
       (k
-        ? '<div class="kt-g" style="aspect-ratio:790/' +
+        ? '<div class="kt-g" style="aspect-ratio:' +
+          RESIM[0] +
+          '/' +
           k[1] +
           ';--y:' +
           y.toFixed(3) +
@@ -53,6 +56,7 @@
       g = p.google,
       h,
       k,
+      menu = guvenli(p.menu),
       insta = (p.instagram || '').replace(/^@/, '').trim();
     if (!/^[\w.]+$/.test(insta)) insta = '';
     h =
@@ -73,16 +77,27 @@
       '</span> ' +
       (tadildi
         ? '<small class="s-tat">' + Ortak.ik('onay') + 'Tattık</small> Puanı biz verdik'
-        : Veri.AI + ' Google yorumlarının analizi, biz tadınca değişecek') +
+        : Veri.AI + ' Google yorumlarının analizi') +
       '</p>' +
-      (insta
-        ? '<a class="dugme ikincil insta k" href="https://www.instagram.com/' +
-          esc(insta) +
-          '/" target="_blank" rel="noopener" aria-label="Instagram: @' +
-          esc(insta) +
-          '"><img src="/assets/img/insta.svg" width="28" height="28" alt=""><span>@' +
-          esc(insta) +
-          '</span></a>'
+      (menu || insta
+        ? '<div class="d-bag">' +
+          (menu
+            ? '<a class="dugme ikincil k" href="' +
+              esc(menu) +
+              '" target="_blank" rel="noopener">' +
+              Ortak.ik('liste') +
+              '<span>Menü</span></a>'
+            : '') +
+          (insta
+            ? '<a class="dugme ikincil insta k" href="https://www.instagram.com/' +
+              esc(insta) +
+              '/" target="_blank" rel="noopener" aria-label="Instagram: @' +
+              esc(insta) +
+              '"><img src="/assets/img/insta.svg" width="28" height="28" alt=""><span>@' +
+              esc(insta) +
+              '</span></a>'
+            : '') +
+          '</div>'
         : '') +
       '</div>' +
       (p.etiket || p.semt

@@ -115,7 +115,7 @@
   display: grid;
   grid-template-columns: 104px minmax(0, 1fr);
   gap: 18px;
-  align-items: start;
+  align-items: center;
   padding: 20px;
   border-radius: var(--pencere);
   background: var(--sut);
@@ -159,52 +159,6 @@
   50% {
     opacity: 0.2;
   }
-}
-.vz-tips {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 4px;
-}
-.vz-tips label {
-  display: grid;
-  grid-template-columns: 28px 1fr;
-  gap: 10px;
-  align-items: start;
-  min-height: 44px;
-  padding: 8px 0;
-  line-height: 1.4;
-  cursor: pointer;
-}
-.vz-tips input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-}
-.vz-tips i {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border: 2px solid var(--cizgi-2);
-  border-radius: 9px;
-  font-style: normal;
-  transition: background var(--gecis);
-}
-.vz-tips input:checked + i {
-  border-color: var(--mavi);
-  background: var(--mavi)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fffefa' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12.6l4.2 4.2 8.8-9.6'/%3E%3C/svg%3E")
-    center / 20px no-repeat;
-}
-.vz-tips input:checked ~ span {
-  opacity: 0.55;
-}
-.vz-tips input:focus-visible + i {
-  outline: 3px solid var(--mavi);
-  outline-offset: 2px;
 }
 .vz-actions {
   display: grid;
@@ -329,9 +283,6 @@
 }
 .vz-pick .ik {
   color: var(--yesil);
-}
-.vz .ad-not .ad-scoredesc {
-  font-size: var(--y-p-ziyaret-kriter-not);
 }
 .vz-pick {
   list-style: none;

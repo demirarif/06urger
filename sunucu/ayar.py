@@ -18,6 +18,9 @@ if sum(c["max"] for c in TADIM) != 100:
 # Arif'in onayladığı mekan logoları: public/assets/logo/mekan/<slug>.webp; değer, logonun durduğu yuvarlağın tonu (acik, koyu).
 with open(os.path.join(ROOT, "db", "logolar.json"), encoding="utf-8") as _f:
     LOGOLAR = json.load(_f)
+# Mekanların menü linkleri. Veritabanına bir kez yazılır (veritabani.menuleri_yaz); sonra panelde değiştirilir.
+with open(os.path.join(ROOT, "db", "menuler.json"), encoding="utf-8") as _f:
+    MENULER = json.load(_f)
 BURGER = tuple(c["key"] for c in TADIM if c.get("burger"))  # tek bir hamburgerin puanını oluşturan kriterler
 
 DATA = os.path.join(ROOT, "data")

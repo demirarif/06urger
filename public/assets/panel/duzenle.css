@@ -42,9 +42,6 @@
   gap: 8px;
   margin: 4px 0 20px;
 }
-.ed-ilk {
-  margin: 4px 0 20px;
-}
 .ed-sil .dugme {
   color: var(--kirmizi);
 }
@@ -54,6 +51,12 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 16px;
+}
+/* dört sütunda dokuz alan üç satırı doldurur: adres, menü linki ve etiket iki sütun */
+@media (min-width: 1240px) {
+  .ed-bilgi > :is(:nth-child(3), :nth-child(5), :nth-child(7)) {
+    grid-column: span 2;
+  }
 }
 .ad-card > .ad-field + .ad-grid,
 .ad-card > .ad-field + .ad-field {

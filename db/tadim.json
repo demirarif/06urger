@@ -8,5 +8,5 @@
  {"key": "temizlik", "label": "Mekan ve temizlik", "max": 4, "katman": "hacim", "grup": "Küçük detaylar", "desc": "Masalar, tezgah, tuvalet, oturma düzeni."},
  {"key": "tutum", "label": "Çalışanların tutumu", "max": 4, "katman": "hacim", "grup": "Küçük detaylar", "desc": "Karşılama, ilgi, sorun çıkınca çözüm."},
  {"key": "yanlar", "label": "Patates ve yanlar", "max": 3, "katman": "hacim", "grup": "Küçük detaylar", "desc": "Sıcaklığı, çıtırlığı, özeni."},
- {"key": "fiyat", "label": "Fiyat", "max": 2, "katman": "hacim", "grup": "Küçük detaylar", "desc": "Ödediğimizin karşılığı. Fiyat performans ayrı bir liste, burada payı küçük."}
+ {"key": "fiyat", "label": "Fiyat", "max": 2, "katman": "hacim", "grup": "Küçük detaylar", "desc": "Ödediğimizin karşılığı."}
 ]

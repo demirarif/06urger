@@ -196,11 +196,16 @@
   top: -1px;
   margin: 0 3px 0 7px;
 }
-.d-bas .insta {
+/* menü ve Instagram: yan yana, sığmayan alta iner */
+.d-bag {
   grid-area: 3 / 2;
-  justify-self: start;
-  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--b2);
   margin-top: var(--b2);
+}
+.d-bag .dugme {
+  max-width: 100%;
 }
 .d-adres {
   margin-top: 6px;
@@ -222,11 +227,11 @@
 /* her kriter bir katman; puanı kadarı gerçek renginde, kalanı mavi */
 .d-burger {
   display: grid;
-  margin-top: var(--b1);
+  margin-top: var(--b3);
   row-gap: 5px;
 }
 .kt {
-  --sutun: 232px;
+  --sutun: 280px;
   --ara: clamp(16px, 3vw, 38px);
   position: relative;
   display: grid;
@@ -247,12 +252,12 @@
 }
 .kt-g {
   position: relative;
-  background: url(/assets/img/detay-katman-mavi.webp) 0 var(--y) / 100% auto;
+  background: url(/assets/img/detay-katman-3-mavi.webp) 0 var(--y) / 100% auto;
 }
 .kt-g i {
   position: absolute;
   inset: 0;
-  background: url(/assets/img/detay-katman.webp) 0 var(--y) / 100% auto;
+  background: url(/assets/img/detay-katman-3.webp) 0 var(--y) / 100% auto;
   clip-path: inset(0 calc(100% - var(--d) * 1%) 0 0);
   transition: clip-path 1s calc(0.18s + var(--i) * 0.07s) var(--cik);
 }
@@ -474,7 +479,7 @@
     grid-area: 3 / 1 / auto / -1;
     text-wrap: pretty;
   }
-  .d-bas .insta {
+  .d-bag {
     grid-area: 4 / 1 / auto / -1;
   }
   .d-tadim li {

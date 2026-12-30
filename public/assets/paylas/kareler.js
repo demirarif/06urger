@@ -19,7 +19,7 @@
   var FREE = ['genel', 'burger', 'smash', 'fiyat']; // AI kriteri olmayan listeler
   var EMPTY = {
     genel: 'Yayında mekan yok.',
-    burger: 'Hamburger puanlandıkça burada çıkar.',
+    burger: 'Puanlanmış hamburger yok.',
     smash: 'Smash burger yapan mekan işaretlenmemiş.',
     fiyat: 'Yeterince fiyat yorumu olan mekan yok.'
   };
@@ -53,7 +53,7 @@
   }
   function points(s) {
     return plain(s)
-      .split(';')
+      .split(/[;\n]/)
       .map(function (x) {
         x = x.trim();
         return x.charAt(0).toLocaleUpperCase('tr-TR') + x.slice(1);

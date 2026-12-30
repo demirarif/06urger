@@ -148,7 +148,7 @@
       ik('ara') +
       '</label><input id="vq" type="search" placeholder="Mekan ara" autocomplete="off" enterkeyhint="search"></div>' +
       '<ul class="vz-pick" id="vlist"></ul>' +
-      '<form class="vz-new" id="vnew"><label class="ad-field"><span>Listede yok mu? Yeni mekan oluştur</span><input name="name" placeholder="Mekan adı" required></label>' +
+      '<form class="vz-new" id="vnew"><label class="ad-field"><span>Yeni mekan</span><input name="name" placeholder="Mekan adı" required></label>' +
       P.konumAlani('') +
       '<button class="dugme" type="submit">Oluştur ve başla</button></form></div>';
     function draw() {
@@ -252,21 +252,13 @@
           '<h1 class="vz-h">' +
           esc(s.label) +
           '</h1>' +
-          (s.hint ? '<p class="vz-hint">' + esc(s.hint) + '</p>' : '') +
           '<div class="vz-guide"><div class="vz-phone' +
           (video ? ' is-video' : '') +
           '" aria-hidden="true"><i class="vz-rec"></i><svg viewBox="0 0 64 48" width="56"><path d="M8 22c0-10 11-16 24-16s24 6 24 16z" fill="var(--kehribar)"/><rect x="6" y="24" width="52" height="8" rx="4" fill="var(--murekkep)"/><path d="M8 35h48c0 5-4 8-8 8H16c-4 0-8-3-8-8z" fill="var(--kehribar)"/></svg><em>' +
           (video ? '9:16 dikey' : '4:5 dikey') +
           '</em></div>' +
-          '<ul class="vz-tips">' +
-          (s.tips || [])
-            .map(function (t, i) {
-              return (
-                '<li><label><input type="checkbox" id="tip' + i + '"><i></i><span>' + esc(t) + '</span></label></li>'
-              );
-            })
-            .join('') +
-          '</ul></div>' +
+          (s.hint ? '<p class="vz-hint">' + esc(s.hint) + '</p>' : '') +
+          '</div>' +
           '<div class="vz-preview" id="vprev" hidden></div>' +
           '<div class="vz-actions" id="vact">' +
           '<label class="dugme b"><input type="file" hidden id="vcam" accept="' +
@@ -363,11 +355,7 @@
         p,
         steps,
         n,
-        '<h1 class="vz-h">Puanla</h1><p class="vz-hint">Her kritere 100 üzerinden not ver. Oranlar farklı, toplam kendiliğinden hesaplanır.</p>' +
-          '<div class="ad-notlar">' +
-          burgerAlan(v.d) +
-          notRows(v.d, 'vz') +
-          '</div>',
+        '<h1 class="vz-h">Puanla</h1>' + '<div class="ad-notlar">' + burgerAlan(v.d) + notRows(v.d, 'vz') + '</div>',
         '<div class="vz-canli"><div><small>Bizim puanımız</small><b data-total>' +
           toplamYazi(v.d) +
           '</b></div><p><span data-rank>' +
@@ -416,10 +404,10 @@
         p,
         steps,
         n,
-        '<h1 class="vz-h">Yorumunu yaz</h1><p class="vz-hint">Sıcağı sıcağına yaz; sonra editörden düzeltebilirsin.</p>' +
+        '<h1 class="vz-h">Yorumunu yaz</h1>' +
           area('Bizim yorumumuz', 'notlar', v.d, 6) +
-          area('Artılar', 'artilar', v.d, 3, 'Maddeleri noktalı virgülle ayır') +
-          area('Eksiler', 'eksiler', v.d, 3, 'Maddeleri noktalı virgülle ayır'),
+          area('Artılar', 'artilar', v.d, 3) +
+          area('Eksiler', 'eksiler', v.d, 3),
         back + '<button type="button" class="dugme" data-vn>Kaydet, özete geç</button>'
       );
       $$('[data-f]', vz).forEach(function (i) {

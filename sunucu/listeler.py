@@ -95,7 +95,7 @@ def build_places(con, user=None):
         notlar = ortalama(katilan)
         gecerli = bool(notlar) and r["kaynak"] == "tadim"  # bizim puanımız yapay zekanınkinin yerine geçti mi
         p = {"id": r["id"], "slug": r["slug"], "name": r["name"], "semt": r["semt"] or "", "adres": r["adres"] or "",
-             "instagram": r["instagram"] or "", "rank": None, "total": yuvarla(tadim_puan(notlar) if gecerli else sum(map(tam, sc.values()))), "scores": sc,
+             "instagram": r["instagram"] or "", "menu": r["menu"] or "", "rank": None, "total": yuvarla(tadim_puan(notlar) if gecerli else sum(map(tam, sc.values()))), "scores": sc,
              "kat": tadim_kat(notlar, sc, criteria) if gecerli else sc,
              "tadim": notlar if gecerli else None,
              "artilar": r["artilar"] or "", "eksiler": r["eksiler"] or "", "notlar": r["notlar"] or "",

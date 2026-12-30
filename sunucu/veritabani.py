@@ -10,7 +10,7 @@ import time
 
 import bulut
 from . import ayar
-from .ayar import SEED, UZAK
+from .ayar import MENULER, SEED, UZAK
 from .metin import now_iso, slugify
 
 WRITE_LOCK = threading.Lock()
@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS places(id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEX
   semt TEXT DEFAULT '', adres TEXT DEFAULT '', instagram TEXT DEFAULT '', artilar TEXT DEFAULT '', eksiler TEXT DEFAULT '',
   notlar TEXT DEFAULT '', etiket TEXT DEFAULT '', kaynak TEXT DEFAULT 'tadim',
   status TEXT DEFAULT 'taslak', ziyaret_tarihi TEXT DEFAULT '', google TEXT, branches TEXT DEFAULT '[]',
-  smash INTEGER DEFAULT 0, fiyat TEXT, logo_ton TEXT DEFAULT '', created_at TEXT, updated_at TEXT);
+  smash INTEGER DEFAULT 0, fiyat TEXT, logo_ton TEXT DEFAULT '', menu TEXT DEFAULT '', created_at TEXT, updated_at TEXT);
 CREATE TABLE IF NOT EXISTS scores(place_id INTEGER, criterion_key TEXT, value REAL, PRIMARY KEY(place_id, criterion_key));
 CREATE TABLE IF NOT EXISTS media(id INTEGER PRIMARY KEY AUTOINCREMENT, place_id INTEGER, slot TEXT, kind TEXT, path TEXT,
   mime TEXT, size INTEGER, original_name TEXT, created_at TEXT);
@@ -63,6 +63,8 @@ def kur(con):
     """Tabloları ve eksik sütunları tamamlar, veritabanı boşsa başlangıç verisini yazar, süresi dolan oturumları siler."""
     con.executescript(SCHEMA)
     sutun_ekle(con, "places", ["google TEXT", "branches TEXT DEFAULT '[]'", "smash INTEGER DEFAULT 0", "fiyat TEXT", "logo_ton TEXT DEFAULT ''"])
+    if sutun_ekle(con, "places", ["menu TEXT DEFAULT ''"]):
+        menuleri_yaz(con)
     sutun_ekle(con, "slots", ["tips TEXT"])
     sutun_ekle(con, "sessions", ["kod_id INTEGER", "ad TEXT"])
     if sutun_ekle(con, "users", ["ad TEXT DEFAULT ''", "rol TEXT DEFAULT 'ekip'", "sifre_degis INTEGER DEFAULT 0"]):
@@ -115,7 +117,13 @@ def seed_db(con):
              json.dumps(p["fiyat"]) if p.get("fiyat") else None, p.get("created_at") or upd, upd))
         for k, v in (p.get("scores") or {}).items():
             con.execute("INSERT INTO scores VALUES(?,?,?)", (cur.lastrowid, k, float(v)))
+    menuleri_yaz(con)
     con.commit()
+
+
+def menuleri_yaz(con):
+    """db/menuler.json: yeni veritabanına ve sütunu olmayan eskisine bir kez yazılır; panelde silinen link geri gelmez."""
+    con.executemany("UPDATE places SET menu=? WHERE slug=?", [(link, slug) for slug, link in MENULER.items()])
 
 
 def unique_slug(con, base):

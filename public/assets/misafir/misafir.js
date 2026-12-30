@@ -202,7 +202,6 @@
       }
       Sor({
         baslik: 'Göndermediğin notlar var.',
-        yazi: 'Bu telefonda dururlar, aynı adla girince devam edersin.',
         evet: 'Çık'
       }).then(function (c) {
         if (c === 'evet') cik();
@@ -285,7 +284,7 @@
       ust(Brand.logo({ height: 40, koyu: true })) +
         '<div class="ms-ic"><h1 tabindex="-1">Nerede yedin?</h1><p class="ms-alt"><span>Merhaba ' +
         esc(S.ad) +
-        '.</span> <span>Puanlayacağın mekanı seç.</span></p></div>' +
+        '</span></p></div>' +
         '<div class="ms-ara"><div class="ara"><label for="ara" aria-label="Mekan ara">' +
         ik('ara') +
         '</label><input id="ara" type="search" placeholder="Mekan ara" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" value="' +
@@ -363,7 +362,7 @@
       ust('<a class="ms-geri" href="#/">' + ik('geri') + '<span>Mekanlar</span></a>') +
         '<form class="ms-puan" novalidate><div class="ms-ic"><h1 tabindex="-1">' +
         esc(p.name) +
-        '</h1><p class="ms-alt"><span>Her kritere 0 ile 100 arası not ver.</span> <span>Fikrin yoksa boş bırak.</span></p></div>' +
+        '</h1></div>' +
         '<div class="ms-alan"><label for="burger">Hangi hamburgeri yedin? <small>İsteğe bağlı</small></label><input id="burger" type="text" maxlength="60" autocomplete="off" placeholder="Prime Burger" value="' +
         esc(d.burger) +
         '"></div>' +
@@ -486,7 +485,7 @@
         esc(p.name) +
         (p.benim.burger ? '<br>' + esc(p.benim.burger) : '') +
         '</span></p>' +
-        '<p><span>Notların kaydedildi.</span> <span>Arif onaylayınca sitedeki puana katılır.</span></p>' +
+        '<p>Notların kaydedildi.</p>' +
         '<a class="dugme" href="#/">Başka mekan puanla</a><a class="ms-duzelt" href="#/puan/' +
         encodeURIComponent(p.slug) +
         '">Notumu düzelt</a></div>',

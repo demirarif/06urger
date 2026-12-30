@@ -18,10 +18,7 @@
     head = P.head;
 
   function viewGuests() {
-    var m = main(
-      head('Misafirler', 'Misafirlerin adını yalnızca sen görürsün. Ekipte de sitede de görünmez.') +
-        '<div id="misafir"><p class="ad-bos">Yükleniyor…</p></div>'
-    );
+    var m = main(head('Misafirler') + '<div id="misafir"><p class="ad-bos">Yükleniyor…</p></div>');
     var D = null,
       duzen = null; // duzen: düzenlenen kodun numarası, yeni kod eklenirken 0
     function yukle() {
@@ -37,26 +34,18 @@
         '</span><input class="ad-kod" name="kod" value="' +
         esc(k ? k.kod : '') +
         '" maxlength="24" autocomplete="off" autocapitalize="none" spellcheck="false"' +
-        (k ? ' required' : '') +
-        '>' +
-        '<small>' +
-        (k ? 'Kaydedince eski kod çalışmaz, verilen notlar durur.' : 'Boş bırakırsan rastgele bir kod üretilir.') +
-        '</small></label><div class="ad-kodis">' +
+        (k ? ' required' : ' placeholder="Rastgele"') +
+        '></label><div class="ad-kodis">' +
         '<button type="submit" class="dugme k">' +
         (k ? 'Kaydet' : 'Ekle') +
         '</button>' +
         (k ? '<button type="button" class="dugme ikincil k" data-yenile="' + k.id + '">Rastgele üret</button>' : '') +
         '<button type="button" class="dugme ikincil k" data-vazgec>Vazgeç</button>' +
-        (k
-          ? '<button type="button" class="dugme tehlike k" data-kodsil="' +
-            k.id +
-            '"' +
-            (k.puan_sayisi ? ' disabled' : '') +
-            '>Kodu sil</button>'
+        // notu olan kod silinmez, kapatılır
+        (k && !k.puan_sayisi
+          ? '<button type="button" class="dugme tehlike k" data-kodsil="' + k.id + '">Kodu sil</button>'
           : '') +
-        '</div>' +
-        (k && k.puan_sayisi ? '<small>Bu kodla not verildi, silinemez. Kapatabilirsin.</small>' : '') +
-        '</form></li>'
+        '</div></form></li>'
       );
     }
     function duzenle(id) {
@@ -75,9 +64,9 @@
         return x.getAttribute('data-id');
       });
       el.innerHTML =
-        '<section class="ad-card"><div class="ad-cardhead"><h2>Kodlar</h2><button type="button" class="dugme ikincil k" data-ekle>Kod ekle</button></div><p class="ad-kodnot">Misafir <b>' +
+        '<section class="ad-card"><div class="ad-cardhead"><h2>Kodlar</h2><button type="button" class="dugme ikincil k" data-ekle>Kod ekle</button></div><p class="ad-kodnot"><b>' +
         esc(misafirAdres()) +
-        '</b> adresinde kodu ve adını yazıp girer.</p><ul class="ad-kodlar">' +
+        '</b></p><ul class="ad-kodlar">' +
         (duzen === 0 ? kodFormu(null) : '') +
         (D.kodlar || [])
           .map(function (k) {
@@ -115,7 +104,7 @@
           })
           .join('') +
         '</ul></section>' +
-        '<section class="ad-card"><h2>Misafir notları</h2><p class="ad-kodnot">Bir not, sen katana kadar ortalamaya girmez. Misafir notunu değiştirirse yeniden katman gerekir.</p>' +
+        '<section class="ad-card"><h2>Misafir notları</h2>' +
         ((D.puanlar || []).length
           ? '<ul class="ad-mnotlar">' +
             D.puanlar
@@ -164,7 +153,7 @@
               })
               .join('') +
             '</ul>'
-          : '<p class="ad-bos">Henüz misafir notu yok. Kodu paylaşınca burada görünür.</p>') +
+          : '<p class="ad-bos">Henüz misafir notu yok.</p>') +
         '</section>';
     }
     function yenile(mesaj) {
@@ -223,7 +212,7 @@
       if (b.hasAttribute('data-kodsil')) {
         Sor({
           baslik: 'Kod silinsin mi?',
-          yazi: 'Bu kodla girenler bir daha giremez. Geri alınamaz.',
+          yazi: 'Geri alınamaz.',
           evet: 'Kodu sil',
           sil: true
         }).then(function (c) {
@@ -272,13 +261,8 @@
       if (id == null) return;
       var kat = i.checked;
       api('PUT', '/api/admin/puan/' + id, { dahil: kat })
-        .then(function (r) {
-          var ai = kat && r.place && r.place.kaynak !== 'tadim';
-          return yenile(
-            kat
-              ? 'Ortalamaya katıldı.' + (ai ? ' Bu mekanda listede şimdilik AI puanı geçerli.' : '')
-              : 'Ortalamadan çıkarıldı.'
-          );
+        .then(function () {
+          return yenile(kat ? 'Ortalamaya katıldı.' : 'Ortalamadan çıkarıldı.');
         })
         .catch(function (er) {
           i.checked = !kat;

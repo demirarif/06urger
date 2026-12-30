@@ -47,7 +47,7 @@
   --y-p-logo-secim: var(--m-3); /* .ad-logolar button */
 
   /* puanlama */
-  --y-p-kriter-not: var(--m-4); /* .ad-scoredesc */
+  --y-p-kriter-not: var(--m-4); /* .yuzluk-uyari */
   --y-p-kriter-sayi: var(--y-5); /* .ad-scorectl input[type='number'] */
   --y-p-kaynak-puan: var(--y-4); /* .ad-kaynak b, .ad-ai b */
   --y-p-altbaslik: var(--y-4); /* .ad-altbaslik */
@@ -77,7 +77,6 @@
   --y-p-ziyaret-ipucu: var(--m-2); /* .vz-hint */
   --y-p-ziyaret-telefon: 14px; /* .vz-phone em */
   --y-p-ziyaret-toplam: 24px; /* .vz-canli b */
-  --y-p-ziyaret-kriter-not: var(--m-3); /* .vz .ad-not .ad-scoredesc */
   --y-p-ziyaret-mekan: var(--y-5); /* .vz-pick b */
   --y-p-ziyaret-eksik: var(--y-4); /* .vz-miss h2 */
 

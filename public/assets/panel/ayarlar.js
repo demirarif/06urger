@@ -21,7 +21,7 @@
       head('Ayarlar', 'Oturum: ' + esc(adim())) +
         '<form class="ad-card ad-form" id="f-set"><h2>Site</h2><label class="ad-field"><span>Instagram kullanıcı adı</span><input name="instagram" value="' +
         esc(st.instagram) +
-        '" placeholder="06urger" autocapitalize="none"><small>Başında @ olmadan yaz. Paylaşım kartlarında görünür.</small></label>' +
+        '" placeholder="06urger" autocapitalize="none"></label>' +
         '<button class="dugme" type="submit">Kaydet</button></form>' +
         '<div class="ad-card ad-form"><h2 id="logo-ad">Logo</h2><div class="ad-logolar" id="logolar" role="group" aria-labelledby="logo-ad">' +
         [
@@ -42,15 +42,15 @@
             );
           })
           .join('') +
-        '</div><small>Sitede, panelde ve misafir sayfasında görünür. Paylaşım görselinde ayrıca seçebilirsin.</small></div>' +
+        '</div></div>' +
         '<form class="ad-card ad-form" id="f-pass"><h2>Şifre değiştir</h2><input type="text" name="username" value="' +
         esc(S.user.username || '') +
         '" autocomplete="username" hidden><label class="ad-field"><span>Mevcut şifre</span><input name="current" type="password" required autocomplete="current-password"></label>' +
-        '<label class="ad-field"><span>Yeni şifre</span><input name="new" type="password" required minlength="8" autocomplete="new-password"><small>En az 8 karakter.</small></label>' +
+        '<label class="ad-field"><span>Yeni şifre</span><input name="new" type="password" required minlength="8" autocomplete="new-password" placeholder="En az 8 karakter"></label>' +
         '<button class="dugme ikincil" type="submit">Şifreyi değiştir</button></form>' +
         (sahip()
           ? '<form class="ad-card ad-form" id="f-user"><h2>Ekip üyesi ekle</h2><ul class="ad-users" id="users"></ul><label class="ad-field"><span>Adı</span><input name="ad" required maxlength="40" autocomplete="off"></label><label class="ad-field"><span>Kullanıcı adı</span><input name="username" required autocapitalize="none" autocomplete="off"></label>' +
-            '<label class="ad-field"><span>İlk şifre</span><input name="password" type="text" required minlength="8" autocapitalize="none" autocomplete="off"><small>En az 8 karakter. İlk girişte şifresini kendisi değiştirir.</small></label>' +
+            '<label class="ad-field"><span>İlk şifre</span><input name="password" type="text" required minlength="8" autocapitalize="none" autocomplete="off" placeholder="En az 8 karakter"></label>' +
             '<button class="dugme ikincil" type="submit">Üye ekle</button></form>'
           : '') +
         '<div class="ad-card ad-form"><h2>Oturum</h2><button class="dugme tehlike" type="button" id="logout">Çıkış yap</button></div>'

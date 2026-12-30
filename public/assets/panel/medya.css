@@ -15,6 +15,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 8px;
+  margin-bottom: 12px;
 }
 .ad-mediahead h3 {
   font-size: var(--y-p-medya-baslik);
@@ -42,12 +43,6 @@
 .ad-drop:focus-within {
   box-shadow: 0 0 0 3px var(--mavi);
   background: rgba(13, 78, 146, 0.07);
-}
-/* dokunmatik ekranda sürüklenecek dosya yok */
-@media (hover: none) {
-  .ad-surukle {
-    display: none;
-  }
 }
 .ad-prog {
   height: 12px;

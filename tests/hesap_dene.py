@@ -159,6 +159,14 @@ try:
     bekle('konum oturum ister', g('POST', '/api/admin/konum', {'link': LINK})[0] == 401 and a('POST', '/api/admin/konum', {})[0] == 400 and a('GET', '/api/admin/konum')[0] == 404)
     s, v = a('POST', YER, {'name': 'Deneme  Yeri', 'maps_url': LINK, 'tadim': {'kofte': 5}, 'burger': 'X'}); n = v['place']; bekle('yeni mekan notla', s == 201 and n['tadim'] == {'kofte': 5.0} and n['burger'] == 'X' and n['status'] == 'taslak', n)
     bekle('ilk konum linkten', [(x['name'], x['adres'], x['maps_url'], x['lat'], x['lng']) for x in n['branches']] == [('Deneme Yeri', '', LINK, 39.9201, 32.8541)] and n['semt'] == n['adres'] == '', n['branches'])
+    from sunucu.ayar import MENULER
+    # menü linki: ilk veride db/menuler.json'dan gelir, panelde değişir, silinir; yalnızca https
+    def acik(k): return [x for x in a('GET', '/api/public/benchmark')[1]['places'] if x['id'] == k][0]
+    bekle('menu linkleri listede', {x['slug']: x['menu'] for x in a('GET', '/api/public/benchmark')[1]['places'] if x['menu']} == MENULER and n['menu'] == '', n['menu'])
+    s, v = a('PUT', '%s/%d' % (YER, fid), {'menu': '  https://ornek.com/menu?a=1&b=2  '}); bekle('menu linki degisti', s == 200 and v['place']['menu'] == acik(fid)['menu'] == 'https://ornek.com/menu?a=1&b=2', v)
+    bekle('kotu menu linki', [a('PUT', '%s/%d' % (YER, fid), {'menu': x})[0] for x in ('http://ornek.com', 'javascript:alert(1)', 'ornek.com/menu', ['x'])] == [400] * 4 and acik(fid)['menu'] == 'https://ornek.com/menu?a=1&b=2')
+    s, v = a('PUT', '%s/%d' % (YER, fid), {'menu': ''}); bekle('menu linki silindi', s == 200 and acik(fid)['menu'] == '' and a('PUT', '%s/%d' % (YER, fid), {'semt': F['semt']})[1]['place']['menu'] == '', v)
+    a('PUT', '%s/%d' % (YER, fid), {'menu': F['menu']}); bekle('menu linki geri', acik(fid)['menu'] == F['menu'] == MENULER['fourway'])
     # yüklenen logo: yükle, değiştir, sil; yanlış tür, sahte uzantı, çok büyük
     LG = '%s/%d/media/logo' % (YER, n['id']); PNG = b'\x89PNG\r\n\x1a\n' + b'0' * 40; WEBP = b'RIFF\x20\0\0\0WEBPVP8 ' + b'0' * 20
     def yolla(govde, tur, boy=None, kim=a, yol=LG): return kim('PUT', yol, govde, dict({'Content-Type': tur}, **({'Content-Length': str(boy)} if boy else {})))

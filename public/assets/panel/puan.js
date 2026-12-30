@@ -70,18 +70,16 @@
   }
   /* hiç not yokken listede ne kalır; yeni eklenen mekanın AI puanı da yoktur */
   function notsuzKalan(d) {
-    return total(d.scores) ? 'Listede AI puanı kalır.' : 'AI puanı da yok, listede 0,0 ile en sonda durur.';
+    return total(d.scores) ? 'Listede AI puanı kalır.' : 'Listede 0,0 görünür.';
   }
   function bosUyari(d) {
-    return ortVar(d)
-      ? ortBos(d) + ' kritere kimse not vermedi. Not gelene kadar toplamda 0 kalır.'
-      : 'Hiç not verilmedi. ' + notsuzKalan(d);
+    return ortVar(d) ? ortBos(d) + ' kritere not verilmedi, 0 sayılır.' : 'Hiç not verilmedi. ' + notsuzKalan(d);
   }
   /* aynı uyarı onay penceresinde */
   function bosSoru(d, evet) {
     return {
-      baslik: ortVar(d) ? ortBos(d) + ' kritere kimse not vermedi.' : 'Hiç not verilmedi.',
-      yazi: ortVar(d) ? 'Not gelene kadar toplamda 0 kalır, puan listeye böyle geçer.' : notsuzKalan(d),
+      baslik: ortVar(d) ? ortBos(d) + ' kritere not verilmedi.' : 'Hiç not verilmedi.',
+      yazi: ortVar(d) ? 'Toplamda 0 sayılır.' : notsuzKalan(d),
       evet: evet,
       hayir: 'Geri dön'
     };
@@ -105,7 +103,6 @@
           '</label><span class="ad-mono ad-soluk">/ ' +
           c.max +
           '</span></div>' +
-          (c.desc ? '<p class="ad-scoredesc">' + esc(c.desc) + '</p>' : '') +
           '<div class="ad-scorectl"><input type="range" id="sc-' +
           c.key +
           '" data-k="' +
@@ -152,7 +149,6 @@
           '</label><span class="ad-notpuan"></span>' +
           y.alan +
           y.uyari +
-          (c.desc ? '<p class="ad-scoredesc">' + esc(c.desc) + '</p>' : '') +
           y.eksi +
           y.cubuk +
           y.arti +
@@ -189,7 +185,7 @@
     return (
       '<label class="ad-field ad-burger"><span>Hangi hamburgeri yedin?</span><input data-burger maxlength="60" placeholder="Prime Burger" value="' +
       esc(d.burger) +
-      '"><small>Köfte, ekmek, denge, sos ve malzeme notu dolunca En iyi hamburger listesine girer.</small></label>'
+      '"></label>'
     );
   }
   function toplamYazi(d) {
@@ -261,18 +257,11 @@
   }
   function kaynakNot(d) {
     var t = gecerliPuan(d);
-    return (
-      (d.kaynak === 'tadim' && !ortVar(d) ? 'Not girilene kadar AI puanı geçerli. ' : '') +
-      'Listede ' +
-      fmt(t) +
-      ' puanla ' +
-      rankFor(d.id, t) +
-      '. sırada.'
-    );
+    return 'Listede ' + fmt(t) + ' puanla ' + rankFor(d.id, t) + '. sırada.';
   }
   function kaynakSec(d) {
     return (
-      '<fieldset class="ad-kaynak"><legend>Listede hangi puan geçerli?</legend>' +
+      '<fieldset class="ad-kaynak"><legend>Listedeki puan</legend>' +
       [
         ['arastirma', 'AI puanı', 'ai', fmt(total(d.scores))],
         ['tadim', 'Bizim puanımız', 'biz', ortVar(d) ? fmt(ortToplam(d)) : 'not yok']

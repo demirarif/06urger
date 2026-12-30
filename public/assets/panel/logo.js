@@ -173,12 +173,11 @@
   }
   function kart(p, l) {
     var url = l ? l.url : p ? p.logo_url : '',
-      ton = l ? l.ton : p && p.logo,
-      onayli = !!(p && p.logo_onayli);
+      ton = l ? l.ton : p && p.logo;
     return (
       '<h2>Logo</h2>' +
       (url
-        ? '<fieldset class="lg-zemin"><legend>Hangi zeminde dursun?</legend>' +
+        ? '<fieldset class="lg-zemin"><legend>Zemin</legend>' +
           [
             ['acik', 'Açık'],
             ['koyu', 'Koyu']
@@ -198,11 +197,9 @@
             })
             .join('') +
           '</fieldset>'
-        : '<div class="lg-simdi">' +
-          (p ? P.plaka(p) : '') +
-          '<p>' +
-          (onayli ? 'Sitede onaylı logosu var.' : 'Logosu yok, yerinde adının ilk harfi durur.') +
-          '</p></div>') +
+        : p
+          ? '<div class="lg-simdi">' + P.plaka(p) + '</div>'
+          : '') +
       '<div class="lg-is"><label class="dugme ikincil k"><input type="file" hidden data-logo accept="' +
       P.KABUL.photo +
       '">' +
@@ -211,28 +208,25 @@
       (url ? 'Logoyu değiştir' : 'Logo yükle') +
       '</span></label>' +
       (url ? '<button type="button" class="dugme yazi k" data-logosil>Logoyu kaldır</button>' : '') +
-      '</div><p class="lg-not" role="status"></p><p class="ad-soluk ad-kucuk">PNG, JPEG ya da WebP. Kenarındaki boşluk kırpılır, logo plakanın ortasına oturur, uzatılmaz.' +
-      (onayli ? ' Yüklediğin logo sitedeki onaylı logonun yerine geçer, kaldırınca onaylı logo geri gelir.' : '') +
-      '</p>'
+      '</div><p class="lg-not" role="status"></p>'
     );
   }
 
   /* kok: kartın kendisi (section). Kayıtlı mekanda her iş hemen sunucuya gider; yeni mekanda seçilen logo taslakta (d.logo) bekler, mekan kaydedilince yüklenir */
   function bagla(kok, p, d, degisti) {
-    function ciz(not) {
+    function ciz() {
       if (!kok.isConnected) return;
       if (p) p = P.place(p.id) || p;
       kok.innerHTML = kart(p, d.logo);
-      $('.lg-not', kok).textContent = not || '';
       bag();
     }
     function yaz(t) {
       var n = $('.lg-not', kok);
       if (n) n.textContent = t;
     }
-    function sonra(mesaj, not) {
+    function sonra(mesaj) {
       return P.loadOverview().then(function () {
-        ciz(not);
+        ciz();
         toast(mesaj, 'ok');
         if (degisti) degisti();
       });
@@ -242,10 +236,9 @@
       yaz('Logo hazırlanıyor…');
       hazirla(file)
         .then(function (l) {
-          var not = l.kendi ? 'Bu logonun kendi zemini var, zemin seçimi onu değiştirmez.' : '';
           if (!p) {
             d.logo = { blob: l.blob, url: l.url, ton: 'acik' };
-            ciz(not);
+            ciz();
             degisti();
             return;
           }
@@ -253,7 +246,7 @@
             yaz('Yükleniyor… %' + Math.round(f * 100));
           }).then(function () {
             URL.revokeObjectURL(l.url);
-            return sonra('Logo yüklendi.', not);
+            return sonra('Logo yüklendi.');
           });
         })
         .catch(function (e) {
@@ -293,7 +286,6 @@
         }
         Sor({
           baslik: 'Logo kaldırılsın mı?',
-          yazi: p.logo_onayli ? 'Yerine sitedeki onaylı logo geri gelir.' : 'Yerinde mekanın ilk harfi durur.',
           evet: 'Logoyu kaldır',
           sil: true
         }).then(function (c) {

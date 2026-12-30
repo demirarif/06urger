@@ -29,16 +29,11 @@
       '<h1>' +
       (setup ? 'İlk kurulum' : 'Yönetim girişi') +
       '</h1>' +
-      '<p class="ad-soluk">' +
-      (setup
-        ? 'İlk yönetici hesabını oluştur. Şifre en az 8 karakter olmalı.'
-        : 'Mekan ekle, puanla, çekimleri yükle.') +
-      '</p>' +
       '<label class="ad-field"><span>Kullanıcı adı</span><input name="username" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label>' +
       '<label class="ad-field"><span>Şifre</span><input name="password" type="password" required minlength="' +
       (setup ? 8 : 1) +
       '" autocomplete="' +
-      (setup ? 'new-password' : 'current-password') +
+      (setup ? 'new-password" placeholder="En az 8 karakter' : 'current-password') +
       '"></label>' +
       '<button class="dugme tam" type="submit">' +
       (setup ? 'Hesabı oluştur' : 'Giriş yap') +
@@ -95,11 +90,11 @@
       '</div><h1>Yeni şifreni belirle</h1>' +
       '<p class="ad-soluk">Merhaba ' +
       esc(adim()) +
-      '. Sana verilen ilk şifre yalnızca bu giriş içindi.</p>' +
+      '</p>' +
       '<input type="text" name="username" value="' +
       esc((S.user && S.user.username) || '') +
       '" autocomplete="username" hidden>' +
-      '<label class="ad-field"><span>Yeni şifre</span><input name="yeni" type="password" required minlength="8" autocomplete="new-password"><small>En az 8 karakter.</small></label>' +
+      '<label class="ad-field"><span>Yeni şifre</span><input name="yeni" type="password" required minlength="8" autocomplete="new-password" placeholder="En az 8 karakter"></label>' +
       '<label class="ad-field"><span>Yeni şifre, bir daha</span><input name="tekrar" type="password" required minlength="8" autocomplete="new-password"></label>' +
       '<button class="dugme tam" type="submit">Kaydet ve panele geç</button>' +
       '<div class="ad-authalt"><button type="button" class="ad-link" id="sifrecik">Çıkış yap</button></div></form>';

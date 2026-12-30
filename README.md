@@ -70,6 +70,8 @@ Panelde **Ayarlar** bölümünde logonun çizim ya da gerçek görüntülü hali
 
 Mekanın kendi logosu, mekanın panel ekranındaki **Logo** bölümünden yüklenir (PNG, JPEG ya da WebP) ve listede, mekanın penceresinde, paylaşım görsellerinde görünür. Onaylı logosu olan mekanda onun yerine geçer; kaldırınca onaylı logo geri gelir.
 
+Mekanın menüsü aynı ekrandaki **Menü linki** alanına yazılır (https:// ile başlar). Yazılınca mekanın penceresinde, Instagram'ın yanında **Menü** düğmesi çıkar; silinince kalkar.
+
 ## Paylaşım görselleri
 
 Panelde **Paylaş**: liste, mekan ya da tek hamburger seç; hikaye, gönderi, kare ya da yatay biçimde indir. Logonun türü ve hali her görsel için ayrıca seçilir. Canlı sitede telefondan doğrudan Instagram'a gönderilebilir.
@@ -86,7 +88,7 @@ Her şey `data/` klasöründedir: `data/06urger.db` (tek dosyalık SQLite verita
 | `sablon/` | Sayfalarda ortak duran parçalar: başlık, üst çubuk, logo, alt bölüm, mekan penceresi. Değiştirince `python araclar/sayfa.py` bütün sayfalara yazar |
 | `server.py`, `sunucu/` | Sunucu: `server.py` başlatır, kod `sunucu/` içinde konu konu durur (liste `sunucu/__init__.py` dosyasının başında) |
 | `bulut.py`, `api/index.py`, `vercel.json` | Canlı site: veritabanını ve dosyaları bulutta tutan katman, Vercel ayarları |
-| `db/seed.json`, `db/tadim.json`, `db/logolar.json` | İlk veri; tadım kriterleri ve oranları; onaylı logosu olan mekanlar |
+| `db/seed.json`, `db/tadim.json`, `db/logolar.json`, `db/menuler.json` | İlk veri; tadım kriterleri ve oranları; onaylı logosu olan mekanlar; mekanların menü linkleri (veritabanına bir kez yazılır, sonra panelde değişir) |
 | `araclar/` | Denetim, ortak parçalar, ekran karşılaştırma, yayın; hesap kurma, canlı veriyi indirme; burger katmanlarını ve haritayı üreten kodlar (`araclar/README.md`) |
 | `tests/` | Kural denemeleri (`birim/`), hesap ve bulut denemesi, sahte sunucu, örnek veriler |
 

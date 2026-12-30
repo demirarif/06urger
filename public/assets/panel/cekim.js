@@ -82,23 +82,11 @@
                     .map(function (k) {
                       var s = slot(k);
                       return (
-                        '<details class="ad-tipbox"><summary><span class="ad-kind">' +
+                        '<p class="ad-cekilecek"><span class="ad-kind">' +
                         (s.kind === 'video' ? 'Video' : 'Foto') +
                         '</span>' +
                         esc(s.label) +
-                        Ortak.ik('asagi') +
-                        '</summary>' +
-                        (s.hint ? '<p class="ad-soluk ad-kucuk">' + esc(s.hint) + '</p>' : '') +
-                        ((s.tips || []).length
-                          ? '<ul>' +
-                            s.tips
-                              .map(function (t) {
-                                return '<li>' + esc(t) + '</li>';
-                              })
-                              .join('') +
-                            '</ul>'
-                          : '') +
-                        '</details>'
+                        '</p>'
                       );
                     })
                     .join('') +

@@ -145,19 +145,7 @@ html:not(.js) .tablo-bekle span {
   display: none;
 }
 .ilk5-alt {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px 30px;
   margin-top: var(--b6);
-}
-.ilk5-etiket {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--yazi-2);
-  font-size: var(--y-ilk5-not);
-  line-height: 1.45;
 }
 
 /* ---------- araştırma ---------- */
@@ -352,21 +340,10 @@ html:not(.js) .ar-kart .dugme {
     display: block;
   }
   .ilk5-alt {
-    display: block;
     margin-top: var(--b5);
   }
   .ilk5-alt .dugme {
     display: flex;
-  }
-  .ilk5-etiket {
-    align-items: flex-start;
-    margin-top: var(--b4);
-  }
-  .ilk5-etiket .et-ai {
-    top: 2px;
-  }
-  .ilk5-etiket > span {
-    text-wrap: pretty;
   }
   /* araştırmanın cümlesi telefonda başlık yazısıyla altı satır tutuyordu: metin yazısıyla durur, ağırlığı iki sayı taşır */
   .ar-buyuk {

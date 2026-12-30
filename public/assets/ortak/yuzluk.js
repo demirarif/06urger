@@ -23,7 +23,7 @@
     if (!s) return { bos: true };
     var m = /^(\d{1,3})(?:[.,](\d*))?$/.exec(s),
       v = m ? Number(m[1] + '.' + (m[2] || '0')) : NaN;
-    if (!(v >= 0 && v <= 100)) return { hata: '“' + s + '” alınmadı. 0 ile 100 arası bir sayı yaz.' };
+    if (!(v >= 0 && v <= 100)) return { hata: '0 ile 100 arası bir sayı yaz.' };
     return Number(m[2]) ? { y: Math.round(v), yazilan: s.replace('.', ',') } : { y: Number(m[1]) };
   }
 
@@ -50,7 +50,7 @@
       cubuk: '<input type="range" id="' + id + '" min="0" max="100" step="1" value="' + (y || 0) + '">',
       // type=number değil: Türkçe olmayan tarayıcı yapıştırılan 87,5 sayısını 875 yapar
       alan:
-        '<input type="text" class="yuzluk" data-yuzluk inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" enterkeyhint="next" placeholder="Boş" value="' +
+        '<input type="text" class="yuzluk" data-yuzluk inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" enterkeyhint="next" placeholder="/ 100" value="' +
         (y == null ? '' : y) +
         '" aria-label="' +
         ad +
@@ -111,7 +111,7 @@
       var o = oku(alan.value);
       if (o.hata) return soyle(o.hata, true);
       ver(o.bos ? null : sakla(o.y));
-      soyle(o.yazilan ? 'Not tam sayıdır: ' + o.yazilan + ' yerine ' + o.y + ' yazıldı.' : '');
+      soyle(o.yazilan ? o.yazilan + ' yerine ' + o.y + ' yazıldı.' : '');
       ciz(true);
     });
     alan.addEventListener('focus', function () {

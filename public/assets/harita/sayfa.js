@@ -61,7 +61,7 @@
     // başlığın, düğmelerin ve kaynak yazısının altına ad yazılmaz; logonun ve menünün altına da (sayfa en üstteyken durdukları yer)
     var t = $('h-tuval').getBoundingClientRect(),
       l = ['.h-dugme', '.h-kaynak'];
-    if (getComputedStyle($('h-ust')).visibility !== 'hidden') l.push('#h-ust h1', '#h-ust p');
+    if (getComputedStyle($('h-ust')).visibility !== 'hidden') l.push('#h-ust h1');
     return l
       .map(function (s) {
         var r = document.querySelector(s).getBoundingClientRect();

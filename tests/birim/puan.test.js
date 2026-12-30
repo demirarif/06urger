@@ -46,7 +46,7 @@ test('yazılan not: boş, tam sayı, virgüllü, geçersiz', () => {
   assert.deepEqual(oku('87.4'), { y: 87, yazilan: '87,4' });
   assert.deepEqual(oku('99,6'), { y: 100, yazilan: '99,6' });
   for (const s of ['101', '100,4', '870', '-5', '1e2', 'iyi', '87%', '8,7,1'])
-    assert.equal(Yuzluk.oku(s).hata, '“' + s + '” alınmadı. 0 ile 100 arası bir sayı yaz.');
+    assert.equal(Yuzluk.oku(s).hata, '0 ile 100 arası bir sayı yaz.');
 });
 
 test('kriterin kazandırdığı puan sunucunun toplamıyla aynı', () => {

@@ -172,6 +172,11 @@ test('sayı, ek, tarih ve arama metni', () => {
   assert.deepEqual(['2026-12-25', '2026-12', '', null].map(Ortak.tarih), ['25 Aralık 2026', 'Aralık 2026', '', '']);
   assert.equal(Ortak.sade('That’s IŞIK Étoile'), 'thats isik etoile');
   assert.deepEqual(duz(Ortak.maddeler('iyi köfte; bol sos;;')), ['İyi köfte', 'Bol sos']);
+  assert.deepEqual(duz(Ortak.maddeler('iyi köfte\n\nbol sos; ince patates\n')), [
+    'İyi köfte',
+    'Bol sos',
+    'İnce patates'
+  ]);
   assert.equal(Ortak.esc('<a href="x">\'&'), '&lt;a href=&quot;x&quot;&gt;&#39;&amp;');
   assert.deepEqual(['https://a', '/uploads/a.jpg', 'javascript:x', '/baska', null].map(Ortak.guvenli), [
     'https://a',

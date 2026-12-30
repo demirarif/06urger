@@ -37,14 +37,12 @@
       '<b>Konum bulundu.</b> ' +
       yer(k) +
       '</p>' +
-      (k.kesin ? '' : '<p>Linkte mekanın iğnesi yok, haritanın ortası alındı. “Haritada aç” ile yeri kontrol et.</p>')
+      (k.kesin ? '' : '<p>Tam yeri belli değil, haritada kontrol et.</p>')
     );
   }
   /* link yazılmadan önce duran satır: kayıtlı konum ya da yokluğu */
   function kayitli(b) {
-    return b.lat != null && b.lng != null
-      ? '<p>' + yer(b) + '</p>'
-      : '<p>Konumu yok, haritada görünmez. Google Haritalar linkini yapıştırınca konum gelir.</p>';
+    return b.lat != null && b.lng != null ? '<p>' + yer(b) + '</p>' : '<p>Konumu yok.</p>';
   }
 
   /* linkin alanı ve sonucun yazılacağı yer; yeni mekanda zorunludur */
@@ -52,7 +50,7 @@
     return (
       '<label class="ad-field"><span>Google Haritalar linki</span><input type="url" data-konum required autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://maps.app.goo.gl/…" value="' +
       esc(deger || '') +
-      '"><small>Google Haritalar’da mekanı aç, Paylaş’a bas, “Bağlantıyı kopyala” ile gelen linki yapıştır.</small></label>' +
+      '"></label>' +
       '<div class="kn-sonuc" role="status"></div>'
     );
   }

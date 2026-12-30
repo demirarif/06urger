@@ -542,7 +542,6 @@
       })
       .join('');
     tabloOlc();
-    $('ilk5-etiket').hidden = !tablo.querySelector('.et-ai');
     if (st.tasted > 0)
       $('ilk5-kim').innerHTML =
         '<span>İlk puanlar AI analizi.</span> <span>Şimdiye kadar ' + tam(st.tasted) + ' mekanı tattık.</span>';

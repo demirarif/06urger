@@ -1,5 +1,5 @@
 /* Yatay paylaşım görseli (1920 x 1080): solda başlık sütunu, sağda içerik. Yalnızca sıralama, skor kartı, artı eksi, hamburger ve kapak; ötekiler skor kartına düşer.
-   Yatay.ciz(ctx, slayt, o, { zemin, tur, logoEn, DOSYA, YER, puanAciklamasi }); cards.js çağırır. İki renkli zeminde sol sütun üst renk, sağ taraf alt renktir.
+   Yatay.ciz(ctx, slayt, o, { zemin, tur, logoEn, DOSYA, BURGER, puanAciklamasi }); cards.js çağırır. İki renkli zeminde sol sütun üst renk, sağ taraf alt renktir.
    @verir Yatay
    @gerek ortak/brand ortak/ortak ortak/veri paylas/tuval paylas/zemin paylas/kareler */
 (function () {
@@ -7,6 +7,7 @@
   var T = Tuval,
     K = Kareler,
     fmt = K.fmt,
+    KAT_EN = Veri.KATMAN_RESIM[0],
     W = 1920,
     H = 1080,
     PAY = 72,
@@ -55,7 +56,7 @@
     var t = L.sol,
       f = s.satirlar ? T.sigdir(ctx, s.satirlar[2], 164, 60, L.sw, 1) : T.sigdir(ctx, s.baslik, 164, 60, L.sw, 3),
       satir = s.satirlar || f.satir,
-      im = T.hazir(B.DOSYA.kapak),
+      im = T.hazir(B.DOSYA.burger),
       bh = Math.min(H - 144, (L.w * 1014) / 995),
       nh = 80 * 1.6,
       ny = SOL_ALT - 70 - nh,
@@ -65,7 +66,7 @@
     satir.forEach(function (x, i) {
       T.yaz(ctx, x, PAY - f.boy * 0.03, y + i * f.boy * 1.24, t.yazi);
     });
-    if (im) T.duranCiz(ctx, im, B.YER.kapak, L.x + L.w / 2, (H + bh) / 2, bh, bh);
+    if (im) T.duranCiz(ctx, im, B.BURGER, L.x + L.w / 2, (H + bh) / 2, bh, bh);
     T.bas(ctx, 72);
     nw = T.en(ctx, s.hap) + 72;
     ctx.fillStyle = t.vurgu;
@@ -200,8 +201,8 @@
     toplam = rows.reduce(function (n, k) {
       return n + Veri.KATMAN[k][1];
     }, 0);
-    bw = Math.min(600, ((ALT - UST - 10 * (rows.length - 1)) * 790) / toplam);
-    k0 = bw / 790;
+    bw = Math.min(600, ((ALT - UST - 10 * (rows.length - 1)) * KAT_EN) / toplam);
+    k0 = bw / KAT_EN;
     ara = Math.min(26, (ALT - UST - toplam * k0) / (rows.length - 1));
     hepsi = toplam * k0 + ara * (rows.length - 1);
     adim = Math.max(hepsi, rows.length * 124) / rows.length;
@@ -211,12 +212,12 @@
         d = crit[k],
         h = q[1] * k0,
         pay = Ortak.sinir(d.puan / d.max, 0, 1),
-        x = Math.round(pay > 0 ? (q[2] + (q[3] - q[2]) * pay) * 790 : 0),
+        x = Math.round(pay > 0 ? (q[2] + (q[3] - q[2]) * pay) * KAT_EN : 0),
         orta = H / 2 + adim * (i + 0.5 - rows.length / 2),
         tx = L.x + bw + 78,
         nw;
       if (dolu && bos) {
-        if (x < 790) ctx.drawImage(bos, x, q[0], 790 - x, q[1], L.x + x * k0, iy, (790 - x) * k0, h);
+        if (x < KAT_EN) ctx.drawImage(bos, x, q[0], KAT_EN - x, q[1], L.x + x * k0, iy, (KAT_EN - x) * k0, h);
         if (x > 0) ctx.drawImage(dolu, 0, q[0], x, q[1], L.x, iy, x * k0, h);
       }
       ctx.strokeStyle = T.saydam(t.yazi, 0.3);
@@ -300,10 +301,10 @@
 
   CIZ.hamburger = function (ctx, L, s, o, B) {
     var t = L.sol,
-      im = T.hazir(B.DOSYA.tek),
+      im = T.hazir(B.DOSYA.burger),
       b = s.b,
       ad = K.plain(o.yazi && o.yazi.burger),
-      bh = Math.min(H - 190, (L.w * 934) / 999),
+      bh = Math.min(H - 190, (L.w * B.BURGER[3]) / B.BURGER[2]),
       y = SOL_ALT,
       f,
       kisi = b && Number(b.kisi) > 1 ? ', ' + Ortak.tam(b.kisi) + ' kişinin ortalaması' : '';
@@ -325,7 +326,7 @@
         T.yaz(ctx, x, PAY - f.boy * 0.03, y - 124 - (f.satir.length - 1 - i) * f.boy * 1.2, t.yazi);
       });
     }
-    if (im) T.duranCiz(ctx, im, B.YER.tek, L.x + L.w / 2, (H + bh) / 2 - 10, bh * 1.07, bh);
+    if (im) T.duranCiz(ctx, im, B.BURGER, L.x + L.w / 2, (H + bh) / 2 - 10, bh, bh);
     T.metin(ctx, 22, 500);
     T.yaz(ctx, 'Temsili görsel', L.x + L.w, H - 40, L.sag.ikinci, 'right');
   };

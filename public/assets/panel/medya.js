@@ -33,7 +33,6 @@
               ? '<span class="ad-badge ad-badge--eksik">Eksik</span>'
               : '<span class="ad-badge">İsteğe bağlı</span>') +
           '</div>' +
-          (s.hint ? '<p class="ad-soluk ad-kucuk">' + esc(s.hint) + '</p>' : '') +
           '<label class="ad-drop" data-drop="' +
           s.key +
           '">' +
@@ -45,7 +44,7 @@
           '">' +
           '<span>' +
           (s.kind === 'video' ? 'Video' : 'Fotoğraf') +
-          ' seç<span class="ad-surukle"> ya da buraya sürükle</span></span></label>' +
+          ' seç</span></label>' +
           '<div class="ad-prog" hidden><i></i></div>' +
           '<div class="ad-thumbs">' +
           files
@@ -224,7 +223,6 @@
       b.addEventListener('click', function () {
         Sor({
           baslik: 'Bu dosya silinsin mi?',
-          yazi: 'Mekanın sayfasından da kalkar.',
           evet: 'Dosyayı sil',
           sil: true
         }).then(function (c) {

@@ -2,7 +2,7 @@
 """06urger sunucusunun parçaları. server.py başlatır; canlı sitede api/index.py aynı Handler sınıfını kullanır.
 
 Nerede ne var (bir dosya yalnızca kendinden yukarıdakileri içeri alır):
-  ayar.py         yollar, ortam değişkenleri, sınırlar, db/ içindeki değişmez tablolar (TADIM, LOGOLAR), sayfa adresleri
+  ayar.py         yollar, ortam değişkenleri, sınırlar, db/ içindeki değişmez tablolar (TADIM, LOGOLAR, MENULER), sayfa adresleri
   metin.py        ApiError ve metin, sayı, tarih yardımcıları
   veritabani.py   bağlantı, tablolar, eksik sütunlar, ilk veri, veri klasörü
   hesap.py        şifre özeti, hesap açma, misafir kodları

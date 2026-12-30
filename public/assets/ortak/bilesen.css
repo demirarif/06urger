@@ -857,7 +857,7 @@ textarea.alan {
 .doku {
   --s: calc(var(--h, 14px) * 60 / 52);
   display: block;
-  background: var(--murekkep) url(/assets/img/cubuk.webp) calc(var(--k, 0) * -61px)
+  background: var(--murekkep) url(/assets/img/cubuk-3.webp) calc(var(--k, 0) * -61px)
     calc((var(--n) + 4 / 60) * var(--s) * -1) / auto calc(var(--s) * 6);
 }
 .s-cubuk {

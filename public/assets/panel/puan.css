@@ -16,11 +16,6 @@
   gap: 10px;
   font-weight: 700;
 }
-.ad-scoredesc {
-  margin: 0 0 6px;
-  font-size: var(--y-p-kriter-not);
-  color: var(--soluk);
-}
 .ad-scorectl {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 116px;
@@ -138,14 +133,6 @@
 }
 .yuzluk-uyari:empty {
   display: none;
-}
-.ad-notaciklama {
-  margin: -6px 0 18px;
-  color: var(--soluk);
-}
-.ad-not .ad-scoredesc {
-  grid-column: 1 / -1;
-  margin: 4px 0 8px;
 }
 .ad-not button {
   min-height: 52px;

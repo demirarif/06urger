@@ -274,7 +274,7 @@
         : '') +
       '<button type="button" class="dugme yazi" data-is="kopyala"><span>Gönderi yazısını kopyala</span></button>' +
       '<button type="button" class="dugme yazi" data-is="izgara" aria-pressed="false"><span>Izgarada gör</span></button></div>' +
-      '<p class="ts-ipucu" hidden></p></section>' +
+      '</section>' +
       '<input type="file" class="gizli ts-dosya" accept="image/jpeg,image/png,image/webp" tabindex="-1" aria-label="Fotoğraf ekle">';
     kutu.appendChild(kok);
     function q(s) {
@@ -478,9 +478,9 @@
       if (!T_().foto) return '<p class="ts-not">Bu tasarımda fotoğraf yok.</p>';
       if (!f)
         h +=
-          '<p class="ts-not">Kendi hamburger fotoğrafını ekle. Eklemezsen mekanın logosu ve sokakları çizilir.</p><button type="button" class="dugme ikincil" data-is="fotosec">' +
+          '<button type="button" class="dugme ikincil" data-is="fotosec">' +
           ik('foto') +
-          '<span>Fotoğraf ekle</span></button><p class="ts-not ts-genis">Dosyayı sahneye sürükleyebilir ya da Ctrl V ile yapıştırabilirsin.</p>';
+          '<span>Fotoğraf ekle</span></button>';
       else {
         h +=
           '<div class="ts-sira"><button type="button" class="dugme ikincil k" data-is="fotosec">' +
@@ -489,7 +489,7 @@
           ik('sil') +
           '<span>Kaldır</span></button><button type="button" class="dugme ikincil k" data-is="cevir">' +
           ik('dondur') +
-          '<span>Çevir</span></button></div><p class="ts-not">Yerini görselin üstünde sürükleyerek ayarla.</p>';
+          '<span>Çevir</span></button></div>';
         if (T_().cerceve && !f.kes) h += secim('cerceve', 'Çerçeve', CERCEVE, f.cerceve);
         h += surgu('yakinlik', 'Yakınlık', 100, 400, Math.round(f.z * 100), '%');
         if (!f.kes)
@@ -585,9 +585,7 @@
             return anahtar(k, PARCA[k], ac[k] == null ? (k === 'serit' ? v.serit : true) : ac[k]);
           })
           .join('') +
-        (ai
-          ? anahtar('ai', 'AI etiketi', true, true) + '<p class="ts-not">Tatmadığımız yerde bu etiket durur.</p>'
-          : '') +
+        (ai ? anahtar('ai', 'AI etiketi', true, true) : '') +
         '</div><div class="ts-alan"><label class="alan-ad" for="ts-gonderi">Gönderi yazısı</label><textarea class="alan" id="ts-gonderi" data-gonderi rows="4">' +
         esc(gonderiYazisi()) +
         '</textarea></div><button type="button" class="dugme ikincil k" data-is="kopyala">' +
@@ -600,7 +598,7 @@
         ikili = st.tasarim === 'ikili';
       return (
         (ikili
-          ? '<p class="ts-not">Karşılaştırmada solda mavi, sağda kehribar durur.</p>'
+          ? ''
           : '<div class="ts-zeminler" role="group" aria-label="Zemin">' +
             Object.keys(Zemin.ZEMIN)
               .map(function (k) {
@@ -807,28 +805,12 @@
           st.foto = f;
           st.grup = 'foto';
           yenile();
-          ipucu();
         },
         function () {
           halka.hidden = true;
           Ortak.bildir('Bu fotoğraf açılamadı. JPEG, PNG ya da WebP dene.', 'uyari');
         }
       );
-    }
-    function ipucu() {
-      if (hafiza.ipucu) return;
-      hafiza.ipucu = 1;
-      sakla();
-      var e = q('.ts-ipucu');
-      // telefonda tekerlek yok
-      e.textContent =
-        'Sürükleyerek yerini, iki parmakla ' +
-        (window.matchMedia('(hover: none)').matches ? '' : 'ya da tekerlekle ') +
-        'boyunu ayarla.';
-      e.hidden = false;
-      setTimeout(function () {
-        e.hidden = true;
-      }, 9000);
     }
     function fotoTasindi() {
       // sürgü ile sahne aynı değeri gösterir

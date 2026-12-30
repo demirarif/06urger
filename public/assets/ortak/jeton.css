@@ -123,7 +123,6 @@
   --y-alt-baslik: var(--m-4); /* .alt-gruplar h2 */
   --y-alt-bag: var(--m-2); /* .alt-gruplar a */
   --y-alt-bag-dar: var(--m-3); /* .alt-gruplar a · (max-width: 760px) */
-  --y-alt-not: var(--m-3); /* .alt-gruplar */
   --y-alt-serit: var(--m-4); /* .alt-serit */
 
   /* iç sayfalar */
@@ -170,7 +169,6 @@
   --y-ilk5-kim: var(--m-3); /* .ilk5-ust .ilk5-kim */
   --y-ilk5-satir: var(--y-5); /* .tablo i */
   --y-ilk5-puan-dar: 22px; /* .tablo em b · (max-width: 900px) */
-  --y-ilk5-not: var(--m-3); /* .ilk5-etiket */
   --y-arastirma-baslik: var(--y-2); /* .arastirma h2 */
   --y-arastirma-buyuk: var(--y-3); /* .ar-buyuk */
   --y-arastirma-metin: var(--m-3); /* .ar-metin p + p */

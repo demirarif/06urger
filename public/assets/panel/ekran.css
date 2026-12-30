@@ -288,37 +288,20 @@
 .vz-pick .pul {
   --lg: 32px;
 }
-.ad-tipbox {
-  padding: 4px 0;
-  border-top: 1px solid var(--cizgi-a);
-}
-.ad-tipbox summary {
+.ad-cekilecek {
   display: flex;
   align-items: center;
-  min-height: 44px;
+  padding: 9px 0;
+  border-top: 1px solid var(--cizgi-a);
   font-weight: 700;
-  list-style: none;
-  cursor: pointer;
 }
-.ad-tipbox summary .ik,
 .ad-ai summary .ik {
   margin-left: auto;
   color: var(--mavi);
   transition: transform var(--t2) var(--cik);
 }
-.ad-tipbox[open] summary .ik,
 .ad-ai[open] summary .ik {
   transform: rotate(180deg);
-}
-.ad-tipbox summary::-webkit-details-marker {
-  display: none;
-}
-.ad-tipbox ul {
-  display: grid;
-  gap: 4px;
-  margin: 6px 0 0;
-  padding-left: 20px;
-  list-style: disc;
 }
 
 /* ---------- mobil ---------- */

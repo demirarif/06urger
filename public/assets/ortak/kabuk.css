@@ -436,8 +436,8 @@ html:not(.js) .menu {
   }
 }
 
-/* ---------- alt bölüm: on iki sütunun beşinde imza, yedisinde üç liste; en altta lacivert şerit. Yazıları sablon/alt.html içinde,
-   sayılarla tarihi Ortak.altYaz yazar. 404 sayfasında yalnızca logo ve şerit durur (<!-- ortak:alt kisa -->) ---------- */
+/* ---------- alt bölüm: solda imza, sağda iki liste; en altta lacivert şerit. Yazıları sablon/alt.html içinde,
+   tarihi Ortak.altYaz yazar. 404 sayfasında yalnızca logo ve şerit durur (<!-- ortak:alt kisa -->) ---------- */
 .alt {
   position: relative;
   background: var(--mavi);
@@ -469,12 +469,11 @@ html:not(.js) .menu {
   margin-top: var(--b5);
 }
 .alt-gruplar {
-  grid-column: 6 / -1;
+  grid-column: 8 / -1;
   display: grid;
-  grid-template-columns: auto auto minmax(0, 24em);
+  grid-template-columns: auto auto;
   justify-content: space-between;
   gap: var(--b7);
-  font-size: var(--y-alt-not);
 }
 .alt-gruplar h2 {
   margin-bottom: var(--b1);
@@ -501,11 +500,6 @@ html:not(.js) .menu {
     text-decoration: underline;
     text-decoration-thickness: 1.5px;
   }
-}
-.alt-puan p {
-  margin: 6px 0 var(--b1);
-  line-height: 1.45;
-  text-wrap: pretty;
 }
 .alt-serit {
   display: flex;
@@ -566,15 +560,9 @@ html:not(.js) .menu {
     min-height: 44px;
     font-size: var(--y-alt-bag-dar);
   }
-  .alt-gruplar .alt-puan {
-    grid-column: 1 / -1;
-  }
   @media (max-width: 340px) {
     .alt-gruplar {
       column-gap: 10px;
     }
   }
-  .alt-gruplar .alt-kriter {
-    display: none;
-  } /* hemen üstteki "Site" listesinde duruyor */
 }

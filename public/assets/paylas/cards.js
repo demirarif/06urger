@@ -43,13 +43,12 @@
   var KARE_PAY = 166; // profil ızgarası kareyi 3:4 gösterir, iki yandan 135 keser; yazı kesiğe değmesin
 
   var DOSYA = {
-    kat: '/assets/img/detay-katman.webp',
-    katMavi: '/assets/img/detay-katman-mavi.webp',
-    kapak: '/assets/img/burger-sef-3.webp',
-    tek: '/assets/img/burger-tek.webp'
+    kat: '/assets/img/detay-katman-3.webp',
+    katMavi: '/assets/img/detay-katman-3-mavi.webp',
+    burger: '/assets/img/burger-sef-3.webp'
   };
-  // resimlerin içinde burgerin durduğu yer: [x, y, w, h]
-  var YER = { kapak: [168, 370, 995, 1014], tek: [166, 409, 999, 934] };
+  var BURGER = [168, 370, 995, 1014]; // resmin içinde burgerin durduğu yer: [x, y, w, h]
+  var KAT_EN = Veri.KATMAN_RESIM[0];
 
   /* ---------- zemin ve desenin başlangıcı ---------- */
   var LISTE_ZEMIN = {
@@ -516,7 +515,7 @@
   }
 
   /* 2. Skor kartı: puanı kadar dolan burger katmanları. Fotoğraf varsa çerçevede durur, puanlar altında çubuk olur */
-  var ADIM = { hacim: 96, denge: 212, ozgunluk: 112, et: 126, liste: 96, memnuniyet: 100, toplam: 104 }; // katmanın satırı, 540 enindeki burgere göre
+  var ADIM = { hacim: 88, denge: 196, ozgunluk: 110, et: 108, liste: 108, memnuniyet: 122, toplam: 114 }; // katmanın satırı, 540 enindeki burgere göre
   PLAN.skor = function (ctx, L) {
     var M = OLCU.skor[L.b];
     return { bolme: (M.bas + M.pl[1] + M.kat) / 2 - 4 };
@@ -561,7 +560,7 @@
     dil.forEach(function (d) {
       crit[d.k] = d;
     });
-    var k0 = M.w / 790,
+    var k0 = M.w / KAT_EN,
       kat = M.w / 540,
       dolu = T.hazir(DOSYA.kat),
       bos = T.hazir(DOSYA.katMavi);
@@ -575,14 +574,14 @@
         kh = q[1] * k0,
         ust = orta - kh / 2,
         pay = Ortak.sinir(d.puan / d.max, 0, 1),
-        x = Math.round(pay > 0 ? (q[2] + (q[3] - q[2]) * pay) * 790 : 0),
+        x = Math.round(pay > 0 ? (q[2] + (q[3] - q[2]) * pay) * KAT_EN : 0),
         ad = d.ad,
         z = M.et,
         nw,
         ax,
         ay;
       if (dolu && bos) {
-        if (x < 790) ctx.drawImage(bos, x, q[0], 790 - x, q[1], L.pad + x * k0, ust, (790 - x) * k0, kh);
+        if (x < KAT_EN) ctx.drawImage(bos, x, q[0], KAT_EN - x, q[1], L.pad + x * k0, ust, (KAT_EN - x) * k0, kh);
         if (x > 0) ctx.drawImage(dolu, 0, q[0], x, q[1], L.pad, ust, x * k0, kh);
       }
       T.cizgi(ctx, L.pad + M.w + 20, orta, M.sx - 20, orta, T.saydam(t.yazi, 0.3), 2);
@@ -769,7 +768,7 @@
       f = o.foto,
       u = L.Z.ust,
       t = L.ton(L.alt),
-      im = T.hazir(DOSYA.kapak),
+      im = T.hazir(DOSYA.burger),
       taban = L.alt - M.hap * 0.9, // altında kaynak satırı
       bh = Math.min(M.resim, taban - P.son - 30),
       ny,
@@ -826,7 +825,7 @@
           bh,
           f.z
         );
-      else if (im) T.duranCiz(ctx, im, YER.kapak, L.sag - bh / 2 + 16, taban, bh, bh);
+      else if (im) T.duranCiz(ctx, im, BURGER, L.sag - bh / 2 + 16, taban, bh, bh);
     }
     T.bas(ctx, P.f.boy);
     P.f.satir.forEach(function (x, i) {
@@ -865,9 +864,9 @@
     if (f) durbunFoto(ctx, L, f, x, P.orta, P.R);
     else {
       T.durbunCiz(ctx, x, P.orta, P.R, L.ton(P.orta).cember, function (ct, w, h) {
-        var im = T.hazir(DOSYA.tek);
+        var im = T.hazir(DOSYA.burger);
         gok(ct, w, h, L.ton(P.orta));
-        if (im) T.duranCiz(ct, im, YER.tek, w / 2, h * 0.8, w, h * 0.6);
+        if (im) T.duranCiz(ct, im, BURGER, w / 2, h * 0.8, w, h * 0.6);
       });
       L.temsili = true;
     }
@@ -1252,7 +1251,7 @@
         tur: tur,
         logoEn: LOGOS[tur].en,
         DOSYA: DOSYA,
-        YER: YER,
+        BURGER: BURGER,
         puanAciklamasi: puanAciklamasi
       });
       return null;
@@ -1306,8 +1305,7 @@
     });
     l.push(T.plakaResmi(s.p), T.plakaResmi(s.q));
     if (s.tur === 'skor') l.push(DOSYA.kat, DOSYA.katMavi);
-    if (s.tur === 'kapak') l.push(DOSYA.kapak);
-    if (s.tur === 'hamburger') l.push(DOSYA.tek);
+    if (s.tur === 'kapak' || s.tur === 'hamburger') l.push(DOSYA.burger);
     return l.filter(function (x, i) {
       return x && l.indexOf(x) === i;
     });

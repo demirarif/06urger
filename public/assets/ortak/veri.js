@@ -70,20 +70,22 @@
   };
   // fiyat listesine girmek için en az bu kadar yorumda fiyattan söz edilmeli
   var FIYAT_ESIK = 10;
-  // cubuk.webp içindeki doku satırı
+  // cubuk-3.webp içindeki doku satırı
   var DOKU = { et: 0, denge: 1, ozgunluk: 2, memnuniyet: 3, liste: 4, hacim: 5 };
   function doku(k, i) {
     return DOKU[k] != null ? DOKU[k] : i % 6;
   }
-  // detay-katman.webp içindeki yerler (790 x 970), yukarıdan aşağı: [y, boy, sol, sağ]; sol ve sağ, katmanın dolu kısmı (0..1)
+  /* detay-katman-3.webp içindeki yerler, yukarıdan aşağı: [y, boy, sol, sağ]; sol ve sağ, katmanın dolu kısmı (0..1).
+     Resmi ve bu tabloyu araclar/katman/detay.py yazar */
+  var KATMAN_RESIM = [790, 1176]; // resmin eni ve boyu
   var KATMAN = {
-    hacim: [0, 78, 0.1, 0.92],
-    denge: [86, 320, 0.032, 0.969],
-    ozgunluk: [414, 120, 0.014, 0.988],
-    et: [542, 142, 0.031, 0.972],
-    liste: [692, 46, 0.034, 0.965],
-    memnuniyet: [746, 87, 0.001, 0.999],
-    toplam: [841, 121, 0.046, 0.953]
+    hacim: [0, 71, 0.114, 0.868],
+    denge: [79, 281, 0.085, 0.919],
+    ozgunluk: [368, 148, 0.052, 0.957],
+    et: [524, 144, 0.058, 0.944],
+    liste: [676, 144, 0.091, 0.91],
+    memnuniyet: [828, 169, 0.014, 0.992],
+    toplam: [1005, 163, 0.084, 0.92]
   };
   var IKON = {
     genel: 0,
@@ -261,6 +263,7 @@
     IKON: IKON,
     DOKU: DOKU,
     KATMAN: KATMAN,
+    KATMAN_RESIM: KATMAN_RESIM,
     FIYAT_ESIK: FIYAT_ESIK,
     AI: AI,
     kriter: kriter,

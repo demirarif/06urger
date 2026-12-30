@@ -96,10 +96,10 @@
       .replace(/ı/g, 'i')
       .replace(/[’'`]/g, '');
   }
-  // “iyi köfte; bol sos” gibi yazılmış alan: madde madde, baş harfi büyük
+  // “iyi köfte; bol sos” ya da alt alta yazılmış alan: madde madde, baş harfi büyük
   function maddeler(s) {
     return String(s || '')
-      .split(';')
+      .split(/[;\n]/)
       .map(function (x) {
         x = x.trim();
         return x.charAt(0).toLocaleUpperCase('tr-TR') + x.slice(1);
@@ -165,18 +165,10 @@
       setTimeout(geri, 1600);
     };
   }
-  /* alt bölümdeki sayılar ve tarih açık listeden gelir (sablon/alt.html); liste gelene kadar sayısız cümle durur, tarih görünmez */
+  /* alt bölümdeki tarih açık listeden gelir (sablon/alt.html); liste gelene kadar görünmez */
   function altYaz(d) {
-    var st = d.stats || {},
-      n = id('alt-not'),
-      t = id('alt-tarih'),
-      gun = tarih((d.site && d.site.updated_at) || st.date);
-    if (n && st.places_examined && st.reviews_total)
-      n.textContent =
-        tam(st.places_examined) +
-        ' mekanın ' +
-        tam(st.reviews_total) +
-        ' Google yorumu yapay zekayla analiz edildi. Gittiğimiz yerde AI etiketi kalkar, bizim puanımız gelir.';
+    var t = id('alt-tarih'),
+      gun = tarih((d.site && d.site.updated_at) || (d.stats || {}).date);
     if (t && gun) {
       t.textContent = 'Son güncelleme: ' + gun;
       t.hidden = false;
