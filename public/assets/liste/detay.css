@@ -181,7 +181,7 @@
 }
 .d-sira {
   grid-area: 2 / 2 / auto / -1;
-  margin-top: 6px;
+  margin-top: var(--b1);
   color: var(--yazi-2k);
   font: 500 var(--y-detay-sira) / 1.45 var(--metin);
 }
@@ -197,7 +197,7 @@
   grid-area: 3 / 2;
   justify-self: start;
   max-width: 100%;
-  margin-top: 10px;
+  margin-top: var(--b2);
 }
 .d-adres {
   margin-top: 6px;
@@ -219,7 +219,7 @@
 /* her kriter bir katman; puanı kadarı gerçek renginde, kalanı mavi */
 .d-burger {
   display: grid;
-  margin-top: var(--b2);
+  margin-top: var(--b1);
   row-gap: 5px;
 }
 .kt {
