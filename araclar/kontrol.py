@@ -342,7 +342,7 @@ def kaliplar():
 def bicim():
     """Stiller ve betikler Prettier biçiminde mi (düzeltmek için: npx prettier --write)"""
     d, c = calistir(["npx", "--yes", arac("prettier"), "--check", "public/assets/**/*.{js,css}", "araclar/goz/*.js", "tests/birim/*.js", "eslint.config.mjs", "--no-error-on-unmatched-pattern"])
-    return [] if d == 0 else [x for x in c.splitlines() if "warn" in x or "error" in x.lower()][:40]
+    return [] if d == 0 else [x for x in c.splitlines() if "warn" in x or "error" in x.lower()][:40] or ["prettier çalışmadı: " + c.strip()[-300:]]
 
 
 @denetim("lint", tam=True)
@@ -351,7 +351,7 @@ def lint():
     d, c = calistir(["npx", "--yes", arac("eslint"), "public/assets", "--format", "unix"])
     if d and "unix" in c and "formatter" in c:
         d, c = calistir(["npx", "--yes", arac("eslint"), "public/assets"])
-    return [] if d == 0 else [x for x in c.splitlines() if x.strip() and "EBADENGINE" not in x][:60]
+    return [] if d == 0 else [x for x in c.splitlines() if x.strip() and "EBADENGINE" not in x][:60] or ["eslint çalışmadı"]
 
 
 @denetim("birim", tam=True)

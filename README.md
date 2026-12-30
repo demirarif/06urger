@@ -80,16 +80,27 @@ Her şey `data/` klasöründedir: `data/06urger.db` (tek dosyalık SQLite verita
 
 | Yol | Ne |
 |---|---|
-| `server.py` | Sunucu: sayfalar, API, yüklemeler |
+| `public/` | Sayfalar; `public/assets/` altında her bölümün stilleri ve betikleri kendi klasöründe: `ortak`, `ana`, `liste` (benchmark ve mekan penceresi), `harita`, `yontem`, `paylas`, `panel`, `misafir`. Görseller `img` ve `logo`, yazı tipleri `fonts` |
+| `sablon/` | Sayfalarda ortak duran parçalar: başlık, üst çubuk, logo, alt bölüm, mekan penceresi. Değiştirince `python araclar/sayfa.py` bütün sayfalara yazar |
+| `server.py`, `sunucu/` | Sunucu: `server.py` başlatır, kod `sunucu/` içinde konu konu durur (liste `sunucu/__init__.py` dosyasının başında) |
 | `bulut.py`, `api/index.py`, `vercel.json` | Canlı site: veritabanını ve dosyaları bulutta tutan katman, Vercel ayarları |
-| `db/seed.json`, `db/tadim.json` | İlk veri; tadım kriterleri ve oranları |
-| `public/` | Sayfalar, görseller, yazı tipleri |
-| `araclar/` | Hesap kurma, canlı veriyi indirme; logo, burger katmanları, simgeler ve haritayı üreten kodlar |
-| `tests/` | Sahte sunucu, örnek veriler, hesap ve bulut denetimi |
+| `db/seed.json`, `db/tadim.json`, `db/logolar.json` | İlk veri; tadım kriterleri ve oranları; logosu olan mekanlar |
+| `araclar/` | Denetim, ortak parçalar, ekran karşılaştırma, yayın; hesap kurma, canlı veriyi indirme; burger katmanlarını ve haritayı üreten kodlar (`araclar/README.md`) |
+| `tests/` | Kural denemeleri (`birim/`), hesap ve bulut denemesi, sahte sunucu, örnek veriler |
+
+## Bir şeyi değiştirince
+
+```
+python araclar/sayfa.py            sablon/ değiştiyse: ortak parçaları sayfalara yazar
+python araclar/kontrol.py          her değişiklikten sonra: birkaç saniye
+python araclar/kontrol.py --tam    göndermeden önce: hepsi (biçim ve betik denetimi için Node gerekir)
+```
+
+Sitenin çalışması ve yayınlanması için Node gerekmez, derleme adımı yoktur: `public/` içinde ne varsa tarayıcıya o gider.
 
 ## Canlı site (Vercel)
 
-- `main` dalına gönderilen her değişiklik bir iki dakikada kendiliğinden yayına girer.
+- `main` dalına gönderilen her değişiklik bir iki dakikada kendiliğinden yayına girer. Göndermeden önce `python araclar/yayin/gonder.py` bakılacakları tek tek denetler ve hiçbir şey göndermez; gönderme yalnızca `--gonder` ile olur.
 - Sayfalar Vercel'den, `/api/...` istekleri aynı yerdeki Python işlevinden gelir. Veritabanı Neon'da, fotoğraf ve videolar Vercel Blob'da durur; yayına almak bunlara dokunmaz. Sitedeki liste Vercel'in sakladığı son kopyadan hemen gelir; panelde kaydedilen değişiklik birkaç saniye içinde sitede görünür.
 - **Yedek:** `vercel env run -e production -- python araclar/yayin/veri.py indir` canlı veritabanını `yedekler/canli-<tarih>.db` olarak indirir. Fotoğraf ve videolar Vercel Blob'da kalır. Neon'da ayrıca son 100 kayıt ve son 60 günün birer kopyası durur.
 - **Şifre unutulursa:** `vercel env run -e production -- python araclar/hesap/kur.py --sifre ugur`
