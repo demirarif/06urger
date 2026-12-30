@@ -1,7 +1,7 @@
 /* 06urger ana sayfa: giriş sahnesi, katmanlarına ayrılan burger, ilk 5 ve araştırma.
    Çizimi kule.js ile katman.js yapar; burası kaydırmayı evrelere çevirir ve yazıları yerleştirir. Veri: GET /api/public/benchmark
    @verir Ornek
-   @gerek ortak/ust ortak/ortak ana/katman ana/kule */
+   @gerek ortak/ust ortak/ortak ortak/veri ana/katman ana/kule */
 (function () {
   'use strict';
   var $ = Ortak.id,
@@ -459,12 +459,12 @@
       .then(yerlesti)
       .catch(function () {
         tablo.innerHTML =
-          '<li class="tablo-hata">Liste açılamadı.<br><button class="dugme" type="button">Yeniden dene</button></li>';
+          '<li class="tablo-hata">Liste açılamadı.<br><button class="dugme ikincil" type="button">Yeniden dene</button></li>';
         tablo.querySelector('button').addEventListener('click', veri);
       });
   }
   function tattik(p) {
-    return p.kaynak === 'tadim' && p.tadim ? ' <small class="tattik">Tattık</small>' : '';
+    return p.kaynak === 'tadim' && p.tadim ? ' <small class="s-tat">' + Ortak.ik('onay') + 'Tattık</small>' : '';
   }
   function ai(p) {
     return tattik(p) ? '' : ' <small class="et-ai">AI<span class="gizli"> puanı</span></small>';
@@ -493,6 +493,7 @@
       st = d.stats || {},
       site = d.site || {};
     if (window.Ust) Ust.logo(site.logo);
+    Ortak.altYaz(d);
     if (b) {
       $('zirve-ad').textContent = b.name;
       $('zirve-puan').textContent = puan(b.total);
@@ -520,9 +521,7 @@
       .slice(0, 5)
       .map(function (p, i) {
         return (
-          '<li><a' +
-          (KUYRUK.test(p.name) ? ' class="kuy"' : '') +
-          ' href="/m/' +
+          '<li><a href="/m/' +
           encodeURIComponent(p.slug) +
           '"><i>' +
           (i + 1) +
@@ -532,15 +531,17 @@
           esc(p.name) +
           '</span>' +
           tattik(p) +
-          '</strong><em>' +
-          puan(p.total) +
+          '</strong>' +
+          Veri.cubuk(d, p, i) +
+          '<em>' +
           ai(p) +
-          '</em></a></li>'
+          '<b>' +
+          puan(p.total) +
+          '</b></em></a></li>'
         );
       })
       .join('');
     tabloOlc();
-    $('ilk5-not').textContent = l.length + ' mekanın tamamı benchmark sayfasında.';
     $('ilk5-etiket').hidden = !tablo.querySelector('.et-ai');
     if (st.tasted > 0)
       $('ilk5-kim').innerHTML =
@@ -558,33 +559,21 @@
     var gun = tarih(site.updated_at || st.date);
     $('ar-tarih').textContent = gun ? ' Son\u00a0güncelleme:\u00a0' + gun.replace(/ /g, '\u00a0') + '.' : '';
   }
-  /* göz tablosu: her satır bir öncekinden küçük, uzun ad satıra sığacak kadar küçülür */
-  var ORAN = [1, 0.79, 0.63, 0.51, 0.42],
-    KUYRUK = /[gjpqyçğş]/; // kuyruklu harf varsa satırın altında daha çok yer kalır
+  /* göz tablosu: her satır bir öncekinden küçük (1536'da 64, 56, 50, 45, 40), uzun ad satıra sığacak kadar küçülür */
+  var ORAN = [1, 0.88, 0.78, 0.7, 0.63];
   function tabloOlc() {
     var x = document.createElement('canvas').getContext('2d'),
       a = tablo.querySelectorAll('a');
     if (!a.length) return;
-    var dik = window.innerWidth / window.innerHeight < 0.86,
-      W = tablo.clientWidth,
-      taban = dik ? W * 0.172 : Math.min(W * 0.127, Math.max(window.innerHeight, 640) * 0.137),
-      lg = dik ? 42 : taban * 0.88,
-      once = 1e9;
-    tablo.style.setProperty('--lk1', lg.toFixed(1) + 'px');
+    var W = tablo.clientWidth,
+      taban = window.innerWidth <= 900 ? sinir(W * 0.092, 30, 40) : sinir(W * 0.0436, 40, 76);
     x.font = '400 100px Gloock';
     Array.prototype.forEach.call(a, function (s, i) {
-      var ad = s.querySelector('strong span'),
-        et = s.querySelector('.tattik'),
-        en = x.measureText(ad.textContent).width * (1 - 0.0) - 2.5 * ad.textContent.length,
-        yer =
-          W -
-          (dik ? 3.3 : 2.8) * parseFloat(getComputedStyle(s).fontSize) -
-          (dik ? 0.06 * window.innerWidth + lg + 12 : 0.09 * window.innerWidth + 2 * lg) -
-          (et && !dik ? 2 * et.offsetWidth + 28 : 0); // etiket adın sağında durur, ad ortada kalsın diye iki yandan pay
-      var b = Math.min(taban * ORAN[i], (yer / Math.max(en, 1)) * 100, once * 0.88);
-      once = b;
-      s.style.setProperty('--b', b.toFixed(1) + 'px');
-      s.style.setProperty('--lg', Math.max(lg * ORAN[i], dik ? 28 : 46).toFixed(1) + 'px');
+      var ad = s.querySelector('strong'),
+        et = s.querySelector('.s-tat'),
+        en = x.measureText(ad.firstChild.textContent).width,
+        yer = ad.clientWidth - (et ? et.offsetWidth + 12 : 0);
+      s.style.setProperty('--b', Math.min(taban * ORAN[i], (yer / Math.max(en, 1)) * 100).toFixed(1) + 'px');
     });
   }
   window.addEventListener('resize', tabloOlc);
