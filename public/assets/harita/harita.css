@@ -108,7 +108,7 @@
 /* ---------- dar ekran ---------- */
 /* telefonda harita ilk bakıştan ayrılınca (yaklaşma, sürükleme, seçilen mekan) başlık çekilir, haritanın tepesi logonun altında kendi mavisinde erir (.erime, kabuk.css):
    iğneler ve adlar başlığa da logoya da değmez. En baştaki görünüşe dönünce başlık geri gelir */
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: landscape) and (max-height: 500px) {
   .h-kutu .h-ust {
     transition:
       opacity var(--t2),

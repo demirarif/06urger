@@ -502,6 +502,19 @@
     display: none;
   }
 }
+@media (max-width: 900px) {
+  .kat-sag .dugme {
+    flex: none;
+    width: var(--boy-dugme);
+    padding: 0;
+  }
+  .kat-sag .dugme.dugme:not([aria-busy]) {
+    padding: 0;
+  }
+  .kat-sag .dugme > span {
+    display: none;
+  } /* telefonda ve dar tablette paylaşın yalnızca simgesi görünür, adı aria-label içinde */
+}
 @media (max-width: 760px) {
   .kat {
     flex-direction: column;
@@ -515,17 +528,6 @@
     width: auto;
     min-width: 0;
   }
-  .kat-sag .dugme {
-    flex: none;
-    width: var(--boy-dugme);
-    padding: 0;
-  }
-  .kat-sag .dugme.dugme:not([aria-busy]) {
-    padding: 0;
-  }
-  .kat-sag .dugme > span {
-    display: none;
-  } /* telefonda paylaşın yalnızca simgesi görünür, adı aria-label içinde */
   .b-not span {
     display: block;
   }

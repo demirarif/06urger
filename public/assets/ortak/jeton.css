@@ -268,3 +268,11 @@
     --bosluk-liste: 0 var(--ic) 44px; /* listenin sonuna gelince alttaki çubuk çekilir (kategori.js: dockGor), yeri boş kalmaz */
   }
 }
+/* yan tutulan telefon: başlık yine bir basamak küçük, içerik ekranın çentikli kenarının altına girmez */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --y-sayfa-baslik: var(--y-2);
+    --y-liste-baslik: var(--y-2);
+    --ic: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+}

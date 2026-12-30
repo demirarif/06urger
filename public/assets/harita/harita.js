@@ -293,7 +293,7 @@
           c.font = '600 ' + b + 'px Newsreader';
           var e2 = c.measureText(a[0]).width / 2 + 5,
             q = [X - e2, Y - b * 0.62, X + e2, Y + b * 0.62];
-          if (q[0] < 0 || q[2] > W) return; // ekranın kenarında yarım kalan ad yazılmaz
+          if (q[0] < 0 || q[2] > W || q[1] < 0 || q[3] > H) return; // ekranın kenarında yarım kalan ad yazılmaz
           if (carpisir(yazi, q) || carpisir(kutular, q) || carpisir(yerK, q)) return;
           yerK.push(q);
           c.fillText(a[0], X, Y);

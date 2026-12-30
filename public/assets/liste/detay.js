@@ -17,6 +17,7 @@
     acik = null,
     oncekiOdak = null,
     kapanma = 0,
+    sirada = false,
     BASLIK = document.title;
 
   function ac(slug, gecmis) {
@@ -113,7 +114,18 @@
       y0 = 0,
       dy = 0,
       cek = false;
-    c.addEventListener('scroll', detayCam, { passive: true });
+    c.addEventListener(
+      'scroll',
+      function () {
+        if (sirada) return;
+        sirada = true;
+        requestAnimationFrame(function () {
+          sirada = false;
+          detayCam();
+        });
+      },
+      { passive: true }
+    );
     c.addEventListener(
       'touchstart',
       function (e) {

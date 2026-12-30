@@ -101,7 +101,7 @@ body[data-sayfa='ana'] .ust:not(.toplu) .logo {
 /* yazılar ekranın tepesine yaklaşınca zeminin renginde erir (ust.js her bölüme bir tane koyar): harflerin 12 piksel altına kadar düz zemin, sonra 28 pikselde açılır */
 .erime {
   --r: 242, 240, 235;
-  --dolu: calc(var(--ut) + (var(--ub) - var(--lk)) / 2 + var(--lk) * 1.1953 + 12px);
+  --dolu: calc(env(safe-area-inset-top) + var(--ut) + (var(--ub) - var(--lk)) / 2 + var(--lk) * 1.1953 + 12px);
   --by: calc(var(--dolu) + 28px);
   position: absolute;
   z-index: 3;

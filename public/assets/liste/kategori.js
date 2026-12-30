@@ -120,7 +120,13 @@
     kaydir(true);
   }
 
-  $('sekmeler').addEventListener('scroll', sekmeOk, { passive: true });
+  $('sekmeler').addEventListener(
+    'scroll',
+    function () {
+      requestAnimationFrame(sekmeOk);
+    },
+    { passive: true }
+  );
   window.addEventListener('scroll', dockIste, { passive: true });
   $('ara').addEventListener('focus', dockGor);
   $('ara').addEventListener('blur', function () {
