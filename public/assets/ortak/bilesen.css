@@ -307,6 +307,13 @@
 .dugme[aria-busy='true'] {
   pointer-events: none;
 }
+.dugme.ikon[aria-busy='true'] > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+} /* yuvarlak düğmede yalnızca halka görünür, yazıyı ekran okuyucu okur */
 .dugme[aria-busy='true']::before,
 .halka {
   content: '';
