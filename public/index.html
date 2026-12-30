@@ -35,6 +35,8 @@
 <link rel="stylesheet" href="/assets/ana/ana.css">
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/uploads/*"}}]},"eagerness":"moderate"}]}</script>
 <!-- /ortak:baglar -->
+<!-- peynirli açılış (/?acilis=peynir): seçilmezse bu satır ile aşağıdaki .perde silinir -->
+<script>if (/[?&]acilis=peynir\b/.test(location.search)) document.documentElement.classList.add('peynir');</script>
 </head>
 <body data-sayfa="ana">
 <a class="atla" href="#ilk5">Listeye geç</a>
@@ -55,6 +57,7 @@
     <section class="hero" id="hero" aria-label="Karşılama" data-zemin="acik">
       <div class="kars">
         <img class="duran" src="/assets/img/kule-aksam-m.webp" alt="">
+        <picture class="duran-durbun"><source media="(max-aspect-ratio: 86/100)" srcset="/assets/img/durbun-duran-dik.webp"><img src="/assets/img/durbun-duran.webp" alt="" loading="lazy"></picture>
         <canvas id="tuval" aria-hidden="true"></canvas>
         <h1 id="baslik">Bu burger nereden görünüyor?</h1>
         <div class="tanitim">
@@ -66,7 +69,7 @@
 
       <!-- burger katmanlarına ayrılırken: her katman bir kriter -->
       <div class="acilim" id="acilim">
-        <img class="ac-duran" src="/assets/img/burger-acik.webp" alt="Katmanlarına ayrılmış burger" width="760" height="1345" loading="lazy">
+        <img class="ac-duran" src="/assets/img/burger-acik-2.webp" alt="Katmanlarına ayrılmış burger" width="760" height="1347" loading="lazy">
         <div class="ac-bas">
           <h2>AI neye göre puanladı?</h2>
           <p><span>Google yorumlarını altı kriterde analiz etti.</span> <span>Her katman bir kriter, toplamı 100 puan.</span></p>
@@ -159,6 +162,7 @@
 <script src="/assets/ortak/veri.js"></script>
 <script src="/assets/ana/katman.js"></script>
 <script src="/assets/ana/kule.js"></script>
+<script src="/assets/ana/durbun.js"></script>
 <script src="/assets/ana/ana.js"></script>
 <!-- /ortak:betik -->
 </body>

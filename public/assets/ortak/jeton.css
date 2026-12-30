@@ -137,39 +137,31 @@
   --y-tanitim-dar: clamp(17px, 2.6vw, 24px); /* .tanitim p · (max-aspect-ratio: 86/100) */
   --y-zirve-not: clamp(17px, 1.3vw, 21px); /* .zirve span */
   --y-zirve-ad: clamp(26px, 2.3vw, 40px); /* .zirve strong */
-  --y-zirve-puan: clamp(56px, 5.6vw, 100px); /* .zirve b */
-  --y-soru: clamp(38px, 4.7vw, 92px); /* h1 */
-  --y-soru-dar: min(12vw, 5.6svh); /* h1 · (max-aspect-ratio: 86/100) */
+  --y-zirve-puan: var(--y-1); /* .zirve b */
+  /* h1 burada değil: boyu sahnedeki yazıyla birlikte hesaplanır (ana/giris.css) */
   --y-tanitim-dugme-dar: 22px; /* .tanitim .dugme · (max-aspect-ratio: 86/100) */
 
-  /* ana sayfa: açılan burger */
-  --y-acilim-baslik: clamp(40px, 4.3vw, 84px); /* .ac-bas h2 */
-  --y-acilim-baslik-dar: clamp(34px, 10.4vw, 80px); /* .canli .ac-bas h2 · (max-aspect-ratio: 86/100) */
-  --y-acilim-metin: clamp(19px, 1.55vw, 27px); /* .ac-bas p */
-  --y-acilim-metin-dar: clamp(18px, 2.7vw, 25px); /* .canli .ac-bas p · (max-aspect-ratio: 86/100) */
+  /* ana sayfa: açılan burger. Ekranda bir büyük şey olur, o da kriterin puanı */
+  --y-rakam: clamp(84px, min(10.4vw, 20.5svh), 190px); /* 84 85 150 190 · .canli .ac-kriter b, .canli .ac-yuz b */
+  --y-acilim-baslik: var(--y-2); /* .ac-bas h2 */
+  --y-acilim-baslik-dar: var(--y-3); /* .canli .ac-bas h2 · (max-aspect-ratio: 86/100) */
+  --y-acilim-metin: var(--m-1); /* .ac-bas p */
+  --y-acilim-metin-dar: var(--m-2); /* .canli .ac-bas p · (max-aspect-ratio: 86/100) */
   --y-kriter-sayi-duz: 54px; /* .ac-kriter b */
   --y-kriter-ad-duz: 27px; /* .ac-kriter h3 */
-  --y-yuz: clamp(116px, min(13.6vw, 26svh), 270px); /* .canli .ac-yuz b */
-  --y-yuz-orta: clamp(
-    100px,
-    min(11.6vw, 26svh),
-    270px
-  ); /* .canli .ac-yuz b · (min-aspect-ratio: 86/100) and (max-aspect-ratio: 3/2) */
-  --y-kriter-sayi: clamp(140px, min(17vw, 31svh), 330px); /* .canli .ac-kriter b */
-  --y-kriter-sayi-dar: clamp(88px, 27vw, 200px); /* .canli .ac-kriter b · (max-aspect-ratio: 86/100) */
-  --y-kriter-ad: clamp(31px, 3.05vw, 58px); /* .canli .ac-kriter h3 */
-  --y-kriter-ad-dar: clamp(23px, 6.4vw, 48px); /* .canli .ac-kriter h3 · (max-aspect-ratio: 86/100) */
-  --y-kriter-metin: clamp(18px, 1.42vw, 25px); /* .canli .ac-kriter p */
-  --y-kriter-metin-dar: clamp(16.5px, 2.5vw, 24px); /* .canli .ac-kriter p · (max-aspect-ratio: 86/100) */
+  --y-kriter-ad: var(--y-2); /* .canli .ac-kriter h3 */
+  --y-kriter-ad-dar: var(--y-4); /* .canli .ac-kriter h3 · (max-aspect-ratio: 86/100) */
+  --y-kriter-metin: var(--m-1); /* .canli .ac-kriter p */
+  --y-kriter-metin-dar: var(--m-2); /* .canli .ac-kriter p · (max-aspect-ratio: 86/100) */
   --y-kriter-metin-kisa: 16px; /* .canli .ac-kriter p · (max-aspect-ratio: 86/100) and (max-height: 720px) */
   --y-hesap: clamp(17px, 1.36vw, 23px); /* .canli .ac-hesap */
   --y-hesap-yatik: 15px; /* .canli .ac-hesap · (min-aspect-ratio: 86/100) and (max-height: 459px) */
-  --y-hesap-toplam: clamp(58px, 5.6vw, 104px); /* .ac-hesap .ac-toplam b */
-  --y-hesap-toplam-dar: 34px; /* .ac-hesap .ac-toplam b · (max-aspect-ratio: 86/100) */
+  --y-hesap-toplam: var(--y-1); /* .ac-hesap .ac-toplam b */
+  --y-hesap-toplam-dar: var(--y-3); /* .ac-hesap .ac-toplam b · (max-aspect-ratio: 86/100) */
   --y-hesap-toplam-yatik: 46px; /* .ac-hesap .ac-toplam b · (min-aspect-ratio: 86/100) and (max-height: 459px) */
-  --y-son-duz: clamp(30px, 4vw, 70px); /* .ac-son */
-  --y-son: min(4.5vw, 9.4svh); /* .canli .ac-son */
-  --y-son-dar: clamp(36px, 10.4vw, 92px); /* .canli .ac-son · (max-aspect-ratio: 86/100) */
+  --y-son-duz: var(--y-2); /* .ac-son */
+  --y-son: var(--y-3); /* .canli .ac-son */
+  --y-son-dar: var(--y-2); /* .canli .ac-son · (max-aspect-ratio: 86/100) */
 
   /* ana sayfa: ilk 5 ve araştırma */
   --y-ilk5-baslik: var(--y-1); /* .ilk5-ust h2 */

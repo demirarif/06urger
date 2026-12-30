@@ -61,7 +61,10 @@
 .canli .acilim {
   position: absolute;
   z-index: 3;
-  inset: 0;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100svh;
+  min-height: 460px;
   display: block;
   padding: 0;
   background: none;
@@ -119,9 +122,6 @@
 .canli .ac-yuz {
   display: block;
 }
-.canli .ac-yuz b {
-  font-size: var(--y-yuz);
-}
 .canli .ac-kriter li {
   grid-area: 1 / 1;
   display: block;
@@ -129,17 +129,17 @@
 }
 .canli .ac-kriter b {
   display: block;
-  font-size: var(--y-kriter-sayi);
+  font-size: var(--y-rakam);
   line-height: 0.82;
   letter-spacing: -0.045em;
   margin-left: -0.03em;
   width: max-content;
 }
 .canli .ac-kriter h3 {
-  margin-top: 0.52em;
+  margin-top: 0.62em;
   font-size: var(--y-kriter-ad);
-  line-height: 1.22;
-  letter-spacing: -0.01em;
+  line-height: 1.2;
+  letter-spacing: var(--a-2);
   text-wrap: balance;
 }
 .canli .ac-kriter p {
@@ -258,8 +258,7 @@ html:not(.canli) .ac-son em br {
 .canli .ac-son span,
 .canli .ac-son em {
   position: absolute;
-  top: 45%;
-  translate: 0 -50%;
+  bottom: 46%; /* iki cümle aynı son satırda biter */
 }
 .canli .ac-son span {
   left: var(--kenar);
@@ -306,18 +305,18 @@ html:not(.canli) .ac-son em br {
     align-items: end;
   }
   .canli .ac-kriter b {
-    grid-row: 1 / span 2;
-    align-self: end;
-    font-size: var(--y-kriter-sayi-dar);
+    grid-row: 2;
     line-height: 0.8;
-    min-width: 1.08em;
+    min-width: 1.27em; /* açıklama her kriterde aynı yerden başlar */
   }
   .canli .ac-kriter h3 {
-    margin: 0;
+    grid-area: 1 / 1 / 2 / 3; /* ad bütün satırı kullanır, uzunu da tek satıra sığar */
+    margin: 0 0 20px;
     font-size: var(--y-kriter-ad-dar);
   }
   .canli .ac-kriter p {
-    margin-top: 5px;
+    grid-row: 2;
+    margin-top: 0;
     font-size: var(--y-kriter-metin-dar);
     line-height: 1.26;
   }
@@ -330,11 +329,11 @@ html:not(.canli) .ac-son em br {
     translate: none;
     display: flex;
     align-items: flex-end;
-    gap: 3px;
+    gap: 4px;
   }
   .ac-hesap div {
     flex: var(--p) 1 0;
-    height: 12px;
+    height: 8px;
     padding: 0;
     border: 0;
     background: rgba(255, 254, 250, 0.26);
@@ -374,7 +373,7 @@ html:not(.canli) .ac-son em br {
     right: 16px;
     width: auto;
     text-align: center;
-    translate: none;
+    bottom: auto;
     top: 11.5svh;
     text-wrap: balance;
   }
@@ -382,7 +381,7 @@ html:not(.canli) .ac-son em br {
     top: auto;
     bottom: calc(2.6svh + env(safe-area-inset-bottom));
   }
-  .ac-son em br {
+  .ac-son br {
     display: none;
   }
 }
@@ -394,9 +393,6 @@ html:not(.canli) .ac-son em br {
 @media (min-aspect-ratio: 86/100) and (max-aspect-ratio: 3/2) {
   .canli .ac-bas {
     width: 26vw;
-  }
-  .canli .ac-yuz b {
-    font-size: var(--y-yuz-orta);
   }
 } /* burger kenara yaklaşınca başlık üç satıra iner */
 @media (min-aspect-ratio: 86/100) and (max-height: 459px) {

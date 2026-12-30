@@ -1,7 +1,7 @@
 /* 06urger ana sayfa: giriş sahnesi, katmanlarına ayrılan burger, ilk 5 ve araştırma.
-   Çizimi kule.js ile katman.js yapar; burası kaydırmayı evrelere çevirir ve yazıları yerleştirir. Veri: GET /api/public/benchmark
+   Çizimi kule.js, durbun.js ve katman.js yapar; burası kaydırmayı evrelere çevirir ve yazıları yerleştirir. Veri: GET /api/public/benchmark
    @verir Ornek
-   @gerek ortak/ust ortak/ortak ortak/veri ana/katman ana/kule */
+   @gerek ortak/ust ortak/ortak ortak/veri ana/katman ana/kule ana/durbun */
 (function () {
   'use strict';
   var $ = Ortak.id,
@@ -30,7 +30,7 @@
     return { a: { sol: SORU }, b: { sol: SORU, sag: [CEVAP[cevap]] }, hiza: 'son', olcu: CEVAP };
   }
 
-  /* Evreler, ekran boyu cinsinden: 0, kulenin bütünüyle eridiği andır. giris.css'teki .yol boyu = 2 + uzun */
+  /* Evreler, ekran boyu cinsinden: 0, ekranın bütünüyle mavi dünyaya geçtiği andır. giris.css'teki .yol boyu = 2 + uzun */
   var EV = {
     cekil: [0.16, 0.6],
     ac: [0.3, 1.36],
@@ -47,6 +47,10 @@
   var logo = $('logo'),
     ad = logo.querySelector('.ad'),
     ust = $('ust');
+  /* dik ekranda sorunun ve açılan burgerin üst sınırı: kaydırınca büyüyen logo ile menü düğmesi hiçbir şeyin üstüne binmez (giris.css: --ust) */
+  function dikUst() {
+    return logoAlt() + 22;
+  }
   function logoAlt() {
     var W = window.innerWidth,
       dik = W / window.innerHeight < 0.86;
@@ -59,8 +63,15 @@
     once = 0,
     donuyor = false,
     maske = '';
+  /* bir ekran boyu, telefonda adres çubuğu açıkken: çubuk kapanıp açılınca ölçü değişmez, sahne zıplamaz */
+  var olcek = document.createElement('i');
+  olcek.style.cssText = 'position:absolute;width:0;height:100vh;height:100svh;min-height:460px;visibility:hidden';
+  hero.appendChild(olcek);
+  function boy() {
+    return Math.max(olcek.offsetHeight, 1);
+  }
   function yer() {
-    return window.scrollY / Math.max(hero.offsetHeight, 1);
+    return window.scrollY / boy();
   }
   function erime() {
     return sinir(yer() / 0.88, 0, 1) * 0.55;
@@ -68,28 +79,56 @@
   function sinif(el, ad, var_) {
     if (el.classList.contains(ad) !== var_) el.classList.toggle(ad, var_);
   }
+  /* logo ile menü, altlarına mavi dünya gelince koyu zemin rengine geçer. Dürbün ikisini ayrı anlarda örtebilir:
+     sağ yarının zeminini bu görünmez parça söyler (menü, telefonda menü düğmesi, kaydırma çubuğu), solunkini hero */
+  var sag = document.createElement('span');
+  sag.setAttribute('aria-hidden', 'true');
+  sag.setAttribute('data-zemin', 'acik');
+  sag.style.cssText = 'position:absolute;inset:0 0 0 50%;pointer-events:none';
+  hero.insertBefore(sag, hero.firstChild);
+  function zeminYaz(el, z) {
+    if (el.getAttribute('data-zemin') === z) return false;
+    el.setAttribute('data-zemin', z);
+    return true;
+  }
+  function icinde(x, y, x2, y2) {
+    // dört köşesi de mavi dünyadaysa oradaki zeminin adı, değilse ''
+    return sahne ? sahne.zemin(x, y) && sahne.zemin(x2, y) && sahne.zemin(x, y2) && sahne.zemin(x2, y2) : '';
+  }
   function durum() {
-    var S = sahne && sahne.durum,
-      m = kayma > 0.12,
-      z = m ? 'mavi' : sahne ? 'sahne' : 'acik',
-      y = '';
+    var acik = sahne ? 'sahne' : 'acik',
+      lx = logo.offsetLeft,
+      ly = logo.offsetTop,
+      lw = logo.offsetWidth,
+      lh = logo.offsetHeight,
+      W = window.innerWidth,
+      sol = icinde(lx, ly, lx + lw, ly + lh),
+      D = sahne && !sol ? sahne.delik() : null,
+      y = '',
+      degisti;
     sinif(hero, 'alt-acik', kayma > 0.38 && q < 0.15);
-    if (hero.getAttribute('data-zemin') !== z) {
-      hero.setAttribute('data-zemin', z);
-      if (window.Ust) Ust.tazele();
-    }
-    if (!m && S && S.guc > 0.02) {
-      // ilk ekranda delik logonun üstünden geçerken logo da o kadar mavi dünyaya geçer
-      var r = 0.186 * (0.4 + 0.6 * S.guc) * S.H * 0.95,
-        x = S.fare.x - logo.offsetLeft,
-        yy = S.fare.y - logo.offsetTop;
-      if (!S.dik && x > -r && yy > -r && x < logo.offsetWidth + r && yy < logo.offsetHeight + r)
-        y = r.toFixed(0) + 'px at ' + (x - ad.offsetLeft).toFixed(0) + 'px ' + (yy - ad.offsetTop).toFixed(0) + 'px';
-    }
+    degisti = zeminYaz(hero, sol || acik);
+    if (zeminYaz(sag, icinde(W * 0.72, ly + lh / 2, W - 30, ly + lh / 2) || acik)) degisti = true;
+    if (degisti && window.Ust) Ust.tazele();
+    // açıklık logonun üstünden geçerken harflerin yalnızca altında kalan parçası mavi dünyaya geçer (giris.css: .logo.delik)
+    if (
+      D &&
+      [D.x, D.x2].some(function (x) {
+        return Math.hypot(sinir(x, lx, lx + lw) - x, sinir(D.y, ly, ly + lh) - D.y) < D.r;
+      })
+    )
+      y = [D.x - lx - ad.offsetLeft, D.x2 - lx - ad.offsetLeft, D.y - ly - ad.offsetTop, D.r]
+        .map(function (n) {
+          return n.toFixed(1) + 'px';
+        })
+        .join();
     if (y !== maske) {
       maske = y;
       sinif(logo, 'delik', !!y);
-      logo.style.setProperty('--delik', y || '0px at 0 0');
+      if (y)
+        y.split(',').forEach(function (n, i) {
+          logo.style.setProperty(['--dx1', '--dx2', '--dy1', '--dr'][i], n);
+        });
     }
   }
 
@@ -132,8 +171,8 @@
     alan = null;
     if (!sahne) return;
     var W = hero.clientWidth,
-      H = hero.clientHeight;
-    if (sahne.durum.dik) alan = { ust: logoAlt() + 4, alt: Math.min(kr.offsetTop, bas.offsetTop) - 16, en: W * 0.9 };
+      H = boy();
+    if (sahne.durum.dik) alan = { ust: dikUst(), alt: Math.min(kr.offsetTop, bas.offsetTop) - 16, en: W * 0.9 };
     else alan = { ust: Math.max(0.1 * H, 38), alt: 0.975 * H, en: W * 0.36 };
   }
   function ciz(k) {
@@ -213,8 +252,7 @@
   }
   function evre() {
     // q'nun düştüğü an
-    var S = sahne.durum;
-    if (kayma < 0.5495 || S.perde > -0.7 || S.giris < 1) return ''; // baştaki soru ekrandan çekilmeden sıradaki yazı gelmez
+    if (kayma < 0.5495 || !sahne.bitti()) return ''; // baştaki soru ekrandan çekilmeden sıradaki yazı gelmez
     if (q >= EV.bas[0] && q < EV.bas[1]) return 'bas';
     if (q >= EV.ilk && q < EV.ilk + 6 * EV.adim) return sinir(Math.floor((q - EV.ilk) / EV.adim), 0, 5);
     if (q >= EV.ilk + 6 * EV.adim && q < EV.topla[0]) return 'hepsi';
@@ -297,6 +335,7 @@
   );
 
   function dongu(ms) {
+    if (!sahne) return; // ekran kartı bağlantısı koptu, duran görsele geçildi
     var S = sahne.durum;
     if (!S.gorunur && !document.hidden && once) {
       donuyor = false;
@@ -329,11 +368,10 @@
 
   /* henüz görünmeyen bir bağlantıya klavyeyle gelinirse sahne o ana kayar */
   hero.addEventListener('focusin', function (e) {
-    if (sahne && e.target.closest('.kars .gelen') && !hero.classList.contains('alt-acik'))
-      window.scrollTo(0, hero.offsetHeight);
+    if (sahne && e.target.closest('.kars .gelen') && !hero.classList.contains('alt-acik')) window.scrollTo(0, boy());
   });
   ust.addEventListener('focusin', function (e) {
-    if (sahne && !logo.contains(e.target) && !ust.classList.contains('toplu')) window.scrollTo(0, hero.offsetHeight);
+    if (sahne && !logo.contains(e.target) && !ust.classList.contains('toplu')) window.scrollTo(0, boy());
   });
 
   /* ---------- açılış ---------- */
@@ -353,15 +391,27 @@
     }
     requestAnimationFrame(a);
   } // açılış sürerken aşağı kaydırılırsa kalanı hızla biter, yoksa sorunun üstüne sonraki yazı biner
-  function perdeAc() {
-    $('perde').hidden = true;
+  /* ilk ekranı çizen parça */
+  function acilis() {
+    /* peynirli açılış (/?acilis=peynir): seçilmezse bu iki satır silinir */
+    if (kok.classList.contains('peynir')) return Ortak.betik('/assets/ana/peynir.js').then(() => window.Peynir);
+    return Promise.resolve(window.Durbun);
   }
   function duranHal() {
-    kok.classList.add('duran-hal');
+    kok.classList.remove('peynir');
+    kok.classList.add('duran-hal', 'acildi');
     hero.setAttribute('data-zemin', 'acik');
+    sag.setAttribute('data-zemin', 'acik');
     $('acilim').setAttribute('data-zemin', 'mavi');
     if (window.Ust) Ust.tazele();
   } // sahne yoksa kule açık, katmanlar mavi zeminde durur
+  /* dik ekranda kule, alttaki panelin üstünde durur: ilk resim de sahne de aynı boyu kullanır (giris.css: --panel) */
+  function panel() {
+    var h = document.querySelector('.tanitim').offsetHeight;
+    kok.style.setProperty('--panel', h + 'px');
+    return h;
+  }
+  panel();
   function yaziHazir() {
     return Promise.race([
       document.fonts.load("400 100px 'Gloock'", SORU.concat(CEVAP).join(' ')).catch(function () {}),
@@ -371,18 +421,19 @@
     ]);
   }
   kriterler();
-  yaziHazir()
-    .then(function () {
-      if (!window.Kule) throw new Error('kule.js yüklenemedi');
+  Promise.all([acilis(), yaziHazir()])
+    .then(function (a) {
+      if (!window.Kule || !a[0]) throw new Error('sahne yüklenemedi');
       return Kule.baslat({
+        acilis: a[0],
         tuval: tuval,
         renkler: { gok: '#F2F0EB', ates: '#0D4E92', vurgu: '#FFBE3D', krem: '#FFFEFA', murekkep: '#1B1D24' },
         yazi: YAZI,
         metin: metin(),
-        burger: 'sef',
         katman: window.Katman,
+        boy: boy,
         bosluk: function () {
-          return { ust: logoAlt() + 10, alt: document.querySelector('.tanitim').offsetHeight };
+          return { ust: dikUst(), alt: panel() };
         },
         kayip: function () {
           kok.classList.remove('canli');
@@ -405,8 +456,6 @@
       yerlesti();
       kayma = erime();
       q = Math.max(0, yer() - 1);
-      S.perde = 1.35;
-      S.giris = 0;
       s.kaydir(kayma);
       olc();
       s.baslat();
@@ -423,29 +472,11 @@
           s.metin(metin());
         }
       }, 2000);
-      if (ortada || yer() > 0.05) {
-        perdeAc();
-        S.perde = -1;
-        S.giris = 1;
+      s.gelis(ortada || yer() > 0.05, gecis, function () {
         kok.classList.add('acildi');
-        return;
-      } // sayfa ortasından açıldıysa perde beklenmez
-      setTimeout(function () {
-        perdeAc();
-        gecis(2000, 0, function (k) {
-          S.perde = 1.35 - 2.1 * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
-        });
-        gecis(1800, 550, function (k) {
-          S.giris = 1 - Math.pow(1 - k, 3);
-        });
-        setTimeout(function () {
-          kok.classList.add('acildi');
-        }, 1150);
-      }, 120);
+      });
     })
     .catch(function (e) {
-      perdeAc();
-      kok.classList.add('acildi');
       duranHal();
       yerlesti();
       if (window.console) console.info('06urger: duran görsel gösteriliyor (' + (e && e.message) + ')');
@@ -501,7 +532,7 @@
       $('zirve').hidden = false;
       $('zirve-ust').innerHTML = 'Şu an zirvede' + (tattik(b) || ai(b));
       if (b.total < 100) {
-        son.querySelector('span').innerHTML = '100 alan<br>burgerci<br>henüz yok.';
+        son.querySelector('span').innerHTML = '100 alan <br>burgerci <br>henüz yok.';
         $('ac-yakin').innerHTML = 'En yakını <br>' + puan(b.total) + '.';
         son.hidden = false;
       }
