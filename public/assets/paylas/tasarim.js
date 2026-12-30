@@ -820,7 +820,11 @@
       hafiza.ipucu = 1;
       sakla();
       var e = q('.ts-ipucu');
-      e.textContent = 'Sürükleyerek yerini, iki parmakla ya da tekerlekle boyunu ayarla.';
+      // telefonda tekerlek yok
+      e.textContent =
+        'Sürükleyerek yerini, iki parmakla ' +
+        (window.matchMedia('(hover: none)').matches ? '' : 'ya da tekerlekle ') +
+        'boyunu ayarla.';
       e.hidden = false;
       setTimeout(function () {
         e.hidden = true;
