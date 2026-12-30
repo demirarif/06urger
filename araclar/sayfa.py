@@ -102,6 +102,11 @@ def tek(sayfa, kalip):
 
 def uret(sayfa):
     """Sayfanın metnini, ortak parçaları güncel olarak döndürür."""
+    if "\r\n" in sayfa:
+        raise Hata("satır sonları CRLF, işaretler tanınmaz; dosyayı LF olarak kaydet")
+    acik, tam = re.findall(r"<!--\s*/?ortak:[^>]*>", sayfa), sum(2 for _ in ISARET.finditer(sayfa))
+    if len(acik) != tam:  # tanınmayan işaret sessizce atlanırsa parça eskir ve kimse görmez
+        raise Hata("%d ortak işaretinden %d tanesi tanınmadı; açılış işareti satırın sonunda olmalı, kapanışı aynı adı taşımalı" % (len(acik), len(acik) - tam))
     # değerler sayfanın kendi satırlarından okunur, işaretlerin arasından değil
     kendi = ISARET.sub("", sayfa)
     genel = {"yol": ""}

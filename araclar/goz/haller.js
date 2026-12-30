@@ -63,8 +63,9 @@ module.exports = [
     boy: 'genis,dar',
     adimlar: [`$('#d-paylas').click();`, `await bekle(1500);`]
   },
-  { ad: 'harita', yol: '/harita' },
-  { ad: 'harita-yer', yol: '/harita?yer=fourway', boy: 'genis,dar' },
+  /* iğnelerin girişi ve mekana uçuş tuvalde kare kare çizilir; göz tuvaldeki hareketi göremediği için bekler */
+  { ad: 'harita', yol: '/harita', adimlar: [`await bekle(2000);`] },
+  { ad: 'harita-yer', yol: '/harita?yer=fourway', boy: 'genis,dar', adimlar: [`await bekle(3000);`] },
   { ad: 'yontem', yol: '/nasil-puanliyoruz' },
   { ad: 'yok', yol: '/boyle-bir-sayfa-yok', beklenen: /HTTP 404 \/boyle-bir-sayfa-yok/ },
   /* ---------- misafir ---------- */

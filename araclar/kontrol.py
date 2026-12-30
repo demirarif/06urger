@@ -342,7 +342,7 @@ def kaliplar():
 def bicim():
     """Stiller ve betikler Prettier biçiminde mi (düzeltmek için: npx prettier --write)"""
     d, c = calistir(["npx", "--yes", arac("prettier"), "--check", "public/assets/**/*.{js,css}", "araclar/goz/*.js", "tests/birim/*.js", "eslint.config.mjs", "--no-error-on-unmatched-pattern"])
-    return [] if d == 0 else [x for x in c.splitlines() if "warn" in x or "error" in x.lower()][:40]
+    return [] if d == 0 else [x for x in c.splitlines() if "warn" in x or "error" in x.lower()][:40] or ["prettier çalışmadı: " + c.strip()[-300:]]
 
 
 @denetim("lint", tam=True)
@@ -351,7 +351,7 @@ def lint():
     d, c = calistir(["npx", "--yes", arac("eslint"), "public/assets", "--format", "unix"])
     if d and "unix" in c and "formatter" in c:
         d, c = calistir(["npx", "--yes", arac("eslint"), "public/assets"])
-    return [] if d == 0 else [x for x in c.splitlines() if x.strip() and "EBADENGINE" not in x][:60]
+    return [] if d == 0 else [x for x in c.splitlines() if x.strip() and "EBADENGINE" not in x][:60] or ["eslint çalışmadı"]
 
 
 @denetim("birim", tam=True)
@@ -371,6 +371,13 @@ def hesap():
     d, c = calistir([sys.executable, "tests/hesap_dene.py"])
     son = c.strip().splitlines()
     return [] if d == 0 else ["tests/hesap_dene.py:\n" + "\n".join("          " + x for x in son[-25:])]
+
+
+@denetim("prova", tam=True)
+def prova():
+    """git'teki son kayıt canlı sitedeki dosyalarla çalışıyor mu (araclar/yayin/prova.py; kaydedilmemiş değişiklik görülmez)"""
+    d, c = calistir([sys.executable, "araclar/yayin/prova.py"])
+    return [] if d == 0 else [c.strip()]
 
 
 def main(argv):
@@ -393,7 +400,7 @@ def main(argv):
         if (secili and ad not in secili) or (not secili and tam and "--tam" not in argv):
             continue
         sorun = f()
-        print("%s  %-11s%s" % ("HATA " if sorun else "tamam", ad, "" if sorun else f.__doc__.split(";")[0].split("(")[0].strip()), flush=True)
+        print("%s  %-11s%s" % ("HATA " if sorun else "tamam", ad, "" if sorun else f.__doc__), flush=True)
         for s in sorun:
             print("        " + s)
         hata += len(sorun)

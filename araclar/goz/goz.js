@@ -323,6 +323,12 @@ async function halAl(T, hal, boy, kok, adres) {
   }
   const ad = path.join(kok, hal.ad + '@' + boy);
   if (is === 'al') fs.writeFileSync(ad + '.json', await T.E(`(${dok})()`));
+  /* Sayfanın tamamı çekilirken Chrome görünen alanı bir an değiştirir; telefon boyunda logonun boy geçişi o anda başlar ve resim
+     yarı yolda çıkar. Kayıt alındıktan sonra geçişler kapatılır. */
+  if (!var_mi('hareket'))
+    await T.E(
+      `document.head.insertAdjacentHTML('beforeend', '<style>*, *::before, *::after { transition: none !important }</style>')`
+    );
   const boyu =
     is === 'al' || var_mi('tam')
       ? await T.E('Math.min(9000, Math.max(innerHeight, document.documentElement.scrollHeight))')
@@ -393,7 +399,8 @@ async function al() {
   process.exit(kotu ? 1 : 0);
 }
 
-// özel değişkenin yazılışı (#FFF ya da #fff, .5 ya da 0.5, boşluk) görünüşü değiştirmez
+/* Özel değişkenler (--...) öğe öğe karşılaştırılmaz: kendileri görünmez, kullanıldıkları yer zaten hesaplanmış stilde
+   ortaya çıkar. Değişen ve kalkanların adı sonda bir kez yazılır. Yazılış farkı (#FFF ya da #fff, .5 ya da 0.5, boşluk) sayılmaz. */
 const duz = (d) =>
   String(d)
     .toLowerCase()
@@ -401,6 +408,27 @@ const duz = (d) =>
     .replace(/\s*([,()/])\s*/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
+/* Saate bağlı ayrıntılar fark sayılmaz: menüdeki izin "hemen" sınıfı (yazı tipi ne zaman geldiyse ona göre kalır) ve
+   biten bir geçişin son yarım noktası (transform: none ile matrix(1, 0, 0, 1, 0, 0.3) aynı yerdir) */
+const izsiz = (h) => h.replace(/class="menu-iz[^"]*"/g, 'class="menu-iz"');
+const saatli = (ad, p, s, t) => {
+  if (ad.startsWith('span.menu-iz') && p.startsWith('transition')) return true;
+  if (p === 'opacity') return Math.abs(s - t) < 0.02;
+  if (p === 'clip-path') {
+    // yıldızların dolma geçişi: kalıp aynı, yüzdeler en çok 0.05 ayrı
+    const oku = (d) => (String(d).match(/[\d.]+/g) || []).map(Number);
+    const a = oku(s),
+      b = oku(t);
+    const kalip = (d) => String(d).replace(/[\d.]+/g, '#');
+    return kalip(s) === kalip(t) && a.every((x, i) => Math.abs(x - b[i]) < 0.05);
+  }
+  if (p !== 'transform') return false;
+  const sayi = (m) =>
+    m === 'none' ? [1, 0, 0, 1, 0, 0] : (String(m).match(/^matrix\((.*)\)$/) || ['', ''])[1].split(',').map(Number);
+  const a = sayi(s),
+    b = sayi(t);
+  return a.length === 6 && b.length === 6 && a.every((x, i) => Math.abs(x - b[i]) < (i < 4 ? 0.002 : 0.7));
+};
 // kayıttaki "özellik:değer" satırları; birkaç satıra yayılmış değer öncekine eklenir
 function ozellikler(z) {
   const m = new Map();
@@ -426,6 +454,7 @@ function kiyas() {
   let yapi = 0,
     stil = 0,
     eksik = 0;
+  const degisken = new Set();
   for (const f of dosyalar) {
     if (!fs.existsSync(path.join(b, f))) {
       eksik++;
@@ -435,6 +464,8 @@ function kiyas() {
     const x = JSON.parse(fs.readFileSync(path.join(a, f)));
     const y = JSON.parse(fs.readFileSync(path.join(b, f)));
     const ad = f.slice(0, -5);
+    x.html = izsiz(x.html);
+    y.html = izsiz(y.html);
     if (x.html !== y.html) {
       yapi++;
       const p = x.html.split('\n'),
@@ -455,7 +486,9 @@ function kiyas() {
           const S = ozellikler(s),
             U = ozellikler(t);
           for (const [p, d] of S)
-            if (U.get(p) !== d && !(p.startsWith('--') && duz(U.get(p)) === duz(d))) {
+            if (p.startsWith('--')) {
+              if (duz(U.get(p)) !== duz(d)) degisken.add(p + (U.has(p) ? '' : ' (kalktı)'));
+            } else if (U.get(p) !== d && !saatli(e[0], p, d, U.get(p))) {
               const n = `${e[0]}${['', '', '::before', '::after'][k]} { ${p}: ${d.slice(0, 80)} → ${String(U.get(p)).slice(0, 80)} }`;
               fark.set(n, (fark.get(n) || 0) + 1);
             }
@@ -468,6 +501,7 @@ function kiyas() {
       [...fark].slice(0, 12).forEach(([n, k]) => console.log('   ' + n + (k > 1 ? '  x' + k : '')));
     }
   }
+  if (degisken.size) console.log('değeri değişen özel değişkenler: ' + [...degisken].sort().slice(0, 40).join(', '));
   console.log(`${dosyalar.length} hal karşılaştırıldı: yapısı farklı ${yapi}, stili farklı ${stil}, eksik ${eksik}`);
   const r = spawnSync(
     process.platform === 'win32' ? 'python' : 'python3',
