@@ -323,6 +323,12 @@ async function halAl(T, hal, boy, kok, adres) {
   }
   const ad = path.join(kok, hal.ad + '@' + boy);
   if (is === 'al') fs.writeFileSync(ad + '.json', await T.E(`(${dok})()`));
+  /* Sayfanın tamamı çekilirken Chrome görünen alanı bir an değiştirir; telefon boyunda logonun boy geçişi o anda başlar ve resim
+     yarı yolda çıkar. Kayıt alındıktan sonra geçişler kapatılır. */
+  if (!var_mi('hareket'))
+    await T.E(
+      `document.head.insertAdjacentHTML('beforeend', '<style>*, *::before, *::after { transition: none !important }</style>')`
+    );
   const boyu =
     is === 'al' || var_mi('tam')
       ? await T.E('Math.min(9000, Math.max(innerHeight, document.documentElement.scrollHeight))')

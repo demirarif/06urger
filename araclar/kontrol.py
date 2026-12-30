@@ -373,6 +373,13 @@ def hesap():
     return [] if d == 0 else ["tests/hesap_dene.py:\n" + "\n".join("          " + x for x in son[-25:])]
 
 
+@denetim("prova", tam=True)
+def prova():
+    """git'teki son kayıt canlı sitedeki dosyalarla çalışıyor mu (araclar/yayin/prova.py; kaydedilmemiş değişiklik görülmez)"""
+    d, c = calistir([sys.executable, "araclar/yayin/prova.py"])
+    return [] if d == 0 else [c.strip()]
+
+
 def main(argv):
     for akis in (sys.stdout, sys.stderr):
         try:
@@ -393,7 +400,7 @@ def main(argv):
         if (secili and ad not in secili) or (not secili and tam and "--tam" not in argv):
             continue
         sorun = f()
-        print("%s  %-11s%s" % ("HATA " if sorun else "tamam", ad, "" if sorun else f.__doc__.split(";")[0].split("(")[0].strip()), flush=True)
+        print("%s  %-11s%s" % ("HATA " if sorun else "tamam", ad, "" if sorun else f.__doc__), flush=True)
         for s in sorun:
             print("        " + s)
         hata += len(sorun)
