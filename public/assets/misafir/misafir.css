@@ -1,9 +1,7 @@
 /* 06urger misafir sayfası; renkler, yazılar ve .dugme ortak/ içinde */
 :root {
-  --soluk: #595c66;
-  --duman: #e3e0d8;
+  --soluk: var(--yazi-2);
   --duman-2: #d3cfc4;
-  --kirmizi: #a82a15;
   --yan: max(20px, env(safe-area-inset-left));
 }
 
@@ -11,25 +9,23 @@
    Adlar göreve göredir, değere göre değil; boyu burada değiştir, sayfanın kuralına dokunma. Yanındaki not kullanıldığı seçicidir.
    -dar telefonda ya da dik ekranda, -orta ara genişlikte, -kisa ve -yatik alçak ekranda geçerli olan boydur. */
 :root {
-  --y-m-baslik: clamp(34px, 9vw, 52px); /* .ms h1 */
-  --y-m-alan-ad: 21px; /* .ms-alan label */
-  --y-m-alan-not: 16px; /* .ms-alan small */
-  --y-m-alan: 20px; /* .ms input[type='text'],  … */
-  --y-m-ust-bag: 18px; /* .ms-cikis, .ms-geri */
-  --y-m-mekan: 21px; /* .ms-ad */
-  --y-m-mekan-puan: 23px; /* .ms-benim */
-  --y-m-etiket: 16px; /* .ms-taslak */
-  --y-m-kriter: 23px; /* .ms-not label */
-  --y-m-kriter-sayi: 32px; /* .ms-sayi */
-  --y-m-kriter-bos: 18px; /* .is-bos .ms-sayi */
-  --y-m-kriter-not: 17px; /* .ms-acik */
-  --y-m-kriter-dugme: 28px; /* .ms-ayar button */
-  --y-m-pay: 17px; /* .ms-pay */
-  --y-m-sil: 17px; /* .ms-sil */
-  --y-m-toplam: 36px; /* .ms-toplam b */
-  --y-m-toplam-not: 16px; /* .ms-toplam small */
-  --y-m-son: 23px; /* .ms-sonpuan */
-  --y-m-son-puan: 76px; /* .ms-sonpuan b */
+  --y-m-baslik: var(--y-2); /* .ms h1 */
+  --y-m-alan-ad: var(--m-2); /* .ms-alan label */
+  --y-m-alan-not: var(--m-4); /* .ms-alan small */
+  --y-m-alan: var(--m-2); /* .ms input[type='text'], .ms textarea */
+  --y-m-ust-bag: var(--m-2); /* .ms-cikis, .ms-geri */
+  --y-m-mekan: var(--y-5); /* .ms-ad */
+  --y-m-mekan-puan: var(--y-4); /* .ms-benim */
+  --y-m-etiket: var(--m-4); /* .ms-taslak */
+  --y-m-obek: var(--y-4); /* .ms-obek h2 */
+  --y-m-kriter: var(--m-2); /* .ms-not label */
+  --y-m-kriter-sayi: var(--y-3); /* .ms-sayi */
+  --y-m-kriter-bos: var(--m-3); /* .is-bos .ms-sayi */
+  --y-m-kriter-not: var(--m-4); /* .ms-acik, .ms-pay */
+  --y-m-toplam: var(--y-3); /* .ms-toplam b */
+  --y-m-toplam-not: var(--m-4); /* .ms-toplam small */
+  --y-m-son: var(--y-4); /* .ms-sonpuan */
+  --y-m-son-puan: var(--y-1); /* .ms-sonpuan b */
 }
 .ms {
   min-height: 100vh;
@@ -60,7 +56,7 @@ textarea {
   gap: 8px;
 }
 .ms-alan label {
-  font: 400 var(--y-m-alan-ad)/1.3 var(--baslik);
+  font: 700 var(--y-m-alan-ad)/1.3 var(--metin);
 }
 .ms-alan label {
   display: flex;
@@ -74,18 +70,15 @@ textarea {
   white-space: nowrap;
 }
 .ms input[type='text'],
-.ms input[type='search'],
 .ms textarea {
   width: 100%;
-  min-height: 56px;
+  min-height: var(--boy-alan);
   margin: 0;
-  padding: 12px 24px;
+  padding: 0 20px 1px;
   border: 0;
   border-radius: 999px;
   background: var(--sut);
-  box-shadow:
-    inset 0 1.5px 3px rgba(27, 29, 36, 0.16),
-    0 0 0 1px rgba(27, 29, 36, 0.1);
+  box-shadow: var(--cukur);
   font-size: var(--y-m-alan);
   -webkit-appearance: none;
   appearance: none;
@@ -93,16 +86,22 @@ textarea {
 .ms textarea {
   display: block;
   min-height: 112px;
-  padding: 16px 22px;
+  padding: 14px 18px;
   border-radius: var(--kutu);
   resize: vertical;
 }
+/* Chrome sabit boylu alanda satır boyunu yazının boyuna indirir ve g, y, ç harflerinin altını keser: boy min-height ile verilir, silik yazının altına yer açılır */
+.ms .ara input {
+  height: auto;
+  min-height: 100%;
+  line-height: 1.6;
+}
 .ms input::placeholder {
+  padding-bottom: 0.3em;
   color: var(--soluk);
   opacity: 1;
 }
 .ms input[type='text']:focus,
-.ms input[type='search']:focus,
 .ms textarea:focus {
   outline: 0;
   box-shadow: 0 0 0 3px var(--mavi);
@@ -123,7 +122,7 @@ textarea {
 }
 .ms-giris {
   display: grid;
-  padding: 24px 16px;
+  padding: 24px 14px calc(24px + env(safe-area-inset-bottom));
   color: var(--sut);
 }
 .ms-form {
@@ -131,9 +130,9 @@ textarea {
   gap: 20px;
   align-content: center;
   width: 100%;
-  max-width: 470px;
+  max-width: 440px;
   margin: auto;
-  padding: 30px 28px 32px;
+  padding: 28px clamp(20px, 6vw, 32px) 30px;
   border-radius: var(--pencere);
 }
 .ms-form.cam.koyu {
@@ -163,10 +162,6 @@ textarea {
 .ms-form .dugme {
   margin-top: 6px;
 }
-.dugme:disabled {
-  opacity: 0.7;
-  cursor: default;
-}
 
 /* üst çubuk */
 .ms-ust {
@@ -195,14 +190,8 @@ textarea {
   min-width: 48px;
   justify-content: flex-end;
 }
-.ms-geri::before {
-  content: '';
-  width: 10px;
-  height: 10px;
-  margin-right: 10px;
-  border: solid;
-  border-width: 0 0 3px 3px;
-  transform: rotate(45deg);
+.ms-geri {
+  gap: 6px;
 }
 .ms-cikis:hover,
 .ms-geri:hover {
@@ -244,8 +233,8 @@ textarea {
   padding-top: 10px;
   padding-bottom: 10px;
 }
-.ms-ara input[type='search'] {
-  background: rgba(255, 254, 250, 0.62);
+.ms-ara .ara {
+  background: rgba(255, 254, 250, 0.72);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   backdrop-filter: blur(14px) saturate(160%);
   box-shadow:
@@ -255,21 +244,24 @@ textarea {
     0 14px 28px -14px rgba(8, 38, 72, 0.45);
 }
 .ms-liste {
-  padding-bottom: 48px;
+  padding-bottom: calc(48px + env(safe-area-inset-bottom));
 }
 .ms-liste li {
-  border-bottom: 1px solid var(--cizgi);
+  border-bottom: 1px solid var(--cizgi-a);
+}
+.ms-liste .pul {
+  --lg: 32px;
 }
 .ms-liste a {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 62px;
-  padding: 10px 0;
+  gap: 14px;
+  min-height: 64px;
+  padding: 8px 0;
   text-decoration: none;
 }
 .ms-ad {
+  flex: 1;
   min-width: 0;
   font: 400 var(--y-m-mekan)/1.25 var(--baslik);
   overflow-wrap: anywhere;
@@ -311,98 +303,87 @@ textarea {
   margin: 0 auto;
   padding: 0 var(--yan);
 }
+.ms-obek {
+  margin-top: 30px;
+}
+.ms-obek h2 {
+  font-size: var(--y-m-obek);
+  line-height: 1.25;
+}
 .ms-notlar {
   display: grid;
-  gap: 0 64px;
-  margin: 26px 0 30px;
-  border-top: 1px solid var(--cizgi);
+  gap: 20px 64px;
+  margin-top: 12px;
 }
+.ms-obek + .ms-alan {
+  margin-top: 32px;
+}
+/* bir kriter: adı ve notu, açıklaması, ayarı. Telefonda 120 pikseli geçmez */
 .ms-not {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0 14px;
-  align-items: baseline;
-  padding: 20px 0 14px;
-  border-bottom: 1px solid var(--cizgi);
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 0 4px;
+  align-items: center;
 }
 .ms-not label {
-  font: 400 var(--y-m-kriter)/1.25 var(--baslik);
+  font: 700 var(--y-m-kriter)/1.3 var(--metin);
 }
-/* satır yüksekliği 0: not verilince satır kaymasın */
+.ms-pay {
+  color: var(--soluk);
+  font-size: var(--y-m-kriter-not);
+  font-weight: 500;
+  white-space: nowrap;
+}
 .ms-sayi {
   text-align: right;
-  font: 400 var(--y-m-kriter-sayi)/0 var(--baslik);
+  font: 400 var(--y-m-kriter-sayi)/1 var(--baslik);
   color: var(--mavi);
 }
 .is-bos .ms-sayi {
-  font: 500 var(--y-m-kriter-bos)/0 var(--metin);
+  font: 500 var(--y-m-kriter-bos)/1.6 var(--metin);
   color: var(--soluk);
+}
+.ms-sil {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -8px -12px -8px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--soluk);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ms-sil:active {
+  background: rgba(27, 29, 36, 0.08);
 }
 .ms-acik {
   grid-column: 1 / -1;
-  margin-top: 2px;
+  margin-top: 1px;
   font-size: var(--y-m-kriter-not);
+  line-height: 1.35;
   color: var(--soluk);
 }
 .ms-ayar {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 60px minmax(0, 1fr) 60px;
-  gap: 14px;
-  margin-top: 12px;
-}
-.ms-ayar button {
-  min-height: 54px;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: var(--kabarik);
-  box-shadow: var(--kabarik-g);
-  font: 700 var(--y-m-kriter-dugme)/1 var(--metin);
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: transform 0.2s var(--cik);
-  -webkit-tap-highlight-color: transparent;
-}
-.ms-ayar button:active {
-  transform: scale(0.94);
-  box-shadow:
-    inset 0 2px 5px rgba(27, 29, 36, 0.24),
-    0 0 0 1px rgba(27, 29, 36, 0.1);
-}
-@media (hover: hover) {
-  .ms-ayar button:hover:not(:active) {
-    transform: translateY(-1px);
-  }
-}
-.ms-ayar button:focus-visible {
-  outline-offset: 2px;
-}
-.ms-pay {
-  font-size: var(--y-m-pay);
-  color: var(--soluk);
-  align-self: center;
-  min-height: 44px;
-  display: flex;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
+  gap: 12px;
+  margin-top: 6px;
 }
-.ms-sil {
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  font-size: var(--y-m-sil);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  cursor: pointer;
+.ms-ayar .dugme {
+  touch-action: manipulation;
 }
 
 .ms input[type='range'] {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 54px;
+  height: 52px;
   margin: 0;
   background: transparent;
   cursor: pointer;
@@ -471,9 +452,9 @@ textarea {
   grid-template-columns: 1fr auto;
   gap: 8px 16px;
   align-items: center;
-  margin: 32px -8px 24px;
-  padding: 12px 12px 12px 28px;
-  border-radius: 41px;
+  margin: 28px -8px calc(20px + env(safe-area-inset-bottom));
+  padding: 10px 10px 10px 26px;
+  border-radius: 999px;
 }
 .ms-cubuk.cam.koyu {
   background-color: rgba(10, 56, 108, 0.8);
@@ -518,7 +499,7 @@ textarea {
   width: 100%;
   max-width: 560px;
   margin: 0 auto;
-  padding: 24px var(--yan) 72px;
+  padding: 24px var(--yan) calc(72px + env(safe-area-inset-bottom));
 }
 .ms-sonpuan {
   display: flex;
@@ -572,8 +553,7 @@ textarea {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ms *,
-  .dugme {
+  .ms * {
     transition: none;
   }
 }
