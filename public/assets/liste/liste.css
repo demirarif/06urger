@@ -227,14 +227,14 @@
   white-space: nowrap;
   transition: color var(--t2);
 }
-.s-ad small {
+.s-ad small:not(.s-tat) {
   display: block;
   margin-top: 7px;
   color: var(--yazi-2);
   font: 500 var(--y-satir-alt) / 1.2 var(--metin);
   letter-spacing: 0;
 }
-.satir:has(.s-ad small) {
+.satir:not(.iki-kat):has(.s-ad small:not(.s-tat)) {
   --t: calc(var(--b) * 0.46875 - 3.5px - var(--y-satir-alt) * 0.6);
 } /* altında semt ya da mekan yazınca ad biraz yukarıda durur */
 .s-ad .s-tat {
@@ -455,6 +455,9 @@
   .iki-kat .s-ad {
     white-space: normal;
   }
+  .iki-kat .s-tat {
+    margin: 7px 0 0;
+  } /* adın yanına sığmayan "Tattık" alt satırın başında durur; pay, küçük adlarda harflerin kuyruğuna değmesin diye */
   .iki-kat :is(.s-no, .s-puan) {
     align-self: start;
   } /* sıra ile puan adın ilk satırında kalır */

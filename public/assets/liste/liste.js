@@ -369,14 +369,18 @@
     Object.keys(satirlar).forEach(function (k) {
       var s = satirlar[k],
         b = alt + (ust - alt) * (s.t || 0),
-        yer = (s.yer || en) - (tadildi(s.p) ? 84 : 0),
+        yer = s.yer || en,
+        et = tadildi(s.p) ? 84 : 0, // adın yanındaki "Tattık"
+        alta = false,
         iki = false;
       if (!s.en) s.en = olcek.measureText(s.p.name).width;
       if (en) {
+        alta = dar && et > 0 && ((yer - et) / s.en) * 98.5 < b * 0.9; // etikete yer açmak adı küçültecekse etiket alt satıra iner
+        if (!alta) yer -= et;
         iki = dar && (yer / s.en) * 98.5 < alt && s.p.name.indexOf(' ') > 0;
         b = Math.min(b, (yer / (iki ? ikiEn(s.p.name) : s.en)) * 98.5);
       }
-      s.li.classList.toggle('iki-kat', iki);
+      s.li.classList.toggle('iki-kat', iki || alta);
       s.li.style.setProperty('--b', b.toFixed(1) + 'px');
     });
   }
