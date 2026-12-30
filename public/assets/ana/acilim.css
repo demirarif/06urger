@@ -381,7 +381,7 @@ html:not(.canli) .ac-son em br {
     width: auto;
     text-align: center;
     bottom: auto;
-    top: 11.5svh;
+    top: max(11.5svh, 94px); /* kısa telefonda da logonun altında */
     text-wrap: balance;
   }
   .canli .ac-son em {
@@ -401,6 +401,12 @@ html:not(.canli) .ac-son em br {
   .canli .ac-bas {
     width: 26vw;
   }
+  .canli .ac-kriter h3 {
+    font-size: var(--y-kriter-ad-orta);
+  }
+  .canli .ac-kriter p {
+    max-width: calc(33vw - 60px - var(--kenar)); /* çizginin dirseğinden önce biter */
+  }
 } /* burger kenara yaklaşınca başlık üç satıra iner */
 @media (min-aspect-ratio: 86/100) and (max-height: 459px) {
   .canli .ac-hesap {
@@ -412,5 +418,12 @@ html:not(.canli) .ac-son em br {
   }
   .ac-hesap .ac-toplam b {
     font-size: var(--y-hesap-toplam-yatik);
+  }
+  .canli .ac-kriter h3 {
+    font-size: var(--y-kriter-ad-orta);
+  }
+  .canli .ac-kriter p {
+    max-width: 26vw;
+    font-size: var(--y-kriter-metin-kisa);
   }
 } /* yan tutulan telefon: sahne 460 pikselden kısalmaz, düğme ekranda kalsın */
