@@ -1,0 +1,3 @@
+# Satır sonları git'te nasılsa klasörde de öyle kalır (LF). Windows'ta git bunları CRLF yaparsa ortak parçaların işaretleri tanınmaz
+# ve her dosya değişmiş görünür.
+* -text
