@@ -1,6 +1,6 @@
 # 06urger
 
-Ankara'nın burgercilerini 100 üzerinden puanlayan site: ana sayfa, listeler, harita, puanlama anlatımı, paylaşım görselleri, yönetim paneli ve misafir puan sayfası.
+Ankara'nın burgercilerini 100 üzerinden puanlayan site: ana sayfa, listeler, harita, puanlama anlatımı, paylaşım görselleri, yönetim paneli ve misafirlerin değerlendirme sayfası.
 
 **Canlı:** https://06urger.com
 
@@ -22,19 +22,21 @@ Buradaki kopya denemek içindir. Canlı sitenin verisi ayrıdır: burada verilen
 | `/nasil-puanliyoruz` | AI neye göre puanladı, biz neye göre puanlayacağız |
 | `/m/<mekan>` | Bir mekanın puan dökümü |
 | `/admin` | Yönetim paneli (`http://yonetim.localhost:8606` da açar); canlı sitede ayrı bir adrestedir |
-| `/misafir` | Misafir puan sayfası; canlı sitede panelin adresindedir |
+| `/misafir` | Misafirin değerlendirme sayfası; canlı sitede panelin adresindedir |
 
 ## Hesaplar ve misafirler
 
 | Kim | Nasıl girer | Ne yapar |
 |---|---|---|
-| Arif (sahip) | kullanıcı adı ve şifre | her şey; misafirlerin adını ve notlarını yalnızca bu hesap görür |
-| Uğur (ekip) | kullanıcı adı ve şifre | mekanları düzenler, kendi notunu verir |
-| Misafir | kod ve adı | mekanlara not verir, başkasının notunu görmez |
+| Arif (sahip) | kullanıcı adı ve şifre | her şey; misafirlerin adını ve kodlarını yalnızca bu hesap görür |
+| Uğur (ekip) | kullanıcı adı ve şifre | mekanları düzenler, kendi notunu verir, misafirlerin değerlendirmesini onaylar |
+| Misafir | kod ve adı | mekanı baştan sona değerlendirir: fotoğraf, video, on kritere not, yorum. Mekanın bilgilerini değiştiremez, başkasınınkini görmez |
 
 - İlk şifreyle girince panel açılmadan önce yeni şifre istenir. Şifreler veritabanında yalnızca özet olarak durur.
-- Panelde **Misafirler** bölümü kodları gösterir. Kod eklenir, elle değiştirilir, yenilenir, kapatılır ya da silinir; misafirlerin notları da oradadır.
-- Misafirin notu kendiliğinden puana katılmaz; sahip hesabı “Ortalamaya kat” derse katılır. Misafir notunu sonradan değiştirirse yeniden onay bekler.
+- Panelde **Misafirler** bölümü kodları gösterir. Kod eklenir, elle değiştirilir, yenilenir, kapatılır; gönderilmiş değerlendirmesi olmayan kod silinebilir.
+- Misafirin gönderdiği değerlendirme iki hesabın da panelinde **Onay** bölümüne düşer, birinin onayı yeter. Onaylayan yazıları düzeltebilir, dosya silebilir. Onaylanınca notlar ortalamaya girer, fotoğraflar ve yazılar sitede görünür, mekan “Tattık” olur.
+- Yayındaki değerlendirmeyi misafir değiştiremez. “Yayından kaldır” denince yeniden onay bekler; mekanda başka not kalmadıysa AI puanı geri gelir.
+- Misafir bir çekim alanına en çok 5 dosya koyar, tek dosya en çok 200 MB olur. Gönderilmeyen değerlendirme 14 gün dokunulmazsa dosyalarıyla silinir.
 - Hesapları ilk kez açmak: `python araclar/hesap/kur.py`. Şifre unutulursa: `python araclar/hesap/kur.py --sifre ugur` (canlı site için aşağıya bak).
 
 ## Bir mekanı ziyaret edince
@@ -44,7 +46,7 @@ Buradaki kopya denemek içindir. Canlı sitenin verisi ayrıdır: burada verilen
 3. On kritere 0 ile 100 arasında tam sayı not ver, yediğin hamburgerin adını yaz. Her notun kaç puan ettiği yanında yazar.
 4. Yorumunu yaz ve yayınla. Mekanın AI puanı yerine artık sizin puanınız geçerli olur, AI etiketi kalkar, liste yeniden sıralanır.
 
-İki kişi not verdiyse puan, notların ortalamasıdır. Boş bırakılan kriter o kişinin hesabına katılmaz.
+Birden çok kişi not verdiyse puan, notların ortalamasıdır; onaylanan misafir değerlendirmeleri de buna girer. Boş bırakılan kriter o kişinin hesabına katılmaz.
 
 | Kriter | Puan | | Kriter | Puan |
 |---|---|---|---|---|
@@ -90,7 +92,7 @@ Her şey `data/` klasöründedir: `data/06urger.db` (tek dosyalık SQLite verita
 | `bulut.py`, `api/index.py`, `vercel.json` | Canlı site: veritabanını ve dosyaları bulutta tutan katman, Vercel ayarları |
 | `db/seed.json`, `db/tadim.json`, `db/logolar.json`, `db/menuler.json` | İlk veri; tadım kriterleri ve oranları; onaylı logosu olan mekanlar; mekanların menü linkleri (veritabanına bir kez yazılır, sonra panelde değişir) |
 | `araclar/` | Denetim, ortak parçalar, ekran karşılaştırma, yayın; hesap kurma, canlı veriyi indirme; burger katmanlarını ve haritayı üreten kodlar (`araclar/README.md`) |
-| `tests/` | Kural denemeleri (`birim/`), hesap ve bulut denemesi, sahte sunucu, örnek veriler |
+| `tests/` | Kural denemeleri (`birim/`), hesap, misafir ve bulut denemesi, sahte sunucu, örnek veriler |
 
 ## Bir şeyi değiştirince
 
@@ -109,4 +111,4 @@ Sitenin çalışması ve yayınlanması için Node gerekmez, derleme adımı yok
 - **Yedek:** `vercel env run -e production -- python araclar/yayin/veri.py indir` canlı veritabanını `yedekler/canli-<tarih>.db` olarak indirir. Fotoğraf ve videolar Vercel Blob'da kalır. Neon'da ayrıca son 100 kayıt ve son 60 günün birer kopyası durur.
 - **Şifre unutulursa:** `vercel env run -e production -- python araclar/hesap/kur.py --sifre ugur`
 - Bu komutlar için `pip install -r requirements.txt` ve `vercel login` gerekir. Bağlantı bilgileri Vercel'in ortam değişkenlerindedir (`DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `BLOB_READ_WRITE_TOKEN`, `ALAN`); hiçbir dosyaya yazılmaz.
-- Ücretsiz planların yer sınırı vardır; dolarsa eski büyük videoları panelden silmek yeter. Tek dosya en çok 600 MB olabilir.
+- Ücretsiz planların yer sınırı vardır (fotoğraf ve videoların toplamı 1 GB); dolarsa eski büyük videoları panelden silmek yeter. Tek dosya en çok 600 MB olabilir.

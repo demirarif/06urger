@@ -10,9 +10,10 @@ import shutil
 from . import ayar
 from .alanlar import apply_place_fields, kendi_notum
 from .ayar import UZAK
+from .degerlendirme import geri_al, onayla, sil
 from .hesap import hesap, hesap_ac, kod_metni, yeni_kod
 from .konum import konum_oku
-from .listeler import LOGO_HAL, admin_overview, admin_place, misafir_kodu, misafir_ozeti, panel_ayar
+from .listeler import LOGO_HAL, admin_overview, admin_place, degerlendirmeler, misafir_kodu, panel_ayar
 from .metin import ApiError, anahtar, now_iso, satir, slugify
 from .veritabani import WRITE_LOCK, unique_slug
 
@@ -120,10 +121,7 @@ class PanelApi:
             if not r:
                 raise ApiError(404, "Dosya bulunamadı.")
             with WRITE_LOCK:
-                con.execute("DELETE FROM media WHERE id=?", (r["id"],))
-                if r["slot"] == "logo":  # sonra yüklenecek logo yine açık zeminde başlar
-                    con.execute("UPDATE places SET logo_ton='' WHERE id=?", (r["place_id"],))
-                con.execute("UPDATE places SET updated_at=? WHERE id=?", (now_iso(), r["place_id"]))
+                self.medya_sil(con, r)
                 con.commit()
             self.dosyalari_sil([r["path"]])
             return self.send_json(200, {"ok": True})
@@ -151,7 +149,7 @@ class PanelApi:
     def panel_misafir(self, con, m, sub, user):
         """GET misafir; POST misafir/kod; PUT, DELETE misafir/kod/<no> (yalnızca sahip)"""
         if m == "GET" and sub == ["misafir"]:
-            return self.send_json(200, misafir_ozeti(con))
+            return self.send_json(200, {"kodlar": [misafir_kodu(con, k) for k in con.execute("SELECT * FROM misafir_kod ORDER BY id").fetchall()]})
 
         if m == "PUT" and len(sub) == 3 and sub[:2] == ["misafir", "kod"] and sub[2].isdigit():
             body, kid = self.read_json(), int(sub[2])
@@ -190,33 +188,40 @@ class PanelApi:
             with WRITE_LOCK:
                 if not con.execute("SELECT 1 FROM misafir_kod WHERE id=?", (kid,)).fetchone():
                     raise ApiError(404, "Kod bulunamadı.")
-                if con.execute("SELECT 1 FROM puan WHERE kod_id=?", (kid,)).fetchone():
-                    raise ApiError(409, "Bu kodla verilmiş not var, silinemez. Kodu kapatabilirsin.")
+                if con.execute("SELECT 1 FROM puan WHERE kod_id=? AND taslak=0", (kid,)).fetchone():
+                    raise ApiError(409, "Bu kodla gönderilmiş değerlendirme var, silinemez. Kodu kapatabilirsin.")
+                yollar = [y for r in con.execute("SELECT * FROM puan WHERE kod_id=?", (kid,)).fetchall() for y in sil(con, r)]  # gönderilmemiş taslaklar
                 con.execute("DELETE FROM sessions WHERE kod_id=?", (kid,))
                 con.execute("DELETE FROM misafir_kod WHERE id=?", (kid,))
                 con.commit()
+            self.dosyalari_sil(yollar)
             return self.send_json(200, {"ok": True})
 
         raise ApiError(404, "Böyle bir adres yok.")
 
     def panel_puan(self, con, m, sub, user):
-        """PUT, DELETE puan/<no>: misafir notunu ortalamaya katma ve silme (yalnızca sahip)"""
-        if m in ("PUT", "DELETE") and len(sub) == 2 and sub[0] == "puan" and sub[1].isdigit():
-            body = self.read_json()
-            r = con.execute("SELECT * FROM puan WHERE id=? AND kod_id IS NOT NULL", (int(sub[1]),)).fetchone()
-            if not r:
-                raise ApiError(404, "Misafir notu bulunamadı.")
+        """GET puan: misafirlerin gönderdiği değerlendirmeler. PUT puan/<no>: onaylama, yazısını düzeltme, yayından kaldırma. DELETE puan/<no>: dosyalarıyla silme.
+        Onay iki hesaba da açıktır, birinin onayı yeter."""
+        if m == "GET" and sub == ["puan"]:
+            return self.send_json(200, {"puanlar": degerlendirmeler(con, user)})
+
+        if m in ("PUT", "DELETE") and len(sub) == 2 and sub[1].isdigit():
+            body, yollar = self.read_json(), []
             if m == "PUT" and not isinstance(body.get("dahil"), bool):
-                raise ApiError(400, "Not ortalamaya katılsın mı, evet ya da hayır olmalı.")
+                raise ApiError(400, "Değerlendirme yayınlansın mı, evet ya da hayır olmalı.")
             with WRITE_LOCK:
-                if m == "PUT":
-                    con.execute("UPDATE puan SET dahil=? WHERE id=?", (1 if body["dahil"] else 0, r["id"]))
+                r = con.execute("SELECT * FROM puan WHERE id=? AND kod_id IS NOT NULL AND taslak=0", (int(sub[1]),)).fetchone()
+                if not r:
+                    raise ApiError(404, "Değerlendirme bulunamadı.")
+                if m == "DELETE":
+                    yollar = sil(con, r)
+                elif body["dahil"]:
+                    onayla(con, r, user, body)
                 else:
-                    con.execute("DELETE FROM puan WHERE id=?", (r["id"],))
-                if m == "PUT" or r["dahil"]:
-                    con.execute("UPDATE places SET updated_at=? WHERE id=?", (now_iso(), r["place_id"]))
+                    geri_al(con, r)
                 con.commit()
-            return self.send_json(200, {"place": admin_place(con, r["place_id"], user)} if m == "PUT" else {"ok": True})
+            self.dosyalari_sil(yollar)
+            return self.send_json(200, {"place": admin_place(con, r["place_id"], user)})
 
         raise ApiError(404, "Böyle bir adres yok.")
 

@@ -222,16 +222,17 @@
             .map(function (x) {
               var misafir = x.tur === 'misafir';
               return (
-                '<li><div class="ad-rowmain"><b>' +
-                esc(x.ad) +
-                (x.ben ? ' (sen)' : '') +
-                '</b><span class="ad-soluk">' +
+                '<li><div class="ad-rowmain">' +
+                (misafir
+                  ? '<a class="ad-rowname" href="#/onay/' + x.id + '">' + esc(x.ad) + '</a>'
+                  : '<b>' + esc(x.ad) + (x.ben ? ' (sen)' : '') + '</b>') +
+                '<span class="ad-soluk">' +
                 [fmtDate(x.tarih), esc(x.burger || '')].filter(Boolean).join(' · ') +
                 '</span><div class="ad-chips">' +
                 (misafir && x.ad !== 'Misafir' ? '<span class="ad-chip">Misafir</span>' : '') +
                 (x.dahil
                   ? '<span class="ad-chip ad-chip--ok">Ortalamada</span>'
-                  : '<span class="ad-chip">Ortalamaya girmiyor</span>') +
+                  : '<span class="ad-chip">' + (misafir ? 'Onay bekliyor' : 'Ortalamaya girmiyor') + '</span>') +
                 '</div></div><span class="ad-total">' +
                 fmt(x.puan) +
                 '</span></li>'
@@ -318,6 +319,7 @@
   }
 
   P.total = total;
+  P.rankFor = rankFor;
   P.notVar = notVar;
   P.ortBos = ortBos;
   P.bosUyari = bosUyari;

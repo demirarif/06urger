@@ -80,7 +80,7 @@ class Api:
             return self.sifre_degistir(con, user)
         if user["sifre_degis"]:
             raise ApiError(403, "Önce yeni şifreni belirle.", "sifre_degis")
-        if sub[:1] in (["misafir"], ["puan"], ["users"]) and user["rol"] != "sahip":
+        if sub[:1] in (["misafir"], ["users"]) and user["rol"] != "sahip":
             raise ApiError(403, "Bu bölüm yalnızca site sahibine açık.")
 
         kaynak = self.KAYNAK.get(sub[0]) if sub else None

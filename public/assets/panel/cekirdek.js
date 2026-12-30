@@ -79,7 +79,11 @@
           if (S.user) S.user.sifre_degis = true;
           window.Panel.renderSifre();
         }
-        if (!r.ok) throw new Error(j.error || 'İstek başarısız (' + r.status + ')');
+        if (!r.ok) {
+          var h = new Error(j.error || 'İstek başarısız (' + r.status + ')');
+          h.kod = j.kod;
+          throw h;
+        }
         if (method !== 'GET' && /^\/api\/admin\/(places|puan|media|settings)/.test(path)) siteyiTazele();
         return j;
       });

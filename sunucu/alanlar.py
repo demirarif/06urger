@@ -94,21 +94,6 @@ def kendi_notum(con, pid, user, body):
         con.execute("UPDATE puan SET notlar=?, burger=?, updated_at=? WHERE id=?", (json.dumps(notlar), burger, now, eski["id"]))
 
 
-def misafir_notu_yaz(con, pid, g, notlar, burger, yorum):
-    """Aynı kod ve adla verilen not tektir. Ortalamaya katılmış not değişirse yeniden onay bekler."""
-    eski = con.execute("SELECT * FROM puan WHERE place_id=? AND kod_id=? AND ad_anahtar=?", (pid, g["kod_id"], g["anahtar"])).fetchone()
-    now = now_iso()
-    if not eski:
-        con.execute("INSERT INTO puan(place_id,kod_id,ad,ad_anahtar,notlar,burger,yorum,dahil,created_at,updated_at) VALUES(?,?,?,?,?,?,?,0,?,?)",
-                    (pid, g["kod_id"], g["ad"], g["anahtar"], json.dumps(notlar), burger, yorum, now, now))
-        return
-    ayni = jload(eski["notlar"], None) == notlar and (eski["burger"] or "") == burger
-    con.execute("UPDATE puan SET ad=?, notlar=?, burger=?, yorum=?, dahil=?, updated_at=? WHERE id=?",
-                (g["ad"], json.dumps(notlar), burger, yorum, eski["dahil"] if ayni else 0, now, eski["id"]))
-    if eski["dahil"] and not ayni:
-        con.execute("UPDATE places SET updated_at=? WHERE id=?", (now, pid))
-
-
 def apply_place_fields(con, pid, body, creating=False):
     if not isinstance(body, dict):
         raise ApiError(400, "Geçersiz istek gövdesi.")

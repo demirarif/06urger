@@ -1,18 +1,15 @@
-/* Panel, Misafirler ekranı (yalnızca sahip görür): kodlar, notlar, ortalamaya katma.
-   @gerek panel/cekirdek panel/kabuk panel/sor ortak/ortak ortak/yuzluk */
+/* Panel, Misafirler ekranı (yalnızca sahip görür): kodlar. Misafirlerin gönderdikleri Onay ekranında (panel/onay.js).
+   @gerek panel/cekirdek panel/kabuk panel/sor ortak/ortak */
 (function () {
   'use strict';
   var P = Panel,
     S = P.S,
     esc = P.esc,
-    fmt = P.fmt,
     fmtDate = P.fmtDate,
     $ = P.$,
-    $$ = P.$$,
     toast = P.toast,
     api = P.api,
     fail = P.fail,
-    loadOverview = P.loadOverview,
     copyText = P.copyText,
     main = P.main,
     head = P.head;
@@ -41,7 +38,7 @@
         '</button>' +
         (k ? '<button type="button" class="dugme ikincil k" data-yenile="' + k.id + '">Rastgele üret</button>' : '') +
         '<button type="button" class="dugme ikincil k" data-vazgec>Vazgeç</button>' +
-        // notu olan kod silinmez, kapatılır
+        // değerlendirmesi olan kod silinmez, kapatılır
         (k && !k.puan_sayisi
           ? '<button type="button" class="dugme tehlike k" data-kodsil="' + k.id + '">Kodu sil</button>'
           : '') +
@@ -60,9 +57,6 @@
     function ciz() {
       var el = $('#misafir', m);
       if (!el) return;
-      var acik = $$('details[open]', el).map(function (x) {
-        return x.getAttribute('data-id');
-      });
       el.innerHTML =
         '<section class="ad-card"><div class="ad-cardhead"><h2>Kodlar</h2><button type="button" class="dugme ikincil k" data-ekle>Kod ekle</button></div><p class="ad-kodnot"><b>' +
         esc(misafirAdres()) +
@@ -79,7 +73,7 @@
               '</b><span class="ad-soluk">' +
               (k.aktif ? '' : 'Kapalı · ') +
               (k.son_kullanim ? 'Son giriş ' + fmtDate(k.son_kullanim) : 'Henüz kullanılmadı') +
-              (k.puan_sayisi ? ' · ' + k.puan_sayisi + ' not' : '') +
+              (k.puan_sayisi ? ' · ' + k.puan_sayisi + ' değerlendirme' : '') +
               '</span>' +
               ((k.kullananlar || []).length ? '<span>' + k.kullananlar.map(esc).join(', ') + '</span>' : '') +
               '</div><div class="ad-kodis">' +
@@ -103,70 +97,7 @@
             );
           })
           .join('') +
-        '</ul></section>' +
-        '<section class="ad-card"><h2>Misafir notları</h2>' +
-        ((D.puanlar || []).length
-          ? '<ul class="ad-mnotlar">' +
-            D.puanlar
-              .map(function (x) {
-                return (
-                  '<li><div class="ad-mnotust"><div class="ad-rowmain"><a class="ad-rowname" href="#/mekan/' +
-                  x.place_id +
-                  '">' +
-                  esc(x.mekan) +
-                  '</a><span><b>' +
-                  esc(x.ad) +
-                  '</b> · ' +
-                  fmtDate(x.tarih) +
-                  '</span>' +
-                  (x.burger ? '<span class="ad-soluk">' + esc(x.burger) + '</span>' : '') +
-                  '</div><span class="ad-total">' +
-                  fmt(x.puan) +
-                  '</span></div>' +
-                  (x.yorum ? '<p class="ad-myorum">' + esc(x.yorum) + '</p>' : '') +
-                  '<details class="ad-mdetay" data-id="' +
-                  x.id +
-                  '"' +
-                  (acik.indexOf(String(x.id)) >= 0 ? ' open' : '') +
-                  '><summary>Notları gör</summary><dl>' +
-                  S.ov.tadim
-                    .map(function (c) {
-                      var n = (x.notlar || {})[c.key];
-                      return (
-                        '<div><dt>' +
-                        esc(c.label) +
-                        '</dt><dd>' +
-                        (n == null ? 'boş' : Yuzluk.goster(n)) +
-                        '</dd></div>'
-                      );
-                    })
-                    .join('') +
-                  '</dl></details>' +
-                  '<div class="ad-mis"><label class="ad-switch"><input type="checkbox" data-kat="' +
-                  x.id +
-                  '"' +
-                  (x.dahil ? ' checked' : '') +
-                  '><i></i><span>Ortalamaya kat</span></label><button type="button" class="dugme tehlike k" data-msil="' +
-                  x.id +
-                  '">Sil</button></div></li>'
-                );
-              })
-              .join('') +
-            '</ul>'
-          : '<p class="ad-bos">Henüz misafir notu yok.</p>') +
-        '</section>';
-    }
-    function yenile(mesaj) {
-      return loadOverview()
-        .then(yukle)
-        .then(function () {
-          toast(mesaj, 'ok');
-        });
-    }
-    function puan(id) {
-      return D.puanlar.filter(function (x) {
-        return String(x.id) === String(id);
-      })[0];
+        '</ul></section>';
     }
     $('#misafir', m).addEventListener('click', function (e) {
       var b = e.target.closest('button');
@@ -220,23 +151,6 @@
         });
         return;
       }
-      if (b.hasAttribute('data-msil')) {
-        var x = puan(b.getAttribute('data-msil'));
-        if (!x) return;
-        Sor({
-          baslik: x.ad + ' adlı misafirin notu silinsin mi?',
-          yazi: x.mekan + ', ' + fmt(x.puan) + ' puan. Geri alınamaz.',
-          evet: 'Notu sil',
-          sil: true
-        }).then(function (c) {
-          if (c !== 'evet') return;
-          api('DELETE', '/api/admin/puan/' + x.id)
-            .then(function () {
-              return yenile('Not silindi.');
-            })
-            .catch(fail);
-        });
-      }
     });
     function kodIsi(is, yol, govde, mesaj) {
       return api(is, '/api/admin/misafir/kod' + yol, govde)
@@ -254,20 +168,6 @@
       var kod = e.target.kod.value.trim();
       if (duzen) kodIsi('PUT', '/' + duzen, { kod: kod }, 'Kod değişti.');
       else kodIsi('POST', '', { kod: kod }, 'Kod eklendi.');
-    });
-    $('#misafir', m).addEventListener('change', function (e) {
-      var i = e.target,
-        id = i.getAttribute('data-kat');
-      if (id == null) return;
-      var kat = i.checked;
-      api('PUT', '/api/admin/puan/' + id, { dahil: kat })
-        .then(function () {
-          return yenile(kat ? 'Ortalamaya katıldı.' : 'Ortalamadan çıkarıldı.');
-        })
-        .catch(function (er) {
-          i.checked = !kat;
-          fail(er);
-        });
     });
     yukle().catch(function (e) {
       var el = $('#misafir', m);

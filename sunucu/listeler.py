@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Sitenin ve panelin okuduğu veriler: mekanlar, sayılar, ayarlar, misafir özeti."""
+"""Sitenin, panelin ve misafirin okuduğu veriler: mekanlar, sayılar, ayarlar, misafir kodları, değerlendirmeler."""
 import json
 import time
 
 from .ayar import LOGOLAR, TADIM
-from .medya import LOGO
-from .metin import ApiError, anahtar, jload
+from .degerlendirme import surum
+from .medya import LOGO, medya_satiri
+from .metin import ApiError, TR, anahtar, jload
 from .puanlama import burger_listesi, ortalama, siraya_koy, tadim_kat, tadim_puan, tam, yuvarla
 
 
@@ -47,14 +48,25 @@ def panel_ayar(con):
     return {"tagline": st.get("tagline", ""), "instagram": st["instagram"], "logo": st["logo"]}
 
 
+def misafir_adi(r, user):
+    """Misafirin adını yalnızca site sahibi görür."""
+    return r["ad"] if user["rol"] == "sahip" else "Misafir"
+
+
 def not_satiri(r, user):
-    """Panelde görünen not. Misafirin adını ve yorumunu yalnızca site sahibi görür."""
+    """Panelde mekanın yanında görünen not."""
     misafir, notlar = r["user_id"] is None, jload(r["notlar"], {})
-    gizli = misafir and user["rol"] != "sahip"
     return {"id": r["id"], "tur": "misafir" if misafir else "ekip",
-            "ad": "Misafir" if gizli else r["ad"] if misafir else r["hesap_adi"] or r["username"] or "Ekip",
+            "ad": misafir_adi(r, user) if misafir else r["hesap_adi"] or r["username"] or "Ekip",
             "ben": r["user_id"] == user["id"], "notlar": notlar, "puan": yuvarla(tadim_puan(notlar)), "burger": r["burger"] or "",
-            "yorum": "" if gizli else r["yorum"] or "", "dahil": bool(r["dahil"]), "tarih": (r["updated_at"] or "")[:10]}
+            "dahil": bool(r["dahil"]), "tarih": (r["updated_at"] or "")[:10]}
+
+
+def yayin_yazilari(r, katilan):
+    """Sitede görünen yorum, artılar ve eksiler: önce ekibin mekana yazdığı, ardından yayındaki misafir değerlendirmelerinden gelenler."""
+    misafir = [n for n in katilan if n["kod_id"] is not None]
+    return {alan: ara.join(filter(None, [r[alan]] + [n[kaynak] for n in misafir]))
+            for alan, kaynak, ara in (("notlar", "yorum", "\n\n"), ("artilar", "artilar", "\n"), ("eksiler", "eksiler", "\n"))}
 
 
 def build_places(con, user=None):
@@ -67,16 +79,16 @@ def build_places(con, user=None):
     for r in con.execute("SELECT * FROM scores"):
         scores.setdefault(r["place_id"], {})[r["criterion_key"]] = r["value"]
     media, logolar = {}, {}
-    for r in con.execute("SELECT * FROM media ORDER BY created_at DESC, id DESC"):
+    # misafirin dosyası yalnızca değerlendirmesi yayındayken gelir; ekibin dosyaları (ve kapak fotoğrafı) hep önce
+    for r in con.execute("SELECT m.* FROM media m LEFT JOIN puan n ON n.id=m.puan_id WHERE m.puan_id IS NULL OR n.dahil=1 "
+                         "ORDER BY m.puan_id IS NOT NULL, m.created_at DESC, m.id DESC"):
         if r["slot"] == LOGO["key"]:  # panelden yüklenen logo: galeriye girmez
             logolar.setdefault(r["place_id"], r)
             continue
-        media.setdefault(r["place_id"], []).append(
-            {"id": r["id"], "slot": r["slot"], "slot_label": slot_label.get(r["slot"], r["slot"]),
-             "kind": r["kind"], "url": "/uploads/" + r["path"], "mime": r["mime"]})
+        media.setdefault(r["place_id"], []).append(medya_satiri(r, slot_label.get(r["slot"], r["slot"])))
     puanlar = {}
     for r in con.execute("SELECT n.*, u.username, u.ad AS hesap_adi FROM puan n LEFT JOIN users u ON u.id=n.user_id "
-                         "ORDER BY n.user_id IS NULL, n.id"):
+                         "WHERE n.taslak=0 ORDER BY n.user_id IS NULL, n.id"):
         puanlar.setdefault(r["place_id"], []).append(r)
     places, burgerler = [], []
     for r in con.execute("SELECT * FROM places"):
@@ -114,6 +126,7 @@ def build_places(con, user=None):
             p["tadim"] = jload(benim[0]["notlar"], None) if benim else None
             p["burger"] = benim[0]["burger"] or "" if benim else ""
             p["ortalama"] = notlar
+            p["yayin"] = yayin_yazilari(r, katilan)  # kendi alanlarında yalnızca ekibin yazdığı durur: düzenleme ekranı onları geri kaydeder
             p["puanlar"] = [not_satiri(n, user) for n in verilen]
             p["tattik"] = gecerli
             p["status"] = r["status"]
@@ -121,6 +134,8 @@ def build_places(con, user=None):
             p["missing"] = [k for k in required if k not in have]
             p["logo_no"] = yuklenen["id"] if yuklenen else None  # silmek için: DELETE media/<no>
             p["logo_onayli"] = r["slug"] in LOGOLAR
+        else:
+            p.update(yayin_yazilari(r, katilan))
         p["_pub"] = r["status"] == "yayinda"
         places.append(p)
     return criteria, slots, siraya_koy(places), burger_listesi(burgerler)
@@ -169,24 +184,45 @@ def misafir_kodu(con, k):
         adlar.setdefault(anahtar(r["ad"]) or r["ad"], r["ad"])
     return {"id": k["id"], "kod": k["kod"], "aktif": bool(k["aktif"]), "son_kullanim": (k["son_kullanim"] or "")[:10],
             "kullananlar": list(adlar.values()),
-            "puan_sayisi": con.execute("SELECT COUNT(*) FROM puan WHERE kod_id=?", (k["id"],)).fetchone()[0]}
+            "puan_sayisi": con.execute("SELECT COUNT(*) FROM puan WHERE kod_id=? AND taslak=0", (k["id"],)).fetchone()[0]}
 
 
-def misafir_ozeti(con):
-    puanlar = []
-    for r in con.execute("SELECT n.*, p.name AS mekan FROM puan n JOIN places p ON p.id=n.place_id WHERE n.kod_id IS NOT NULL "
-                         "ORDER BY n.updated_at DESC, n.id DESC"):
-        notlar = jload(r["notlar"], {})
-        puanlar.append({"id": r["id"], "place_id": r["place_id"], "mekan": r["mekan"], "ad": r["ad"], "kod_id": r["kod_id"], "notlar": notlar,
-                        "puan": yuvarla(tadim_puan(notlar)), "burger": r["burger"] or "", "yorum": r["yorum"] or "",
-                        "dahil": bool(r["dahil"]), "tarih": (r["updated_at"] or "")[:10]})
-    return {"kodlar": [misafir_kodu(con, k) for k in con.execute("SELECT * FROM misafir_kod ORDER BY id").fetchall()], "puanlar": puanlar}
+def misafir_dosyalari(con, slots):
+    """{değerlendirme no: [dosya]}, yüklenme sırasıyla."""
+    ad, out = {s["key"]: s["label"] for s in slots}, {}
+    for r in con.execute("SELECT * FROM media WHERE puan_id IS NOT NULL ORDER BY id"):
+        out.setdefault(r["puan_id"], []).append(medya_satiri(r, ad.get(r["slot"], r["slot"])))
+    return out
 
 
-def misafir_notu(r):
-    """Misafirin kendi gördüğü not."""
-    if not r:
-        return None
+def degerlendirme_satiri(r, dosyalar):
+    """Misafirin değerlendirmesinin iki tarafa da giden kısmı."""
     notlar = jload(r["notlar"], {})
-    return {"notlar": notlar, "burger": r["burger"] or "", "yorum": r["yorum"] or "", "puan": yuvarla(tadim_puan(notlar)),
-            "tarih": (r["updated_at"] or "")[:10]}
+    return {"notlar": notlar, "puan": yuvarla(tadim_puan(notlar)), "burger": r["burger"] or "", "yorum": r["yorum"] or "",
+            "artilar": r["artilar"] or "", "eksiler": r["eksiler"] or "", "tarih": (r["updated_at"] or "")[:10], "media": dosyalar.get(r["id"], [])}
+
+
+def degerlendirmeler(con, user):
+    """Panelin Onay ekranı: önce onay bekleyenler, her öbekte en yenisi üstte. sonuc: bu değerlendirme yayındayken mekanın puanı."""
+    dosyalar, katilan, out = misafir_dosyalari(con, get_slots(con)), {}, []
+    for n in con.execute("SELECT * FROM puan WHERE dahil=1"):
+        katilan.setdefault(n["place_id"], []).append(n)
+    for r in con.execute("SELECT n.*, p.name AS mekan, u.ad AS onay_adi, u.username FROM puan n JOIN places p ON p.id=n.place_id LEFT JOIN users u ON u.id=n.onay_user "
+                         "WHERE n.kod_id IS NOT NULL AND n.taslak=0 ORDER BY n.dahil, COALESCE(NULLIF(n.onay_at, ''), n.updated_at) DESC, n.id DESC"):
+        d = degerlendirme_satiri(r, dosyalar)
+        hepsi = [n for n in katilan.get(r["place_id"], []) if n["id"] != r["id"]] + [r]
+        d.update({"id": r["id"], "place_id": r["place_id"], "mekan": r["mekan"], "ad": misafir_adi(r, user), "dahil": bool(r["dahil"]),
+                  "sonuc": yuvarla(tadim_puan(ortalama(hepsi) or {})), "onaylayan": (r["onay_adi"] or r["username"] or "") if r["dahil"] else "",
+                  "onay_tarihi": (r["onay_at"] or "")[:10], "surum": surum(r, [m["id"] for m in d["media"]])})
+        out.append(d)
+    return out
+
+
+def misafir_yerleri(con, g):
+    """Misafir sayfası: yayındaki mekanlar, her birinde misafirin kendi değerlendirmesi. durum: taslak, bekliyor ya da yayinda."""
+    slots = get_slots(con)
+    dosyalar, benim = misafir_dosyalari(con, slots), {}
+    for r in con.execute("SELECT * FROM puan WHERE kod_id=? AND ad_anahtar=?", (g["kod_id"], g["anahtar"])):
+        benim[r["place_id"]] = dict(degerlendirme_satiri(r, dosyalar), durum="yayinda" if r["dahil"] else "taslak" if r["taslak"] else "bekliyor")
+    yerler = sorted(con.execute("SELECT id, name, slug FROM places WHERE status='yayinda'"), key=lambda r: r["name"].translate(TR).lower())
+    return {"tadim": TADIM, "slots": slots, "places": [{"id": r["id"], "name": r["name"], "slug": r["slug"], "benim": benim.get(r["id"])} for r in yerler]}

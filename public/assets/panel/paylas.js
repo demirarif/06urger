@@ -47,7 +47,7 @@
           if (p[k] !== undefined) o[k] = p[k];
         });
         o.tadim = p.kaynak === 'tadim' && p.ortalama ? p.ortalama : null;
-        return o;
+        return Object.assign(o, p.yayin); // yorum, artılar ve eksiler sitedeki gibi: ekibin yazdığı, ardından onaylanan misafirlerinki
       });
     var last =
       places

@@ -243,6 +243,24 @@
   .ad-alt > .is-on {
     color: var(--kehribar);
   }
+  /* onay bekleyen değerlendirme var: Diğer düğmesinde nokta */
+  .ad-alt .is-bekleyen .ik {
+    -webkit-mask: radial-gradient(circle at 100% 0, transparent 6px, #000 6.5px);
+    mask: radial-gradient(circle at 100% 0, transparent 6px, #000 6.5px);
+  }
+  .ad-alt .is-bekleyen {
+    position: relative;
+  }
+  .ad-alt .is-bekleyen::after {
+    content: '';
+    position: absolute;
+    top: 11px;
+    left: calc(50% + 7px);
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--kehribar);
+  }
   .ad-alt > :active {
     opacity: 0.75;
   }

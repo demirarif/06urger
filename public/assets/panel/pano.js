@@ -1,4 +1,4 @@
-/* Panel, Pano ekranı: sıradaki durak, bekleyen işler, tadılan mekanların duvarı.
+/* Panel, Pano ekranı: onay bekleyen değerlendirmeler, sıradaki durak, bekleyen işler, tadılan mekanların duvarı.
    @gerek panel/cekirdek panel/kabuk ortak/ortak */
 (function () {
   'use strict';
@@ -26,6 +26,7 @@
     main(
       P.head('Merhaba ' + esc(P.adim()), '') +
         '<div class="pn">' +
+        onaylar(ps) +
         durak(
           yayin.filter(function (p) {
             return !tattik(p);
@@ -43,6 +44,33 @@
         S.filter.q = '';
         S.filter.status = t.getAttribute('data-suz');
       });
+  }
+  /* Misafirlerin gönderdikleri: en yeni üçü; bekleyen yoksa bölüm de yoktur */
+  function onaylar(ps) {
+    var l = [];
+    ps.forEach(function (p) {
+      (p.puanlar || []).forEach(function (x) {
+        if (x.tur === 'misafir' && !x.dahil) l.push({ p: p, x: x });
+      });
+    });
+    if (!l.length) return '';
+    l.sort(function (a, b) {
+      return a.x.tarih < b.x.tarih ? 1 : a.x.tarih > b.x.tarih ? -1 : b.x.id - a.x.id;
+    });
+    return (
+      '<section class="ad-card pn-onay"><div class="ad-cardhead"><h2>' +
+      l.length +
+      ' onay bekliyor</h2>' +
+      (l.length > 3 ? '<a class="ad-link" href="#/onay">Hepsi</a>' : '') +
+      '</div><ul class="ad-list">' +
+      l
+        .slice(0, 3)
+        .map(function (o) {
+          return P.onaySatiri(o.p, o.x);
+        })
+        .join('') +
+      '</ul></section>'
+    );
   }
   /* Sıradaki durak: listede en üstte olup henüz tadılmamış mekan */
   function durak(p) {
@@ -115,14 +143,12 @@
   /* Bekleyen işler: her tür tek satır, yalnızca iş varsa */
   function bekleyen(ps) {
     var l = [],
-      not = P.bekleyenNot(ps),
       taslak = ps.filter(function (p) {
         return p.status !== 'yayinda';
       }).length,
       eksik = ps.filter(function (p) {
         return (p.ziyaret_tarihi || tattik(p)) && missing(p).length;
       });
-    if (not && P.sahip()) l.push(['#/misafirler', not + ' misafir notu ortalamada değil']);
     if (taslak) l.push(['#/mekanlar', taslak + ' mekan taslakta', ' data-suz="taslak"']);
     if (eksik.length === 1)
       l.push([

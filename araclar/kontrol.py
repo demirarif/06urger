@@ -365,12 +365,21 @@ def birim():
     return out
 
 
+def _deneme(yol):
+    d, c = calistir([sys.executable, yol])
+    return [] if d == 0 else [yol + ":\n" + "\n".join("          " + x for x in c.strip().splitlines()[-25:])]
+
+
 @denetim("hesap", tam=True)
 def hesap():
     """Hesap, misafir, puan ve adres denemesi (tests/hesap_dene.py; geçici veriyle)"""
-    d, c = calistir([sys.executable, "tests/hesap_dene.py"])
-    son = c.strip().splitlines()
-    return [] if d == 0 else ["tests/hesap_dene.py:\n" + "\n".join("          " + x for x in son[-25:])]
+    return _deneme("tests/hesap_dene.py")
+
+
+@denetim("misafir", tam=True)
+def misafir():
+    """Misafirin değerlendirmesi: dosyaları, onaya gönderme, iki hesabın onayı, yayın, silme (tests/misafir_dene.py; geçici veriyle)"""
+    return _deneme("tests/misafir_dene.py")
 
 
 @denetim("prova", tam=True)

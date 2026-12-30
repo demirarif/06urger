@@ -59,7 +59,7 @@ try:
     bekle('current gerekir', u('POST', '/api/admin/password', {'new': 'baska sifre 2'})[0] == 400)
     bekle('current ile', u('POST', '/api/admin/password', {'current': 'yeni sifrem 1', 'new': 'baska sifre 2'})[0] == 200)
     # ekip yetkisi
-    for m, y, g in (('GET', '/api/admin/users', None), ('POST', '/api/admin/users', {}), ('GET', '/api/admin/misafir', None), ('PUT', '/api/admin/misafir/kod/1', {'aktif': False}), ('PUT', '/api/admin/puan/1', {'dahil': True}), ('DELETE', '/api/admin/puan/1', None)):
+    for m, y, g in (('GET', '/api/admin/users', None), ('POST', '/api/admin/users', {}), ('GET', '/api/admin/misafir', None), ('PUT', '/api/admin/misafir/kod/1', {'aktif': False})):
         s, v = u(m, y, g); bekle('ekibe kapali %s %s' % (m, y), s == 403 and 'kod' not in v, v)
     # kodlar
     for k in ('cheddar1111', 'tursu2222'): con.execute("insert into misafir_kod(kod,created_at) values(?,'x')", (k,))
@@ -87,33 +87,35 @@ try:
     bekle('bos kod', g('POST', '/api/misafir/giris', {'kod': '', 'ad': 'Ali'})[0] == 401)
     s, v = g('POST', '/api/misafir/giris', {'kod': ' TURŞU 2222', 'ad': '  Ali   Can '}); bekle('kod gevsek yazim', s == 200 and v == {'misafir': {'ad': 'Ali Can'}}, v)
     bekle('misafir cerezi', g.son.startswith('mid=') and 'HttpOnly' in g.son and 'Max-Age=172800' in g.son, g.son)
-    s, v = g('GET', '/api/misafir/mekanlar'); bekle('misafir mekanlar', s == 200 and len(v['places']) == 45 and len(v['tadim']) == 10 and set(v['places'][0]) == {'id', 'name', 'slug', 'benim'}, v if s != 200 else '')
+    s, v = g('GET', '/api/misafir/mekanlar'); bekle('misafir mekanlar', s == 200 and len(v['places']) == 45 and len(v['tadim']) == 10 and set(v['places'][0]) == {'id', 'name', 'slug', 'benim'} and v['slots'] == o['slots'], v if s != 200 else '')
     fid, yid = F['id'], Y['id']
     bekle('notsuz', g('PUT', '/api/misafir/puan/%d' % fid, {'notlar': {}})[0] == 400)
     bekle('bilinmeyen kriter', g('PUT', '/api/misafir/puan/%d' % fid, {'notlar': {'xx': 3}})[0] == 400)
     bekle('olmayan mekan', g('PUT', '/api/misafir/puan/99999', {'notlar': {'kofte': 3}})[0] == 404)
-    mn = {'kofte': 10, 'ekmek': 10, 'denge': 10, 'sos': 10, 'malzeme': 10}
-    s, v = g('PUT', '/api/misafir/puan/%d' % fid, {'notlar': mn, 'yorum': 'güzel', 'burger': 'Prime  Burger'}); bekle('misafir notu', s == 200 and v['benim']['puan'] == 77.0 and v['benim']['burger'] == 'Prime Burger' and v['benim']['yorum'] == 'güzel', v)
+    mn = {c['key']: 10 if c.get('burger') else 5 for c in o['tadim']}
+    s, v = g('PUT', '/api/misafir/puan/%d' % fid, {'notlar': {k: x for k, x in mn.items() if k not in ('sos', 'fiyat')}}); bekle('eksik notla gonderilmez', s == 400 and v['error'] == 'Bütün kriterlere not ver. Boş kalan: Sos, Fiyat.', v)
+    s, v = g('PUT', '/api/misafir/puan/%d' % fid, {'notlar': mn, 'yorum': 'güzel', 'burger': 'Prime  Burger'}); bekle('misafir notu', s == 200 and v['benim']['puan'] == 88.5 and v['benim']['burger'] == 'Prime Burger' and v['benim']['yorum'] == 'güzel', v)
     bekle('misafir panele giremez', g('GET', '/api/admin/overview')[0] == 401)
-    s, v = a('GET', '/api/admin/misafir'); bekle('sahip gorur', s == 200 and v['puanlar'][0]['ad'] == 'Ali Can' and v['puanlar'][0]['mekan'] == 'Fourway' and v['puanlar'][0]['dahil'] is False and v['kodlar'][1]['kullananlar'] == ['Ali Can'] and v['kodlar'][1]['puan_sayisi'] == 1 and v['kodlar'][1]['son_kullanim'], v)
-    pid = v['puanlar'][0]['id']
+    s, v = a('GET', '/api/admin/misafir'); bekle('sahip kodlari gorur', s == 200 and set(v) == {'kodlar'} and v['kodlar'][1]['kullananlar'] == ['Ali Can'] and v['kodlar'][1]['puan_sayisi'] == 1 and v['kodlar'][1]['son_kullanim'], v)
+    def gelen(kim=a): return kim('GET', '/api/admin/puan')[1]['puanlar']
+    x = gelen(); pid = x[0]['id']; bekle('sahip gorur', len(x) == 1 and (x[0]['ad'], x[0]['mekan'], x[0]['dahil'], x[0]['yorum']) == ('Ali Can', 'Fourway', False, 'güzel'), x)
     # kendi notum, ortalama
     an = {c['key']: 8 for c in o['tadim']}
     s, v = a('PUT', '/api/admin/places/%d' % fid, {'tadim': an, 'burger': 'prime burger', 'kaynak': 'tadim'}); q = v['place']; bekle('sahip notu', s == 200 and q['tadim'] == an and q['total'] == 80.0 and q['burger'] == 'prime burger' and q['kaynak'] == 'tadim', q)
     bekle('misafir katilmadi', q['ortalama'] == {k: 8.0 for k in an} and [x['tur'] for x in q['puanlar']] == ['ekip', 'misafir'] and q['puanlar'][0]['ben'] is True and q['puanlar'][1]['ad'] == 'Ali Can', q['puanlar'])
     s, v = u('PUT', '/api/admin/places/%d' % fid, {'tadim': {'kofte': 6, 'fiyat': None}}); q = v['place']; bekle('ekip notu', q['tadim'] == {'kofte': 6.0} and q['ortalama']['kofte'] == 7.0 and q['ortalama']['ekmek'] == 8.0 and q['total'] == 77.5, (q['tadim'], q['ortalama'], q['total']))
-    gz = [x for x in q['puanlar'] if x['tur'] == 'misafir'][0]; bekle('ekip misafirin adini gormez', gz['ad'] == 'Misafir' and gz['yorum'] == '' and gz['notlar'] == {k: 10.0 for k in mn}, gz)
+    gz = [x for x in q['puanlar'] if x['tur'] == 'misafir'][0]; bekle('ekip misafirin adini gormez', gz['ad'] == 'Misafir' and 'yorum' not in gz and gz['notlar'] == mn, gz)
     bekle('ekibin cevabinda ad yok', 'Ali' not in json.dumps(u('GET', '/api/admin/overview')[1], ensure_ascii=False))
     s, v = a('GET', '/api/admin/overview'); q = [x for x in v['places'] if x['id'] == fid][0]; bekle('sahibin kendi notu durur', q['tadim'] == {k: 8.0 for k in an} and len(q['puanlar']) == 3 and v['stats']['tasted'] == 1, q['tadim'])
     s, pub = a('GET', '/api/public/benchmark'); q = [x for x in pub['places'] if x['id'] == fid][0]
     bekle('acik yanit', q['kaynak'] == 'tadim' and q['tadim']['kofte'] == 7.0 and q['total'] == 77.5 and not {'puanlar', 'ortalama', 'burger', 'tattik', 'status', 'missing'} & set(q) and 'Ali' not in json.dumps(pub, ensure_ascii=False) and pub['stats']['tasted'] == 1, list(q))
     bekle('hamburger listesi', len(pub['burgerler']) == 1 and pub['burgerler'][0] == {'ad': 'prime burger', 'place': 'Fourway', 'slug': 'fourway', 'puan': 80.0, 'kisi': 1}, pub['burgerler'])
-    # misafiri ortalamaya kat
-    s, v = a('PUT', '/api/admin/puan/%d' % pid, {'dahil': True}); q = v['place']; bekle('kat', s == 200 and q['ortalama']['kofte'] == 8.0 and q['ortalama']['ekmek'] == 9.0 and q['ortalama']['tutum'] == 8.0, q['ortalama'])
+    # misafirin değerlendirmesi onaylanınca ortalamaya girer (dosyaları, iki hesabın onayı ve kilit: tests/misafir_dene.py)
+    s, v = a('PUT', '/api/admin/puan/%d' % pid, {'dahil': True, 'surum': gelen()[0]['surum']}); q = v['place']; bekle('onay', s == 200 and q['ortalama']['kofte'] == 8.0 and q['ortalama']['ekmek'] == 9.0 and q['ortalama']['tutum'] == 6.5, v)
     pub = a('GET', '/api/public/benchmark')[1]; bekle('hamburger iki kisi', pub['burgerler'][0]['kisi'] == 2 and pub['burgerler'][0]['puan'] == 90.0 and 'Ali' not in json.dumps(pub, ensure_ascii=False), pub['burgerler'])
-    s, v = g('PUT', '/api/misafir/puan/%d' % fid, {'notlar': mn, 'yorum': 'yeni yorum', 'burger': 'Prime Burger'}); bekle('yalniz yorum degisti, onay kalir', a('GET', '/api/admin/misafir')[1]['puanlar'][0]['dahil'] is True)
-    s, v = g('PUT', '/api/misafir/puan/%d' % fid, {'notlar': {'kofte': 1}, 'burger': 'Prime Burger'}); x = a('GET', '/api/admin/misafir')[1]['puanlar']; bekle('not degisince onay duser', len(x) == 1 and x[0]['dahil'] is False and x[0]['notlar'] == {'kofte': 1.0}, x)
-    g2 = K(P); g2('POST', '/api/misafir/giris', {'kod': 'tursu2222', 'ad': 'ali can'}); v = g2('GET', '/api/misafir/mekanlar')[1]; bekle('ayni ad ayni not', [x['benim'] for x in v['places'] if x['id'] == fid][0]['notlar'] == {'kofte': 1.0})
+    s, v = g('PUT', '/api/misafir/puan/%d' % fid, {'notlar': dict(mn, kofte=1), 'burger': 'Prime Burger'}); x = gelen(); bekle('yayindaki degismez', s == 409 and len(x) == 1 and x[0]['dahil'] is True and x[0]['notlar'] == mn, (s, v, x))
+    a('PUT', '/api/admin/puan/%d' % pid, {'dahil': False}); s, v = g('PUT', '/api/misafir/puan/%d' % fid, {'notlar': dict(mn, kofte=1), 'burger': 'Prime Burger'}); x = gelen(); bekle('yayindan kalkinca degisir', s == 200 and len(x) == 1 and x[0]['dahil'] is False and x[0]['notlar']['kofte'] == 1.0, x)
+    g2 = K(P); g2('POST', '/api/misafir/giris', {'kod': 'tursu2222', 'ad': 'ali can'}); v = g2('GET', '/api/misafir/mekanlar')[1]; bekle('ayni ad ayni not', [x['benim'] for x in v['places'] if x['id'] == fid][0]['notlar']['kofte'] == 1.0)
     g3 = K(P); g3('POST', '/api/misafir/giris', {'kod': 'tursu2222', 'ad': 'Veli'}); v = g3('GET', '/api/misafir/mekanlar')[1]; bekle('baskasinin notunu gormez', all(x['benim'] is None for x in v['places']))
     bekle('hesap notu misafir ucundan silinmez', a('DELETE', '/api/admin/puan/%d' % [x for x in q['puanlar'] if x['tur'] == 'ekip'][0]['id'])[0] == 404)
     # kod kapatma, yenileme
@@ -139,7 +141,7 @@ try:
     # panel ve misafir aynı tarayıcıda
     a('POST', '/api/misafir/giris', {'kod': yk, 'ad': 'Arif'}); bekle('iki oturum birlikte', set(a.c) == {'sid', 'mid'} and a('GET', '/api/admin/overview')[0] == 200 and a('GET', '/api/misafir/durum')[1]['misafir'] == {'ad': 'Arif'})
     a('POST', '/api/misafir/cikis', {}); bekle('misafir cikis', a('GET', '/api/misafir/durum')[1]['misafir'] is None and a('GET', '/api/admin/overview')[0] == 200)
-    bekle('misafir notu sil', a('DELETE', '/api/admin/puan/%d' % pid) == (200, {'ok': True}) and a('GET', '/api/admin/misafir')[1]['puanlar'] == [])
+    bekle('misafir notu sil', a('DELETE', '/api/admin/puan/%d' % pid)[0] == 200 and gelen() == [])
     # kendi notunu silme
     s, v = a('PUT', '/api/admin/places/%d' % fid, {'tadim': None}); q = v['place']; bekle('kendi notum silindi', q['tadim'] is None and len(q['puanlar']) == 1 and q['ortalama'] == {'kofte': 6.0}, q['puanlar'])
     s, v = u('PUT', '/api/admin/places/%d' % fid, {'tadim': {}}); s, v = a('PUT', '/api/admin/places/%d' % fid, {'kaynak': 'arastirma'}); q = v['place']; bekle('basa dondu', q['total'] == F['total'] and q['rank'] == F['rank'] and q['ortalama'] is None and q['puanlar'] == [], (q['total'], F['total']))

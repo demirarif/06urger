@@ -35,7 +35,7 @@ CREATE TABLE IF NOT EXISTS places(id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEX
   smash INTEGER DEFAULT 0, fiyat TEXT, logo_ton TEXT DEFAULT '', menu TEXT DEFAULT '', created_at TEXT, updated_at TEXT);
 CREATE TABLE IF NOT EXISTS scores(place_id INTEGER, criterion_key TEXT, value REAL, PRIMARY KEY(place_id, criterion_key));
 CREATE TABLE IF NOT EXISTS media(id INTEGER PRIMARY KEY AUTOINCREMENT, place_id INTEGER, slot TEXT, kind TEXT, path TEXT,
-  mime TEXT, size INTEGER, original_name TEXT, created_at TEXT);
+  mime TEXT, size INTEGER, original_name TEXT, created_at TEXT, puan_id INTEGER);
 CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT UNIQUE, pass_hash TEXT, salt TEXT, created_at TEXT,
   ad TEXT DEFAULT '', rol TEXT DEFAULT 'ekip', sifre_degis INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, user_id INTEGER, expires_at INTEGER, kod_id INTEGER, ad TEXT);
@@ -44,7 +44,8 @@ CREATE TABLE IF NOT EXISTS misafir_kod(id INTEGER PRIMARY KEY AUTOINCREMENT, kod
   created_at TEXT, son_kullanim TEXT DEFAULT '');
 CREATE TABLE IF NOT EXISTS puan(id INTEGER PRIMARY KEY AUTOINCREMENT, place_id INTEGER NOT NULL, user_id INTEGER, kod_id INTEGER,
   ad TEXT DEFAULT '', ad_anahtar TEXT DEFAULT '', notlar TEXT NOT NULL, burger TEXT DEFAULT '', yorum TEXT DEFAULT '',
-  dahil INTEGER DEFAULT 0, created_at TEXT, updated_at TEXT);
+  dahil INTEGER DEFAULT 0, created_at TEXT, updated_at TEXT, artilar TEXT DEFAULT '', eksiler TEXT DEFAULT '',
+  taslak INTEGER DEFAULT 0, onay_user INTEGER, onay_at TEXT DEFAULT '');
 CREATE UNIQUE INDEX IF NOT EXISTS puan_hesap ON puan(place_id, user_id) WHERE user_id IS NOT NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS puan_misafir ON puan(place_id, kod_id, ad_anahtar) WHERE kod_id IS NOT NULL;
 """
@@ -67,6 +68,9 @@ def kur(con):
         menuleri_yaz(con)
     sutun_ekle(con, "slots", ["tips TEXT"])
     sutun_ekle(con, "sessions", ["kod_id INTEGER", "ad TEXT"])
+    # misafirin değerlendirmesi: dosyaları media.puan_id ile ona bağlıdır (boşsa dosya ekibindir); taslak: dosya yüklendi, daha gönderilmedi
+    sutun_ekle(con, "media", ["puan_id INTEGER"])
+    sutun_ekle(con, "puan", ["artilar TEXT DEFAULT ''", "eksiler TEXT DEFAULT ''", "taslak INTEGER DEFAULT 0", "onay_user INTEGER", "onay_at TEXT DEFAULT ''"])
     if sutun_ekle(con, "users", ["ad TEXT DEFAULT ''", "rol TEXT DEFAULT 'ekip'", "sifre_degis INTEGER DEFAULT 0"]):
         con.execute("UPDATE users SET rol='sahip' WHERE id=(SELECT MIN(id) FROM users)")  # ilk hesap sitenin sahibi
     con.commit()

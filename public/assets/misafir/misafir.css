@@ -17,7 +17,7 @@
   --y-m-mekan: var(--y-5); /* .ms-ad */
   --y-m-mekan-puan: var(--y-4); /* .ms-benim */
   --y-m-etiket: var(--m-4); /* .ms-taslak */
-  --y-m-obek: var(--y-4); /* .ms-obek h2 */
+  --y-m-obek: var(--y-4); /* .ms-obek h2, .ms-oncesi */
   --y-m-kriter: var(--m-2); /* .ms-not label */
   --y-m-kriter-sayi: clamp(23px, 22px + 0.25vw, 26px); /* .ms input.yuzluk */
   --y-m-kriter-bos: max(16px, var(--m-3)); /* .ms input.yuzluk:placeholder-shown */
@@ -26,6 +26,10 @@
   --y-m-toplam-not: var(--m-4); /* .ms-toplam small */
   --y-m-son: var(--y-4); /* .ms-sonpuan */
   --y-m-son-puan: var(--y-1); /* .ms-sonpuan b */
+  --y-m-karo: var(--m-4); /* .ms-karo-ad, .ms-karo-hal */
+  --y-m-pencere: var(--y-3); /* .ms-pencere h2 */
+  --y-m-ozet: var(--y-1); /* .ms-ozet-puan b */
+  --y-m-okunan: var(--y-4); /* .ms-okunan-not dd */
 }
 .ms {
   min-height: 100vh;
@@ -219,7 +223,7 @@ textarea {
 /* mekan seçimi */
 .ms-secim .ms-ic,
 .ms-ara,
-.ms-liste {
+.ms-yerler {
   width: 100%;
   max-width: 1080px;
   margin: 0 auto;
@@ -243,8 +247,16 @@ textarea {
     0 0 0 0.5px rgba(27, 29, 36, 0.2),
     0 14px 28px -14px rgba(8, 38, 72, 0.45);
 }
-.ms-liste {
+.ms-yerler {
   padding-bottom: calc(48px + env(safe-area-inset-bottom));
+}
+.ms-oncesi {
+  margin: 18px 0 2px;
+  font-size: var(--y-m-obek);
+  line-height: 1.25;
+}
+.ms-liste + .ms-oncesi {
+  margin-top: 34px;
 }
 .ms-liste li {
   border-bottom: 1px solid var(--cizgi-a);
@@ -269,6 +281,29 @@ textarea {
 .ms-benim {
   font: 400 var(--y-m-mekan-puan)/1 var(--baslik);
   color: var(--mavi);
+}
+.ms-ad .ms-hal {
+  margin-top: 3px;
+}
+/* gönderilmiş değerlendirmenin hali: nokta doluysa yayında, boş halkaysa onay bekliyor (paneldeki gibi) */
+.ms-hal {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--soluk);
+  font: 600 var(--y-m-etiket)/1.2 var(--metin);
+  white-space: nowrap;
+}
+.ms-hal::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+.ms-hal.is-yayin::before {
+  background: #4f9a30;
+  box-shadow: none;
 }
 .ms-taslak {
   padding: 7px 14px 8px;
@@ -315,8 +350,15 @@ textarea {
   gap: 20px 64px;
   margin-top: 12px;
 }
-.ms-obek + .ms-alan {
+.ms-ic + .ms-obek {
+  margin-top: 4px;
+}
+.ms-obek + :is(.ms-alan, .ms-yazilar) {
   margin-top: 32px;
+}
+.ms-yazilar {
+  display: grid;
+  gap: 22px;
 }
 /* bir kriter: adı ve notu, açıklaması, ayarı. Telefonda 120 pikseli geçmez */
 .ms-not {
@@ -488,6 +530,9 @@ textarea {
 .ms-cubuk.cam.koyu {
   background-color: rgba(10, 56, 108, 0.8);
 }
+.ms-cubuk:has(.ms-hata:not(:empty)) {
+  border-radius: var(--pencere); /* iki satır yazı tam yuvarlak uca sığmaz */
+}
 .ms-cubuk .ms-hata {
   grid-column: 1 / -1;
   color: var(--kehribar);
@@ -510,6 +555,70 @@ textarea {
   grid-column: 1 / -1;
   font-size: var(--y-m-toplam-not);
   line-height: 1.2;
+  white-space: nowrap;
+}
+@media (max-width: 430px) {
+  .ms-cubuk {
+    column-gap: 10px;
+    padding-left: 22px;
+  }
+  .ms-cubuk .dugme {
+    padding-inline: 18px;
+  }
+}
+@media (max-width: 379px) {
+  .ms .ms-toplam > span {
+    display: none; /* puan ile düğme yan yana sığsın */
+  }
+}
+
+/* yayındaki değerlendirme: yalnızca okunur */
+.ms-okuma .ms-puan {
+  padding-bottom: calc(56px + env(safe-area-inset-bottom));
+}
+.ms-ozet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+}
+.ms-ozet .dugme {
+  flex: 1 0 100%;
+}
+.ms-ozet-puan {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--mavi);
+}
+.ms-ozet-puan b {
+  font: 400 var(--y-m-ozet)/1 var(--baslik);
+}
+.ms-okunan {
+  margin-top: 8px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.ms-okunan-not {
+  display: grid;
+  gap: 0 64px;
+  margin: 8px 0 0;
+}
+.ms-okunan-not div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  border-bottom: 1px solid var(--cizgi-a);
+}
+.ms-okunan-not dt {
+  font-weight: 600;
+}
+.ms-okunan-not dd {
+  margin: 0;
+  color: var(--mavi);
+  font: 400 var(--y-m-okunan)/1 var(--baslik);
 }
 
 /* gönderildi */
@@ -570,11 +679,23 @@ textarea {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0 44px;
   }
-  .ms-notlar {
+  .ms-notlar,
+  .ms-okunan-not,
+  .ms-yazilar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ms-yazilar {
+    gap: 22px 64px;
+  }
+  .ms-yazilar > :first-child {
+    grid-column: 1 / -1;
   }
   .ms-puan > .ms-alan {
     max-width: 560px;
+  }
+  .ms-ozet .dugme {
+    flex: none;
+    margin-left: auto;
   }
   .ms-son .dugme {
     width: auto;

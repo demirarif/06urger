@@ -1,0 +1,246 @@
+/* Misafir sayfasında fotoğraf ve video: karolar, karonun penceresi, küçük resimler (misafir/dosya.js). */
+
+/* karolar: telefonda üstte kapak, altında öteki üç zorunlu, en altta isteğe bağlı üç; geniş ekranda yedisi tek sırada */
+.ms-karolar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+.ms-karo {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  min-height: 112px;
+  padding: 12px;
+  border: 0;
+  border-radius: var(--kutu);
+  background: var(--sut);
+  box-shadow: var(--cukur);
+  color: inherit;
+  text-align: left;
+  overflow: hidden;
+  isolation: isolate; /* köşesi yuvarlak karoda video dışarı taşmasın */
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ms-karo:first-child {
+  grid-column: 1 / -1;
+}
+.ms-karo :is(img, video) {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--murekkep);
+  pointer-events: none;
+}
+.ms-karo-hal {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: var(--mavi);
+  font: 700 var(--y-m-karo)/1 var(--metin);
+}
+.ms-karo-ad {
+  font: 700 var(--y-m-karo)/1.2 var(--metin);
+  overflow-wrap: anywhere;
+}
+.ms-karo-ad small {
+  display: block;
+  margin-top: 2px;
+  color: var(--soluk);
+  font-size: inherit;
+  font-weight: 500;
+}
+.ms-karo.is-dolu {
+  box-shadow: none;
+  color: var(--sut);
+}
+/* yazı resmin üstünde okunsun */
+.ms-karo.is-dolu::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(27, 29, 36, 0) 38%, rgba(27, 29, 36, 0.82));
+}
+.is-dolu .ms-karo-hal {
+  border-radius: 50%;
+  background: var(--sut);
+}
+.ms-karo.is-hata .ms-karo-hal {
+  background: var(--kirmizi);
+  color: var(--sut);
+}
+.ms-karo:focus-visible {
+  outline-offset: 2px;
+}
+.ms-karo:active {
+  transform: scale(0.985);
+}
+@media (hover: hover) {
+  .ms-karo:not(.is-dolu):hover {
+    box-shadow: 0 0 0 2px var(--mavi);
+  }
+}
+.ms-karo-yuk,
+.ms-resim-yuk {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 6px;
+  background: var(--kehribar);
+  transition: width 160ms linear;
+}
+
+/* pencere: telefonda ekranın alt kenarına oturur, düğmeler başparmağın altındadır */
+.ms-pencere {
+  width: 100%;
+  max-width: none;
+  max-height: 92dvh;
+  margin: auto 0 0;
+  padding: 18px 20px calc(20px + env(safe-area-inset-bottom));
+  border: 0;
+  border-radius: var(--pencere) var(--pencere) 0 0;
+  background: var(--tuy);
+  color: var(--murekkep);
+  box-shadow: 0 34px 70px -24px rgba(3, 20, 44, 0.7);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ms-pencere::backdrop {
+  background: rgba(8, 38, 72, 0.5);
+}
+.ms-pencere[open] {
+  animation: sor-gel var(--t3) var(--cik); /* panel/sor.css */
+}
+.ms-pencere header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ms-pencere h2 {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--y-m-pencere);
+  line-height: 1.3;
+}
+.ms-pencere h2:focus {
+  outline: 0;
+}
+.ms-pencere header > span {
+  color: var(--soluk);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ms-p-ipucu {
+  margin-top: 6px;
+  color: var(--soluk);
+}
+.ms-pencere .ms-hata {
+  margin-top: 14px;
+}
+.ms-p-is {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+.ms-p-is .dugme:has(:focus-visible) {
+  outline: 3px solid var(--mavi);
+  outline-offset: 3px;
+}
+.ms-pencere > .dugme {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* küçük resimler */
+.ms-resimler {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ms-resimler li {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--kose);
+  overflow: hidden;
+  background: var(--murekkep);
+  isolation: isolate;
+}
+.ms-resimler :is(img, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ms-resimler :is(.is-yuk, .is-hata) :is(img, video) {
+  opacity: 0.5;
+}
+.ms-resim-sil,
+.ms-resim-yeni {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 5px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sut) content-box;
+  color: var(--murekkep);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ms-resim-sil[data-sil] {
+  color: var(--kirmizi);
+}
+.ms-resim-yeni {
+  inset: auto 0 6px;
+  margin: auto;
+  background-color: var(--kehribar);
+}
+.ms-resimler button:focus-visible {
+  outline: 3px solid var(--mavi);
+  outline-offset: -4px;
+}
+
+@media (min-width: 640px) {
+  .ms-pencere {
+    width: min(480px, calc(100vw - 28px));
+    margin: auto;
+    padding: 26px 28px 28px;
+    border-radius: var(--pencere);
+  }
+}
+@media (min-width: 860px) {
+  .ms-karolar {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .ms-karo {
+    min-height: 148px;
+  }
+  .ms-karo:first-child {
+    grid-column: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ms-pencere[open] {
+    animation: none;
+  }
+  .ms-karo:active {
+    transform: none;
+  }
+}

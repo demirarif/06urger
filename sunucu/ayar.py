@@ -28,6 +28,8 @@ UPLOADS = os.path.join(DATA, "uploads")
 DB_PATH = os.path.join(DATA, "06urger.db")
 
 MAX_UPLOAD = 600 * 1024 * 1024
+MISAFIR_UPLOAD = 200 * 1024 * 1024  # misafirin tek dosyası; canlıdaki ücretsiz depo 1 GB
+MISAFIR_DOSYA = 5  # misafirin bir çekim alanına koyabileceği dosya
 MAX_JSON = 2 * 1024 * 1024
 SESSION_DAYS = 30
 MISAFIR_GUN = 2

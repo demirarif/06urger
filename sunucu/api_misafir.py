@@ -2,15 +2,14 @@
 """Misafirin kullandığı API."""
 import hmac
 
-from .alanlar import clean_tadim, misafir_notu_yaz
-from .ayar import TADIM
-from .listeler import get_settings, misafir_notu
-from .metin import ApiError, TR, anahtar, now_iso, satir
+from .degerlendirme import acik_kayit, dosya_gitsin, gonder
+from .listeler import get_settings, misafir_yerleri
+from .metin import ApiError, anahtar, now_iso, satir
 from .veritabani import WRITE_LOCK
 
 
 class MisafirApi:
-    """/api/misafir/...: misafirin girişi ve verdiği notlar."""
+    """/api/misafir/...: misafirin girişi, değerlendirmesi ve dosyaları. Mekanın bilgilerine buradan dokunulmaz."""
 
     def misafir_api(self, con, m, sub):
         g = self.current_guest(con)
@@ -42,22 +41,39 @@ class MisafirApi:
             raise ApiError(401, "Kodunla yeniden gir.")
 
         if m == "GET" and sub == ["mekanlar"]:
-            benim = {r["place_id"]: r for r in con.execute("SELECT * FROM puan WHERE kod_id=? AND ad_anahtar=?", (g["kod_id"], g["anahtar"]))}
-            yerler = sorted(con.execute("SELECT id, name, slug FROM places WHERE status='yayinda'"), key=lambda r: r["name"].translate(TR).lower())
-            return self.send_json(200, {"tadim": TADIM, "places": [{"id": r["id"], "name": r["name"], "slug": r["slug"],
-                                                                    "benim": misafir_notu(benim.get(r["id"]))} for r in yerler]})
+            return self.send_json(200, misafir_yerleri(con, g))
 
         if m == "PUT" and len(sub) == 2 and sub[0] == "puan" and sub[1].isdigit():
             body, pid = self.read_json(), int(sub[1])
             if not con.execute("SELECT 1 FROM places WHERE id=? AND status='yayinda'", (pid,)).fetchone():
                 raise ApiError(404, "Mekan bulunamadı.")
-            notlar = clean_tadim(body.get("notlar"))
-            if not notlar:
-                raise ApiError(400, "En az bir kritere not ver.")
             with WRITE_LOCK:
-                misafir_notu_yaz(con, pid, g, notlar, satir(body.get("burger"), 60), str(body.get("yorum") or "").strip()[:1000])
+                gonder(con, pid, g, body)
                 con.commit()
-            r = con.execute("SELECT * FROM puan WHERE place_id=? AND kod_id=? AND ad_anahtar=?", (pid, g["kod_id"], g["anahtar"])).fetchone()
-            return self.send_json(200, {"benim": misafir_notu(r)})
+            return self.send_json(200, {"benim": self.benim(con, pid, g)})
+
+        # dosyalar panelle aynı yoldan yüklenir (medya.py): önce adres, sonra ya depoya ya buraya, sonunda tamam
+        if len(sub) in (4, 5) and sub[0] == "places" and sub[1].isdigit() and sub[2] == "media":
+            if m == "PUT" and len(sub) == 4:
+                return self.upload(con, int(sub[1]), sub[3], g)
+            if m == "POST" and sub[4:] in (["adres"], ["tamam"]):
+                return self.depo_yuklemesi(con, sub, g)
+
+        if m == "DELETE" and len(sub) == 2 and sub[0] == "media" and sub[1].isdigit():
+            self.read_json()
+            with WRITE_LOCK:
+                d = con.execute("SELECT m.* FROM media m JOIN puan n ON n.id=m.puan_id WHERE m.id=? AND n.kod_id=? AND n.ad_anahtar=?",
+                                (int(sub[1]), g["kod_id"], g["anahtar"])).fetchone()
+                if not d:
+                    raise ApiError(404, "Dosya bulunamadı.")
+                r = acik_kayit(con, d["place_id"], g)
+                self.medya_sil(con, d)
+                dosya_gitsin(con, r)
+                con.commit()
+            self.dosyalari_sil([d["path"]])
+            return self.send_json(200, {"benim": self.benim(con, d["place_id"], g)})
 
         raise ApiError(404, "Böyle bir adres yok.")
+
+    def benim(self, con, pid, g):
+        return next((p["benim"] for p in misafir_yerleri(con, g)["places"] if p["id"] == pid), None)

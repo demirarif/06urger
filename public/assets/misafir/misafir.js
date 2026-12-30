@@ -1,9 +1,10 @@
-/* 06urger misafir sayfası: giriş, mekan seçimi, puanlama. Kriterler ve oranlar API'den gelir.
-   @gerek ortak/brand ortak/ortak ortak/veri ortak/yuzluk panel/sor */
+/* 06urger misafir sayfası: giriş, mekan seçimi, değerlendirme (dosyalar, notlar, yazılar), onaya gönderme. Kriterler, oranlar ve çekim alanları API'den gelir.
+   Değerlendirme panelde onaylanınca yayınlanır; yayındayken burada yalnızca okunur.
+   @gerek ortak/brand ortak/ortak ortak/veri ortak/yuzluk panel/sor misafir/dosya */
 (function () {
   'use strict';
   var kok = document.getElementById('ms');
-  var S = { ad: '', tadim: [], yerler: [], ara: '', listeY: 0, gonderilen: null, uyari: '' };
+  var S = { ad: '', site: '', tadim: [], yerler: [], ara: '', listeY: 0, gonderilen: null, uyari: '' };
 
   function $(s, r) {
     return (r || document).querySelector(s);
@@ -46,6 +47,7 @@
             if (r.ok) return j;
             var e = new Error(j.error || 'Bir sorun oldu. Yeniden dene.');
             e.durum = r.status;
+            e.kod = j.kod;
             throw e;
           });
       },
@@ -69,7 +71,7 @@
       /* kapalı */
     }
     try {
-      return t ? JSON.parse(t) : null;
+      return t ? Object.assign(bos({}), JSON.parse(t)) : null;
     } catch (e) {
       return null;
     }
@@ -85,17 +87,23 @@
       /* kapalı */
     }
   }
+  var YAZI = ['burger', 'yorum', 'artilar', 'eksiler'];
   function bos(p) {
-    var b = p.benim || {};
-    return { notlar: Object.assign({}, b.notlar), burger: b.burger || '', yorum: b.yorum || '' };
+    var b = p.benim || {},
+      d = { notlar: Object.assign({}, b.notlar) };
+    YAZI.forEach(function (k) {
+      d[k] = b[k] || '';
+    });
+    return d;
   }
   function ozet(d) {
     return JSON.stringify([
       S.tadim.map(function (c) {
         return d.notlar[c.key] == null ? null : d.notlar[c.key];
       }),
-      d.burger.trim(),
-      d.yorum.trim()
+      YAZI.map(function (k) {
+        return d[k].trim();
+      })
     ]);
   }
 
@@ -108,7 +116,12 @@
     }).length;
   }
 
+  function yarim(p) {
+    return !!taslakOku(p.id) || (!!p.benim && p.benim.durum === 'taslak') || Dosya.suren(p.id) + Dosya.kalan(p.id) > 0;
+  }
+
   function ciz(html, sinif) {
+    Dosya.kapat();
     kok.className = 'ms ' + sinif;
     document.body.className = sinif.split(' ')[0] + '-sayfa';
     kok.innerHTML = html;
@@ -178,10 +191,25 @@
       S.yerler = r.places.sort(function (a, b) {
         return a.name.localeCompare(b.name, 'tr');
       });
+      Dosya.kur({
+        api: api,
+        alanlar: r.slots.sort(function (a, b) {
+          return b.required - a.required;
+        }),
+        mekan: function (no) {
+          return S.yerler.filter(function (p) {
+            return p.id === no;
+          })[0];
+        },
+        kapandi: function () {
+          oturumBitti({ durum: 401 });
+        }
+      });
     });
   }
   function oturumBitti(h) {
     if (h.durum !== 401) return false;
+    Dosya.birak();
     S.ad = '';
     S.uyari = 'Oturumun kapandı. Kodunla yeniden gir.';
     giris();
@@ -193,15 +221,12 @@
   }
   function bagCikis() {
     $('.ms-cikis', kok).addEventListener('click', function () {
-      var kalan = S.yerler.some(function (p) {
-        return taslakOku(p.id);
-      });
-      if (!kalan) {
+      if (!S.yerler.some(yarim)) {
         cik();
         return;
       }
       Sor({
-        baslik: 'Göndermediğin notlar var.',
+        baslik: 'Göndermediğin değerlendirme var.',
         evet: 'Çık'
       }).then(function (c) {
         if (c === 'evet') cik();
@@ -210,6 +235,7 @@
     function cik() {
       api('POST', '/api/misafir/cikis')
         .then(function () {
+          Dosya.birak();
           S.ad = '';
           S.yerler = [];
           S.ara = '';
@@ -257,10 +283,31 @@
     var l = S.yerler.filter(function (p) {
       return !a || sade(p.name).indexOf(a) > -1;
     });
-    if (!l.length) return '<li class="ms-yok">Bu adla mekan bulunamadı.</li>';
+    if (!l.length) return '<ul class="ms-liste"><li class="ms-yok">Bu adla mekan bulunamadı.</li></ul>';
+    // başladıkları ve gönderdikleri üstte, kendi başlığıyla; aramada tek liste
+    var benim = a
+      ? []
+      : l.filter(function (p) {
+          return p.benim || yarim(p);
+        });
+    if (!benim.length) return '<ul class="ms-liste">' + satir(l) + '</ul>';
+    return (
+      '<h2 class="ms-oncesi">Değerlendirmelerin</h2><ul class="ms-liste">' +
+      satir(benim) +
+      '</ul><h2 class="ms-oncesi">Mekanlar</h2><ul class="ms-liste">' +
+      satir(
+        l.filter(function (p) {
+          return benim.indexOf(p) < 0;
+        })
+      ) +
+      '</ul>'
+    );
+  }
+  function satir(l) {
     return l
       .map(function (p) {
-        var t = taslakOku(p.id);
+        var t = yarim(p),
+          hal = !t && p.benim ? (p.benim.durum === 'yayinda' ? ' is-yayin">Yayında' : '">Onay bekliyor') : '';
         return (
           '<li><a href="#/puan/' +
           encodeURIComponent(p.slug) +
@@ -268,6 +315,7 @@
           plaka(p) +
           '<span class="ms-ad">' +
           esc(p.name) +
+          (hal ? '<small class="ms-hal' + hal + '</small>' : '') +
           '</span>' +
           (t
             ? '<span class="ms-taslak">Gönderilmedi</span>'
@@ -290,22 +338,22 @@
         '</label><input id="ara" type="search" placeholder="Mekan ara" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" value="' +
         esc(S.ara) +
         '"></div></div>' +
-        '<ul class="ms-liste">' +
+        '<div class="ms-yerler">' +
         satirlar() +
-        '</ul>',
+        '</div>',
       'ms-secim'
     );
     bagCikis();
-    var ul = $('.ms-liste', kok);
+    var yerler = $('.ms-yerler', kok);
     $('#ara').addEventListener('input', function () {
       S.ara = this.value;
-      ul.innerHTML = satirlar();
+      yerler.innerHTML = satirlar();
     });
-    ul.addEventListener('click', function (e) {
+    yerler.addEventListener('click', function (e) {
       if (e.target.closest('a')) S.listeY = window.scrollY;
     });
     logoAl(function () {
-      if (ul.isConnected) ul.innerHTML = satirlar();
+      if (yerler.isConnected) yerler.innerHTML = satirlar();
     });
     odak('h1');
     window.scrollTo(0, S.listeY);
@@ -355,15 +403,38 @@
       '</div></section>'
     );
   }
+  function yaziAlani(k, ad, satir, uzun, d) {
+    return (
+      '<div class="ms-alan"><label for="' +
+      k +
+      '">' +
+      ad +
+      ' <small>İsteğe bağlı</small></label><textarea id="' +
+      k +
+      '" data-yazi="' +
+      k +
+      '" rows="' +
+      satir +
+      '" maxlength="' +
+      uzun +
+      '">' +
+      esc(d[k]) +
+      '</textarea></div>'
+    );
+  }
+  function geriUst() {
+    return ust('<a class="ms-geri" href="#/">' + ik('geri') + '<span>Mekanlar</span></a>');
+  }
   function puanla(p) {
     var ilk = ozet(bos(p)),
       d = taslakOku(p.id) || bos(p);
     ciz(
-      ust('<a class="ms-geri" href="#/">' + ik('geri') + '<span>Mekanlar</span></a>') +
+      geriUst() +
         '<form class="ms-puan" novalidate><div class="ms-ic"><h1 tabindex="-1">' +
         esc(p.name) +
         '</h1></div>' +
-        '<div class="ms-alan"><label for="burger">Hangi hamburgeri yedin? <small>İsteğe bağlı</small></label><input id="burger" type="text" maxlength="60" autocomplete="off" placeholder="Prime Burger" value="' +
+        Dosya.karolar() +
+        '<div class="ms-alan"><label for="burger">Hangi hamburgeri yedin? <small>İsteğe bağlı</small></label><input id="burger" data-yazi="burger" type="text" maxlength="60" autocomplete="off" placeholder="Prime Burger" value="' +
         esc(d.burger) +
         '"></div>' +
         obek(
@@ -380,16 +451,18 @@
           }),
           d
         ) +
-        '<div class="ms-alan"><label for="yorum">Kısa yorumun <small>İsteğe bağlı</small></label><textarea id="yorum" rows="3" maxlength="500">' +
-        esc(d.yorum) +
-        '</textarea></div>' +
-        '<div class="ms-cubuk cam koyu"><p class="ms-hata" role="alert"></p><p class="ms-toplam"><b></b><span>/ 100</span><small></small></p><button class="dugme" type="submit">Gönder</button></div></form>',
+        '<div class="ms-yazilar">' +
+        yaziAlani('yorum', 'Yorumun', 4, 3000, d) +
+        yaziAlani('artilar', 'Artılar', 3, 1500, d) +
+        yaziAlani('eksiler', 'Eksiler', 3, 1500, d) +
+        '</div><div class="ms-cubuk cam koyu koyuda"><p class="ms-hata" role="alert"></p><p class="ms-toplam"><b></b><span>/ 100</span><small></small></p><button class="dugme" type="submit">Onaya gönder</button></div></form>',
       'ms-puanlama'
     );
     bagCikis();
     var f = $('form', kok),
       dug = $('.ms-cubuk .dugme', f),
       hata = $('.ms-cubuk .ms-hata', f);
+    Dosya.bagla(f, p);
 
     function yaz() {
       var b = S.tadim.length - dolu(d);
@@ -432,28 +505,75 @@
         $('input[type=range]', el).focus({ preventScroll: true });
       });
     });
-    $('#burger').addEventListener('input', function () {
-      d.burger = this.value;
-      degisti();
-    });
-    $('#yorum').addEventListener('input', function () {
-      d.yorum = this.value;
-      degisti();
+    $$('[data-yazi]', f).forEach(function (i) {
+      i.addEventListener('input', function () {
+        d[i.getAttribute('data-yazi')] = i.value;
+        degisti();
+      });
     });
     yaz();
     odak('h1');
 
+    /* gönderme: önce notlar, sonra yüklemeler, sonra eksik dosyalar sorulur */
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       if (dug.disabled) return;
-      if (!dolu(d)) {
-        hata.textContent = 'En az bir kritere not ver.';
+      var b = S.tadim.filter(function (c) {
+        return d.notlar[c.key] == null;
+      });
+      if (b.length) {
+        hata.textContent =
+          b.length > 3
+            ? 'Bütün kriterlere not ver.'
+            : 'Boş kalan: ' +
+              b
+                .map(function (c) {
+                  return c.label;
+                })
+                .join(', ') +
+              '.';
+        var ilkBos = $('[data-k="' + b[0].key + '"] [data-yuzluk]', f);
+        ilkBos.scrollIntoView({ block: 'center' });
+        ilkBos.focus({ preventScroll: true });
         return;
       }
+      hata.textContent = '';
+      dug.disabled = true;
+      var bitti = Dosya.suren(p.id) ? Ortak.mesgul(dug, 'Yükleniyor') : function () {};
+      Dosya.bekle(p.id).then(function () {
+        if (!f.isConnected) return;
+        bitti();
+        dug.disabled = false;
+        if (Dosya.kalan(p.id)) {
+          hata.textContent = 'Yüklenemeyen dosya var.';
+          $('.ms-karolar .is-hata', f).focus();
+          return;
+        }
+        var ek = Dosya.eksik(p);
+        if (!ek.length) return yolla();
+        Sor({
+          baslik: ek.length + ' dosya eksik.',
+          yazi:
+            ek
+              .map(function (a) {
+                return a.label;
+              })
+              .join(', ') + '.',
+          evet: 'Yine de gönder',
+          hayir: 'Geri dön'
+        }).then(function (c) {
+          if (c === 'evet') yolla();
+        });
+      });
+    });
+    function yolla() {
+      var g = { notlar: d.notlar };
+      YAZI.forEach(function (k) {
+        g[k] = d[k].trim();
+      });
       dug.disabled = true;
       var bitti = Ortak.mesgul(dug, 'Gönderiliyor');
-      hata.textContent = '';
-      api('PUT', '/api/misafir/puan/' + p.id, { notlar: d.notlar, burger: d.burger.trim(), yorum: d.yorum.trim() })
+      api('PUT', '/api/misafir/puan/' + p.id, g)
         .then(function (r) {
           p.benim = r.benim;
           taslakYaz(p.id, null);
@@ -465,11 +585,64 @@
         })
         .catch(function (h) {
           if (oturumBitti(h)) return;
+          // bu sırada onaylandı: ekran okunur haline döner
+          if (h.durum === 409) {
+            taslakYaz(p.id, null);
+            Ortak.bildir(h.message, 'uyari');
+            return yukle().then(yonlendir);
+          }
           bitti();
           dug.disabled = false;
           hata.textContent = h.message;
         });
-    });
+    }
+  }
+
+  /* ---- yayındaki değerlendirme: yalnızca okunur ---- */
+  function yayinda(p) {
+    var b = p.benim;
+    function yazi(ad, t) {
+      return t ? '<section class="ms-obek"><h2>' + ad + '</h2><p class="ms-okunan">' + esc(t) + '</p></section>' : '';
+    }
+    ciz(
+      geriUst() +
+        '<div class="ms-puan"><div class="ms-ic"><h1 tabindex="-1">' +
+        esc(p.name) +
+        '</h1><p class="ms-alt"><small class="ms-hal is-yayin">Yayında</small></p></div><div class="ms-ozet"><p class="ms-ozet-puan"><b>' +
+        fmt(b.puan) +
+        '</b><span>/ 100</span></p>' +
+        (b.burger ? '<p>' + esc(b.burger) + '</p>' : '') +
+        '<a class="dugme ikincil" href="' +
+        esc(S.site) +
+        '/m/' +
+        encodeURIComponent(p.slug) +
+        '" target="_blank" rel="noopener">' +
+        ik('dis') +
+        '<span>Sitede gör</span></a></div>' +
+        (b.media.length
+          ? '<ul class="ms-resimler">' +
+            b.media
+              .map(function (m) {
+                return '<li title="' + esc(m.slot_label) + '">' + Dosya.goruntu(m.kind, Dosya.adresi(m)) + '</li>';
+              })
+              .join('') +
+            '</ul>'
+          : '') +
+        '<section class="ms-obek"><h2>Notların</h2><dl class="ms-okunan-not">' +
+        S.tadim
+          .map(function (c) {
+            return '<div><dt>' + esc(c.label) + '</dt><dd>' + Yuzluk.goster(b.notlar[c.key]) + '</dd></div>';
+          })
+          .join('') +
+        '</dl></section>' +
+        yazi('Yorumun', b.yorum) +
+        yazi('Artılar', b.artilar) +
+        yazi('Eksiler', b.eksiler) +
+        '</div>',
+      'ms-okuma'
+    );
+    bagCikis();
+    odak('h1');
   }
 
   function tamam() {
@@ -485,10 +658,10 @@
         esc(p.name) +
         (p.benim.burger ? '<br>' + esc(p.benim.burger) : '') +
         '</span></p>' +
-        '<p>Notların kaydedildi.</p>' +
+        '<p>Onaya gönderildi.</p>' +
         '<a class="dugme" href="#/">Başka mekan puanla</a><a class="ms-duzelt" href="#/puan/' +
         encodeURIComponent(p.slug) +
-        '">Notumu düzelt</a></div>',
+        '">Değerlendirmemi düzelt</a></div>',
       'ms-tamam'
     );
     bagCikis();
@@ -511,7 +684,8 @@
         /* bozuk adres */
       }
     }
-    if (p) puanla(p);
+    if (p && p.benim && p.benim.durum === 'yayinda') yayinda(p);
+    else if (p) puanla(p);
     else if (h === '#/tamam' && S.gonderilen) tamam();
     else liste();
   }
@@ -522,6 +696,7 @@
     api('GET', '/api/misafir/durum')
       .then(function (r) {
         Brand.hal(r.logo);
+        S.site = r.site || '';
         if (!r.misafir) return giris();
         S.ad = r.misafir.ad;
         return yukle().then(yonlendir);

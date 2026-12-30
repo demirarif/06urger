@@ -16,7 +16,7 @@
     tattik = P.tattik,
     ik = Ortak.ik;
 
-  /* ortalamaya katılmamış misafir notları */
+  /* onay bekleyen misafir değerlendirmeleri */
   function bekleyenNot(l) {
     return l.reduce(function (n, p) {
       return (
@@ -30,6 +30,7 @@
   /* Bölümler. say: satırın sonundaki sessiz sayı; 0 ise yazılmaz. sahip: yalnızca sahip görür */
   var NAV = [
     { id: 'pano', ad: 'Pano', ik: 'pano' },
+    { id: 'onay', ad: 'Onay', ik: 'onay', ne: 'değerlendirme onay bekliyor', say: bekleyenNot },
     {
       id: 'mekanlar',
       ad: 'Mekanlar',
@@ -53,14 +54,7 @@
       }
     },
     { id: 'paylas', ad: 'Paylaş', ik: 'paylas' },
-    {
-      id: 'misafirler',
-      ad: 'Misafirler',
-      ik: 'kisiler',
-      sahip: true,
-      ne: 'misafir notu ortalamada değil',
-      say: bekleyenNot
-    },
+    { id: 'misafirler', ad: 'Misafirler', ik: 'kisiler', sahip: true },
     { id: 'ayarlar', ad: 'Ayarlar', ik: 'ayar' }
   ];
   /* Telefondaki çubukta duranlar; ötekiler Diğer çekmecesinde */
@@ -170,6 +164,10 @@
       else a.removeAttribute('aria-current');
     });
     $('#diger').classList.toggle('is-on', CUBUK.indexOf(id) < 0);
+    sayilar();
+  }
+  function sayilar() {
+    $('#diger').classList.toggle('is-bekleyen', bekleyenNot(S.ov.places) > 0);
     NAV.forEach(function (n) {
       if (!n.say) return;
       var k = n.say(S.ov.places);
@@ -219,9 +217,12 @@
         : '<span class="ad-hal is-yayin">Yayında</span>';
   }
 
-  /* Kaydedilmemiş değişiklik varken telefonda alt çubuğun yerini kaydetme çubuğu alır (duzenle.css) */
+  /* Kaydedilmemiş değişiklik varken ve onay ekranında telefonda alt çubuğun yerini iş çubuğu alır (duzenle.css) */
   function kayitVar() {
-    document.body.classList.toggle('ad-kayit', S.dirty && /^#\/mekan\//.test(location.hash));
+    document.body.classList.toggle(
+      'ad-kayit',
+      /^#\/onay\/./.test(location.hash) || (S.dirty && /^#\/mekan\//.test(location.hash))
+    );
   }
 
   /* ---------- yönlendirme ---------- */
@@ -233,18 +234,18 @@
       S.dirty &&
       S.lastHash &&
       S.lastHash !== location.hash &&
-      /^#\/mekan\//.test(S.lastHash) &&
-      !/^#\/ziyaret/.test(location.hash)
+      (/^#\/onay\//.test(S.lastHash) || (/^#\/mekan\//.test(S.lastHash) && !/^#\/ziyaret/.test(location.hash)))
     ) {
-      var hedef = location.hash;
+      var hedef = location.hash,
+        onay = /^#\/onay/.test(S.lastHash); // orada kaydetmek yayınlamaktır, çıkarken yapılmaz
       history.replaceState(null, '', S.lastHash); // karar verilene kadar ekran ve adres yerinde kalır
       Sor({
         baslik: 'Değişiklikler kaydedilmedi.',
-        evet: 'Kaydet',
+        evet: onay ? 'Geri dön' : 'Kaydet',
         hayir: 'Kaydetmeden çık',
         odak: 'evet'
       }).then(function (c) {
-        if (c === 'evet')
+        if (c === 'evet' && !onay)
           P.saveDraft().then(function () {
             if (!S.dirty) location.hash = hedef;
           });
@@ -269,6 +270,9 @@
     } else if (parts[0] === 'ziyaret') {
       setNav('pano');
       P.viewVisit(parts[1], parts[2]);
+    } else if (parts[0] === 'onay') {
+      setNav('onay');
+      P.viewOnay(parts[1]);
     } else if (parts[0] === 'cekim') {
       setNav('cekim');
       P.viewShots();
@@ -287,6 +291,19 @@
     }
   }
   window.addEventListener('hashchange', route);
+  /* sekmeye geri dönülünce liste yenilenir: bu arada gelen değerlendirme sayıda ve panoda görünür. Açık duran başka ekrana dokunulmaz */
+  var sonBakis = Date.now();
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden || !S.user || !S.ov || Date.now() - sonBakis < 20000) return;
+    sonBakis = Date.now();
+    P.loadOverview()
+      .then(function () {
+        if (!$('#diger')) return;
+        if (/^(#\/?(pano|onay)?)?$/.test(location.hash)) route();
+        else sayilar();
+      })
+      .catch(function () {});
+  });
   window.addEventListener('beforeunload', function (e) {
     if (S.dirty) {
       e.preventDefault();
@@ -301,5 +318,4 @@
   P.chips = chips;
   P.statusBadge = statusBadge;
   P.kayitVar = kayitVar;
-  P.bekleyenNot = bekleyenNot;
 })();
