@@ -1,5 +1,5 @@
 /* Panelde fotoğraf ve video: küçültme, yükleme, sıraya dizme, silme.
-   @gerek panel/cekirdek */
+   @gerek panel/cekirdek panel/sor ortak/ortak */
 (function () {
   'use strict';
   var P = Panel,
@@ -36,14 +36,16 @@
           (s.hint ? '<p class="ad-soluk ad-kucuk">' + esc(s.hint) + '</p>' : '') +
           '<label class="ad-drop" data-drop="' +
           s.key +
-          '"><input type="file" hidden accept="' +
+          '">' +
+          Ortak.ik(s.kind === 'video' ? 'video' : 'kamera', 'bb') +
+          '<input type="file" hidden accept="' +
           KABUL[s.kind] +
           '" data-up="' +
           s.key +
           '">' +
           '<span>' +
           (s.kind === 'video' ? 'Video' : 'Fotoğraf') +
-          ' seç ya da buraya sürükle</span></label>' +
+          ' seç<span class="ad-surukle"> ya da buraya sürükle</span></span></label>' +
           '<div class="ad-prog" hidden><i></i></div>' +
           '<div class="ad-thumbs">' +
           files
@@ -55,7 +57,9 @@
                   : '<img src="' + esc(m.url) + '" alt="' + esc(s.label) + '" loading="lazy">') +
                 '<button type="button" data-mdel="' +
                 m.id +
-                '" aria-label="Dosyayı sil">Sil</button></figure>'
+                '" aria-label="Dosyayı sil" title="Dosyayı sil">' +
+                Ortak.ik('sil') +
+                '</button></figure>'
               );
             })
             .join('') +
@@ -159,7 +163,7 @@
           else rej(new Error((!dis && j.error) || 'Yükleme başarısız (' + x.status + ')'));
         };
         x.onerror = function () {
-          rej(new Error('Bağlantı koptu, yükleme tamamlanamadı.'));
+          rej(new Error('Bağlantı koptu. Dosya duruyor, yeniden dene.'));
         };
         x.send(body);
       }).then(function (j) {
@@ -218,20 +222,29 @@
     });
     $$('[data-mdel]', root).forEach(function (b) {
       b.addEventListener('click', function () {
-        if (!confirm('Bu dosya silinsin mi?')) return;
-        api('DELETE', '/api/admin/media/' + b.getAttribute('data-mdel'))
-          .then(loadOverview)
-          .then(function () {
-            var np = place(p.id);
-            if (np && $('#media')) {
-              $('#media').innerHTML = mediaCards(np);
-              bindMedia(root, np);
-            }
-            toast('Dosya silindi.');
-          })
-          .catch(fail);
+        Sor({
+          baslik: 'Bu dosya silinsin mi?',
+          yazi: 'Mekanın sayfasından da kalkar.',
+          evet: 'Dosyayı sil',
+          sil: true
+        }).then(function (c) {
+          if (c === 'evet') sil(b.getAttribute('data-mdel'));
+        });
       });
     });
+    function sil(no) {
+      api('DELETE', '/api/admin/media/' + no)
+        .then(loadOverview)
+        .then(function () {
+          var np = place(p.id);
+          if (np && $('#media')) {
+            $('#media').innerHTML = mediaCards(np);
+            bindMedia(root, np);
+          }
+          toast('Dosya silindi.', 'ok');
+        })
+        .catch(fail);
+    }
   }
 
   P.mediaCards = mediaCards;

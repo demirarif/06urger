@@ -1,5 +1,5 @@
 /* Panel, Çekim listesi ekranı.
-   @gerek panel/cekirdek panel/kabuk */
+   @gerek panel/cekirdek panel/kabuk ortak/ortak */
 (function () {
   'use strict';
   var P = Panel,
@@ -41,17 +41,19 @@
       head(
         'Çekim listesi',
         count + ' eksik zorunlu dosya, ' + groups.length + ' mekan',
-        '<button class="ad-btn ad-btn--ana" type="button" id="copy">Listeyi kopyala</button>'
+        '<button class="dugme ikincil" type="button" id="copy">' +
+          Ortak.ik('kopya') +
+          '<span>Listeyi kopyala</span></button>'
       ) +
-        '<div class="ad-tools"><div class="ad-seg ad-seg--kaydir" role="group" aria-label="İçerik türü">' +
+        '<div class="ad-tools"><div class="secim cok" role="group" aria-label="İçerik türü">' +
         [{ key: 'hepsi', label: 'Hepsi' }]
           .concat(req)
           .map(function (s) {
             return (
               '<button type="button" data-sf="' +
               s.key +
-              '" class="' +
-              (S.slotFilter === s.key ? 'is-on' : '') +
+              '" aria-pressed="' +
+              (S.slotFilter === s.key) +
               '">' +
               esc(s.label) +
               '</button>'
@@ -64,16 +66,18 @@
             groups
               .map(function (g) {
                 return (
-                  '<article class="ad-card ad-shot"><div class="ad-cardhead"><div class="ad-shotname"><span class="ad-rank">' +
-                  (g.p.rank || '') +
-                  '</span><a class="ad-rowname" href="#/mekan/' +
+                  '<article class="ad-card ad-shot"><div class="ad-cardhead"><div class="ad-shotname">' +
+                  P.plaka(g.p) +
+                  '<a class="ad-rowname" href="#/mekan/' +
                   g.p.id +
                   '">' +
                   esc(g.p.name) +
                   '</a></div>' +
-                  '<a class="ad-btn ad-btn--kucuk ad-btn--ana" href="#/ziyaret/' +
+                  '<a class="dugme ikincil k" href="#/ziyaret/' +
                   g.p.id +
-                  '">Çek</a></div>' +
+                  '">' +
+                  Ortak.ik('kamera') +
+                  '<span>Çek</span></a></div>' +
                   g.miss
                     .map(function (k) {
                       var s = slot(k);
@@ -82,6 +86,7 @@
                         (s.kind === 'video' ? 'Video' : 'Foto') +
                         '</span>' +
                         esc(s.label) +
+                        Ortak.ik('asagi') +
                         '</summary>' +
                         (s.hint ? '<p class="ad-soluk ad-kucuk">' + esc(s.hint) + '</p>' : '') +
                         ((s.tips || []).length
@@ -104,15 +109,9 @@
             '</div>'
           : '<p class="ad-bos">Eksik zorunlu içerik yok.</p>')
     );
-    var sg = $('.ad-seg--kaydir'),
-      sb = sg.querySelector('.is-on');
-    function sk() {
-      sg.classList.toggle('sol', sg.scrollLeft > 8);
-      sg.classList.toggle('sag', sg.scrollWidth - sg.clientWidth - sg.scrollLeft > 8);
-    } // sığmayan süzgeçlerin devamı kenarda erir
-    if (sb) sg.scrollLeft = sb.offsetLeft - (sg.clientWidth - sb.offsetWidth) / 2;
-    sk();
-    sg.addEventListener('scroll', sk, { passive: true });
+    var sg = $('.ad-tools .secim'),
+      sb = $('[aria-pressed="true"]', sg);
+    if (sb) sg.scrollLeft = sb.offsetLeft - (sg.clientWidth - sb.offsetWidth) / 2; // seçili olan görünen yerde durur
     $$('[data-sf]').forEach(function (b) {
       b.addEventListener('click', function () {
         S.slotFilter = b.getAttribute('data-sf');

@@ -1,4 +1,53 @@
-/* Panelde mekan düzenleme: alanlar, fiyat, anahtarlar, şubeler, kaydet çubuğu, küçük formlar. */
+/* Panelde mekan düzenleme: yapışan başlık, alanlar, fiyat, anahtarlar, şubeler, kaydet çubuğu, küçük formlar. */
+
+/* başlık: sayfa kayınca üstte kalır, altındaki satırlar içine girerken erir */
+.ed-bas {
+  position: sticky;
+  z-index: 6;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+  margin: -14px calc(var(--ed-tas, 0px) * -1) 0;
+  padding: 8px var(--ed-tas, 0px) 14px;
+  background: linear-gradient(180deg, var(--tuy) calc(100% - 14px), rgba(242, 240, 235, 0));
+}
+.ed-bas .pul {
+  --lg: 32px;
+}
+.ed-ad {
+  flex: 1;
+  min-width: 0;
+}
+.ed-ad h1 {
+  overflow: hidden;
+  font-size: var(--y-p-ed-ad);
+  line-height: 1.25;
+  letter-spacing: var(--a-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ed-ad p {
+  color: var(--yazi-2);
+  font-size: var(--y-p-alan-not);
+  line-height: 1.25;
+}
+.ed-yayin {
+  flex: none;
+}
+.ed-isler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 20px;
+}
+.ed-ilk {
+  margin: 4px 0 20px;
+}
+.ed-sil .dugme {
+  color: var(--kirmizi);
+}
 
 /* editör */
 .ad-grid {
@@ -50,18 +99,34 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding: 8px;
   border-radius: 999px;
 }
 .ad-savebar.cam {
   background-color: rgba(248, 246, 241, 0.66);
 }
 .ad-dirty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-right: auto;
-  padding-left: 20px;
+  padding-left: 18px;
+  font-size: var(--y-p-kucuk);
   font-weight: 700;
-  color: var(--mavi);
+}
+.ad-dirty::before {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--kehribar);
+  box-shadow: 0 0 0 1px rgba(120, 70, 0, 0.45);
+}
+.ad-dirty .dar {
+  display: none;
 }
 .ad-form {
   display: grid;
@@ -71,7 +136,7 @@
 .ad-form h2 {
   margin: 0;
 }
-.ad-form .ad-btn {
+.ad-form .dugme {
   justify-self: start;
 }
 .ad-form > small {
@@ -86,7 +151,44 @@
     padding-bottom: 10px;
     border-bottom: 1px solid var(--cizgi);
   }
+  .ed-bas {
+    --ed-tas: 14px;
+    gap: 10px;
+  }
+  .ed-ad h1 {
+    font-size: var(--y-p-ed-ad-dar);
+  }
+  .ed-yayin span {
+    display: none;
+  } /* adın yeri daralmasın; hali anahtarın kendisi gösterir */
+  .ad-switches {
+    gap: 0 24px;
+  }
+  .ad-branch .dugme {
+    justify-self: start;
+  }
+  /* kaydedilecek bir şey varken alt çubuğun yerine geçer: iki çubuk üst üste binmez */
   .ad-savebar {
-    bottom: calc(92px + env(safe-area-inset-bottom));
+    position: fixed;
+    z-index: 51;
+    inset: auto 10px calc(10px + env(safe-area-inset-bottom));
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .ad-savebar.cam {
+    background-color: rgba(248, 246, 241, 0.86);
+  }
+  .ad-savebar .dugme {
+    --yan: 18px;
+    min-height: 48px;
+  }
+  .ad-dirty {
+    padding-left: 14px;
+  }
+  .ad-dirty .genis {
+    display: none;
+  }
+  .ad-dirty .dar {
+    display: inline;
   }
 }

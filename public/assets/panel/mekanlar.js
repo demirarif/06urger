@@ -1,5 +1,5 @@
 /* Panel, Mekanlar ekranı: arama, süzme, liste.
-   @gerek panel/cekirdek panel/kabuk */
+   @gerek panel/cekirdek panel/kabuk ortak/veri */
 (function () {
   'use strict';
   var P = Panel,
@@ -9,40 +9,59 @@
     $ = P.$,
     $$ = P.$$,
     missing = P.missing,
-    norm = P.norm,
+    tattik = P.tattik,
+    ik = Ortak.ik,
     main = P.main,
     head = P.head,
     statusBadge = P.statusBadge;
 
+  var SUZ = [
+    [
+      'hepsi',
+      'Hepsi',
+      function () {
+        return true;
+      }
+    ],
+    ['tattik', 'Tattık', tattik],
+    [
+      'taslak',
+      'Taslak',
+      function (p) {
+        return p.status !== 'yayinda';
+      }
+    ],
+    [
+      'eksik',
+      'Eksik',
+      function (p) {
+        return missing(p).length > 0;
+      }
+    ]
+  ];
+
   function viewPlaces() {
     main(
-      head(
-        'Mekanlar',
-        S.ov.places.length + ' mekan',
-        '<a class="ad-btn ad-btn--ana" href="#/mekan/yeni">Yeni mekan</a>'
-      ) +
-        '<div class="ad-tools"><input class="ad-search" id="q" type="search" placeholder="Mekan ara" value="' +
+      head('Mekanlar', '', '<a class="dugme" href="#/mekan/yeni">' + ik('arti') + '<span>Yeni mekan</span></a>') +
+        '<div class="ad-tools"><div class="ara"><label for="q" aria-label="Mekan ara">' +
+        ik('ara') +
+        '</label><input id="q" type="search" placeholder="Mekan ara" autocomplete="off" enterkeyhint="search" value="' +
         esc(S.filter.q) +
-        '" aria-label="Mekan ara">' +
-        '<div class="ad-seg" role="group" aria-label="Durum">' +
-        [
-          ['hepsi', 'Hepsi'],
-          ['yayinda', 'Yayında'],
-          ['taslak', 'Taslak'],
-          ['eksik', 'Eksikli']
-        ]
-          .map(function (o) {
-            return (
-              '<button type="button" data-st="' +
-              o[0] +
-              '" class="' +
-              (S.filter.status === o[0] ? 'is-on' : '') +
-              '">' +
-              o[1] +
-              '</button>'
-            );
-          })
-          .join('') +
+        '"></div>' +
+        '<div class="secim" role="group" aria-label="Süzgeç">' +
+        SUZ.map(function (o) {
+          return (
+            '<button type="button" data-st="' +
+            o[0] +
+            '" aria-pressed="' +
+            (S.filter.status === o[0]) +
+            '">' +
+            o[1] +
+            ' ' +
+            S.ov.places.filter(o[2]).length +
+            '</button>'
+          );
+        }).join('') +
         '</div></div><div id="plist"></div>'
     );
     $('#q').addEventListener('input', function (e) {
@@ -51,51 +70,84 @@
     });
     $$('[data-st]').forEach(function (b) {
       b.addEventListener('click', function () {
-        S.filter.status = b.getAttribute('data-st');
-        $$('[data-st]').forEach(function (x) {
-          x.classList.toggle('is-on', x === b);
-        });
-        drawPlaces();
+        suz(b.getAttribute('data-st'));
       });
+    });
+    $('#plist').addEventListener('click', function (e) {
+      if (!e.target.closest('[data-temizle]')) return;
+      S.filter.q = $('#q').value = '';
+      suz('hepsi');
     });
     drawPlaces();
   }
+  function suz(st) {
+    S.filter.status = st;
+    $$('[data-st]').forEach(function (x) {
+      x.setAttribute('aria-pressed', String(x.getAttribute('data-st') === st));
+    });
+    drawPlaces();
+  }
+  /* yedi dosya alanı küçük çubuklar halinde: dolu mavi, zorunlu ve eksik kırmızı çizgi, isteğe bağlı ve eksik soluk */
+  function dosyalar(p) {
+    var bos = [],
+      var_ = 0,
+      h = P.slotsOrdered()
+        .map(function (s) {
+          var v = P.placeMedia(p, s.key).length > 0;
+          if (v) var_++;
+          else if (s.required) bos.push(s.label);
+          return '<i class="' + (v ? 'is-var' : s.required ? 'is-eksik' : '') + '"></i>';
+        })
+        .join('');
+    return { html: h, var: var_, not: bos.length ? bos.join(', ') + ' eksik' : 'Zorunlu dosyalar tamam' };
+  }
   function drawPlaces() {
-    var q = norm(S.filter.q),
-      st = S.filter.status;
+    var q = Ortak.sade(S.filter.q),
+      uyar = SUZ.filter(function (o) {
+        return o[0] === S.filter.status;
+      })[0][2];
     var ps = S.ov.places.filter(function (p) {
-      if (q && norm(p.name + ' ' + (p.semt || '')).indexOf(q) < 0) return false;
-      if (st === 'eksik') return missing(p).length > 0;
-      return st === 'hepsi' || p.status === st;
+      return uyar(p) && (!q || Ortak.sade(p.name + ' ' + (p.semt || '')).indexOf(q) >= 0);
     });
     $('#plist').innerHTML = ps.length
       ? '<ul class="ad-list ad-card">' +
         ps
           .map(function (p) {
-            var m = missing(p).length;
+            var d = dosyalar(p),
+              hal = statusBadge(p);
             return (
-              '<li><a class="ad-row ad-row--link" href="#/mekan/' +
+              '<li><a class="mk" href="#/mekan/' +
               p.id +
-              '"><span class="ad-rank">' +
+              '"><span class="mk-no">' +
               (p.rank || '') +
               '</span>' +
-              '<div class="ad-rowmain"><span class="ad-rowname">' +
+              P.plaka(p) +
+              '<span class="mk-ad"><b>' +
               esc(p.name) +
-              '</span><div class="ad-chips">' +
-              statusBadge(p) +
-              (p.semt ? '<span class="ad-chip">' + esc(p.semt) + '</span>' : '') +
-              (m
-                ? '<span class="ad-chip ad-chip--eksik">' + m + ' eksik içerik</span>'
-                : '<span class="ad-chip ad-chip--ok">İçerik tamam</span>') +
-              '</div></div>' +
-              '<span class="ad-total">' +
-              fmt(p.total) +
-              '</span></a></li>'
+              '</b>' +
+              (p.semt ? '<small class="mk-genis">' + esc(p.semt) + '</small>' : '') +
+              '<small class="mk-dar">' +
+              hal +
+              '<span>' +
+              d.var +
+              ' / ' +
+              S.ov.slots.length +
+              ' dosya</span></small></span><span class="mk-hal">' +
+              hal +
+              '</span><span class="mk-dosya" title="' +
+              esc(d.not) +
+              '">' +
+              d.html +
+              '</span><span class="mk-puan">' +
+              (Number(p.total) ? (tattik(p) ? '' : Veri.AI) + fmt(p.total) : '') +
+              '</span>' +
+              ik('ileri') +
+              '</a></li>'
             );
           })
           .join('') +
         '</ul>'
-      : '<p class="ad-bos">Bu filtreyle mekan bulunamadı.</p>';
+      : '<p class="ad-bos">Bu filtreyle mekan yok.<br><button type="button" class="dugme yazi" data-temizle>Filtreyi temizle</button></p>';
   }
 
   P.viewPlaces = viewPlaces;

@@ -272,7 +272,7 @@
   background: rgba(27, 29, 36, 0.06);
   box-shadow: var(--cukur);
   color: inherit;
-  font: 500 var(--y-st-ara)/1 var(--metin);
+  font: 500 var(--y-st-ara)/1.6 var(--metin);
   -webkit-appearance: none;
   appearance: none;
 }
@@ -282,6 +282,7 @@
   box-shadow: 0 0 0 3px var(--mavi);
 }
 .st-ara::placeholder {
+  padding-bottom: 0.3em; /* yoksa g ve y harflerinin altı kesiliyor */
   color: rgba(27, 29, 36, 0.7);
 }
 .st-liste {
@@ -458,6 +459,7 @@
   width: auto;
   max-width: 100%;
   max-height: max(420px, 100vh - 358px);
+  max-height: max(420px, 100svh - 358px);
   margin: 0 auto;
 } /* başlık, seçim ve düğmelerden kalan yere sığar */
 .st-kare figcaption {
@@ -492,6 +494,7 @@
   } /* sahne: kart ortada durur, geniş ekranda boşluk kalmaz */
   .st-tekli .st-kare canvas {
     max-height: max(400px, 100vh - 398px);
+    max-height: max(400px, 100svh - 398px);
     margin: 0 auto;
   }
   .st-tur {
@@ -538,6 +541,7 @@
   }
   .st-tekli .st-kare canvas {
     max-height: 62vh;
+    max-height: 62svh;
     margin: 0 auto;
   }
 }
@@ -653,6 +657,7 @@
 @media (min-width: 910px) {
   .st-panel .st-liste {
     max-height: clamp(150px, 100vh - 800px, 324px);
+    max-height: clamp(150px, 100svh - 800px, 324px);
   }
 } /* pencere kısaysa liste kısalır: renk ve logo da görünür */
 @media (min-width: 910px) and (max-height: 1040px) {

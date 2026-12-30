@@ -22,22 +22,32 @@
 .ad-drop {
   display: grid;
   place-items: center;
-  min-height: 88px;
+  align-content: center;
+  gap: 6px;
+  min-height: 96px;
   padding: 14px;
-  border: 2px solid var(--cizgi-2);
   border-radius: var(--r);
+  background: rgba(27, 29, 36, 0.03);
+  box-shadow: var(--cukur);
+  font-size: var(--y-p-kucuk);
   font-weight: 600;
   text-align: center;
   cursor: pointer;
   transition:
-    border-color var(--gecis),
+    box-shadow var(--gecis),
     background var(--gecis);
 }
 .ad-drop:hover,
 .ad-drop.is-over,
 .ad-drop:focus-within {
-  border-color: var(--mavi);
+  box-shadow: 0 0 0 3px var(--mavi);
   background: rgba(13, 78, 146, 0.07);
+}
+/* dokunmatik ekranda sürüklenecek dosya yok */
+@media (hover: none) {
+  .ad-surukle {
+    display: none;
+  }
 }
 .ad-prog {
   height: 12px;
@@ -77,15 +87,17 @@
 }
 .ad-thumb button {
   position: absolute;
-  top: 6px;
-  right: 6px;
-  min-height: 32px;
-  padding: 0 12px 1px;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: 50%;
   background: var(--sut);
+  background-clip: content-box;
   color: var(--kirmizi);
-  font-size: var(--y-p-medya-sil);
-  font-weight: 700;
   cursor: pointer;
 }

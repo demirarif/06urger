@@ -1,5 +1,5 @@
 /* Panelde puan: toplam ve ortalama hesabı (sunucuyla aynı kurallar), not satırları, puanın kaynağı. Düzenleme ekranı ve ziyaret modu ortak kullanır.
-   @gerek panel/cekirdek */
+   @gerek panel/cekirdek ortak/ortak */
 (function () {
   'use strict';
   var P = Panel,
@@ -89,6 +89,15 @@
       ? ortBos(d) + ' kritere kimse not vermedi. Not gelene kadar toplamda 0 kalır.'
       : 'Hiç not verilmedi. Listede AI puanı kalır.';
   }
+  /* aynı uyarı onay penceresinde */
+  function bosSoru(d, evet) {
+    return {
+      baslik: ortVar(d) ? ortBos(d) + ' kritere kimse not vermedi.' : 'Hiç not verilmedi.',
+      yazi: ortVar(d) ? 'Not gelene kadar toplamda 0 kalır, puan listeye böyle geçer.' : 'Listede AI puanı kalır.',
+      evet: evet,
+      hayir: 'Geri dön'
+    };
+  }
   function rankFor(id, t) {
     var n = 1;
     S.ov.places.forEach(function (p) {
@@ -135,7 +144,7 @@
   }
   /* On tadım kriteri: not (0-10), oranı ve kazandırdığı puan */
   function notPuan(c, n) {
-    return n == null ? 'Not yok, en çok ' + c.max + ' puan' : kisa(n) + ' → ' + kisa((n * c.max) / 10) + ' / ' + c.max;
+    return n == null ? 'Not yok, en çok ' + c.max + ' puan' : kisa((n * c.max) / 10) + ' / ' + c.max;
   }
   function notRows(d, on) {
     // on: ziyaret ekranı düzenleme ekranının üstünde açılır, kimlikler çakışmasın
@@ -165,7 +174,9 @@
           (c.desc ? '<p class="ad-scoredesc">' + esc(c.desc) + '</p>' : '') +
           '<button type="button" data-adim="-0.5" aria-label="' +
           ad +
-          ' notunu yarım azalt">−</button>' +
+          ' notunu yarım azalt">' +
+          Ortak.ik('eksi', 'b') +
+          '</button>' +
           '<input type="range" id="' +
           id +
           '" min="0" max="10" step="0.5" value="' +
@@ -175,7 +186,9 @@
           '%">' +
           '<button type="button" data-adim="0.5" aria-label="' +
           ad +
-          ' notunu yarım artır">+</button></div>'
+          ' notunu yarım artır">' +
+          Ortak.ik('arti', 'b') +
+          '</button></div>'
         );
       })
       .join('');
@@ -363,6 +376,7 @@
   P.notVar = notVar;
   P.ortBos = ortBos;
   P.bosUyari = bosUyari;
+  P.bosSoru = bosSoru;
   P.scoreRows = scoreRows;
   P.notRows = notRows;
   P.bindNotes = bindNotes;

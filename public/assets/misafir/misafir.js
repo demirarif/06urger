@@ -1,5 +1,5 @@
 /* 06urger misafir sayfası: giriş, mekan seçimi, puanlama. Kriterler ve oranlar API'den gelir.
-   @gerek ortak/brand ortak/ortak */
+   @gerek ortak/brand ortak/ortak ortak/veri panel/sor */
 (function () {
   'use strict';
   var kok = document.getElementById('ms');
@@ -11,7 +11,8 @@
   function $$(s, r) {
     return Array.prototype.slice.call((r || document).querySelectorAll(s));
   }
-  var esc = Ortak.esc;
+  var esc = Ortak.esc,
+    ik = Ortak.ik;
   function yuvarla(n) {
     return Math.round(n * 10 + 1e-6) / 10;
   }
@@ -124,7 +125,7 @@
   function giris() {
     ciz(
       '<form class="ms-form cam koyu" novalidate>' +
-        Brand.logo({ height: 62, koyu: true }) +
+        Brand.logo({ height: 48, koyu: true }) +
         '<h1 tabindex="-1">Hamburgeri sen de puanla.</h1>' +
         '<p class="ms-uyari" role="status">' +
         esc(S.uyari) +
@@ -158,6 +159,7 @@
       hata('kod', kod ? '' : 'Misafir kodunu yaz.');
       if (!kod || ad.length < 2) return;
       dug.disabled = true;
+      var bitti = Ortak.mesgul(dug, 'Giriliyor');
       api('POST', '/api/misafir/giris', { kod: kod, ad: ad })
         .then(function (r) {
           S.ad = r.misafir.ad;
@@ -165,6 +167,7 @@
         })
         .then(yonlendir)
         .catch(function (h) {
+          bitti();
           dug.disabled = false;
           hata(h.durum === 400 ? 'ad' : 'kod', h.message);
         });
@@ -195,7 +198,19 @@
       var kalan = S.yerler.some(function (p) {
         return taslakOku(p.id);
       });
-      if (kalan && !confirm('Göndermediğin notlar var. Yine de çıkılsın mı?')) return;
+      if (!kalan) {
+        cik();
+        return;
+      }
+      Sor({
+        baslik: 'Göndermediğin notlar var.',
+        yazi: 'Bu telefonda dururlar, aynı adla girince devam edersin.',
+        evet: 'Çık'
+      }).then(function (c) {
+        if (c === 'evet') cik();
+      });
+    });
+    function cik() {
       api('POST', '/api/misafir/cikis')
         .then(function () {
           S.ad = '';
@@ -208,12 +223,38 @@
           odak('h1');
         })
         .catch(function (h) {
-          if (!oturumBitti(h)) alert(h.message);
+          if (!oturumBitti(h)) Ortak.bildir(h.message, 'uyari');
         });
-    });
+    }
   }
 
   /* ---- 2. mekan seçimi ---- */
+  /* plakaların zemini (açık ya da koyu) açık listeden gelir; o inene kadar ve inmezse baş harf durur */
+  var logolar = null;
+  function plaka(p) {
+    var l = logolar && logolar[p.slug];
+    return l
+      ? '<span class="pul' +
+          (l === 'koyu' ? ' koyu' : '') +
+          '" aria-hidden="true"><img src="' +
+          esc(Veri.logoYolu(p.slug)) +
+          '" alt="" width="560" height="320" loading="lazy" decoding="async"></span>'
+      : '<span class="pul harf" aria-hidden="true"><b>' + esc(p.name.charAt(0)) + '</b></span>';
+  }
+  function logoAl(sonra) {
+    if (logolar) return;
+    logolar = {};
+    Ortak.al()
+      .then(function (d) {
+        d.places.forEach(function (p) {
+          logolar[p.slug] = p.logo;
+        });
+        sonra();
+      })
+      .catch(function () {
+        logolar = null;
+      });
+  }
   function satirlar() {
     var a = sade(S.ara).trim();
     var l = S.yerler.filter(function (p) {
@@ -226,7 +267,9 @@
         return (
           '<li><a href="#/puan/' +
           encodeURIComponent(p.slug) +
-          '"><span class="ms-ad">' +
+          '">' +
+          plaka(p) +
+          '<span class="ms-ad">' +
           esc(p.name) +
           '</span>' +
           (t
@@ -245,9 +288,11 @@
         '<div class="ms-ic"><h1 tabindex="-1">Nerede yedin?</h1><p class="ms-alt"><span>Merhaba ' +
         esc(S.ad) +
         '.</span> <span>Puanlayacağın mekanı seç.</span></p></div>' +
-        '<div class="ms-ara"><label class="gizli" for="ara">Mekan ara</label><input id="ara" type="search" placeholder="Mekan ara" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" value="' +
+        '<div class="ms-ara"><div class="ara"><label for="ara" aria-label="Mekan ara">' +
+        ik('ara') +
+        '</label><input id="ara" type="search" placeholder="Mekan ara" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" value="' +
         esc(S.ara) +
-        '"></div>' +
+        '"></div></div>' +
         '<ul class="ms-liste">' +
         satirlar() +
         '</ul>',
@@ -261,6 +306,9 @@
     });
     ul.addEventListener('click', function (e) {
       if (e.target.closest('a')) S.listeY = window.scrollY;
+    });
+    logoAl(function () {
+      if (ul.isConnected) ul.innerHTML = satirlar();
     });
     odak('h1');
     window.scrollTo(0, S.listeY);
@@ -278,50 +326,74 @@
       k +
       '">' +
       ad +
-      '</label><output class="ms-sayi" for="n-' +
+      ' <small class="ms-pay"></small></label><output class="ms-sayi" for="n-' +
       k +
-      '"></output>' +
+      '"></output><button type="button" class="ms-sil" aria-label="' +
+      ad +
+      ' notunu sil" title="Notu sil">' +
+      ik('kapat', 'k') +
+      '</button>' +
       '<p class="ms-acik" id="a-' +
       k +
       '">' +
       esc(c.desc) +
       '</p>' +
-      '<div class="ms-ayar"><button type="button" data-adim="-0.5" aria-label="' +
+      '<div class="ms-ayar"><button type="button" class="dugme ikincil ikon" data-adim="-0.5" aria-label="' +
       ad +
-      ': yarım azalt">−</button>' +
-      '<input type="range" id="n-' +
+      ': yarım azalt">' +
+      ik('eksi', 'b') +
+      '</button><input type="range" id="n-' +
       k +
       '" min="0" max="10" step="0.5" value="' +
       (n || 0) +
       '" aria-describedby="a-' +
       k +
-      '">' +
-      '<button type="button" data-adim="0.5" aria-label="' +
+      '"><button type="button" class="dugme ikincil ikon" data-adim="0.5" aria-label="' +
       ad +
-      ': yarım artır">+</button></div>' +
-      '<p class="ms-pay"></p><button type="button" class="ms-sil" aria-label="' +
+      ': yarım artır">' +
+      ik('arti', 'b') +
+      '</button></div></div>'
+    );
+  }
+  /* on kriter iki öbekte: önce burgerin kendisi (tadim.json'da burger), sonra mekan */
+  function obek(ad, l, d) {
+    return (
+      '<section class="ms-obek"><h2>' +
       ad +
-      ' notunu sil">Notu sil</button></div>'
+      '</h2><div class="ms-notlar">' +
+      l
+        .map(function (c) {
+          return kriter(c, d);
+        })
+        .join('') +
+      '</div></section>'
     );
   }
   function puanla(p) {
     var ilk = ozet(bos(p)),
       d = taslakOku(p.id) || bos(p);
     ciz(
-      ust('<a class="ms-geri" href="#/">Mekanlar</a>') +
+      ust('<a class="ms-geri" href="#/">' + ik('geri') + '<span>Mekanlar</span></a>') +
         '<form class="ms-puan" novalidate><div class="ms-ic"><h1 tabindex="-1">' +
         esc(p.name) +
         '</h1><p class="ms-alt"><span>Her kritere 0 ile 10 arası not ver.</span> <span>Fikrin yoksa boş bırak.</span></p></div>' +
         '<div class="ms-alan"><label for="burger">Hangi hamburgeri yedin? <small>İsteğe bağlı</small></label><input id="burger" type="text" maxlength="60" autocomplete="off" placeholder="Prime Burger" value="' +
         esc(d.burger) +
         '"></div>' +
-        '<div class="ms-notlar">' +
-        S.tadim
-          .map(function (c) {
-            return kriter(c, d);
-          })
-          .join('') +
-        '</div>' +
+        obek(
+          'Hamburger',
+          S.tadim.filter(function (c) {
+            return c.burger;
+          }),
+          d
+        ) +
+        obek(
+          'Mekan',
+          S.tadim.filter(function (c) {
+            return !c.burger;
+          }),
+          d
+        ) +
         '<div class="ms-alan"><label for="yorum">Kısa yorumun <small>İsteğe bağlı</small></label><textarea id="yorum" rows="3" maxlength="500">' +
         esc(d.yorum) +
         '</textarea></div>' +
@@ -413,7 +485,7 @@
         return;
       }
       dug.disabled = true;
-      dug.textContent = 'Gönderiliyor…';
+      var bitti = Ortak.mesgul(dug, 'Gönderiliyor');
       hata.textContent = '';
       api('PUT', '/api/misafir/puan/' + p.id, { notlar: d.notlar, burger: d.burger.trim(), yorum: d.yorum.trim() })
         .then(function (r) {
@@ -427,8 +499,8 @@
         })
         .catch(function (h) {
           if (oturumBitti(h)) return;
+          bitti();
           dug.disabled = false;
-          dug.textContent = 'Gönder';
           hata.textContent = h.message;
         });
     });

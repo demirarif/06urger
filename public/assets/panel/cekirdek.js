@@ -2,7 +2,7 @@
    Bir dosya, kendinden önce yüklenen (başındaki gerek satırında yazan) dosyaların işlevlerini en üstte adıyla alır; sonra yüklenenleri P.ad() diye çağırır.
    Yeni ekran: kendi dosyasını aç (panel/<ekran>.js, @gerek panel/cekirdek panel/kabuk), kabuk.js'te NAV'a ve route()'a ekle, admin.js'in gerek satırına yaz, python araclar/sayfa.py çalıştır.
    @verir Panel
-   @gerek ortak/ortak ortak/brand */
+   @gerek ortak/ortak ortak/brand ortak/veri */
 (function () {
   'use strict';
 
@@ -50,17 +50,9 @@
     return S.user ? S.user.ad || S.user.username || '' : '';
   }
 
+  /* kısa bildirim; kind: ok, hata ya da boş */
   function toast(msg, kind) {
-    var t = document.createElement('div');
-    t.className = 'ad-toast' + (kind ? ' is-' + kind : '');
-    t.textContent = msg;
-    $('#toasts').appendChild(t);
-    setTimeout(function () {
-      t.classList.add('is-out');
-    }, 3600);
-    setTimeout(function () {
-      t.remove();
-    }, 4100);
+    Ortak.bildir(msg, kind === 'ok' ? 'onay' : kind === 'hata' ? 'uyari' : 'bilgi');
   }
 
   function api(method, path, body) {
@@ -150,6 +142,25 @@
   function missing(p) {
     return (p && p.missing) || [];
   }
+  /* puanı biz verdik: listede geçen puan bizim notlarımızdan */
+  function tattik(p) {
+    return p.kaynak === 'tadim' && !!p.ortalama;
+  }
+  /* "1. sıra, AI puanı 79,2" */
+  function puanSatiri(p) {
+    if (!Number(p.total)) return 'Henüz puanı yok';
+    return (p.rank ? p.rank + '. sıra, ' : '') + (tattik(p) ? 'bizim puanımız ' : 'AI puanı ') + fmt(p.total);
+  }
+  /* mekanın logo plakası; logosu yoksa baş harfi */
+  function plaka(p) {
+    return p.logo
+      ? '<span class="pul' +
+          (p.logo === 'koyu' ? ' koyu' : '') +
+          '" aria-hidden="true"><img src="' +
+          esc(Veri.logoYolu(p.slug)) +
+          '" alt="" width="560" height="320" loading="lazy" decoding="async"></span>'
+      : '<span class="pul harf" aria-hidden="true"><b>' + esc(String(p.name || '?').charAt(0)) + '</b></span>';
+  }
   function kisa(n) {
     return String(Math.round(n * 10) / 10).replace('.', ',');
   }
@@ -206,6 +217,9 @@
     sahip: sahip,
     adim: adim,
     missing: missing,
+    tattik: tattik,
+    puanSatiri: puanSatiri,
+    plaka: plaka,
     norm: norm,
     vz: vz,
     copyText: copyText,
