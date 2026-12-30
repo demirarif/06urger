@@ -1,4 +1,4 @@
-/* 06urger ana sahnesi: Atakule, imlecin geçtiği yerde erimiş cheddar gibi açılır; kulenin yuvarlak kısmının yerinde havada duran burger çıkar.
+/* 06urger ana sahnesi: kule, imlecin geçtiği yerde erimiş cheddar gibi açılır; kulenin yuvarlak kısmının yerinde havada duran burger çıkar.
    Burger kuleye oturmaz: göründüğü yerde kulenin gövdesi de anteni de yoktur (Arif, 28 ve 30 Aralık 2026). Kütüphanesiz WebGL2.
    İlk ekranı peynir.js çizer; burası ortak işleri yapar: tuval, görseller, yazılar, yerleşim, imleç, döngü. Ekran bütünüyle eriyince yalnızca zemini,
    yazıyı ve burgeri çizer (kareYalin), burgeri katmanlarına katman.js ayırır.
