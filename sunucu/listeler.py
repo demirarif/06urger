@@ -5,7 +5,7 @@ import time
 
 from .ayar import LOGOLAR, TADIM
 from .metin import ApiError, anahtar, jload
-from .puanlama import burger_listesi, ortalama, siraya_koy, tadim_kat, tadim_puan
+from .puanlama import burger_listesi, ortalama, siraya_koy, tadim_kat, tadim_puan, tam, yuvarla
 
 
 def get_criteria(con):
@@ -52,7 +52,7 @@ def not_satiri(r, user):
     gizli = misafir and user["rol"] != "sahip"
     return {"id": r["id"], "tur": "misafir" if misafir else "ekip",
             "ad": "Misafir" if gizli else r["ad"] if misafir else r["hesap_adi"] or r["username"] or "Ekip",
-            "ben": r["user_id"] == user["id"], "notlar": notlar, "puan": round(tadim_puan(notlar), 1), "burger": r["burger"] or "",
+            "ben": r["user_id"] == user["id"], "notlar": notlar, "puan": yuvarla(tadim_puan(notlar)), "burger": r["burger"] or "",
             "yorum": "" if gizli else r["yorum"] or "", "dahil": bool(r["dahil"]), "tarih": (r["updated_at"] or "")[:10]}
 
 
@@ -90,7 +90,7 @@ def build_places(con, user=None):
         notlar = ortalama(katilan)
         gecerli = bool(notlar) and r["kaynak"] == "tadim"  # bizim puanımız yapay zekanınkinin yerine geçti mi
         p = {"id": r["id"], "slug": r["slug"], "name": r["name"], "semt": r["semt"] or "", "adres": r["adres"] or "",
-             "instagram": r["instagram"] or "", "rank": None, "total": round(tadim_puan(notlar) if gecerli else sum(sc.values()), 1), "scores": sc,
+             "instagram": r["instagram"] or "", "rank": None, "total": yuvarla(tadim_puan(notlar) if gecerli else sum(map(tam, sc.values()))), "scores": sc,
              "kat": tadim_kat(notlar, sc, criteria) if gecerli else sc,
              "tadim": notlar if gecerli else None,
              "artilar": r["artilar"] or "", "eksiler": r["eksiler"] or "", "notlar": r["notlar"] or "",
@@ -169,7 +169,7 @@ def misafir_ozeti(con):
                          "ORDER BY n.updated_at DESC, n.id DESC"):
         notlar = jload(r["notlar"], {})
         puanlar.append({"id": r["id"], "place_id": r["place_id"], "mekan": r["mekan"], "ad": r["ad"], "kod_id": r["kod_id"], "notlar": notlar,
-                        "puan": round(tadim_puan(notlar), 1), "burger": r["burger"] or "", "yorum": r["yorum"] or "",
+                        "puan": yuvarla(tadim_puan(notlar)), "burger": r["burger"] or "", "yorum": r["yorum"] or "",
                         "dahil": bool(r["dahil"]), "tarih": (r["updated_at"] or "")[:10]})
     return {"kodlar": [misafir_kodu(con, k) for k in con.execute("SELECT * FROM misafir_kod ORDER BY id").fetchall()], "puanlar": puanlar}
 
@@ -179,5 +179,5 @@ def misafir_notu(r):
     if not r:
         return None
     notlar = jload(r["notlar"], {})
-    return {"notlar": notlar, "burger": r["burger"] or "", "yorum": r["yorum"] or "", "puan": round(tadim_puan(notlar), 1),
+    return {"notlar": notlar, "burger": r["burger"] or "", "yorum": r["yorum"] or "", "puan": yuvarla(tadim_puan(notlar)),
             "tarih": (r["updated_at"] or "")[:10]}

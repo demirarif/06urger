@@ -6,6 +6,7 @@ from datetime import datetime
 
 from .ayar import TADIM
 from .metin import ApiError, jload, now_iso, num, satir
+from .puanlama import yuvarla
 
 TEXT_FIELDS = ("semt", "adres", "instagram", "artilar", "eksiler", "notlar", "etiket")
 
@@ -71,7 +72,7 @@ def clean_tadim(val):
             raise ApiError(400, "Bilinmeyen tadım kriteri: %s" % k)
         if v is None or v == "":
             continue
-        out[k] = round(min(10.0, max(0.0, num(v, "Not 0 ile 10 arasında bir sayı olmalı."))), 1)
+        out[k] = yuvarla(min(10.0, max(0.0, num(v, "Not 0 ile 10 arasında bir sayı olmalı."))))
     return out or None
 
 

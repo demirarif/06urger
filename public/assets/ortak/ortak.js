@@ -29,6 +29,29 @@
   function tam(n) {
     return Number(n || 0).toLocaleString('tr-TR');
   }
+  /* ---------- tadım puanı: sunucudaki hesabın aynısı (sunucu/puanlama.py: tadim_puan, ortalama, yuvarla) ----------
+     Kayan noktanın artığı sonucu değiştirmesin diye tam sayıyla toplanır; tam ortadaki sayı yukarı gider (63,55 her yerde 63,6).
+     İki taraf aynı örneklerle denenir: tests/fixtures/yuvarlama.json */
+  // sayının kat katı, tam sayı olarak: 7,3 için 73 (çarpım 72.99999999999999 çıksa da)
+  function tamKat(x, kat) {
+    return Math.round(Number(((Number(x) || 0) * kat).toFixed(3)));
+  }
+  // notlardan (0 ile 10 arası; ortalamalar dört haneli olabilir) 100 üzerinden toplam, tek haneli
+  function tadimToplam(notlar, tadim) {
+    var t = 0;
+    tadim.forEach(function (c) {
+      t += tamKat(notlar[c.key], 10000) * c.max;
+    });
+    return Math.floor((t + 5000) / 10000) / 10;
+  }
+  // tek haneli notların ortalaması, dört haneli
+  function notOrtalama(v) {
+    var t = 0;
+    v.forEach(function (n) {
+      t += tamKat(n, 10);
+    });
+    return Math.floor((t * 2000 + v.length) / (2 * v.length)) / 10000;
+  }
   /* sayıya iyelik eki: 14’ü, 6’sı, 20’si, 90’ı */
   function ekli(n) {
     var e =
@@ -205,6 +228,8 @@
     kisa: kisa,
     tam: tam,
     ekli: ekli,
+    tadimToplam: tadimToplam,
+    notOrtalama: notOrtalama,
     AYLAR: AYLAR,
     tarih: tarih,
     sade: sade,

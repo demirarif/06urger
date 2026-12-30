@@ -100,9 +100,7 @@
   }
 
   function toplam(d) {
-    return S.tadim.reduce(function (t, c) {
-      return t + ((d.notlar[c.key] || 0) * c.max) / 10;
-    }, 0);
+    return Ortak.tadimToplam(d.notlar, S.tadim);
   }
   function dolu(d) {
     return S.tadim.filter(function (c) {

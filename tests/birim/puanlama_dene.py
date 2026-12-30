@@ -41,6 +41,38 @@ class Puan(unittest.TestCase):
         self.assertEqual(kat, {"et": 28.0, "denge": 20.0, "ozgunluk": 20.0, "memnuniyet": 4})  # memnuniyet tadımla değişmez
 
 
+class Yuvarlama(unittest.TestCase):
+    """Tam ortadaki puan yukarı gider. Aynı örnekleri sayfaların hesabı da geçer: tests/birim/puan.test.js"""
+
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fixtures", "yuvarlama.json"), encoding="utf-8") as _f:
+        ORNEK = json.load(_f)
+
+    def setUp(self):
+        self._tadim, P.TADIM = P.TADIM, self.ORNEK["tadim"]  # örnekler kendi oranlarını taşır
+
+    def tearDown(self):
+        P.TADIM = self._tadim
+
+    def test_tam_ortadaki_yukari_gider(self):
+        yedi = {c["key"]: 7 for c in P.TADIM}
+        self.assertEqual(P.yuvarla(P.tadim_puan({**yedi, "malzeme": 7.5})), 70.4)  # 70,35
+        self.assertEqual(P.yuvarla(P.tadim_puan({**yedi, "kofte": 7.1})), 70.3)  # 70,25
+        self.assertEqual(P.yuvarla(P.tadim_puan({**yedi, "yanlar": 7.5})), 70.2)  # 70,15
+        self.assertEqual(P.yuvarla(63.55), 63.6)
+        self.assertEqual(P.yuvarla(63.549), 63.5)
+        self.assertEqual(P.yuvarla(2.00005, 4), 2.0001)
+
+    def test_kisinin_toplami(self):
+        for o in self.ORNEK["kisi"]:
+            self.assertEqual(P.yuvarla(P.tadim_puan(o["notlar"])), o["toplam"], o["notlar"])
+
+    def test_ortalama_ve_toplami(self):
+        for o in self.ORNEK["ortak"]:
+            ort = P.ortalama([verilen(n) for n in o["kisiler"]])
+            self.assertEqual(ort, o["ortalama"], o["kisiler"])
+            self.assertEqual(P.yuvarla(P.tadim_puan(ort)), o["toplam"], o["kisiler"])
+
+
 class Sira(unittest.TestCase):
     def test_esit_puan_ayni_sira(self):
         out = P.siraya_koy([yer("D", 60), yer("B", 70), yer("A", 80), yer("C", 70)])

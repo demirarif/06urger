@@ -20,20 +20,9 @@
     });
     return Math.round(sum * 10) / 10;
   }
-  /* Bir kişinin toplamı: 0 ile 10 arası notlar, her kriterin oranıyla 100 üzerinden toplanır */
-  /* Sunucudaki yuvarlamanın aynısı: tam ortadaysa çift haneye gider */
-  function tekHane(x) {
-    x = Number(x.toFixed(6));
-    if ((x * 4) % 2 !== 1) return Number(x.toFixed(1));
-    var f = Math.floor(x * 10);
-    return (f % 2 ? f + 1 : f) / 10;
-  }
+  /* Bir kişinin toplamı: 0 ile 10 arası notlar, her kriterin oranıyla 100 üzerinden toplanır. Hesap sunucudakinin aynısı (Ortak.tadimToplam). */
   function notToplam(d) {
-    var sum = 0;
-    S.ov.tadim.forEach(function (c) {
-      sum += ((Number(d.tadim[c.key]) || 0) * c.max) / 10;
-    });
-    return tekHane(sum);
+    return Ortak.tadimToplam(d.tadim, S.ov.tadim);
   }
   function bosNot(d) {
     return S.ov.tadim.filter(function (c) {
@@ -63,11 +52,7 @@
         .filter(function (n) {
           return n != null;
         });
-      if (v.length)
-        out[c.key] =
-          v.reduce(function (a, b) {
-            return a + Number(b);
-          }, 0) / v.length;
+      if (v.length) out[c.key] = Ortak.notOrtalama(v);
     });
     return out;
   }
