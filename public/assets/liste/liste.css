@@ -525,8 +525,14 @@
     display: block;
   }
   .b-soru a {
+    position: relative;
     min-height: 32px;
   }
+  .b-soru a::after {
+    content: '';
+    position: absolute;
+    inset: -6px -8px;
+  } /* parmakla basılan yer 44 */
   .b-soru a + a {
     display: none;
   } /* ikisi yan yana sığmıyor; ikincisi "Nasıl puanlıyoruz" sayfasında duruyor */

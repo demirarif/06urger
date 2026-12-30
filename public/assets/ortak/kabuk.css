@@ -479,6 +479,7 @@ html:not(.js) .menu {
     margin-top: var(--b6);
   }
   .alt-gruplar a {
+    min-width: 44px;
     min-height: 44px;
     font-size: var(--y-alt-bag-dar);
   }
