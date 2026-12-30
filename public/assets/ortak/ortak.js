@@ -89,16 +89,75 @@
   }
 
   /* ---------- sayfa ---------- */
-  // ekranın altında kısa bildirim
-  function bildir(m) {
-    var t = document.createElement('div');
+  // simge: takım assets/ikon.svg içinde (ara, kapat, ileri, paylas, bilgi …); boy: '' 20, 'k' 18, 'b' 22, 'bb' 24
+  function ik(ad, boy) {
+    return (
+      '<svg class="ik' +
+      (boy ? ' ' + boy : '') +
+      '" aria-hidden="true"><use href="/assets/ikon.svg#i-' +
+      ad +
+      '"/></svg>'
+    );
+  }
+  // ekranın altında kısa bildirim; aynı anda bir tane. simge: onay, uyari ya da bilgi
+  function bildir(m, simge) {
+    var t = document.querySelector('.bildirim');
+    if (t) t.remove();
+    t = document.createElement('div');
     t.className = 'bildirim';
     t.setAttribute('role', 'status');
-    t.textContent = m;
+    t.innerHTML = ik(simge || 'bilgi') + '<span></span>';
+    t.lastChild.textContent = m;
     document.body.appendChild(t);
     setTimeout(function () {
       t.remove();
-    }, 2800);
+    }, 3200);
+  }
+  /* çalışan düğme: eni donar, yazısı değişir, önüne dönen halka gelir, basılmaz. İş 250 ms'den kısa sürerse hiç görünmez.
+     var bitti = Ortak.mesgul(dugme, 'Kaydediliyor'); … bitti();  ya da  bitti('Kaydedildi')  1,6 saniye onay gösterir */
+  function mesgul(dugme, yazi) {
+    var ici = dugme.innerHTML,
+      acildi = false,
+      bek = setTimeout(function () {
+        acildi = true;
+        dugme.style.minWidth = dugme.offsetWidth + 'px';
+        dugme.setAttribute('aria-busy', 'true');
+        dugme.innerHTML = '<span></span>';
+        dugme.firstChild.textContent = yazi;
+      }, 250);
+    function geri() {
+      dugme.innerHTML = ici;
+      dugme.style.minWidth = '';
+    }
+    return function (son) {
+      clearTimeout(bek);
+      dugme.removeAttribute('aria-busy');
+      if (!son) {
+        if (acildi) geri();
+        return;
+      }
+      dugme.style.minWidth = dugme.offsetWidth + 'px';
+      dugme.innerHTML = ik('onay') + '<span></span>';
+      dugme.lastChild.textContent = son;
+      setTimeout(geri, 1600);
+    };
+  }
+  /* alt bölümdeki sayılar ve tarih açık listeden gelir (sablon/alt.html); liste gelene kadar sayısız cümle durur, tarih görünmez */
+  function altYaz(d) {
+    var st = d.stats || {},
+      n = id('alt-not'),
+      t = id('alt-tarih'),
+      gun = tarih((d.site && d.site.updated_at) || st.date);
+    if (n && st.places_examined && st.reviews_total)
+      n.textContent =
+        tam(st.places_examined) +
+        ' mekanın ' +
+        tam(st.reviews_total) +
+        ' Google yorumu yapay zekayla analiz edildi. Gittiğimiz yerde AI etiketi kalkar, bizim puanımız gelir.';
+    if (t && gun) {
+      t.textContent = 'Son güncelleme: ' + gun;
+      t.hidden = false;
+    }
   }
   // betik dosyası yükler (sonradan gerekenler)
   function betik(u) {
@@ -130,7 +189,7 @@
     kap.innerHTML =
       '<' +
       et +
-      ' class="hata">Sayfa açılamadı.<br><button class="dugme" type="button">Yeniden dene</button></' +
+      ' class="hata">Sayfa açılamadı.<br><button class="dugme ikincil" type="button">Yeniden dene</button></' +
       et +
       '>';
     kap.querySelector('button').addEventListener('click', function () {
@@ -151,7 +210,10 @@
     sade: sade,
     maddeler: maddeler,
     guvenli: guvenli,
+    ik: ik,
     bildir: bildir,
+    mesgul: mesgul,
+    altYaz: altYaz,
     betik: betik,
     al: al,
     acilmadi: acilmadi

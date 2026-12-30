@@ -52,9 +52,9 @@ input {
   display: none !important;
 }
 :focus-visible {
-  outline: 3px solid var(--mavi);
-  outline-offset: 4px;
-}
+  outline: 3px solid var(--halka);
+  outline-offset: 3px;
+} /* halkanın rengi zeminden gelir: açıkta mavi, mavide kehribar, kehribarda mürekkep (bilesen.css) */
 .atla {
   position: fixed;
   z-index: 90;

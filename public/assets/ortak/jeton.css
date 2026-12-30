@@ -1,7 +1,7 @@
 /* 06urger jetonları: renkler, iki yazı ailesi, ölçüler, yüzeyler. Her sayfa önce bunu yükler; bir rengi ya da ölçüyü değiştirmenin yeri burasıdır.
    Gloock ve Newsreader SIL Open Font License, sitede barındırılır.
    Köşe düzeni: çubuk, düğme, satır ve arama kutusu tam yuvarlak (999px); pencere --pencere, pencerenin içindeki kutu --kutu.
-   Yazı düzeni: yan boşluk yüksekliğin en az beşte ikisi, yazı dikeyde ortada; satırın üstüne gelince uçtaki yazılar --ic kadar içeri kayar. */
+   Yazı düzeni: yan boşluk yüksekliğin en az beşte ikisi, yazı dikeyde ortada; satırın üstüne gelince uçtaki yazılar --kay kadar içeri kayar. */
 @font-face {
   font-family: 'Gloock';
   src: url(/assets/fonts/gloock.woff2) format('woff2');
@@ -32,24 +32,77 @@
   --k-hacim: #1b1d24;
   --baslik: Gloock, Georgia, serif;
   --metin: Newsreader, Georgia, serif;
-  --kenar: max(20px, 2.22vw);
-  --ic: clamp(10px, 1.7vw, 34px);
+  --kenar: max(20px, 2.22vw); /* açılış ekranının yan boşluğu; başka her yerde --ic */
   --pencere: 34px;
   --kutu: 24px;
+  --kose: 14px; /* küçük resim, kutunun içindeki hücre */
+  /* hareket: basma, üstüne gelme ve renk, pencere */
+  --t1: 120ms;
+  --t2: 220ms;
+  --t3: 480ms;
   --cik: cubic-bezier(0.16, 1, 0.3, 1);
   /* yüzeyler: kabarık (beyaz, mavi, kehribar) ve çukur; ışık hep üstten gelir */
   --kabarik: linear-gradient(180deg, #fff, #f2efe8);
   --kabarik-g:
-    inset 0 1px 0 #fff, 0 0 0 1px rgba(27, 29, 36, 0.1), 0 1px 2px rgba(8, 38, 72, 0.15),
-    0 7px 14px -8px rgba(8, 38, 72, 0.3);
-  --mavi-y: linear-gradient(180deg, #2c78c6, #145ca4 48%, #0c4782);
+    inset 0 1px 0 #fff, 0 0 0 1px rgba(27, 29, 36, 0.1), 0 1px 2px rgba(8, 38, 72, 0.14),
+    0 9px 16px -12px rgba(8, 38, 72, 0.36);
+  --mavi-y: linear-gradient(180deg, #2670be, #145ca4 46%, #0c4782);
   --mavi-g:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.42), inset 0 -2px 1px rgba(2, 16, 36, 0.3), 0 1px 3px rgba(2, 16, 36, 0.32),
-    0 8px 16px -8px rgba(2, 16, 36, 0.5);
-  --kehribar-y: linear-gradient(180deg, #ffd98f, #ffc24a 48%, #fab332);
+    inset 0 1px 0 rgba(255, 255, 255, 0.42), inset 0 -1.5px 0 rgba(2, 16, 36, 0.34), 0 1px 2px rgba(2, 16, 36, 0.34),
+    0 10px 18px -12px rgba(2, 16, 36, 0.5);
+  --kehribar-y: linear-gradient(180deg, #ffd27a, #ffbe3d 46%, #f6b02b);
   --kehribar-g:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.8), inset 0 -2px 1px rgba(160, 90, 0, 0.22), 0 1px 3px rgba(40, 24, 0, 0.3);
+    inset 0 1px 0 rgba(255, 255, 255, 0.75), inset 0 -1.5px 0 rgba(160, 90, 0, 0.24), 0 1px 2px rgba(70, 40, 0, 0.34);
   --cukur: inset 0 1.5px 3px rgba(27, 29, 36, 0.2), inset 0 0 0 1px rgba(27, 29, 36, 0.06), 0 1px 0 #fff;
+  /* ikinci yazı ve ince çizgi: açık zeminde ve mavide. Zemine göre kendiliğinden değişeni --ikinci (bilesen.css) */
+  --yazi-2: rgba(27, 29, 36, 0.72);
+  --yazi-2k: rgba(255, 254, 250, 0.8);
+  --cizgi-a: rgba(27, 29, 36, 0.12);
+  --cizgi-k: rgba(255, 254, 250, 0.22);
+  --kirmizi: #a82a15;
+}
+
+/* ---------- basamaklar: bütün yazı boyları ve boşluklar bu merdivenden seçilir ----------
+   Aşağıdaki görev adları (--y-liste-baslik …) bir basamağa bakar; yeni boy uydurma, basamak seç.
+   Gloock beş basamak (--y-1 en büyük), Newsreader dört (--m-1 en büyük). Ekranda bir tane --y-1 olur, gerisi geri durur.
+   Gloock, yazılan değerin 1,25 katı büyük çizilir (size-adjust): 72px yazınca 90 görünür.
+   Yanlarındaki sayılar 390, 820, 1536 ve 1920 genişlikteki boydur. */
+:root {
+  --y-1: clamp(46px, 37px + 2.3vw, 88px); /* 46 56 72 81 · sayfa başlığı, "İlk 5" */
+  --y-2: clamp(32px, 27px + 1.3vw, 56px); /* 32 38 47 52 · bölüm başlığı, penceredeki mekan adı */
+  --y-3: clamp(24px, 21.6px + 0.62vw, 36px); /* 24 27 31 34 · liste başlığı, büyük cümle */
+  --y-4: clamp(20px, 18.8px + 0.3vw, 26px); /* 20 21 23 25 · kriter adı, büyük düğme, telefonda menü */
+  --y-5: clamp(18px, 17.4px + 0.16vw, 21px); /* 18 19 20 21 · düğme, tablodaki sayı */
+  --m-1: clamp(19px, 17.9px + 0.36vw, 26px); /* 19 21 23 25 · giriş cümlesi */
+  --m-2: clamp(17.5px, 17px + 0.13vw, 20px); /* 17,5 18 19 19,5 · metin */
+  --m-3: clamp(15.5px, 15.2px + 0.07vw, 17px); /* 15,5 16 16,3 16,5 · ikinci metin */
+  --m-4: clamp(14px, 13.8px + 0.05vw, 15px); /* 14 14 14,6 14,8 · küçük yazı; bundan küçüğü yalnızca AI etiketi */
+  --m-etiket: 13.5px;
+  /* satır arası ve harf arası basamağındır; iki ve daha çok satırda bunun altına inilmez */
+  --s-1: 1.12;
+  --s-2: 1.2;
+  --s-3: 1.3;
+  --a-1: -0.022em;
+  --a-2: -0.016em;
+  --a-3: -0.008em;
+  /* boşluk, dörder dörder */
+  --b1: 4px;
+  --b2: 8px;
+  --b3: 12px;
+  --b4: 16px;
+  --b5: 24px;
+  --b6: 32px;
+  --b7: 48px;
+  --b8: 64px;
+  --b9: 96px;
+  --bol: clamp(56px, 36px + 4.2vw, 120px); /* 56 70 100 117 · bölümün üstü ve altı */
+  --kutu-ic: clamp(22px, 17px + 1.3vw, 44px); /* 22 28 37 42 · kartın içi */
+  --en: 1480px; /* içerik en çok bu kadar genişler; bantların zemini hep tam genişliktedir */
+  --ic: max(
+    clamp(20px, 2.22vw, 34px),
+    calc((100vw - var(--en)) / 2)
+  ); /* üst çubuk, içerik ve alt bölüm aynı yan boşlukta */
+  --kay: clamp(8px, 1vw, 16px); /* satırın üstüne gelince uçtakiler bu kadar içeri kayar */
 }
 
 /* ---------- yazı boyları: hepsi burada ----------
@@ -57,27 +110,27 @@
    -dar telefonda ya da dik ekranda, -orta ara genişlikte, -kisa ve -yatik alçak ekranda geçerli olan boydur. */
 :root {
   /* her sayfa */
-  --y-metin: 19px; /* body */
+  --y-metin: var(--m-2); /* body */
 
   /* ortak parçalar */
-  --y-dugme: clamp(21px, 1.6vw, 26px); /* .dugme */
-  --y-insta: clamp(20px, 1.5vw, 25px); /* .insta */
-  --y-etiket: 15px; /* .et-ai */
-  --y-etiket-tattik: 16px; /* .s-tat */
+  --y-dugme: var(--y-5); /* .dugme */
+  --y-etiket: var(--m-etiket); /* .et-ai */
 
   /* menü ve alt bölüm */
-  --y-menu: clamp(17px, 1.1vw, 20px); /* .menu a */
-  --y-menu-dar: min(23px, 5.9vw); /* .menu a · (max-width: 760px) */
-  --y-alt-soru: clamp(34px, 4.3vw, 84px); /* .alt-soru */
-  --y-alt-soru-dar: clamp(32px, 9.4vw, 60px); /* .alt-soru · (max-width: 760px) */
-  --y-alt-bag: clamp(18px, 1.3vw, 22px); /* .alt nav a */
+  --y-menu: clamp(17px, 1.1vw, 18px); /* .menu a */
+  --y-menu-dar: var(--y-4); /* .menu a · (max-width: 760px) */
+  --y-alt-soru: var(--y-3); /* .alt-soru */
+  --y-alt-baslik: var(--m-4); /* .alt-gruplar h2 */
+  --y-alt-bag: var(--m-2); /* .alt-gruplar a */
+  --y-alt-bag-dar: var(--m-3); /* .alt-gruplar a · (max-width: 760px) */
+  --y-alt-not: var(--m-3); /* .alt-gruplar */
+  --y-alt-serit: var(--m-4); /* .alt-serit */
 
   /* iç sayfalar */
-  --y-gecis: clamp(32px, 3.9vw, 76px); /* .gecis a */
-  --y-uyari: 28px; /* .js-yok, .tablo-bekle, .tablo-hata, .bekle, .bos, .hata, .h-yok */
-  --y-sayfa-baslik: clamp(48px, 5.4vw, 104px); /* .h-ust h1 */
-  --y-sayfa-baslik-dar: min(48px, 13vw); /* .h-ust h1 · (max-width: 640px) */
-  --y-sayfa-alt: clamp(19px, 1.5vw, 29px); /* .h-ust p */
+  --y-gecis: var(--y-3); /* .gecis a */
+  --y-uyari: var(--y-3); /* .js-yok, .tablo-bekle, .tablo-hata, .bekle, .bos, .hata, .h-yok */
+  --y-sayfa-baslik: var(--y-1); /* .h-ust h1 */
+  --y-sayfa-alt: var(--m-1); /* .h-ust p */
 
   /* ana sayfa: giriş */
   --y-tanitim: clamp(18px, 1.4vw, 24px); /* .tanitim p */
@@ -119,127 +172,99 @@
   --y-son-dar: clamp(36px, 10.4vw, 92px); /* .canli .ac-son · (max-aspect-ratio: 86/100) */
 
   /* ana sayfa: ilk 5 ve araştırma */
-  --y-ilk5-baslik: clamp(76px, min(11.5vw, 17svh), 210px); /* .ilk5-ust h2 */
-  --y-ilk5-alt: clamp(23px, 2.2vw, 36px); /* .ilk5-ust p */
-  --y-ilk5-kim: clamp(18px, 1.4vw, 23px); /* .ilk5-ust .ilk5-kim */
-  --y-ilk5-satir: clamp(22px, 2.1vw, 36px); /* .tablo a */
-  --y-ilk5-satir-dar: clamp(19px, 5vw, 30px); /* .tablo a · (max-aspect-ratio: 86/100) */
-  --y-ilk5-etiket: clamp(14px, 0.95vw, 17px); /* .et-ai */
-  --y-ilk5-tattik: clamp(15px, 1.1vw, 19px); /* .tattik */
-  --y-ilk5-dugme: clamp(25px, 2.1vw, 36px); /* .ilk5-alt .dugme */
-  --y-ilk5-not: clamp(18px, 1.4vw, 23px); /* .ilk5-alt p */
-  --y-arastirma-baslik: clamp(42px, 4.6vw, 86px); /* .arastirma h2 */
-  --y-arastirma-buyuk: clamp(27px, 3.1vw, 58px); /* .ar-buyuk */
-  --y-arastirma-metin: clamp(19px, 1.5vw, 26px); /* .ar-metin p + p */
-  --y-kart-baslik: clamp(25px, 2.05vw, 44px); /* .ar-kart h3 */
-  --y-kart-alt: clamp(17.5px, 1.15vw, 24px); /* .ar-kart p */
-  --y-kart-sayi: clamp(29px, 2.15vw, 46px); /* .ar-kart li */
-  --y-kart-sayi-orta: 32px; /* .ar-kart li · (max-width: 1100px) */
-  --y-kart-sayi-dar: 28px; /* .ar-kart li · (max-width: 700px) */
-  --y-kart-kriter: clamp(17.5px, 1.1vw, 23px); /* .ar-kart li span */
+  --y-ilk5-baslik: var(--y-1); /* .ilk5-ust h2 */
+  --y-ilk5-alt: var(--m-1); /* .ilk5-ust p */
+  --y-ilk5-kim: var(--m-3); /* .ilk5-ust .ilk5-kim */
+  --y-ilk5-satir: var(--y-5); /* .tablo i */
+  --y-ilk5-puan-dar: 22px; /* .tablo em b · (max-width: 900px) */
+  --y-ilk5-not: var(--m-3); /* .ilk5-etiket */
+  --y-arastirma-baslik: var(--y-2); /* .arastirma h2 */
+  --y-arastirma-buyuk: var(--y-3); /* .ar-buyuk */
+  --y-arastirma-metin: var(--m-3); /* .ar-metin p + p */
+  --y-kart-baslik: var(--y-4); /* .ar-kart h3 */
+  --y-kart-alt: var(--m-3); /* .ar-kart p */
+  --y-kart-sayi: var(--y-4); /* .ar-kart li b */
+  --y-kart-kriter: var(--m-3); /* .ar-kart li span */
 
   /* benchmark: kategori çubuğu */
-  --y-kategori: clamp(13px, 0.95vw, 15.5px); /* .sekme */
-  --y-kategori-dar: 14px; /* .sekme · (max-width: 760px) */
+  --y-kategori: var(--m-4); /* .sekme */
+  --y-kategori-dar: var(--m-4); /* .sekme · (max-width: 760px) */
 
   /* benchmark: başlık, arama, liste */
-  --y-liste-baslik: clamp(60px, 8.8vw, 184px); /* .b-baslik */
-  --y-liste-baslik-dar: 13.9vw; /* .b-baslik · (max-width: 640px) */
-  --y-liste-not: clamp(20px, 1.8vw, 38px); /* .b-not */
-  --y-liste-not-dar: min(20px, 5.4vw); /* .b-not · (max-width: 640px) */
-  --y-liste-soru: clamp(15.5px, 1.14vw, 23px); /* .b-soru */
-  --y-liste-soru-dar: 17px; /* .b-soru · (max-width: 640px) */
-  --y-liste-ozet: clamp(16px, 1.2vw, 25px); /* #b-ozet */
-  --y-liste-ozet-dar: min(17px, 4.35vw); /* #b-ozet · (max-width: 640px) */
-  --y-ara: 19px; /* .ara input */
-  --y-ara-dar: 17px; /* .ara input · (max-width: 380px) */
-  --y-kat-aciklama: clamp(18px, 1.3vw, 22px); /* .kat p */
-  --y-kat-aciklama-dar: 18px; /* .kat p · (max-width: 640px) */
-  --y-kat-ai: clamp(17px, 1.2vw, 20px); /* .kat .kat-ai */
-  --y-paylas: clamp(17px, 1.15vw, 19px); /* .paylas */
-  --y-satir-sira: 22px; /* .s-no */
-  --y-satir-sira-dar: 20px; /* .s-no · (max-width: 900px) */
-  --y-satir-alt: 16px; /* .s-ad small */
-  --y-satir-google: 18px; /* .s-g */
-  --y-satir-google-dar: 16.5px; /* .s-g · (max-width: 900px) */
-  --y-satir-google-alt: 15.5px; /* .s-g small */
-  --y-satir-google-alt-dar: 16.5px; /* .s-g small · (max-width: 900px) */
-  --y-satir-fiyat: 17px; /* .fiyat .s-f */
-  --y-satir-fiyat-dar: 16.5px; /* .fiyat .s-f · (max-width: 900px) */
-  --y-liste-ara-baslik: clamp(22px, 1.8vw, 30px); /* .az-bas h2 */
-  --y-satir-puan: clamp(29px, 2.5vw, 42px); /* .s-puan */
-  --y-satir-puan-dar: 31px; /* .s-puan · (max-width: 900px) */
-  --y-uyari-alt: 20px; /* .bos small */
+  --y-liste-baslik: var(--y-1); /* .b-baslik */
+  --y-liste-not: var(--m-2); /* .b-not */
+  --y-liste-soru: var(--m-3); /* .b-soru */
+  --y-ara: var(--m-2); /* .ara input */
+  --y-kat-ad: var(--y-3); /* .kat h2 */
+  --y-kat-aciklama: var(--m-3); /* .kat p */
+  --y-sutun: var(--m-4); /* .sutunlar */
+  --y-satir-sira: var(--m-3); /* .s-no */
+  --y-satir-alt: var(--m-4); /* .s-ad small */
+  --y-satir-google: var(--m-2); /* .s-g */
+  --y-satir-google-dar: var(--m-3); /* .s-g · (max-width: 900px) */
+  --y-satir-google-alt: var(--m-4); /* .s-g small */
+  --y-satir-fiyat: var(--m-3); /* .fiyat .s-f */
+  --y-liste-ara-baslik: var(--y-4); /* .az-bas h2 */
+  --y-uyari-alt: var(--m-2); /* .bos small */
 
   /* mekan detayı */
-  --y-detay-ozet: 22px; /* .d-ozet */
-  --y-detay-ozet-dar: 20px; /* .d-ozet · (max-width: 640px) */
-  --y-detay-sira: 19px; /* .d-sira */
-  --y-detay-sira-dar: 15.5px; /* .d-sira · (max-width: 640px) */
-  --y-detay-ad: clamp(44px, 5.4vw, 82px); /* .d-bas h2 */
-  --y-detay-ad-dar: 46px; /* .d-bas h2 · (max-width: 640px) */
-  --y-detay-puan: clamp(76px, 7.6vw, 112px); /* .d-puan */
-  --y-detay-puan-dar: 80px; /* .d-puan · (max-width: 640px) */
-  --y-detay-insta: 19px; /* .d-bas .insta */
-  --y-detay-insta-dar: 17.5px; /* .d-bas .insta · (max-width: 640px) */
-  --y-detay-kriter: 18px; /* .kt p */
-  --y-detay-kriter-dar: 16.5px; /* .kt p · (max-width: 640px) */
-  --y-detay-kriter-puan: 33px; /* .kt b */
-  --y-detay-kriter-puan-dar: 27px; /* .kt b · (max-width: 640px) */
-  --y-detay-kriter-tam: 17px; /* .kt b small */
-  --y-detay-baslik: clamp(27px, 2.3vw, 36px); /* .d-blok h3 */
-  --y-detay-madde: 19px; /* .d-ae li */
-  --y-detay-yorum: clamp(23px, 2vw, 30px); /* .d-yorum p */
-  --y-detay-google: 84px; /* .g-puan b */
-  --y-detay-google-satir: 17px; /* .g-sat */
-  --y-detay-tadim-puan: 25px; /* .d-tadim b */
-  --y-detay-tadim-tam: 16.5px; /* .d-tadim small */
-  --y-detay-konum-not: 16.5px; /* .d-konum small */
-  --y-detay-konum-adres: 17px; /* .d-konum p */
-  --y-bag: 18px; /* .bag */
-  --y-detay-resim-alti: 16.5px; /* .d-galeri figcaption */
-  --y-dipnot: 16.5px; /* .dipnot */
+  --y-detay-ozet: var(--y-5); /* .d-ozet */
+  --y-detay-sira: var(--m-3); /* .d-sira */
+  --y-detay-ad: var(--y-2); /* .d-bas h2 */
+  --y-detay-puan: var(--y-1); /* .d-puan */
+  --y-detay-kriter: var(--m-3); /* .kt p */
+  --y-detay-kriter-puan: var(--y-3); /* .kt b */
+  --y-detay-kriter-tam: var(--m-4); /* .kt b small */
+  --y-detay-baslik: var(--y-3); /* .d-blok h3 */
+  --y-detay-madde: var(--m-2); /* .d-ae li */
+  --y-detay-yorum: var(--y-4); /* .d-yorum p */
+  --y-detay-google: var(--y-1); /* .g-puan b */
+  --y-detay-google-satir: var(--m-3); /* .g-sat */
+  --y-detay-tadim-puan: var(--y-5); /* .d-tadim b */
+  --y-detay-tadim-tam: var(--m-4); /* .d-tadim small */
+  --y-detay-konum-not: var(--m-3); /* .d-konum small */
+  --y-detay-konum-adres: var(--m-3); /* .d-konum p */
+  --y-detay-resim-alti: var(--m-4); /* .d-galeri figcaption */
+  --y-dipnot: var(--m-4); /* .dipnot */
 
   /* harita */
-  --y-harita-kaynak: 14.5px; /* .h-kaynak */
-  --y-harita-kaynak-dar: 13.5px; /* .h-kaynak · (max-width: 640px) */
+  --y-harita-kaynak: 14px; /* .h-kaynak */
+  --y-harita-kaynak-dar: 14px; /* .h-kaynak · (max-width: 640px) */
 
   /* nasıl puanlıyoruz */
-  --y-yontem-baslik: clamp(28px, 2.6vw, 58px); /* .yontem h2 */
-  --y-yontem-baslik-dar: min(36px, 10.4vw); /* .yontem h2 · (max-width: 640px) */
-  --y-yontem-metin: clamp(18px, 1.3vw, 24px); /* .y-metin */
-  --y-yontem-son: clamp(25px, 2.5vw, 50px); /* .y-son */
+  --y-yontem-baslik: var(--y-3); /* .yontem h2 */
+  --y-yontem-metin: var(--m-2); /* .y-metin */
+  --y-yontem-son: var(--y-3); /* .y-son */
 
   /* kriter listeleri ve penceresi */
-  --y-neye-ad: clamp(21px, 1.6vw, 32px); /* .ny-liste h3 */
-  --y-neye-metin: clamp(17px, 1.15vw, 21px); /* .ny-liste p */
-  --y-neye-kisa-sayi: 27px; /* .ny-liste.kisa b */
-  --y-neye-kisa-ad: 18px; /* .ny-liste.kisa h3 */
-  --y-neye-kisa-ad-dar: 16.5px; /* .ny-liste.kisa h3 · (max-width: 1020px) */
-  --y-neye-baslik: 29px; /* .ny-sutun h2 */
-  --y-neye-baslik-dar: min(26px, 6.2vw); /* .ny-sutun h2 · (max-width: 1020px) */
-  --y-neye-bag: 20px; /* .ny-son a */
+  --y-neye-ad: var(--y-4); /* .ny-liste h3 */
+  --y-neye-metin: var(--m-2); /* .ny-liste p */
+  --y-neye-kisa-sayi: var(--y-4); /* .ny-liste.kisa b */
+  --y-neye-kisa-ad: var(--m-3); /* .ny-liste.kisa h3 */
+  --y-neye-baslik: var(--y-4); /* .ny-sutun h2 */
+  --y-neye-bag: var(--m-3); /* .ny-son a */
 
   /* bölüm boşlukları ve kontrol boyları */
-  --boy-dugme: 58px; /* .dugme */
-  --boy-insta: 60px; /* .insta */
-  --bosluk-alt: clamp(52px, 6.4vw, 110px) var(--kenar) clamp(30px, 3.2vw, 52px); /* .alt */
-  --bosluk-gecis: 24px var(--kenar) 28px; /* .gecis a */
-  --boy-gecis: clamp(130px, 14vw, 250px); /* .gecis a */
-  --boy-gecis-dar: 124px; /* .gecis a · (max-width: 640px) */
-  --bosluk-sayfa-baslik: clamp(10px, 1.2vw, 24px) var(--kenar) clamp(14px, 1.5vw, 28px); /* .h-ust */
+  --boy-dugme: 50px; /* .dugme */
+  --boy-alan: 48px; /* .alan, .ara */
+  --bosluk-gecis: 0 var(--ic) 2px; /* .gecis a */
+  --boy-gecis: 120px; /* .gecis a */
+  --boy-gecis-dar: 104px; /* .gecis a · (max-width: 640px) */
+  --bosluk-sayfa-baslik: clamp(10px, 1.2vw, 24px) var(--ic) clamp(14px, 1.5vw, 28px); /* .h-ust */
   --bosluk-acilim: clamp(56px, 8vw, 120px) var(--kenar); /* .acilim */
-  --bosluk-ilk5: clamp(146px, 9vw, 174px) var(--kenar) clamp(56px, 7vw, 120px); /* .ilk5 */
-  --boy-ilk5-dugme: 76px; /* .ilk5-alt .dugme */
-  --bosluk-arastirma: clamp(60px, 8.4vw, 140px) var(--kenar) clamp(40px, 4.2vw, 84px); /* .arastirma */
-  --bosluk-kart: clamp(28px, 2.5vw, 54px) clamp(26px, 2.6vw, 56px) clamp(30px, 2.7vw, 58px); /* .ar-kart */
-  --bosluk-kart-dar: 27px 20px 28px; /* .ar-kart · (max-width: 700px) */
-  --bosluk-liste-baslik: clamp(18px, 2vw, 40px) var(--kenar) clamp(24px, 2.6vw, 48px); /* .b-baslik */
-  --boy-ara: 50px; /* .ara */
-  --bosluk-kat: clamp(20px, 1.8vw, 32px) var(--kenar) 10px; /* .kat */
-  --boy-paylas: 50px; /* .paylas */
-  --bosluk-liste: 0 var(--kenar) 156px; /* .satirlar */
+  --bosluk-ilk5: 132px var(--ic) var(--bol); /* .ilk5 */
+  --bosluk-arastirma: var(--bol) var(--ic); /* .arastirma */
+  --bosluk-kart: calc(var(--kutu-ic) - 4px) var(--kutu-ic) var(--kutu-ic); /* .ar-kart */
+  --bosluk-liste-baslik: clamp(12px, 1.3vw, 24px) var(--ic) clamp(20px, 2vw, 36px); /* .b-baslik */
+  --bosluk-kat: clamp(16px, 1.05vw, 20px) var(--ic) clamp(4px, 0.6vw, 10px); /* .kat */
+  --bosluk-liste: 0 var(--ic) 130px; /* .satirlar */
   --bosluk-detay-ic: 6px clamp(20px, 3vw, 44px) 44px; /* .d-ic */
-  --bosluk-detay-blok: 30px 0 32px; /* .d-blok */
-  --bosluk-yontem: clamp(36px, 3.6vw, 72px) clamp(28px, 3.4vw, 72px) clamp(48px, 4.6vw, 90px) var(--kenar); /* .yontem */
+  --bosluk-detay-blok: var(--b6) 0; /* .d-blok */
+  --bosluk-yontem: var(--b7) var(--b7) var(--b8) var(--ic); /* .yontem */
+}
+@media (max-width: 760px) {
+  :root {
+    --boy-dugme: 52px;
+    --boy-alan: 52px;
+  }
 }
