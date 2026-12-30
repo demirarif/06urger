@@ -255,6 +255,14 @@
   --bosluk-detay-blok: var(--b6) 0; /* .d-blok */
   --bosluk-yontem: var(--b7) var(--b7) var(--b8) var(--ic); /* .yontem */
 }
+/* tablet ve dar dizüstü: logo 52'den küçük olmaz, başlığın üst payı ise ekranla daralıyordu; h, k ve l logodaki g'nin kuyruğuna değiyordu.
+   Bu payla arada her genişlikte en az 11 piksel kalır, 1536'daki kadar */
+@media (min-width: 761px) and (max-width: 1499px) {
+  :root {
+    --bosluk-sayfa-baslik: 24px var(--ic) clamp(14px, 1.5vw, 28px);
+    --bosluk-liste-baslik: 24px var(--ic) clamp(18px, 1.68vw, 32px);
+  }
+}
 /* telefon: sayfanın adı bir basamak küçülür ki liste ve harita ilk ekrana girsin (Gloock yazılanın 1,25 katı çizilir: 32 yazınca 40 görünür).
    Ekrandaki tek büyük şey ana sayfada "İlk 5", mekan penceresinde bizim puandır */
 @media (max-width: 760px) {
