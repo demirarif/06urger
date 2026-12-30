@@ -1,6 +1,6 @@
 /* 06urger haritası: yollar OpenStreetMap verisinden (harita.json, ODbL), iğneler mekanların Google Haritalar konumundan.
    Kural sloganın kendisi: puanı yüksek olan daha uzaktan görünür. Uzakta yalnızca en iyilerin adı yazar, yaklaştıkça diğerleri çıkar.
-   window.Harita.kur({kutu, tuval, yerler, ac, pay, engel}) -> Promise<{odakla(slug, sube), yakinlas(kat)}>
+   window.Harita.kur({kutu, tuval, yerler, ac, pay, engel, oynadi}) -> Promise<{odakla(slug, sube), yakinlas(kat)}>
    @verir Harita */
 (function () {
   'use strict';
@@ -100,6 +100,8 @@
         girisT = 0,
         kutular = [],
         ILK = 0.05,
+        ILKG = null,
+        oynadi = false,
         engel = []; // engel: üstünde ad yazılmayacak kutular (düğmeler, kaynak yazısı)
 
       function sahne() {
@@ -138,6 +140,7 @@
         tuval.height = Math.round(H * dpr);
         engel = o.engel ? o.engel() : [];
         var g = sahne();
+        ILKG = g;
         ILK = g.s;
         if (ilk) G = g;
         else G.s = sinir(G.s * (oran || 1), enAz, EN);
@@ -186,6 +189,13 @@
             anim = null;
             if (son) son();
           } else dk = true;
+        }
+        // harita ilk bakıştan ayrılınca (yaklaşma, sürükleme, seçilen mekan) sayfa bunu bilir: telefonda başlık haritanın üstünden çekilir
+        var o2 = G.s > ILK * 1.08 || Math.hypot(G.x - ILKG.x, G.y - ILKG.y) * G.s > 28;
+        if (o2 !== oynadi) {
+          oynadi = o2;
+          if (o.oynadi) o.oynadi(oynadi);
+          if (o.engel) engel = o.engel();
         }
         if (girisT && giris < 1) {
           giris = sinir((ms - girisT) / 1500, 0, 1);
@@ -283,6 +293,7 @@
           c.font = '600 ' + b + 'px Newsreader';
           var e2 = c.measureText(a[0]).width / 2 + 5,
             q = [X - e2, Y - b * 0.62, X + e2, Y + b * 0.62];
+          if (q[0] < 0 || q[2] > W) return; // ekranın kenarında yarım kalan ad yazılmaz
           if (carpisir(yazi, q) || carpisir(kutular, q) || carpisir(yerK, q)) return;
           yerK.push(q);
           c.fillText(a[0], X, Y);
@@ -488,7 +499,7 @@
         }
         tuval.style.cursor = 'grab';
         if (!iptal && tasindi <= 5) {
-          var n = bul(p.x, p.y, e.pointerType === 'mouse' ? 4 : 12);
+          var n = bul(p.x, p.y, e.pointerType === 'mouse' ? 4 : 16); // en küçük nokta 5 yarıçaplı: parmakla 42 piksellik yer
           if (n) o.ac(n.p.slug);
         }
       }

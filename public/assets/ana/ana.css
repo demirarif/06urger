@@ -185,6 +185,9 @@ html:not(.js) .tablo-bekle span {
   letter-spacing: var(--a-3);
   text-wrap: pretty;
 }
+.ar-buyuk b {
+  font-weight: inherit;
+}
 .ar-metin p + p {
   max-width: 60ch;
   margin-top: var(--b4);
@@ -345,6 +348,9 @@ html:not(.js) .ar-kart .dugme {
     margin-top: var(--b2);
     text-align: left;
   }
+  .ilk5-kim > span {
+    display: block;
+  }
   .ilk5-alt {
     display: block;
     margin-top: var(--b5);
@@ -358,6 +364,18 @@ html:not(.js) .ar-kart .dugme {
   }
   .ilk5-etiket .et-ai {
     top: 2px;
+  }
+  .ilk5-etiket > span {
+    text-wrap: pretty;
+  }
+  /* araştırmanın cümlesi telefonda başlık yazısıyla altı satır tutuyordu: metin yazısıyla durur, ağırlığı iki sayı taşır */
+  .ar-buyuk {
+    font: 500 var(--y-arastirma-buyuk) / 1.5 var(--metin);
+    letter-spacing: 0;
+  }
+  .ar-buyuk b {
+    font: 400 1.16em / 1 var(--baslik);
+    letter-spacing: var(--a-3);
   }
 }
 @media (max-height: 459px) {

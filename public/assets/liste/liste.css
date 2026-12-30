@@ -149,8 +149,10 @@
   width: 16px;
   height: 16px;
 }
-.sutunlar button:hover {
-  color: var(--mavi);
+@media (hover: hover) {
+  .sutunlar button:hover {
+    color: var(--mavi);
+  }
 }
 .sutunlar .yok {
   visibility: hidden;

@@ -87,14 +87,30 @@
     s.classList.toggle('sol', dar && s.scrollLeft > 8);
     s.classList.toggle('sag', dar && s.scrollWidth - s.clientWidth - s.scrollLeft > 8);
   }
-  /* çubuk yalnızca liste ekrandayken durur; sonraki bölüme geçince aşağı çekilir */
+  /* çubuk yalnızca liste ekrandayken durur; sonraki bölüme geçince aşağı çekilir. Telefonda son satır ekrana girince çekilir ki o satırın üstünde durmasın ve altında
+     çubuk için boş yer kalmasın; ekranı doldurmayan kısa listede (arama, boş liste) hep durur */
   function dockGor() {
+    beklenen = false;
     var r = $('siralama').getBoundingClientRect(),
-      H = window.innerHeight;
+      H = window.innerHeight,
+      dar = window.innerWidth <= 760,
+      son = dar && $('satirlar').lastElementChild,
+      alt = son ? son.getBoundingClientRect().bottom : 0;
     $('dock').classList.toggle(
       'gizli',
-      !hazir || r.bottom < H - 60 || r.top > H - 60 || (document.activeElement === $('ara') && window.innerWidth <= 760)
+      !hazir ||
+        r.bottom < H - 60 ||
+        r.top > H - 60 ||
+        (dar && document.activeElement === $('ara')) ||
+        (dar && alt < H - 8 && alt - r.top > H - 90)
     );
+  }
+  var beklenen = false;
+  function dockIste() {
+    if (!beklenen) {
+      beklenen = true;
+      requestAnimationFrame(dockGor);
+    }
   }
   function sec(k) {
     Array.prototype.forEach.call($('sekmeler').querySelectorAll('.sekme'), function (b) {
@@ -105,7 +121,7 @@
   }
 
   $('sekmeler').addEventListener('scroll', sekmeOk, { passive: true });
-  window.addEventListener('scroll', dockGor, { passive: true });
+  window.addEventListener('scroll', dockIste, { passive: true });
   $('ara').addEventListener('focus', dockGor);
   $('ara').addEventListener('blur', function () {
     setTimeout(dockGor, 80);

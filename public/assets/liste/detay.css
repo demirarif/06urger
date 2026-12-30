@@ -88,8 +88,10 @@
     color 0.35s;
   -webkit-tap-highlight-color: transparent;
 }
-.d-kapat:hover {
-  transform: scale(1.07);
+@media (hover: hover) {
+  .d-kapat:hover {
+    transform: scale(1.07);
+  }
 }
 .d-kapat:active {
   transform: scale(0.93);
@@ -412,7 +414,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 18px;
+  gap: 4px 18px; /* alt alta inince düğme ile bağlantının basılan yerleri birbirine girmez */
 }
 .d-galeri {
   display: grid;

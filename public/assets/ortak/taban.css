@@ -48,6 +48,11 @@ input {
   font: inherit;
   color: inherit;
 }
+/* parmakla iki hızlı basış sayfayı yakınlaştırmasın (artı ve eksi, sekmeler) */
+a,
+button {
+  touch-action: manipulation;
+}
 [hidden] {
   display: none !important;
 }

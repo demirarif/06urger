@@ -126,8 +126,10 @@
   cursor: pointer;
   transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
-.ny-kapat:hover {
-  transform: scale(1.07);
+@media (hover: hover) {
+  .ny-kapat:hover {
+    transform: scale(1.07);
+  }
 }
 .ny-kapat:active {
   transform: scale(0.93);
@@ -165,8 +167,10 @@
   opacity: 0.62;
   transition: opacity 0.2s;
 }
-.ny-sutun:not(.secili):hover .ny-liste {
-  opacity: 1;
+@media (hover: hover) {
+  .ny-sutun:not(.secili):hover .ny-liste {
+    opacity: 1;
+  }
 }
 .ny-son {
   padding: 14px 34px 18px;
@@ -183,8 +187,10 @@
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
 }
-.ny-son a:hover {
-  color: var(--kehribar);
+@media (hover: hover) {
+  .ny-son a:hover {
+    color: var(--kehribar);
+  }
 }
 .ny-son a:focus-visible {
   outline-color: var(--kehribar);
@@ -205,7 +211,7 @@ body:has(> .neye[open]) {
 }
 @media (max-width: 1020px) {
   .neye {
-    width: 100vw;
+    width: 100%;
     height: fit-content;
     max-height: calc(100vh - 26px);
     max-height: calc(100dvh - 26px);

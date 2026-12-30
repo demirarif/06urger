@@ -90,8 +90,13 @@
   line-height: 1.3;
 }
 .h-kaynak a {
-  padding: 15px 0;
+  position: relative;
 }
+.h-kaynak a::after {
+  content: '';
+  position: absolute;
+  inset: -14px -4px;
+} /* parmakla basılan yer 44; alt satırın yazısı üstünü örtmez */
 .h-yok {
   position: absolute;
   inset: 0;
@@ -101,16 +106,41 @@
 }
 
 /* ---------- dar ekran ---------- */
+/* telefonda harita ilk bakıştan ayrılınca (yaklaşma, sürükleme, seçilen mekan) başlık çekilir, haritanın tepesi logonun altında kendi mavisinde erir (.erime, kabuk.css):
+   iğneler ve adlar başlığa da logoya da değmez. En baştaki görünüşe dönünce başlık geri gelir */
+@media (max-width: 760px) {
+  .h-kutu .h-ust {
+    transition:
+      opacity var(--t2),
+      visibility 0s;
+  }
+  .harita.oynadi .h-ust {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--t2),
+      visibility 0s var(--t2);
+  }
+  .h-kutu::after {
+    transition: opacity var(--t2);
+  }
+  .harita.oynadi .h-kutu::after {
+    opacity: 0;
+  }
+  .harita.oynadi > .erime::before {
+    opacity: 1;
+  }
+}
 @media (max-width: 640px) {
   .h-kaynak {
     left: 14px;
-    bottom: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
     max-width: calc(100% - 100px);
     padding: 8px 22px;
     font-size: var(--y-harita-kaynak-dar);
   }
   .h-dugme {
     right: 14px;
-    bottom: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
   }
 }

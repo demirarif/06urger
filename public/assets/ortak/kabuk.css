@@ -145,7 +145,7 @@ body[data-sayfa='ana'] .ust:not(.toplu) .logo {
   left: auto;
   bottom: 0; /* sayfanın son bölümü: altına taşan pay sayfayı uzatırdı */
   width: calc(var(--ic) + var(--ub) + 56px);
-  clip-path: inset(0);
+  clip-path: inset(1px 0 0);
   -webkit-mask: linear-gradient(90deg, transparent, #000 48px);
   mask: linear-gradient(90deg, transparent, #000 48px);
 }
@@ -296,7 +296,7 @@ body[data-sayfa='ana'] .ust:not(.toplu) .logo {
     display: grid;
     gap: 2px;
     width: max-content;
-    max-width: calc(100vw - 24px);
+    max-width: calc(100% - 24px);
     height: auto;
     margin: 0;
     padding: 66px 8px 8px;

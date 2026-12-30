@@ -255,9 +255,16 @@
   --bosluk-detay-blok: var(--b6) 0; /* .d-blok */
   --bosluk-yontem: var(--b7) var(--b7) var(--b8) var(--ic); /* .yontem */
 }
+/* telefon: sayfanın adı bir basamak küçülür ki liste ve harita ilk ekrana girsin (Gloock yazılanın 1,25 katı çizilir: 32 yazınca 40 görünür).
+   Ekrandaki tek büyük şey ana sayfada "İlk 5", mekan penceresinde bizim puandır */
 @media (max-width: 760px) {
   :root {
     --boy-dugme: 52px;
     --boy-alan: 52px;
+    --y-sayfa-baslik: var(--y-2);
+    --y-liste-baslik: var(--y-2);
+    --y-detay-google: var(--y-2);
+    --y-arastirma-buyuk: var(--m-1);
+    --bosluk-liste: 0 var(--ic) 44px; /* listenin sonuna gelince alttaki çubuk çekilir (kategori.js: dockGor), yeri boş kalmaz */
   }
 }

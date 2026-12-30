@@ -586,12 +586,12 @@
     oranlar($('ar-biz'), d.tadim);
     $('ar-iki').style.setProperty('--sat', Math.max(d.criteria.length, Math.ceil(d.tadim.length / 2)));
     if (st.places_examined && st.reviews_total)
-      $('ar-buyuk').textContent =
-        'Ankara’daki ' +
+      $('ar-buyuk').innerHTML =
+        'Ankara’daki <b>' +
         tam(st.places_examined) +
-        ' hamburgercinin ' +
+        '</b> hamburgercinin <b>' +
         tam(st.reviews_total) +
-        ' Google yorumunda verilen yıldızları ve en yeni yorumların metnini yapay zekayla analiz ettik.';
+        '</b> Google yorumunda verilen yıldızları ve en yeni yorumların metnini yapay zekayla analiz ettik.';
     var gun = tarih(site.updated_at || st.date);
     $('ar-tarih').textContent = gun ? ' Son\u00a0güncelleme:\u00a0' + gun.replace(/ /g, '\u00a0') + '.' : '';
   }

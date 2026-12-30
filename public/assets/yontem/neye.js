@@ -60,6 +60,13 @@
         if (e.target === pencere || e.target.closest('.ny-kapat')) pencere.close();
         else if (s) sec(s.getAttribute('data-k'));
       });
+      pencere.addEventListener(
+        'touchmove',
+        function (e) {
+          if (e.target === pencere) e.preventDefault(); // iPhone'da pencerenin dışındaki boşluktan arkadaki sayfa kaymasın
+        },
+        { passive: false }
+      );
     }
     pencere.setAttribute('aria-label', SORU[hangi]);
     pencere.innerHTML =
