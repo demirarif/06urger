@@ -14,6 +14,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import secrets
 import sqlite3
 import threading
@@ -188,6 +189,19 @@ def yukleme_adresi(yol, tur, boyut):
 def dosya(yol):
     """Yüklenmiş dosyanın {size, contentType, ...} bilgisi; dosya yoksa None."""
     return blob("/?" + urlencode({"url": yol}))
+
+
+def dosya_basi(bilgi, n=16):
+    """Yüklenmiş dosyanın ilk n baytı. bilgi: dosya() yanıtı; içindeki url herkese açık depo adresidir."""
+    adres = str(bilgi.get("url") or "")
+    if not re.match(r"^https://[a-z0-9]+\.public\.blob\.vercel-storage\.com/", adres):
+        raise Ulasilamadi("Blob adresi beklenmedik")
+    istek = urllib.request.Request(adres, headers={"Range": "bytes=0-%d" % (n - 1)})
+    try:
+        with urllib.request.urlopen(istek, timeout=10) as r:
+            return r.read(n)
+    except OSError as e:
+        raise Ulasilamadi("Blob: %s" % e)
 
 
 def dosya_sil(yollar):

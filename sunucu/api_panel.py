@@ -11,6 +11,7 @@ from . import ayar
 from .alanlar import apply_place_fields, kendi_notum
 from .ayar import UZAK
 from .hesap import hesap, hesap_ac, kod_metni, yeni_kod
+from .konum import konum_oku
 from .listeler import LOGO_HAL, admin_overview, admin_place, misafir_kodu, misafir_ozeti, panel_ayar
 from .metin import ApiError, anahtar, now_iso, satir, slugify
 from .veritabani import WRITE_LOCK, unique_slug
@@ -22,6 +23,7 @@ class PanelApi:
     KAYNAK = {
         "overview": "panel_ozet",
         "places": "panel_mekan",
+        "konum": "panel_konum",
         "media": "panel_medya",
         "settings": "panel_ayarlar",
         "misafir": "panel_misafir",
@@ -39,6 +41,15 @@ class PanelApi:
         """POST places; PUT, DELETE places/<no>; places/<no>/media/<alan> altındakiler medya.py içinde"""
         if m == "POST" and sub == ["places"]:
             body = self.read_json()
+            ad = satir(body.get("name"), 200)
+            if not ad:
+                raise ApiError(400, "Mekan adı gerekli.")
+            konum = konum_oku(body.get("maps_url"))  # ağa çıkabilir: kilitten ve kayıttan önce, konum okunamazsa mekan hiç açılmaz
+            subeler = body.get("branches") or []
+            if not isinstance(subeler, list):
+                raise ApiError(400, "Konumlar bir liste olmalı.")
+            # İlk konum linkten gelir, adı mekanın adıdır (tek şubeli mekanlarda da böyle); semt ve adres uydurulmaz, boş kalır
+            body["branches"] = [{"name": ad, "maps_url": konum["link"], "lat": konum["lat"], "lng": konum["lng"]}] + subeler
             with WRITE_LOCK:
                 sets, vals, score_vals = apply_place_fields(con, None, body, creating=True)
                 name = vals[0]
@@ -94,6 +105,12 @@ class PanelApi:
         if m == "POST" and len(sub) == 5 and sub[0] == "places" and sub[1].isdigit() and sub[2] == "media" and sub[4] in ("adres", "tamam"):
             return self.depo_yuklemesi(con, sub)
 
+        raise ApiError(404, "Böyle bir adres yok.")
+
+    def panel_konum(self, con, m, sub, user):
+        """POST konum: Google Haritalar linkinin gösterdiği yer; hiçbir şey kaydetmez"""
+        if m == "POST" and sub == ["konum"]:
+            return self.send_json(200, {"konum": konum_oku(self.read_json().get("link"))})
         raise ApiError(404, "Böyle bir adres yok.")
 
     def panel_medya(self, con, m, sub, user):

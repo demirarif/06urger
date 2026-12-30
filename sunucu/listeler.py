@@ -4,6 +4,7 @@ import json
 import time
 
 from .ayar import LOGOLAR, TADIM
+from .medya import LOGO
 from .metin import ApiError, anahtar, jload
 from .puanlama import burger_listesi, ortalama, siraya_koy, tadim_kat, tadim_puan, tam, yuvarla
 
@@ -65,8 +66,11 @@ def build_places(con, user=None):
     scores = {}
     for r in con.execute("SELECT * FROM scores"):
         scores.setdefault(r["place_id"], {})[r["criterion_key"]] = r["value"]
-    media = {}
+    media, logolar = {}, {}
     for r in con.execute("SELECT * FROM media ORDER BY created_at DESC, id DESC"):
+        if r["slot"] == LOGO["key"]:  # panelden yüklenen logo: galeriye girmez
+            logolar.setdefault(r["place_id"], r)
+            continue
         media.setdefault(r["place_id"], []).append(
             {"id": r["id"], "slot": r["slot"], "slot_label": slot_label.get(r["slot"], r["slot"]),
              "kind": r["kind"], "url": "/uploads/" + r["path"], "mime": r["mime"]})
@@ -85,6 +89,7 @@ def build_places(con, user=None):
             if it["slot"] == "kapak":
                 cover = {"url": it["url"], "kind": it["kind"]}
                 break
+        yuklenen = logolar.get(r["id"])
         verilen = puanlar.get(r["id"], [])
         katilan = [n for n in verilen if n["dahil"]]
         notlar = ortalama(katilan)
@@ -98,7 +103,9 @@ def build_places(con, user=None):
              "ziyaret_tarihi": r["ziyaret_tarihi"] or "", "updated_at": (r["updated_at"] or "")[:10],
              "google": jload(r["google"], None), "branches": jload(r["branches"], []),
              "smash": bool(r["smash"]), "fiyat": jload(r["fiyat"], None),
-             "logo": LOGOLAR.get(r["slug"]), "cover": cover, "media": m}
+             # logo: plakanın tonu (acik, koyu), logosu yoksa None. logo_url: panelden yüklenen dosya, onaylı logonun önüne geçer; boşsa sitenin kendi dosyası (Veri.logoYolu)
+             "logo": (r["logo_ton"] or "acik") if yuklenen else LOGOLAR.get(r["slug"]), "logo_url": "/uploads/" + yuklenen["path"] if yuklenen else "",
+             "cover": cover, "media": m}
         if gecerli and r["status"] == "yayinda":
             burgerler.append((p, katilan))
         if user:
@@ -112,6 +119,8 @@ def build_places(con, user=None):
             p["status"] = r["status"]
             p["created_at"] = (r["created_at"] or "")[:10]
             p["missing"] = [k for k in required if k not in have]
+            p["logo_no"] = yuklenen["id"] if yuklenen else None  # silmek için: DELETE media/<no>
+            p["logo_onayli"] = r["slug"] in LOGOLAR
         p["_pub"] = r["status"] == "yayinda"
         places.append(p)
     return criteria, slots, siraya_koy(places), burger_listesi(burgerler)

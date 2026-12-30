@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS places(id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEX
   semt TEXT DEFAULT '', adres TEXT DEFAULT '', instagram TEXT DEFAULT '', artilar TEXT DEFAULT '', eksiler TEXT DEFAULT '',
   notlar TEXT DEFAULT '', etiket TEXT DEFAULT '', kaynak TEXT DEFAULT 'tadim',
   status TEXT DEFAULT 'taslak', ziyaret_tarihi TEXT DEFAULT '', google TEXT, branches TEXT DEFAULT '[]',
-  smash INTEGER DEFAULT 0, fiyat TEXT, created_at TEXT, updated_at TEXT);
+  smash INTEGER DEFAULT 0, fiyat TEXT, logo_ton TEXT DEFAULT '', created_at TEXT, updated_at TEXT);
 CREATE TABLE IF NOT EXISTS scores(place_id INTEGER, criterion_key TEXT, value REAL, PRIMARY KEY(place_id, criterion_key));
 CREATE TABLE IF NOT EXISTS media(id INTEGER PRIMARY KEY AUTOINCREMENT, place_id INTEGER, slot TEXT, kind TEXT, path TEXT,
   mime TEXT, size INTEGER, original_name TEXT, created_at TEXT);
@@ -62,7 +62,7 @@ def sutun_ekle(con, tablo, sutunlar):
 def kur(con):
     """Tabloları ve eksik sütunları tamamlar, veritabanı boşsa başlangıç verisini yazar, süresi dolan oturumları siler."""
     con.executescript(SCHEMA)
-    sutun_ekle(con, "places", ["google TEXT", "branches TEXT DEFAULT '[]'", "smash INTEGER DEFAULT 0", "fiyat TEXT"])
+    sutun_ekle(con, "places", ["google TEXT", "branches TEXT DEFAULT '[]'", "smash INTEGER DEFAULT 0", "fiyat TEXT", "logo_ton TEXT DEFAULT ''"])
     sutun_ekle(con, "slots", ["tips TEXT"])
     sutun_ekle(con, "sessions", ["kod_id INTEGER", "ad TEXT"])
     if sutun_ekle(con, "users", ["ad TEXT DEFAULT ''", "rol TEXT DEFAULT 'ekip'", "sifre_degis INTEGER DEFAULT 0"]):

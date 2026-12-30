@@ -61,7 +61,8 @@ def clean_fiyat(val):
 
 
 def clean_tadim(val):
-    """Tadım notları: {kriter: 0-10}; boş bırakılan kriter yazılmaz, hiç not yoksa None."""
+    """Tadım notları: {kriter: 0-10, tek ondalık}; boş bırakılan kriter yazılmaz, hiç not yoksa None.
+    Kişi 0 ile 100 arası tam sayı görür ve yazar (87), sayfa onda birini gönderir (8.7); çeviri ortak/yuzluk.js içinde. Hata yazısı kişinin gördüğü ölçekle konuşur."""
     if val is None:
         return None
     if not isinstance(val, dict):
@@ -72,7 +73,7 @@ def clean_tadim(val):
             raise ApiError(400, "Bilinmeyen tadım kriteri: %s" % k)
         if v is None or v == "":
             continue
-        out[k] = yuvarla(min(10.0, max(0.0, num(v, "Not 0 ile 10 arasında bir sayı olmalı."))))
+        out[k] = yuvarla(min(10.0, max(0.0, num(v, "Not 0 ile 100 arası bir sayı olmalı."))))
     return out or None
 
 
@@ -128,6 +129,10 @@ def apply_place_fields(con, pid, body, creating=False):
         if body["status"] not in ("yayinda", "taslak"):
             raise ApiError(400, "Durum 'yayinda' ya da 'taslak' olmalı.")
         sets.append("status=?"); vals.append(body["status"])
+    if "logo_ton" in body:  # panelden yüklenen logonun durduğu plaka; onaylı logolarınki db/logolar.json içinde
+        if body["logo_ton"] not in ("acik", "koyu"):
+            raise ApiError(400, "Logonun zemini açık ya da koyu olmalı.")
+        sets.append("logo_ton=?"); vals.append(body["logo_ton"])
     if "ziyaret_tarihi" in body:
         z = str(body["ziyaret_tarihi"] or "").strip()
         if z:
