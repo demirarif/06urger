@@ -448,7 +448,7 @@
           var k = c[ad];
           if (x < k.sol - 6 || x > k.sag + 6) return;
           var d = y < k.ust ? k.ust - y : y > k.alt ? y - k.alt : 0;
-          if (ad === 'ekmek' && y < c.susam.alt) d = 2;
+          if (ad === 'ekmek' && y < c.susam.alt) d = Math.max(d, 2); // susamların önceliği var; burgerin üstündeki boşluk ekmek sayılmaz
           if (d < en) {
             en = d;
             b = GRUP[ad];
