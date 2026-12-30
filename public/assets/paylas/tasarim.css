@@ -1,7 +1,7 @@
 /* Paneldeki tasarım ekranı (tasarim.js). Bütün sınıflar ts- ile başlar; düğme, seçim, arama, alan ve plaka ortak/bilesen.css'ten gelir.
    Geniş ekranda solda beş grup (biri açık), sağda pencerenin boyuna sığan sahne. 860 pikselden darda sahne üstte yapışık durur, aynı gruplar sekme olur. */
 .ts-kok {
-  --ts-pay: 250px; /* sahnede tuvalin dışında kalan: sayfanın payı, biçim, düğmeler */
+  --ts-pay: 186px; /* sahnede tuvalin dışında kalan: sayfanın payı, biçim, düğmeler */
   display: grid;
   grid-template-columns: 400px minmax(0, 1fr);
   gap: var(--b7);
@@ -146,8 +146,7 @@
 
 /* arama ve mekan listesi; paneldeki genel input kuralı arama kutusuna girmesin */
 .ts-kok .ara input {
-  min-height: 0;
-  height: 100%;
+  min-height: 100%;
   padding: 0 0 1px;
   border-radius: 0;
   background: none;
@@ -248,6 +247,11 @@
 }
 .ts-alan-ust .dugme.yazi {
   min-height: 24px;
+}
+.ts-kok input.alan {
+  height: auto;
+  min-height: var(--boy-alan);
+  line-height: 1.6; /* sabit boyda g, y ve ç harflerinin altı kesiliyor (panel/taban.css) */
 }
 .ts-kok .alan {
   min-height: var(--boy-alan);
@@ -361,6 +365,9 @@
   gap: var(--b3);
   min-width: 0;
 }
+.ts-sahne:has(.ts-kareler:not([hidden])) {
+  --ts-pay: 242px;
+} /* birden çok kare varsa ok satırı da sığsın */
 .ts-ust {
   display: flex;
   align-items: center;
@@ -454,9 +461,30 @@
   color: var(--murekkep);
   box-shadow: none;
 }
+/* tuvalin üstünde birkaç saniye duran kısa not */
 .ts-ipucu {
-  color: var(--ikinci);
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--boy-dugme) + var(--b3) + 14px);
+  width: max-content;
+  max-width: 90%;
+  padding: 7px 16px 8px;
+  border-radius: 999px;
+  background: rgba(27, 29, 36, 0.8);
+  color: var(--sut);
+  font: 600 var(--m-4)/1.3 var(--metin);
   text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: ts-ipucu 6s forwards;
+}
+@keyframes ts-ipucu {
+  85% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 @media (max-width: 1180px) and (min-width: 861px) {
@@ -525,13 +553,19 @@
     clip-path: inset(50%);
   }
   .ts-tuval,
-  .ts-kareler,
-  .ts-ipucu {
+  .ts-kareler {
     grid-column: 1 / -1;
+  }
+  .ts-ipucu {
+    bottom: var(--b5);
   }
   .ts-tuval {
     width: 100%;
   }
+  .ts-tuval:has(> .ts-ekle:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) 44px;
+    gap: var(--b2);
+  } /* fotoğraf düğmesi tuvalin yanında durur, görseli örtmez */
   .ts-tuval canvas[role] {
     width: min(100%, calc(46svh * var(--oran, 0.8)));
   }
@@ -580,8 +614,13 @@
   .ts-genis {
     display: none;
   }
-  .ts-ekle {
+  .ts-kok .ts-ekle {
+    position: relative;
+    inset: auto;
     display: inline-flex;
+    align-self: end;
+    width: 44px;
+    min-height: 44px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

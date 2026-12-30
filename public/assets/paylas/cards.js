@@ -40,7 +40,7 @@
     kare: { logo: 76, logoY: 52, tarih: 26, ust: 132, alt: 968, dip: 1022, yazi: 28, serit: 20 },
     hikaye: { logo: 99, logoY: 262, tarih: 32, ust: 376, alt: 1560, dip: 1640, yazi: 34, serit: 28 }
   };
-  var KARE_PAY = 135;
+  var KARE_PAY = 166; // profil ızgarası kareyi 3:4 gösterir, iki yandan 135 keser; yazı kesiğe değmesin
 
   var DOSYA = {
     kat: '/assets/img/detay-katman-2.webp',

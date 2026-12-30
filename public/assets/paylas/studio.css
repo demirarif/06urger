@@ -272,7 +272,7 @@
   background: rgba(27, 29, 36, 0.06);
   box-shadow: var(--cukur);
   color: inherit;
-  font: 500 var(--y-st-ara)/1 var(--metin);
+  font: 500 var(--y-st-ara)/1.6 var(--metin);
   -webkit-appearance: none;
   appearance: none;
 }
@@ -282,6 +282,7 @@
   box-shadow: 0 0 0 3px var(--mavi);
 }
 .st-ara::placeholder {
+  padding-bottom: 0.3em; /* yoksa g ve y harflerinin altı kesiliyor */
   color: rgba(27, 29, 36, 0.7);
 }
 .st-liste {
