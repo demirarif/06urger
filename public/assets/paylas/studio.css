@@ -23,6 +23,7 @@
   --y-st-durum: 17px; /* .st-durum */
   --y-st-bos: 24px; /* .st-bos */
   --y-st-baslik: 28px; /* .st-title-t */
+  --y-st-baslik-dar: 22px; /* .st-title-t · (max-width: 360px) */
 }
 .st-kok {
   container: st / inline-size;
@@ -400,6 +401,7 @@
   outline-offset: 3px;
 }
 .st-bag {
+  min-width: 44px;
   min-height: 44px;
   padding: 0;
   border: 0;
@@ -652,6 +654,18 @@
   }
   .st-title .marka {
     --l: 36px;
+  }
+}
+/* en dar telefonda logo ile başlık kapatma düğmesine sığsın */
+@media (max-width: 360px) {
+  .st-title {
+    gap: 10px;
+  }
+  .st-title .marka {
+    --l: 28px;
+  }
+  .st-title-t {
+    font-size: var(--y-st-baslik-dar);
   }
 }
 @media (min-width: 910px) {
