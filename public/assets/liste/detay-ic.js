@@ -12,7 +12,7 @@
     guvenli = Ortak.guvenli,
     sinir = Ortak.sinir;
 
-  var KATMAN = Veri.KATMAN; // detay-katman-2.webp içindeki yerler
+  var KATMAN = Veri.KATMAN; // detay-katman.webp içindeki yerler
   function katHtml(anahtar, o, i, ad, v, max) {
     var k = KATMAN[anahtar],
       y = k ? (k[0] / (970 - k[1])) * 100 : 0;

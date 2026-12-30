@@ -35,15 +35,13 @@
 <link rel="stylesheet" href="/assets/ana/ana.css">
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/uploads/*"}}]},"eagerness":"moderate"}]}</script>
 <!-- /ortak:baglar -->
-<!-- peynirli açılış (/?acilis=peynir): seçilmezse bu satır ile aşağıdaki .perde silinir -->
-<script>if (/[?&]acilis=peynir\b/.test(location.search)) document.documentElement.classList.add('peynir');</script>
 </head>
 <body data-sayfa="ana">
 <a class="atla" href="#ilk5">Listeye geç</a>
 <!-- ortak:ust -->
 <header class="ust" id="ust">
   <a class="logo marka" id="logo" href="#ana" aria-label="06urger, sayfa başı" data-cam><span class="am"><i class="am-d1"></i><i class="am-d2"></i><img class="am-ic" src="/assets/logo/06-cizim.webp" alt="" width="521" height="320"><i class="am-on"></i></span><span class="ad l-a"><i>u</i>rger</span><span class="ad l-m" aria-hidden="true"><i>u</i>rger</span></a>
-  <button class="menu-dugme cam" id="menu-dugme" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menüyü aç" data-cam><svg viewBox="0 0 32 32" aria-hidden="true"><g class="mb-ust"><path fill="var(--ekmek)" d="M3.2 11.7C3.2 6.3 8.7 3 16 3s12.8 3.3 12.8 8.7a1.4 1.4 0 0 1-1.4 1.4H4.6a1.4 1.4 0 0 1-1.4-1.4z"/><g fill="#FFFEFA"><ellipse cx="10.7" cy="8.5" rx="1.25" ry=".85" transform="rotate(-24 10.7 8.5)"/><ellipse cx="16" cy="6.5" rx="1.25" ry=".85"/><ellipse cx="21.3" cy="8.5" rx="1.25" ry=".85" transform="rotate(24 21.3 8.5)"/></g></g><g class="mb-ic"><rect fill="#1B1D24" x="2.2" y="17.8" width="27.6" height="4.5" rx="2.25"/><path fill="#FFFEFA" d="M2.4 15h27.2c.7 0 .9.7.4 1.1l-3 2.3h-5.6l-3.2 3.1a1.1 1.1 0 0 1-1.5 0l-3.2-3.1H5l-3-2.3C1.5 15.7 1.7 15 2.4 15z"/></g><path class="mb-alt" fill="var(--ekmek)" d="M4.4 24.2h23.2a1.2 1.2 0 0 1 1.2 1.2c0 2.3-1.9 3.9-4.7 3.9H7.9c-2.8 0-4.7-1.6-4.7-3.9a1.2 1.2 0 0 1 1.2-1.2z"/><path class="mb-x" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M8.5 8.5l15 15M23.5 8.5l-15 15"/></svg></button>
+  <button class="menu-dugme cam" id="menu-dugme" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menüyü aç" data-cam><span class="mb" aria-hidden="true"><i></i><i></i><i></i></span><svg class="mb-x" viewBox="0 0 32 32" aria-hidden="true"><path d="M8.5 8.5l15 15M23.5 8.5l-15 15"/></svg></button>
   <nav class="menu cam" id="menu" aria-label="Ana menü" data-cam>
     <a href="/benchmark">Benchmark</a>
     <a href="/harita">Harita</a>
@@ -57,7 +55,6 @@
     <section class="hero" id="hero" aria-label="Karşılama" data-zemin="acik">
       <div class="kars">
         <img class="duran" src="/assets/img/kule-aksam-m.webp" alt="">
-        <picture class="duran-durbun"><source media="(max-aspect-ratio: 86/100)" srcset="/assets/img/durbun-duran-dik.webp"><img src="/assets/img/durbun-duran.webp" alt="" loading="lazy"></picture>
         <canvas id="tuval" aria-hidden="true"></canvas>
         <h1 id="baslik">Bu burger nereden görünüyor?</h1>
         <div class="tanitim">
@@ -69,7 +66,7 @@
 
       <!-- burger katmanlarına ayrılırken: her katman bir kriter -->
       <div class="acilim" id="acilim">
-        <img class="ac-duran" src="/assets/img/burger-acik-2.webp" alt="Katmanlarına ayrılmış burger" width="760" height="1347" loading="lazy">
+        <img class="ac-duran" src="/assets/img/burger-acik-3.webp" alt="Katmanlarına ayrılmış burger" width="760" height="1447" loading="lazy">
         <div class="ac-bas">
           <h2>AI neye göre puanladı?</h2>
           <p><span>Google yorumlarını altı kriterde analiz etti.</span> <span>Her katman bir kriter, toplamı 100 puan.</span></p>
@@ -163,7 +160,7 @@
 <script src="/assets/ortak/veri.js"></script>
 <script src="/assets/ana/katman.js"></script>
 <script src="/assets/ana/kule.js"></script>
-<script src="/assets/ana/durbun.js"></script>
+<script src="/assets/ana/peynir.js"></script>
 <script src="/assets/ana/ana.js"></script>
 <!-- /ortak:betik -->
 </body>

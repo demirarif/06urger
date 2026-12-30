@@ -1,157 +1,134 @@
 /* 06urger katman sahnesi: kule.js'in çizdiği burgeri aynı tuvalde katmanlarına ayırır.
-   Kapalı hâli ekrandaki burgerin kendisidir: katmanların görünen yüzü o görselden kesildi, altta kalan yerleri tamamlandı.
+   Kapalı hali ekrandaki burgerin kendisidir: burger-sef-3 bu katmanların üst üste konmuş halidir. Katmanlar hafif yukarıdan görünür, her birinin üst yüzü vardır;
+   kapalıyken üstteki o yüzü örter, bu yüzden arkadan öne çizmek yeter.
    Kule.baslat({..., katman: Katman}) ile bağlanır; sayfa sahne.katman({ac, sec, sonuk, alan}) ile sürer.
    ac: 0 kapalı, 1 açık · sec: altı kriterin vurgusu (0..1) · sonuk: seçilmeyenlerin maviye dönmesi · alan: {ust, alt} açık burgerin sığacağı yer (piksel)
    @verir Katman */
 (function () {
   'use strict';
 
-  // burger-katman-2.webp (eskisiyle aynı yerleşim): [dosyada x, y, en, boy, sahnede x, y]; sahne 1330x2661, burgerin ortası (665, 876.5). Susamlar 'susam' şeridinin içindedir.
-  var BOY = [1000, 2044],
-    MX = 665,
-    MY = 876.5,
-    YUK = 1005;
+  // burger-katman-3.webp: [dosyada x, y, en, boy, sahnede x, y]; sahne 1330x2661. Susamlar 'susam' şeridinin içindedir.
+  var BOY = [1031, 2080],
+    MX = 665, // burgerin ekseni
+    MY = 876.5, // sahnede ekrandaki yere oturan nokta (kule.js: K.cy)
+    UST = 338,
+    DIP = 1383, // kapalı burgerin tepesi ve dibi
+    OLCEK = 0.965; // yeni burger eskisinden biraz uzun: kapalıyken eskisinin boyunda dursun diye küçülür, dibi yerinde kalır (burger-sef-3 de bu ölçekte)
   var KAT = {
-    ekmek: [6, 6, 925, 400, 203, 380],
-    susam: [6, 418, 988, 82, 337, 373],
-    sos: [6, 512, 895, 53, 219, 749],
-    ch1: [6, 577, 962, 150, 185, 773],
-    ch1a: [6, 739, 870, 134, 231, 786],
-    k1: [6, 885, 929, 177, 202, 790],
-    ch2: [6, 1074, 955, 152, 188, 945],
-    ch2a: [6, 1238, 867, 121, 233, 959],
-    k2: [6, 1371, 937, 174, 197, 962],
-    domates: [6, 1557, 919, 58, 205, 1124],
-    marul: [6, 1627, 988, 109, 172, 1149],
-    marula: [6, 1748, 985, 125, 173, 1125],
-    alt: [6, 1885, 896, 151, 217, 1229]
+    ekmek: [6, 6, 866, 364, 232, 342],
+    susam: [6, 382, 988, 82, 355, 335],
+    sos: [6, 476, 870, 156, 219, 634],
+    ch1: [6, 644, 941, 191, 199, 694],
+    k1: [6, 847, 921, 189, 206, 709],
+    ch2: [6, 1048, 955, 169, 190, 840],
+    k2: [6, 1229, 930, 193, 203, 859],
+    domates: [6, 1434, 852, 184, 240, 948],
+    marul: [6, 1630, 1019, 218, 158, 1046],
+    alt: [6, 1860, 869, 214, 233, 1169]
+  };
+  /* açık burger bilerek düzgün durmaz (Arif, 30 Aralık 2026: "dikey ayrılsın ama böyle çok düzgün olmasın"). Her katman:
+     [eğimi (derece), yana kayması, altındaki katmandan uzaklaşması (piksel)]. Kapanınca üçü de sıfır olur */
+  var ACIK = {
+    ekmek: [-1.8, -10, 86],
+    sos: [1.3, 14, 106],
+    ch1: [-1.1, -8, 142],
+    k1: [1.6, 10, 76],
+    ch2: [-0.9, -14, 126],
+    k2: [1.4, 6, 118],
+    domates: [-2.1, -12, 98],
+    marul: [1.2, 8, 106],
+    alt: [-0.9, -4, 0]
   };
   var SUSAM = [
-    [0, 0, 45, 21, 634, 370],
-    [49, 0, 36, 24, 592, 372],
-    [89, 0, 30, 17, 679, 376],
-    [123, 0, 25, 16, 716, 376],
-    [152, 0, 51, 29, 667, 390],
-    [207, 0, 36, 20, 743, 396],
-    [247, 0, 31, 18, 479, 398],
-    [282, 0, 28, 21, 604, 402],
-    [314, 0, 27, 20, 718, 405],
-    [345, 0, 31, 21, 437, 413],
-    [380, 0, 34, 21, 476, 415],
-    [418, 0, 33, 17, 649, 416],
-    [455, 0, 33, 20, 521, 422],
-    [492, 0, 27, 25, 587, 423],
-    [523, 0, 31, 21, 811, 432],
-    [558, 0, 33, 23, 398, 434],
-    [595, 0, 44, 43, 867, 415],
-    [643, 0, 35, 20, 739, 438],
-    [682, 0, 34, 23, 903, 435],
-    [720, 0, 37, 23, 638, 441],
-    [761, 0, 37, 23, 422, 447],
-    [802, 0, 26, 28, 505, 448],
-    [832, 0, 28, 23, 849, 448],
-    [864, 0, 34, 22, 764, 456],
-    [902, 0, 23, 24, 933, 463],
-    [929, 0, 24, 30, 853, 480],
-    [0, 47, 28, 26, 954, 481],
-    [32, 47, 29, 30, 384, 493],
-    [65, 47, 26, 28, 433, 514],
-    [95, 47, 34, 16, 751, 384],
-    [133, 47, 39, 20, 517, 386],
-    [176, 47, 39, 21, 803, 391],
-    [219, 47, 30, 21, 566, 392],
-    [253, 47, 38, 26, 838, 402],
-    [295, 47, 37, 27, 873, 415],
-    [336, 47, 29, 23, 373, 461],
-    [369, 47, 33, 28, 335, 491],
-    [406, 47, 23, 18, 551, 384],
-    [433, 47, 27, 18, 781, 387],
-    [464, 47, 18, 14, 504, 393],
-    [486, 47, 35, 24, 536, 396],
-    [525, 47, 30, 25, 822, 404],
-    [559, 47, 33, 35, 347, 463]
+    [0, 0, 45, 21, 634, 336],
+    [49, 0, 36, 24, 595, 335],
+    [89, 0, 30, 17, 677, 338],
+    [123, 0, 25, 16, 698, 339],
+    [152, 0, 51, 29, 665, 350],
+    [207, 0, 36, 20, 736, 356],
+    [247, 0, 31, 18, 500, 358],
+    [282, 0, 28, 21, 607, 361],
+    [314, 0, 27, 20, 713, 364],
+    [345, 0, 31, 21, 460, 371],
+    [380, 0, 34, 21, 487, 373],
+    [418, 0, 33, 17, 648, 374],
+    [455, 0, 33, 20, 529, 379],
+    [492, 0, 27, 25, 591, 380],
+    [523, 0, 31, 21, 800, 388],
+    [558, 0, 33, 23, 418, 390],
+    [595, 0, 44, 43, 852, 372],
+    [643, 0, 35, 20, 733, 394],
+    [682, 0, 34, 23, 881, 391],
+    [720, 0, 37, 23, 638, 396],
+    [761, 0, 37, 23, 436, 402],
+    [802, 0, 26, 28, 514, 403],
+    [832, 0, 28, 23, 836, 403],
+    [864, 0, 34, 22, 756, 410],
+    [902, 0, 23, 24, 915, 416],
+    [929, 0, 24, 30, 840, 432],
+    [0, 47, 28, 26, 934, 433],
+    [32, 47, 29, 30, 401, 443],
+    [65, 47, 26, 28, 447, 463],
+    [95, 47, 34, 16, 736, 345],
+    [133, 47, 39, 20, 537, 347],
+    [176, 47, 39, 21, 771, 351],
+    [219, 47, 30, 21, 571, 352],
+    [253, 47, 38, 26, 812, 361],
+    [295, 47, 37, 27, 845, 373],
+    [336, 47, 29, 23, 390, 415],
+    [369, 47, 33, 28, 355, 442],
+    [406, 47, 23, 18, 557, 345],
+    [433, 47, 27, 18, 762, 348],
+    [464, 47, 18, 14, 522, 353],
+    [486, 47, 35, 24, 543, 355],
+    [525, 47, 30, 25, 811, 363],
+    [559, 47, 33, 35, 369, 416]
   ];
+  // katmanların 24 satırdaki yarım genişliği: kendi ekseninde dönerken kenarı yerinde kalsın diye
   var YAR = {
     ekmek: [
-      11, 132, 185, 227, 260, 287, 313, 334, 352, 370, 385, 398, 411, 422, 431, 442, 449, 455, 459, 463, 465, 464, 461,
-      461
+      71, 157, 208, 244, 274, 302, 322, 340, 357, 371, 383, 394, 402, 410, 416, 421, 426, 429, 432, 433, 432, 430, 420,
+      336
+    ],
+    sos: [
+      225, 340, 371, 393, 416, 432, 439, 444, 445, 445, 444, 436, 417, 380, 370, 350, 310, 308, 309, 311, 311, 311, 309,
+      303
+    ],
+    ch1: [
+      156, 328, 393, 414, 430, 442, 451, 456, 460, 466, 471, 474, 475, 475, 474, 471, 465, 464, 461, 455, 336, 329, 204,
+      194
+    ],
+    k1: [
+      111, 339, 381, 408, 424, 433, 439, 447, 451, 452, 453, 457, 461, 462, 461, 458, 453, 447, 444, 443, 434, 417, 345,
+      173
+    ],
+    ch2: [
+      108, 386, 432, 447, 456, 463, 467, 470, 473, 476, 479, 480, 479, 476, 470, 372, 368, 364, 361, 357, 353, 345, 259,
+      248
+    ],
+    k2: [
+      75, 249, 373, 402, 410, 430, 448, 459, 463, 466, 467, 464, 464, 467, 467, 466, 462, 460, 457, 451, 444, 425, 396,
+      257
+    ],
+    domates: [
+      151, 257, 310, 351, 378, 399, 414, 422, 426, 426, 426, 426, 424, 423, 423, 421, 415, 405, 389, 368, 340, 300, 254,
+      181
+    ],
+    marul: [
+      394, 459, 479, 483, 488, 505, 508, 510, 505, 512, 511, 497, 493, 493, 468, 478, 478, 471, 321, 230, 104, 92, 81,
+      61
     ],
     alt: [
-      413, 446, 450, 451, 450, 449, 449, 448, 447, 446, 445, 444, 441, 439, 436, 433, 429, 424, 417, 410, 398, 385, 328,
-      205
+      206, 373, 423, 433, 435, 436, 437, 437, 437, 437, 436, 434, 432, 429, 425, 420, 414, 406, 397, 384, 366, 331, 253,
+      133
     ]
   };
 
-  var DIZI = ['ekmek', 'sos', 'ch1', 'k1', 'ch2', 'k2', 'domates', 'marul', 'alt'],
-    ARA = [84, 64, 126, 76, 126, 72, 62, 78]; // komşu iki katmanın açıkken arası
+  var DIZI = ['ekmek', 'sos', 'ch1', 'k1', 'ch2', 'k2', 'domates', 'marul', 'alt'], // yukarıdan aşağı
+    ARA = DIZI.slice(0, -1).map(function (ad) {
+      return ACIK[ad][2];
+    });
   var GRUP = { k1: 0, k2: 0, ekmek: 1, sos: 1, alt: 1, ch1: 2, ch2: 2, marul: 3, domates: 4, susam: 5 }; // sıra: et, denge, özgünlük, memnuniyet, liste, hacim
-  var ARKA = { ch1a: 'ch1', ch2a: 'ch2', marula: 'marul' };
-  // peynir ipleri: üstteki ve alttaki katman, bağlandıkları yer, [üst x, alt x, kalınlık, koptuğu boy]
-  var IP = {
-    a: {
-      ust: 'ch1',
-      alt: 'k1',
-      yu: 822,
-      ya: 802,
-      ip: [
-        [275, 288, 15, 64],
-        [452, 436, 25, 118],
-        [522, 531, 12, 50],
-        [702, 690, 18, 86],
-        [862, 878, 27, 190],
-        [934, 926, 11, 44],
-        [1050, 1038, 16, 74]
-      ]
-    },
-    b: {
-      ust: 'k1',
-      alt: 'ch2',
-      yu: 952,
-      ya: 958,
-      ip: [
-        [292, 280, 17, 58],
-        [402, 414, 22, 84],
-        [548, 541, 12, 40],
-        [636, 652, 24, 150],
-        [772, 760, 14, 52],
-        [908, 921, 21, 78],
-        [1022, 1014, 13, 44]
-      ]
-    },
-    c: {
-      ust: 'ch2',
-      alt: 'k2',
-      yu: 1004,
-      ya: 980,
-      ip: [
-        [262, 276, 14, 60],
-        [330, 318, 24, 200],
-        [566, 578, 20, 92],
-        [640, 632, 12, 48],
-        [792, 806, 26, 128],
-        [958, 946, 17, 76],
-        [1046, 1052, 12, 46]
-      ]
-    }
-  };
-  var SIRA = [
-    'alt',
-    'marula',
-    'domates',
-    'marul',
-    'ch2a',
-    '*c',
-    'k2',
-    '*b',
-    'ch2',
-    'ch1a',
-    '*a',
-    'k1',
-    'ch1',
-    'sos',
-    'ekmek',
-    '*susam'
-  ]; // arkadan öne
 
   var KOSE =
     '#version 300 es\nlayout(location=0) in vec2 k;out vec2 q;uniform vec4 uKut,uKam;uniform vec2 uBuyuk,uEkran;uniform float uEg,uPay;' +
@@ -159,26 +136,16 @@
     'vec2 e=(m+d-vec2(665.,876.5))*uKam.x+uKam.yz;gl_Position=vec4(e.x/uEkran.x*2.-1.,1.-e.y/uEkran.y*2.,0.,1.);}';
   var DUO =
     'vec4 duo(vec4 c,float k){float l=dot(c.rgb,vec3(.34,.52,.14))/max(c.a,.001);vec3 d=mix(uKoyu,uAcik,smoothstep(.02,.92,l))*c.a;return vec4(mix(c.rgb,d,k),c.a);}\n';
-  // katman: silindir gibi kendi ekseninde döner (kenarlar yerinde kalır), üst komşusu yakınken gölgelenir
+  /* katman: silindir gibi kendi ekseninde döner, kenarları yerinde kalır. Üst komşusunun alt kenarı hemen altına yumuşak gölge düşürür:
+     gölge komşunun kendi biçiminden okunur (uUst: komşunun dosyadaki yeri, uFark: bu katmanın köşesi ona göre nerede), uzaklaşınca söner */
   var KATMAN =
-    '#version 300 es\nprecision highp float;in vec2 q;out vec4 o;uniform sampler2D uDoku;uniform vec4 uYer;uniform vec2 uBoy;uniform float uDon,uEks,uSonuk,uIsik,uAlfa,uGolge,uR[24];uniform vec3 uKoyu,uAcik;\n' +
+    '#version 300 es\nprecision highp float;in vec2 q;out vec4 o;uniform sampler2D uDoku;uniform vec4 uYer,uUst;uniform vec2 uBoy,uFark;uniform float uDon,uEks,uSonuk,uIsik,uAlfa,uGolge,uR[24];uniform vec3 uKoyu,uAcik;\n' +
     DUO +
+    'float ust(float d){vec2 p=q+uFark-vec2(0.,d);return p.x<0.||p.y<0.||p.x>uUst.z||p.y>uUst.w?0.:textureLod(uDoku,(uUst.xy+p)/uBoy,1.5).a;}\n' +
     'void main(){float f=clamp(q.y/uYer.w,0.,1.)*23.;int i=int(f);float R=mix(uR[i],uR[min(i+1,23)],fract(f)),dx=q.x-uEks;' +
     'float x=q.x-sqrt(max(R*R-dx*dx,0.))*uDon;vec4 c=texture(uDoku,(uYer.xy+vec2(clamp(x,-5.,uYer.z+5.),q.y))/uBoy);' +
-    'c.rgb*=(1.-uGolge*exp(-q.y/17.))*uIsik;o=duo(c,uSonuk)*uAlfa;}';
-  // peynir ipi: gerildikçe incelir, boyunu aşınca kopar ve uçlarına çekilir
-  var IPLER =
-    '#version 300 es\nprecision highp float;in vec2 q;out vec4 o;uniform vec4 uIp[7],uKut;uniform float uB,uZ,uSonuk,uPik;uniform vec3 uKoyu,uAcik;\n' +
-    DUO +
-    'void main(){float en=-1e3,nx=0.,ty=0.;for(int i=0;i<7;i++){vec4 k=uIp[i];float s=uB/k.w,t=q.y/uB,a=q.y,b=uB-q.y,lam=5.+k.z*.62;' +
-    'float xc=mix(k.x,k.y,t)+sin(t*3.1416)*k.z*.22*sin(uZ*1.3+float(i)*2.3);float hw;' +
-    'if(s<1.)hw=k.z*(exp(-a/lam)+exp(-b/lam))+k.z*.40*pow(1.-s,.6)+.9;' +
-    'else{float c=exp(-(s-1.)*4.2),u=mix(4.+k.z*.42,k.w*.50,c),d=k.w*.36*c;' +
-    'float lu=min(lam,u*.42),ld=min(lam,d*.42),ru=min(k.z*.30,u*.5),rd=min(k.z*.22,d*.5);float hu=a<u?k.z*exp(-a/lu)*mix(.55,1.,c)+ru*sqrt(max(1.-pow(max(a-u+ru,0.)/ru,2.),0.)):-1e3,hd=b<d&&d>4.?k.z*exp(-b/ld)*c+rd*sqrt(max(1.-pow(max(b-d+rd,0.)/rd,2.),0.)):-1e3;hw=max(hu,hd);}' +
-    'float e=hw-abs(q.x-xc);if(e>en){en=e;nx=clamp((q.x-xc)/max(hw,.5),-1.,1.);ty=t;}}' +
-    'float al=clamp(en*uPik+.5,0.,1.);if(al<=0.)discard;float nz=sqrt(max(1.-nx*nx,0.));vec3 n=vec3(nx,.12,nz),L=normalize(vec3(-.45,.55,.7));float f=dot(n,L);' +
-    'vec3 c=mix(vec3(.74,.36,.02),vec3(.99,.67,.10),smoothstep(-.25,.62,f));c=mix(c,vec3(1.,.87,.52),smoothstep(.70,1.,f)*.8);c+=vec3(.5,.45,.35)*pow(max(dot(n,normalize(L+vec3(0.,0.,1.))),0.),40.);' +
-    'o=duo(vec4(min(c,1.),1.),uSonuk)*al;}';
+    'float g=uGolge>.004?uGolge*(.31*ust(9.)+.238*(ust(1.)+ust(17.))+.107*(ust(-7.)+ust(25.))):0.;' +
+    'c.rgb*=(1.-g)*uIsik;o=duo(c,uSonuk)*uAlfa;}';
 
   function sinir(x, a, b) {
     return x < a ? a : x > b ? b : x;
@@ -195,9 +162,8 @@
   }
 
   function kur(gl, arac) {
-    return arac.yukle(arac.yol + 'burger-' + arac.ad + arac.ek + '.webp').then(function (gorsel) {
+    return arac.yukle(arac.yol + 'burger-katman-3' + arac.ek + '.webp').then(function (gorsel) {
       var PK = arac.program(KATMAN, KOSE),
-        PI = arac.program(IPLER, KOSE),
         tK = arac.doku(gorsel, true);
       var vao = gl.createVertexArray(),
         tampon = gl.createBuffer();
@@ -209,31 +175,35 @@
       gl.bindVertexArray(null);
 
       var R = {};
-      Object.keys(KAT).forEach(function (a) {
-        var k = KAT[a],
-          v = YAR[a],
-          d = [];
-        for (var i = 0; i < 24; i++) d.push(v ? v[i] + 8 : Math.max(MX - k[4], k[4] + k[2] - MX) + 13);
-        R[a] = new Float32Array(d);
-      });
-      var ipVeri = {};
-      Object.keys(IP).forEach(function (a) {
-        var d = [];
-        IP[a].ip.forEach(function (p) {
-          d.push(p[0] - 150, p[1] - 150, p[2], p[3]);
-        });
-        ipVeri[a] = new Float32Array(d);
+      DIZI.forEach(function (a) {
+        R[a] = new Float32Array(
+          YAR[a].map(function (v) {
+            return v + 8;
+          })
+        );
       });
       var susam = SUSAM.map(function (s, i) {
         return { k: s, x: s[4] + s[2] / 2, y: s[5] + s[3] / 2, r: [rast(i, 1), rast(i, 2), rast(i, 3), rast(i, 4)] };
       });
 
       var H = { ac: 0, sec: [0, 0, 0, 0, 0, 0], sonuk: 0, alan: null },
-        D = { y: [], v: [], don: [], sec: [0, 0, 0, 0, 0, 0], sonuk: 0, imlec: 0, acik: 0, kam: null, toplam: 0 };
+        D = {
+          y: [],
+          v: [],
+          don: [],
+          dag: [],
+          sec: [0, 0, 0, 0, 0, 0],
+          sonuk: 0,
+          imlec: 0,
+          acik: 0,
+          kam: null,
+          toplam: 0
+        };
       DIZI.forEach(function () {
         D.y.push(0);
         D.v.push(0);
         D.don.push(0);
+        D.dag.push(0);
       });
 
       function aralar(ac) {
@@ -263,7 +233,7 @@
         if (ac <= 0 && D.acik < 0.4) {
           D.acik = 0;
           for (i = 0; i < D.y.length; i++) {
-            D.y[i] = D.v[i] = D.don[i] = 0;
+            D.y[i] = D.v[i] = D.don[i] = D.dag[i] = 0;
           }
           return false;
         }
@@ -285,9 +255,10 @@
           hiz = Math.max(hiz, Math.abs(D.v[i]));
           a = sinir((ac - (0.42 * i) / DIZI.length) / 0.58, 0, 1);
           var don =
-            (i % 2 ? -1 : 1) * 0.17 * Math.sin(Math.PI * a) +
-            yumusa(a) * (0.03 * Math.sin(n * 0.52 + i * 0.85) + D.imlec * (0.15 - i * 0.007));
+            (i % 2 ? -1 : 1) * 0.1 * Math.sin(Math.PI * a) +
+            yumusa(a) * (0.02 * Math.sin(n * 0.52 + i * 0.85) + D.imlec * (0.1 - i * 0.005));
           D.don[i] += (don - D.don[i]) * (1 - Math.pow(0.9 - 0.006 * i, dt * 60));
+          D.dag[i] += (yumusa5(a) - D.dag[i]) * k1;
           y += g[i] || 0;
         }
         var acik = 0;
@@ -296,20 +267,23 @@
         D.toplam = top;
         // sahnedeki yer: kapalıyken burgerin kendi yeri, açıldıkça ayrılan alanın ortası
         var e = yumusa(sinir(ac / 0.85, 0, 1)),
-          boy = YUK + top + 70 * e,
+          boy = DIP - UST + top + 70 * e,
           tam =
-            YUK +
+            DIP -
+            UST +
             ARA.reduce(function (p, q) {
               return p + q;
             }, 0) +
             96,
           al = H.alan || { ust: 0.1 * Hh, alt: 0.97 * Hh };
-        var sB = Math.min((al.alt - al.ust) / tam, temel.s * 1.02, (al.en || W) / 1010),
-          cB = (al.ust + al.alt) / 2 + 26 * sB;
+        var sA = temel.s * OLCEK,
+          cA = temel.cy + (DIP - MY) * (temel.s - sA),
+          sB = Math.min((al.alt - al.ust) / tam, temel.s * 1.02, (al.en || W) / 1050),
+          cB = (al.ust + al.alt) / 2 + 43 * sB;
         D.kam = {
-          s: temel.s + (sB - temel.s) * e,
+          s: sA + (sB - sA) * e,
           cx: temel.cx + ((al.x || temel.cx) - temel.cx) * e,
-          cy: temel.cy + (cB - temel.cy) * e,
+          cy: cA + (cB - cA) * e,
           e: e,
           boy: boy
         };
@@ -326,17 +300,19 @@
         gl.uniform3fv(u.uAcik, r.acik);
         return u;
       }
-      function sira(ad) {
-        return DIZI.indexOf(ARKA[ad] || ad);
-      }
       function sal(i, n) {
         return D.kam.e * 5.5 * Math.sin(n * 1.05 + i * 0.6);
+      }
+      /* katmanın dağınıklığı: {x: yana kayma, eg: eğim (radyan)}; ekrandaki burger çözülürken (kal) sıfırdır */
+      function dag(i) {
+        var a = ACIK[DIZI[i]],
+          t = D.dag[i] * yumusa(sinir(D.acik / 40 - 0.45, 0, 1));
+        return { x: a[1] * t, eg: (a[0] * t * Math.PI) / 180 };
       }
 
       function ciz(W, Hh, n, tuval, r, kapali) {
         var u = bagla(PK, W, Hh, r),
           e = D.kam.e,
-          hangi = PK,
           kal = 1 - yumusa(sinir(D.acik / 18, 0, 1)); // kal: ekrandaki burgerin kendisinin payı
         gl.bindVertexArray(vao);
         gl.enable(gl.BLEND);
@@ -344,26 +320,19 @@
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         gl.viewport(0, 0, tuval.width, tuval.height);
         gl.activeTexture(gl.TEXTURE0);
-        function program(P) {
-          if (hangi !== P) {
-            u = bagla(P, W, Hh, r);
-            hangi = P;
-          }
-        }
-        function katman(ad) {
-          program(PK);
-          gl.bindTexture(gl.TEXTURE_2D, tK);
-          gl.uniform1i(u.uDoku, 0);
+        function katman(ad, i) {
           var k = KAT[ad],
-            i = sira(ad),
-            s = D.sec[GRUP[ARKA[ad] || ad]],
+            d = dag(i),
+            s = D.sec[GRUP[ad]],
             b = 1 + 0.045 * s,
-            ara = i > 0 ? D.y[i] - D.y[i - 1] : 99;
-          gl.uniform4f(u.uKut, k[4], k[5] + D.y[i] + sal(i, n), k[2], k[3]);
+            u0 = i ? KAT[DIZI[i - 1]] : k,
+            ara = i ? D.y[i] - D.y[i - 1] : 1e3;
+          gl.uniform4f(u.uKut, k[4] + d.x, k[5] + D.y[i] + sal(i, n), k[2], k[3]);
           gl.uniform2f(u.uBuyuk, b, b);
-          gl.uniform1f(u.uEg, e * 0.0055 * Math.sin(n * 0.66 + i * 1.9));
+          gl.uniform1f(u.uEg, d.eg + e * 0.0055 * Math.sin(n * 0.66 + i * 1.9));
           gl.uniform4f(u.uYer, k[0], k[1], k[2], k[3]);
-          gl.uniform2f(u.uBoy, BOY[0], BOY[1]);
+          gl.uniform4f(u.uUst, u0[0], u0[1], u0[2], u0[3]);
+          gl.uniform2f(u.uFark, k[4] - u0[4], k[5] - u0[5] + ara);
           gl.uniform1f(u.uDon, Math.sin(D.don[i]) * (1 - kal));
           gl.uniform1f(u.uEks, MX - k[4]);
           gl.uniform1fv(u['uR[0]'], R[ad]);
@@ -371,37 +340,16 @@
           gl.uniform1f(u.uIsik, 1 + 0.05 * s);
           gl.uniform1f(u.uAlfa, 1);
           gl.uniform1f(u.uPay, 16);
-          gl.uniform1f(u.uGolge, 0.5 * Math.exp(-Math.max(ara, 0) / 20));
-          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-        }
-        function ipler(ad) {
-          var p = IP[ad],
-            iu = DIZI.indexOf(p.ust),
-            ia = DIZI.indexOf(p.alt),
-            y0 = p.yu + D.y[iu] + sal(iu, n),
-            boy = p.ya + D.y[ia] + sal(ia, n) - y0;
-          if (boy < 3) return;
-          program(PI);
-          gl.uniform4f(u.uKut, 150, y0, 1030, boy);
-          gl.uniform2f(u.uBuyuk, 1, 1);
-          gl.uniform1f(u.uEg, 0);
-          gl.uniform1f(u.uPay, 0);
-          gl.uniform4fv(u['uIp[0]'], ipVeri[ad]);
-          gl.uniform1f(u.uB, boy);
-          gl.uniform1f(u.uZ, n);
-          gl.uniform1f(u.uPik, (D.kam.s * tuval.width) / W);
-          gl.uniform1f(u.uSonuk, 0.97 * D.sonuk * (1 - D.sec[2]));
+          gl.uniform1f(u.uGolge, 0.45 * Math.exp(-Math.max(ara, 0) / 40));
           gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         }
         function susamlar() {
-          program(PK);
-          gl.bindTexture(gl.TEXTURE_2D, tK);
-          gl.uniform1i(u.uDoku, 0);
           var s = D.sec[5],
             a = yumusa5(sinir(H.ac / 0.62, 0, 1)),
             S = KAT.susam,
+            E = KAT.ekmek,
+            d = dag(0), // ekmekle birlikte eğilir ve kayar
             dn = Math.sin(D.don[0]) * (1 - kal);
-          gl.uniform2f(u.uBoy, BOY[0], BOY[1]);
           gl.uniform1f(u.uPay, 0);
           gl.uniform1f(u.uDon, 0);
           gl.uniform1f(u.uEks, 0);
@@ -413,39 +361,41 @@
             var t = susam[i],
               k = t.k,
               dx = t.x - MX,
-              f = sinir((t.y - KAT.ekmek[5]) / KAT.ekmek[3], 0, 1) * 23,
+              f = sinir((t.y - E[5]) / E[3], 0, 1) * 23,
               Ry = YAR.ekmek[Math.floor(f)],
               c = a * (0.55 + 0.45 * t.r[3]),
               b = 1 + 0.28 * s;
             var x =
+              d.x -
+              (t.y - E[5] - E[3] / 2) * d.eg +
               dx * (0.05 * a + 0.16 * s) +
               (t.r[1] - 0.5) * 34 * a +
               Math.sqrt(Math.max(Ry * Ry - dx * dx, 0)) * dn * (1 - 0.5 * a);
             var y =
               D.y[0] +
+              dx * d.eg +
               sal(0, n) * (1 - a) -
               (16 + 64 * t.r[0]) * c -
               (22 + 46 * t.r[2]) * s +
               5.5 * a * Math.sin(n * (0.8 + t.r[0]) + t.r[1] * 6.28);
             gl.uniform4f(u.uKut, k[4] + x, k[5] + y, k[2], k[3]);
             gl.uniform2f(u.uBuyuk, b, b);
-            gl.uniform1f(u.uEg, (t.r[2] - 0.5) * 2.6 * a + 0.35 * s * Math.sin(n * 0.9 + i));
+            gl.uniform1f(u.uEg, d.eg + (t.r[2] - 0.5) * 2.6 * a + 0.35 * s * Math.sin(n * 0.9 + i));
             gl.uniform4f(u.uYer, S[0] + k[0], S[1] + k[1], k[2], k[3]);
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
           }
         }
-        SIRA.forEach(function (ad) {
-          if (ad === '*susam') susamlar();
-          else if (ad.charAt(0) === '*') ipler(ad.charAt(1));
-          else katman(ad);
-        });
+        gl.bindTexture(gl.TEXTURE_2D, tK);
+        gl.uniform1i(u.uDoku, 0);
+        gl.uniform2f(u.uBoy, BOY[0], BOY[1]);
+        for (var i = DIZI.length - 1; i >= 0; i--) katman(DIZI[i], i); // alttan üste
+        susamlar();
         // ilk kıpırtıda ekrandaki burgerin kendisi üstte durur ve çözülür: geçiş görünmez
         if (kal > 0.002) {
-          program(PK);
+          var b0 = 1 / OLCEK; // resim zaten küçük, sahne de OLCEK kadar küçülüyor: iki kez küçülmesin, dibi (DIP) yerinde kalsın
           gl.bindTexture(gl.TEXTURE_2D, kapali);
-          gl.uniform1i(u.uDoku, 0);
-          gl.uniform4f(u.uKut, 0, 300, 1330, 1160);
-          gl.uniform2f(u.uBuyuk, 1, 1);
+          gl.uniform4f(u.uKut, 0, 300 + (DIP - 880) * (1 - b0), 1330, 1160);
+          gl.uniform2f(u.uBuyuk, b0, b0);
           gl.uniform1f(u.uEg, 0);
           gl.uniform4f(u.uYer, 0, 300, 1330, 1160);
           gl.uniform2f(u.uBoy, 1330, 2661);
@@ -468,19 +418,23 @@
         var K = D.kam,
           c = {};
         DIZI.forEach(function (ad, i) {
-          var k = KAT[ad];
+          var k = KAT[ad],
+            d = dag(i),
+            ust = K.cy + (k[5] + D.y[i] - MY) * K.s;
           c[ad] = {
-            sol: K.cx + (k[4] - MX) * K.s,
-            sag: K.cx + (k[4] + k[2] - MX) * K.s,
-            ust: K.cy + (k[5] + D.y[i] - MY) * K.s,
-            alt: K.cy + (k[5] + k[3] + D.y[i] - MY) * K.s
+            sol: K.cx + (k[4] + d.x - MX) * K.s,
+            sag: K.cx + (k[4] + d.x + k[2] - MX) * K.s,
+            ust: ust,
+            alt: ust + k[3] * K.s,
+            yan: ust + (k[3] / 2 - (k[2] / 2) * d.eg) * K.s // sol ucunun yüksekliği: sayıdan gelen çizgi oraya bağlanır
           };
         });
         c.susam = {
           sol: K.cx - 240 * K.s,
           sag: K.cx + 240 * K.s,
           ust: K.cy + (KAT.susam[5] + D.y[0] - 90 - MY) * K.s,
-          alt: K.cy + (KAT.susam[5] + D.y[0] + 40 - MY) * K.s
+          alt: K.cy + (KAT.susam[5] + D.y[0] + 40 - MY) * K.s,
+          yan: K.cy + (KAT.susam[5] + D.y[0] - 25 - MY) * K.s
         };
         return c;
       }
@@ -494,7 +448,7 @@
           var k = c[ad];
           if (x < k.sol - 6 || x > k.sag + 6) return;
           var d = y < k.ust ? k.ust - y : y > k.alt ? y - k.alt : 0;
-          if (ad === 'ekmek' && y < c.susam.alt) d = 2;
+          if (ad === 'ekmek' && y < c.susam.alt) d = Math.max(d, 2); // susamların önceliği var; burgerin üstündeki boşluk ekmek sayılmaz
           if (d < en) {
             en = d;
             b = GRUP[ad];
@@ -514,7 +468,6 @@
           gl.deleteBuffer(tampon);
           gl.deleteVertexArray(vao);
           gl.deleteProgram(PK.p);
-          gl.deleteProgram(PI.p);
         }
       };
     });

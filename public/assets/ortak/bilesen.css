@@ -852,11 +852,13 @@ textarea.alan {
 }
 
 /* ---------- puan çubuğu: burgerin gerçek dokusu; --n kriterin sırası (Veri.DOKU): et, denge, özgünlük, memnuniyet, liste, hacim.
-   Boyu --h; doku satırı çubuğun boyuna göre küçülür. Tam boy 100 puandır, burgerin bittiği yer toplamı gösterir ---------- */
+   Boyu --h; doku satırı çubuğun boyuna göre küçülür. Resimdeki satır 60 pikseldir, ortadaki 52'si görünür: kenarda komşu satırın rengi sızmaz (--s satırın çizilen boyu).
+   Tam boy 100 puandır, burgerin bittiği yer toplamı gösterir ---------- */
 .doku {
+  --s: calc(var(--h, 14px) * 60 / 52);
   display: block;
-  background: var(--murekkep) url(/assets/img/cubuk-2.webp) calc(var(--k, 0) * -61px)
-    calc(var(--n) * var(--h, 14px) * -1) / auto calc(var(--h, 14px) * 6);
+  background: var(--murekkep) url(/assets/img/cubuk.webp) calc(var(--k, 0) * -61px)
+    calc((var(--n) + 4 / 60) * var(--s) * -1) / auto calc(var(--s) * 6);
 }
 .s-cubuk {
   --h: 14px;

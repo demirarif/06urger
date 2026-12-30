@@ -1,10 +1,11 @@
-/* 06urger ana sahnesi: Atakule ve onun yerinde duran burger. Kütüphanesiz WebGL2.
-   İlk ekranı bir açılış parçası çizer (varsayılan durbun.js); burası ortak işleri yapar: tuval, görseller, yazılar, yerleşim, imleç, döngü,
-   ekran bütünüyle mavi dünyaya geçince de yalnızca zemini, yazıyı ve burgeri çizer (kareYalin), burgeri katmanlarına katman.js ayırır.
-   Kullanım: Kule.baslat({acilis, tuval, renkler, yazi, metin, boy, bosluk, ilerleme, katman}) → Promise<sahne>. WebGL yoksa reddeder, sayfa duran görselle kalır.
-   acilis: {burger, katman, kur(arac)}; burger ve katman img/ içindeki görsellerin adı, kur açılışın işlevlerini döndürür:
+/* 06urger ana sahnesi: Atakule, imlecin geçtiği yerde erimiş cheddar gibi açılır; kulenin yuvarlak kısmının yerinde havada duran burger çıkar.
+   Burger kuleye oturmaz: göründüğü yerde kulenin gövdesi de anteni de yoktur (Arif, 28 ve 30 Aralık 2026). Kütüphanesiz WebGL2.
+   İlk ekranı peynir.js çizer; burası ortak işleri yapar: tuval, görseller, yazılar, yerleşim, imleç, döngü. Ekran bütünüyle eriyince yalnızca zemini,
+   yazıyı ve burgeri çizer (kareYalin), burgeri katmanlarına katman.js ayırır.
+   Kullanım: Kule.baslat({acilis, tuval, renkler, yazi, metin, burger, boy, bosluk, ilerleme, katman}) → Promise<sahne>. WebGL yoksa reddeder, sayfa duran görselle kalır.
+   acilis: Peynir; kur(arac) açılışın işlevlerini döndürür:
      kare(dt) bir kareyi çizer · boyut() tuval boyu değişti · gelis(ortada, gecis, logoGelsin) sayfa açılırken · bitti() geliş bitti mi
-     birak() sıra burgere geçti · zemin(x, y) nokta mavi dünyadaysa zeminin adı, değilse '' · delik() logonun üstüne gelen açıklık · yokEt()
+     birak() sıra burgere geçti · delik() imlecin açtığı delik {x, y, r}, yoksa null · yokEt()
    katman: Katman (katman.js) verilirse burger sahne.katman({...}) ile katmanlarına ayrılır.
    metin: {a: {sol, sag}, b: {sol, sag}, hiza, ic, olcu}; a kule, b burger görünürken yazılan satırlar.
    @verir Kule */
@@ -22,7 +23,7 @@
     'float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\n' +
     'float gn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}\n';
 
-  // ekran bütünüyle mavi dünyaya geçince: yalnızca zemin, yazı ve burger
+  // ekran bütünüyle eridikten sonra: yalnızca ikinci dünya (zemin, yazı, burger); iz ve maske hesaplanmaz
   var YALIN =
     ORTAK +
     'uniform sampler2D uYazi,uB;uniform vec2 uBoy;uniform vec4 uKonum,uKay;uniform float uOrta,uOn,uSal,uBur;uniform vec3 cAtes,cVurgu;\n' +
@@ -153,7 +154,10 @@
       window.innerWidth < 800;
     var ek = kucuk ? '-m' : '',
       yol = o.yol || '/assets/img/';
-    var isler = [yukle(yol + 'kule-aksam' + ek + '.webp'), yukle(yol + 'burger-' + o.acilis.burger + ek + '.webp')],
+    var isler = [
+        yukle(yol + 'kule-aksam' + ek + '.webp'),
+        yukle(yol + 'burger-' + (o.burger || 'sef-3') + ek + '.webp')
+      ],
       biten = 0;
     isler.forEach(function (i) {
       i.then(
@@ -178,13 +182,10 @@
         dik: false,
         kule: null,
         B: 0, // tuvalin boyu. H yerleşimin boyudur: telefonda adres çubuğu açıkken görünen kadar; tuval çubuk kapanınca açılan yeri de doldurur
-        gorselEn: g[0].naturalWidth, // iki boy var: masaüstü ve telefon (-m)
         satir: 0,
-        fare: { x: 0, y: 0, hx: 0, hy: 0, var: false, parmak: false },
+        fare: { x: 0, y: 0, hx: 0, hy: 0, var: false },
         bekle: 0,
         ac: 0,
-        salGuc: 0, // havada duran burgerin salınması: kulenin üstünde dururken 0
-        degisti: true, // ekranda duran kare eskidi, hiçbir şey kıpırdamasa da yeniden çizilsin
         calisiyor: false,
         gorunur: true,
         kayip: false,
@@ -332,7 +333,6 @@
         gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-        S.degisti = true;
       }
 
       function boyut(zorla) {
@@ -365,13 +365,12 @@
       function kare1(dt) {
         if (S.kaydir >= 0.5495 && ilkEkran.bitti()) {
           ilkEkran.birak();
-          S.salGuc += (1 - S.salGuc) * (1 - Math.pow(0.97, dt * 60)); // yalnız kalan burger yavaş yavaş salınmaya başlar
           return kareYalin(dt);
         }
         ilkEkran.kare(dt);
       }
 
-      /* ekran bütünüyle mavi dünyada: yazılar iki yana çekilir, burger katmanlarına ayrılır */
+      /* ekran bütünüyle eridi: yazılar iki yana çekilir, burger katmanlarına ayrılır */
       function kareYalin(dt) {
         var W = S.W,
           H = S.H,
@@ -379,7 +378,7 @@
           n = S.z,
           u,
           yk = 1 + 0.07 * yumusa(ara(S.kaydir, 0, 0.6)),
-          sal = Math.sin(n * 1.25) * 0.0035 * S.salGuc,
+          sal = Math.sin(n * 1.25) * 0.0035,
           ac = S.ac * S.ac,
           acik;
         acik = kat && kat.adim(dt, n, W, H, { s: K.s * yk, cx: W / 2, cy: K.cy - sal * K.h * yk }, S.fare);
@@ -436,7 +435,6 @@
       function uyan() {
         if (!ist && S.calisiyor && S.gorunur && !document.hidden && !S.kayip) {
           S.once = 0;
-          S.degisti = true;
           ist = requestAnimationFrame(dongu);
         }
       }
@@ -446,7 +444,6 @@
           x = e.clientX - r.left,
           y = e.clientY - r.top;
         S.fare.var = x >= 0 && y >= 0 && x <= r.width && y <= r.height;
-        S.fare.parmak = e.pointerType !== 'mouse';
         if (S.fare.var) {
           S.fare.hx = x;
           S.fare.hy = y;
@@ -457,7 +454,7 @@
       }
       function birakti(e) {
         if (e.pointerType !== 'mouse') ayrildi();
-      } // parmak kalkınca imleç yok sayılır
+      } // parmak kalkınca delik kapanır
       window.addEventListener('pointermove', hareket, { passive: true });
       window.addEventListener('pointerdown', hareket, { passive: true });
       window.addEventListener('pointerup', birakti);
@@ -497,13 +494,7 @@
           bagla: bagla,
           ciz: ciz,
           ara: ara,
-          sinir: sinir,
-          yumusa: yumusa,
-          yukle: function (ad) {
-            return yukle(yol + ad + ek + '.webp').then(function (i) {
-              return S.kayip ? null : doku(i, true);
-            });
-          }
+          yumusa: yumusa
         });
       } catch (e) {
         return Promise.reject(e);
@@ -511,19 +502,16 @@
       boyut(true);
       // katmanlar sonradan yüklenir, açılışı bekletmez
       var katYuk = o.katman
-        ? o.katman
-            .kur(gl, { program: program, doku: doku, yukle: yukle, yol: yol, ad: o.acilis.katman, ek: ek })
-            .then(function (k) {
-              if (S.kayip) return null;
-              kat = k;
-              return k;
-            })
+        ? o.katman.kur(gl, { program: program, doku: doku, yukle: yukle, yol: yol, ek: ek }).then(function (k) {
+            if (S.kayip) return null;
+            kat = k;
+            return k;
+          })
         : null;
       return {
         durum: S,
         gelis: ilkEkran.gelis,
         bitti: ilkEkran.bitti,
-        zemin: ilkEkran.zemin,
         delik: ilkEkran.delik,
         katmanlar: katYuk,
         /* h: {ac, sec, sonuk, alan, yazi}; yazi: soru ile cevabın iki yana çekilmesi (0..1) */
@@ -566,7 +554,6 @@
             var y = doku(i, true);
             gl.deleteTexture(resim.burger);
             resim.burger = y;
-            S.degisti = true;
           });
         },
         tekKare: function (dt) {

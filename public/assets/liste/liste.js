@@ -32,12 +32,14 @@
       fiyat = sira === 'fiyat',
       hacim = sira === 'hacim',
       toplam = sira === 'genel' || sira === 'smash',
+      bosken = sira === 'burger' && !Veri.burgerler(D).length,
       bilgi =
         ' <a href="/nasil-puanliyoruz#ai" data-neye="ai" aria-label="AI neye göre puanladı?">' +
         Ortak.ik('bilgi', 'k') +
         '</a>',
       h;
-    $('kat').hidden = $('sutunlar').hidden = sira === 'burger' && !Veri.burgerler(D).length;
+    $('kat').classList.toggle('bosken', bosken);
+    $('sutunlar').hidden = bosken;
     $('b-paylas').hidden = sira === 'burger';
     $('kat-ad').textContent = Veri.KAT[sira] || (k ? k.label : '');
     if (sira === 'genel')
@@ -156,7 +158,7 @@
     ol.classList.remove('fiyat');
     if (!L.length) {
       ol.innerHTML =
-        '<li class="bos"><img class="bos-burger" src="/assets/img/burger-tek-2-m.webp" alt="" width="692" height="1384">Bu liste henüz boş.<small>Mekanlarda yediğimiz hamburgerleri tek tek puanladıkça dolacak.</small></li>';
+        '<li class="bos"><img class="bos-burger" src="/assets/img/burger-tek-m.webp" alt="" width="692" height="1384">Bu liste henüz boş.<small>Mekanlarda yediğimiz hamburgerleri tek tek puanladıkça dolacak.</small></li>';
       return;
     }
     L.forEach(function (b, i) {
@@ -327,13 +329,27 @@
         }, 520);
       });
   }
-  /* adın boyu listenin iç genişliğinden: masaüstünde 42 (birinci) ile 21 arası, telefonda 27 ile 19 arası; aradaki eğri karesel, ilk sıralar belirgin büyür */
+  /* adın boyu listenin iç genişliğinden: masaüstünde 42 (birinci) ile 21 arası, telefonda 27 ile 19 arası; aradaki eğri karesel, ilk sıralar belirgin büyür.
+     Dar telefonda 19 boyunda da tek satıra sığmayan ad küçülmez, iki satıra bölünür (.iki-kat) */
   function icEn() {
     var s = getComputedStyle($('satirlar'));
     return $('satirlar').clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
   }
   function enBuyuk(W, dar) {
     return dar ? 27 : sinir(W * 0.0285, 28, 48);
+  }
+  /* ad iki satıra en dengeli yerinden bölününce uzun satırın eni */
+  function ikiEn(ad) {
+    var k = ad.split(' ');
+    return Math.min.apply(
+      null,
+      k.slice(1).map(function (_, i) {
+        return Math.max(
+          olcek.measureText(k.slice(0, i + 1).join(' ')).width,
+          olcek.measureText(k.slice(i + 1).join(' ')).width
+        );
+      })
+    );
   }
   function boy() {
     if (sira === 'burger') {
@@ -352,9 +368,19 @@
     }); // dar ekranda puanın genişliği satırdan satıra değişir
     Object.keys(satirlar).forEach(function (k) {
       var s = satirlar[k],
-        b = alt + (ust - alt) * (s.t || 0);
+        b = alt + (ust - alt) * (s.t || 0),
+        yer = s.yer || en,
+        et = tadildi(s.p) ? 84 : 0, // adın yanındaki "Tattık"
+        alta = false,
+        iki = false;
       if (!s.en) s.en = olcek.measureText(s.p.name).width;
-      if (en) b = Math.min(b, (((s.yer || en) - (tadildi(s.p) ? 84 : 0)) / s.en) * 100 * 0.985);
+      if (en) {
+        alta = dar && et > 0 && ((yer - et) / s.en) * 98.5 < b * 0.9; // etikete yer açmak adı küçültecekse etiket alt satıra iner
+        if (!alta) yer -= et;
+        iki = dar && (yer / s.en) * 98.5 < alt && s.p.name.indexOf(' ') > 0;
+        b = Math.min(b, (yer / (iki ? ikiEn(s.p.name) : s.en)) * 98.5);
+      }
+      s.li.classList.toggle('iki-kat', iki || alta);
       s.li.style.setProperty('--b', b.toFixed(1) + 'px');
     });
   }
@@ -362,8 +388,7 @@
     if (k === sira) return;
     sira = k;
     Kategori.sec(k);
-    var r = $('siralama').getBoundingClientRect();
-    if (r.top < 70) window.scrollTo(0, window.scrollY + r.top - 84); // liste ortasındayken yeni sıralamanın başına dönülür
+    if ($('siralama').getBoundingClientRect().top < 70) $('siralama').scrollIntoView(); // liste ortasındayken yeni sıralamanın başına dönülür (scroll-margin-top)
     not();
     diz(true);
     try {

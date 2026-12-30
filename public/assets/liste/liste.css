@@ -51,6 +51,9 @@
   gap: var(--b4) var(--b6);
   padding: var(--bosluk-kat);
 }
+.kat.bosken {
+  display: none;
+} /* boş listede (liste.js: not); telefonda adı durur (kategori.css) */
 .kat-yazi {
   min-width: 0;
 }
@@ -224,14 +227,14 @@
   white-space: nowrap;
   transition: color var(--t2);
 }
-.s-ad small {
+.s-ad small:not(.s-tat) {
   display: block;
   margin-top: 7px;
   color: var(--yazi-2);
   font: 500 var(--y-satir-alt) / 1.2 var(--metin);
   letter-spacing: 0;
 }
-.satir:has(.s-ad small) {
+.satir:not(.iki-kat):has(.s-ad small:not(.s-tat)) {
   --t: calc(var(--b) * 0.46875 - 3.5px - var(--y-satir-alt) * 0.6);
 } /* altında semt ya da mekan yazınca ad biraz yukarıda durur */
 .s-ad .s-tat {
@@ -401,7 +404,8 @@
   position: relative;
   min-height: 100vh;
   min-height: 100svh;
-} /* kısa listede de alttaki çubuk ekranda kalır */
+  scroll-margin-top: calc(var(--dolu) + 10px);
+} /* kısa listede de alttaki çubuk ekranda kalır; başına dönülünce (liste.js: secKat) adı üst çubuğun altında erimez */
 
 /* ---------- dar ekran ---------- */
 @media (max-width: 1160px) {
@@ -448,6 +452,15 @@
     grid-area: 1 / 2;
     line-height: 1.12;
   }
+  .iki-kat .s-ad {
+    white-space: normal;
+  }
+  .iki-kat .s-tat {
+    margin: 7px 0 0;
+  } /* adın yanına sığmayan "Tattık" alt satırın başında durur; pay, küçük adlarda harflerin kuyruğuna değmesin diye */
+  .iki-kat :is(.s-no, .s-puan) {
+    align-self: start;
+  } /* sıra ile puan adın ilk satırında kalır */
   .satir .s-son {
     display: contents;
   }
