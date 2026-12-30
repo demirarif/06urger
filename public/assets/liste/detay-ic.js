@@ -12,13 +12,15 @@
     guvenli = Ortak.guvenli,
     sinir = Ortak.sinir;
 
-  var KATMAN = Veri.KATMAN; // detay-katman.webp içindeki yerler
+  var KATMAN = Veri.KATMAN; // detay-katman-2.webp içindeki yerler
   function katHtml(anahtar, o, i, ad, v, max) {
     var k = KATMAN[anahtar],
       y = k ? (k[0] / (970 - k[1])) * 100 : 0;
     return (
       '<div class="kt' +
       (anahtar === 'toplam' ? ' kt-toplam' : '') +
+      '" style="--sag:' +
+      (k ? k[3] : 0) +
       '">' +
       (k
         ? '<div class="kt-g" style="aspect-ratio:790/' +
@@ -58,27 +60,27 @@
       esc(p.name) +
       '</span><b>' +
       sayi(p.total) +
-      '</b></div><button class="d-kapat cam koyu" type="button" id="d-kapat" aria-label="Kapat"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="d-ust">' +
-      '<p class="d-sira">' +
+      '</b></div><button class="d-kapat cam koyu" type="button" id="d-kapat" aria-label="Kapat">' +
+      Ortak.ik('kapat', 'b') +
+      '</button></div><div class="d-ust koyuda"><div class="d-bas">' +
       Ust.pul(p) +
-      '<span>' +
-      (p.rank != null ? esc(p.rank) + '. sıra' : 'Taslak') +
-      ' ' +
-      (tadildi
-        ? '<em class="s-tat">Tattık</em> Puanı biz verdik'
-        : Veri.AI + ' Google yorumlarının analizi, biz tadınca değişecek') +
-      '</span></p>' +
-      '<div class="d-bas"><h2 id="d-ad">' +
+      '<h2 id="d-ad">' +
       esc(p.name) +
       '</h2><b class="d-puan">' +
       sayi(p.total) +
-      '</b>' +
+      '</b><p class="d-sira"><span>' +
+      (p.rank != null ? esc(p.rank) + '. sıra' : 'Taslak') +
+      '</span> ' +
+      (tadildi
+        ? '<small class="s-tat">' + Ortak.ik('onay') + 'Tattık</small> Puanı biz verdik'
+        : Veri.AI + ' Google yorumlarının analizi, biz tadınca değişecek') +
+      '</p>' +
       (insta
-        ? '<a class="insta cam koyu" href="https://www.instagram.com/' +
+        ? '<a class="dugme ikincil insta k" href="https://www.instagram.com/' +
           esc(insta) +
           '/" target="_blank" rel="noopener" aria-label="Instagram: @' +
           esc(insta) +
-          '"><img src="/assets/img/insta.svg" width="34" height="34" alt=""><span>@' +
+          '"><img src="/assets/img/insta.svg" width="28" height="28" alt=""><span>@' +
           esc(insta) +
           '</span></a>'
         : '') +
@@ -139,7 +141,7 @@
           ? '<div><h3>Artılar</h3><ul>' +
             a
               .map(function (x) {
-                return '<li>' + esc(x) + '</li>';
+                return '<li>' + Ortak.ik('arti', 'k') + esc(x) + '</li>';
               })
               .join('') +
             '</ul></div>'
@@ -148,7 +150,7 @@
           ? '<div><h3>Eksiler</h3><ul class="eksi">' +
             e
               .map(function (x) {
-                return '<li>' + esc(x) + '</li>';
+                return '<li>' + Ortak.ik('eksi', 'k') + esc(x) + '</li>';
               })
               .join('') +
             '</ul></div>'
@@ -200,18 +202,22 @@
                 : '') +
               '</span><div>' +
               (typeof b.lat === 'number'
-                ? '<a class="bag" data-yer="' +
+                ? '<a class="dugme ikincil k" data-yer="' +
                   i +
                   '" href="/harita?yer=' +
                   encodeURIComponent(p.slug) +
                   '&amp;sube=' +
                   i +
-                  '">Haritada göster</a>'
+                  '">' +
+                  Ortak.ik('konum') +
+                  '<span>Haritada göster</span></a>'
                 : '') +
               (/^https:\/\//.test(b.maps_url || '')
-                ? '<a class="bag" href="' +
+                ? '<a class="dugme yazi" href="' +
                   esc(b.maps_url) +
-                  '" target="_blank" rel="noopener">Google Haritalar’da aç</a>'
+                  '" target="_blank" rel="noopener"><span>Google Haritalar’da aç</span>' +
+                  Ortak.ik('dis', 'k') +
+                  '</a>'
                 : '') +
               '</div>' +
               (b.adres ? '<p>' + esc(b.adres) + '</p>' : '') +
@@ -245,7 +251,9 @@
         '</div></section>';
     var veri = g && tarih(g.as_of);
     h +=
-      '<div class="d-eylem"><button class="dugme mavi" type="button" id="d-paylas">Skor kartını paylaş</button></div>';
+      '<div class="d-eylem"><button class="dugme" type="button" id="d-paylas">' +
+      Ortak.ik('paylas') +
+      '<span>Skor kartını paylaş</span></button></div>';
     if (veri) h += '<p class="dipnot">Google verisi: ' + esc(veri) + '.</p>';
     return h + '</div>';
   }

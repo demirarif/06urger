@@ -26,27 +26,29 @@
     return Veri.sirala(D, sira);
   }
 
-  /* ---------- seçili kategorinin açıklaması ---------- */
+  /* ---------- listenin adı, bir satır açıklaması ve sütun başlıkları ---------- */
   function not() {
     var k = kriter(sira),
-      h,
-      ai =
-        sira === 'liste'
-          ? 'Listelerin ve tavsiyelerin analizi.'
-          : sira === 'memnuniyet'
-            ? 'Google yorumlarının analizi.'
-            : 'Google yorumlarının analizi, biz tadınca değişecek.';
-    $('kat').hidden = sira === 'burger' && !Veri.burgerler(D).length;
+      fiyat = sira === 'fiyat',
+      hacim = sira === 'hacim',
+      toplam = sira === 'genel' || sira === 'smash',
+      bilgi =
+        ' <a href="/nasil-puanliyoruz#ai" data-neye="ai" aria-label="AI neye göre puanladı?">' +
+        Ortak.ik('bilgi', 'k') +
+        '</a>',
+      h;
+    $('kat').hidden = $('sutunlar').hidden = sira === 'burger' && !Veri.burgerler(D).length;
     $('b-paylas').hidden = sira === 'burger';
-    $('kat-ai').hidden = sira === 'fiyat' || sira === 'hacim' || sira === 'burger';
-    $('kat-ai').innerHTML =
-      Veri.AI +
-      ' ' +
-      ai +
-      ' <a href="/nasil-puanliyoruz#ai" data-neye="ai" aria-label="AI neye göre puanladı?"><span class="ny-i" aria-hidden="true">i</span></a>';
-    if (sira === 'burger') h = 'Mekanlarda yediğimiz hamburgerler, verdiğimiz puana göre.';
-    else if (sira === 'smash') h = 'Menüsünde smash burger olan ' + sirala().length + ' mekan, genel puana göre.';
-    else if (sira === 'fiyat')
+    $('kat-ad').textContent = Veri.KAT[sira] || (k ? k.label : '');
+    if (sira === 'genel')
+      h =
+        tam(D.places.length) +
+        ' burgerci, ' +
+        tam(D.stats.reviews_total) +
+        ' Google yorumuna göre. Altı kriterin toplamı, 100 üzerinden.' +
+        bilgi;
+    else if (sira === 'burger') h = 'Mekanlarda yediğimiz hamburgerler, verdiğimiz puana göre.';
+    else if (fiyat)
       h =
         'İncelediğimiz Google yorumlarının en az ' +
         Veri.FIYAT_ESIK +
@@ -55,16 +57,21 @@
           return !x.az;
         }).length +
         ' mekan, memnun olanların oranına göre.';
-    else if (!k) h = '<strong>Genel sıralama, 100 puan.</strong> <span>Altı kriterin toplamı.</span>';
-    else if (sira === 'hacim')
+    else if (hacim) h = 'Google’daki yorum sayısına göre sıralı.';
+    else
       h =
-        '<strong>' +
-        esc(k.label) +
-        ', ' +
-        esc(k.max) +
-        ' puan.</strong> <span>Google’daki yorum sayısına göre sıralı.</span>';
-    else h = '<strong>' + esc(k.label) + ', ' + esc(k.max) + ' puan.</strong> <span>' + esc(k.desc || '') + '</span>';
+        (sira === 'smash'
+          ? 'Menüsünde smash burger olan ' + sirala().length + ' mekan, genel puana göre.'
+          : esc(k.desc || '')) +
+        ' <span class="kat-ai">' +
+        Veri.AI +
+        (sira === 'liste' ? 'Listelerin ve tavsiyelerin analizi.' : 'Google yorumlarının analizi.') +
+        bilgi +
+        '</span>';
     $('kat-not').innerHTML = h;
+    $('su-dagilim').classList.toggle('yok', !toplam);
+    $('su-google').classList.toggle('yok', fiyat || sira === 'burger');
+    $('su-puan').classList.toggle('yok', fiyat || hacim);
   }
 
   /* ---------- liste ---------- */
@@ -80,7 +87,7 @@
       Veri.dilimler(D, p).forEach(function (d) {
         dl[d.k] = d;
       });
-      li.className = 'satir' + (/[gjpqyçğş]/.test(p.name) ? ' kuy' : '');
+      li.className = 'satir';
       li.innerHTML =
         '<a href="/m/' +
         encodeURIComponent(p.slug) +
@@ -90,7 +97,7 @@
         Ust.pul(p) +
         '<strong class="s-ad">' +
         esc(p.name) +
-        (tadildi(p) ? ' <em class="s-tat">Tattık</em>' : '') +
+        (tadildi(p) ? ' <small class="s-tat">' + Ortak.ik('onay') + 'Tattık</small>' : '') +
         (p.semt ? '<small>' + esc(p.semt) + '</small>' : '') +
         '</strong><span class="s-cubuk" aria-hidden="true">' +
         D.criteria
@@ -115,7 +122,9 @@
             sayi(g.rating) +
             (g.reviews != null ? ' <small>' + tam(g.reviews) + ' yorum</small>' : '')
           : '') +
-        '</span><small class="et-ai">AI</small><b class="s-puan"></b></a>';
+        '</span><span class="s-son"><small class="et-ai">AI</small><b class="s-puan"></b></span>' +
+        Ortak.ik('ileri', 's-ok') +
+        '</a>';
       satirlar[p.slug] = {
         li: li,
         p: p,
@@ -135,30 +144,30 @@
       q = sade(arama.trim()),
       h = '',
       no = 0,
-      W = window.innerWidth,
-      dar = W <= 900,
-      ust = dar ? sinir(W * 0.094, 30, 56) : sinir(W * 0.037, 40, 68),
-      alt = dar ? 24 : 28,
+      W = icEn(),
+      dar = window.innerWidth <= 900,
+      ust = enBuyuk(W, dar),
+      alt = dar ? 21 : 23,
       en = L.length ? L[0].puan : 0,
       az = L.length ? L[L.length - 1].puan : 0;
     olcek.font = '400 100px Gloock';
     ol.classList.remove('fiyat');
     if (!L.length) {
       ol.innerHTML =
-        '<li class="bos"><span class="bos-burger"></span>Bu liste henüz boş.<br><small>Mekanlarda yediğimiz hamburgerleri tek tek puanladıkça dolacak.</small></li>';
+        '<li class="bos"><img class="bos-burger" src="/assets/img/burger-tek-2-m.webp" alt="" width="692" height="530">Bu liste henüz boş.<small>Mekanlarda yediğimiz hamburgerleri tek tek puanladıkça dolacak.</small></li>';
       return;
     }
     L.forEach(function (b, i) {
       if (!i || L[i - 1].puan !== b.puan) no = i + 1;
       if (q && sade(b.ad + ' ' + b.place).indexOf(q) < 0) return;
-      var yer = W - (dar ? 200 : 430),
+      var yer = W - (dar ? 160 : 320),
         boy = Math.min(
           alt + (ust - alt) * Math.pow((b.puan - az) / Math.max(en - az, 0.001), 2),
           (yer / olcek.measureText(b.ad).width) * 98
         );
       h +=
         '<li class="satir tek" style="--b:' +
-        Math.max(boy, dar ? 23 : 28).toFixed(1) +
+        Math.max(boy, 19).toFixed(1) +
         'px"><a href="/m/' +
         encodeURIComponent(b.slug) +
         '" data-slug="' +
@@ -179,11 +188,33 @@
         esc(b.ad) +
         '<small>' +
         esc(b.place) +
-        '</small></strong><b class="s-puan">' +
+        '</small></strong><span class="s-son"><b class="s-puan">' +
         sayi(b.puan) +
-        '</b></a></li>';
+        '</b></span>' +
+        Ortak.ik('ileri', 's-ok') +
+        '</a></li>';
     });
-    ol.innerHTML = h || '<li class="bos">“' + esc(arama.trim()) + '” için sonuç yok.</li>';
+    ol.innerHTML = h;
+    aramaYaz(ol.children.length);
+    if (!h) ol.appendChild(yokYaz());
+  }
+  /* aramanın sonucu: sayısı kutunun içinde, boşsa listenin yerinde bir cümle ve temizleme düğmesi */
+  function aramaYaz(n) {
+    $('ara-sil').hidden = !arama;
+    $('ara-say').textContent = arama.trim() ? tam(n) + ' mekan' : '';
+  }
+  function yokYaz() {
+    var li = document.createElement('li'),
+      q = arama.trim();
+    li.className = 'bos';
+    li.innerHTML = '<p></p><button class="dugme yazi" type="button" data-ara-sil><span>Aramayı temizle</span></button>';
+    li.firstChild.textContent = '“' + q + '” ' + (sira === 'smash' ? 'smash listesinde yok.' : 'diye bir mekan yok.');
+    return li;
+  }
+  function aramaSil() {
+    arama = $('ara').value = '';
+    if (D) diz(false);
+    $('ara').focus();
   }
   function diz(hareket) {
     if (sira === 'burger') {
@@ -232,6 +263,7 @@
               (Veri.fiyatYaz(x.p) || 'fiyat yorumu yok')
             : x.yaz + (sira === 'hacim' ? ' yorum' : ' puan') + (aiMi(x.p) ? ', AI analizi' : ''))
       );
+      var son = null;
       Array.prototype.forEach.call(s.cubuk, function (b) {
         var key = b.getAttribute('data-k'),
           d = s.dl[key],
@@ -248,7 +280,9 @@
                   ? (x.v / enCok) * 100
                   : (v / k.max) * 100;
         b.style.setProperty('--o', sinir(o, 0, 100).toFixed(2) + '%');
-        b.style.boxShadow = o < 0.4 ? 'none' : '';
+        b.classList.toggle('bos', o < 0.4);
+        b.classList.remove('son');
+        if (o >= 0.4) son = b;
         if (key !== 'fiyat')
           b.title = k
             ? k.label + (sira === 'hacim' ? '' : ': ' + sayi(v) + ' / ' + k.max)
@@ -256,6 +290,7 @@
               ? d.ad + ': ' + sayi(d.puan) + ' / ' + d.max
               : '';
       });
+      if (son) son.classList.add('son');
       if (x.az && !s.li.hidden && !azBas) {
         azBas = document.createElement('li');
         azBas.className = 'az-bas';
@@ -265,13 +300,9 @@
       f.appendChild(s.li);
     });
     ol.innerHTML = '';
-    if (!gor) {
-      var bos = document.createElement('li');
-      bos.className = 'bos';
-      bos.textContent = '“' + arama.trim() + '” ' + (sira === 'smash' ? 'smash listesinde yok.' : 'için sonuç yok.');
-      f.appendChild(bos);
-    }
+    if (!gor) f.appendChild(yokYaz());
     ol.appendChild(f);
+    aramaYaz(gor);
     boy();
     if (hareket)
       L.forEach(function (x) {
@@ -283,12 +314,20 @@
         li.style.transition = 'none';
         li.style.transform = 'translateY(' + d + 'px)';
         li.getBoundingClientRect();
-        li.style.transition = 'transform .65s cubic-bezier(.16,1,.3,1)';
+        li.style.transition = 'transform .48s cubic-bezier(.16,1,.3,1)';
         li.style.transform = '';
         setTimeout(function () {
           li.style.transition = '';
-        }, 700);
+        }, 520);
       });
+  }
+  /* adın boyu listenin iç genişliğinden: masaüstünde 42 (birinci) ile 21 arası, telefonda 27 ile 19 arası; aradaki eğri karesel, ilk sıralar belirgin büyür */
+  function icEn() {
+    var s = getComputedStyle($('satirlar'));
+    return $('satirlar').clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+  }
+  function enBuyuk(W, dar) {
+    return dar ? 27 : sinir(W * 0.0285, 28, 48);
   }
   function boy() {
     if (sira === 'burger') {
@@ -296,9 +335,8 @@
       return;
     } // ad boyu: puana göre, ama sütununa sığacak kadar
     var dar = window.innerWidth <= 900,
-      W = window.innerWidth,
-      ust = dar ? sinir(W * 0.103, 34, 62) : sinir(W * 0.041, 42, 76),
-      alt = dar ? 21 : 22,
+      ust = enBuyuk(icEn(), dar),
+      alt = dar ? 19 : 21,
       en = 0;
     olcek.font = '400 100px Gloock';
     Object.keys(satirlar).forEach(function (k) {
@@ -334,15 +372,23 @@
   document.addEventListener('click', function (e) {
     var n = e.target.closest('[data-neye]'),
       s = e.target.closest('.sekme');
-    if (n) {
+    if (e.target.closest('[data-ara-sil], #ara-sil')) aramaSil();
+    else if (n) {
       if (!D || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
       e.preventDefault();
       Neye.ac(D, n.getAttribute('data-neye'));
     } else if (s) secKat(s.getAttribute('data-sira'));
   });
   $('b-paylas').addEventListener('click', function () {
-    if (D)
-      Paylas.ac(sira === 'genel' ? { kind: 'benchmark', data: D } : { kind: 'criterion', criterion: sira, data: D });
+    if (!D) return;
+    var bitti = Ortak.mesgul(this, 'Hazırlanıyor');
+    Paylas.yukle().then(bitti.bind(null, null), bitti.bind(null, null));
+    Paylas.ac(sira === 'genel' ? { kind: 'benchmark', data: D } : { kind: 'criterion', criterion: sira, data: D });
+  });
+  $('ara').addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !arama) return;
+    e.preventDefault();
+    aramaSil();
   });
   $('ara').addEventListener('input', function (e) {
     arama = e.target.value;
@@ -372,6 +418,12 @@
         odak: function (slug) {
           return satirlar[slug] ? satirlar[slug].li.firstChild : null;
         },
+        acik: function (slug) {
+          // penceresi açık mekanın satırı işaretli kalır
+          Object.keys(satirlar).forEach(function (s) {
+            satirlar[s].li.classList.toggle('acik', s === slug);
+          });
+        },
         yol: function () {
           // adresteki kategori ile ekrandaki aynı kalsın (sayfa yenilenip geri dönülünce ayrışıyordu)
           var k = new URLSearchParams(location.search).get('sira') || 'genel';
@@ -384,8 +436,7 @@
         }
       });
       if (k && Veri.katlar(D).indexOf(k) >= 0) sira = k;
-      $('b-ozet').textContent =
-        tam(d.places.length) + ' burgerci, ' + tam(d.stats.reviews_total) + ' Google yorumuna göre.';
+      Ortak.altYaz(d);
       if (d.stats && d.stats.tasted) {
         $('b-not').firstElementChild.textContent = 'Şimdiye kadar ' + tam(d.stats.tasted) + ' mekanı tattık.';
         $('b-not').lastElementChild.textContent = 'Kalanların puanı AI analizi.';

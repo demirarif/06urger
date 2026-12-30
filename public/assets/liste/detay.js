@@ -2,6 +2,7 @@
    Detay.kur(D, ayar)     liste gelince bir kez çağrılır. ayar:
      adres()              pencere kapanınca gidilecek adres (listenin ya da haritanın kendisi)
      odak(slug)           doğrudan /m/... ile gelindiyse kapanınca odağın döneceği öğe
+     acik(slug)           pencere açılınca mekanla, kapanınca null ile çağrılır (satır işaretli kalsın diye)
      yol()                adres değişip pencere kapanırken sayfanın kendi işi
      haritada(slug, n)    harita sayfasında: "Haritada göster" sayfayı yenilemeden götürür
    Detay.ac(slug), Detay.kapat(), Detay.yolIsle()   aç, kapat, adresteki mekanı aç
@@ -29,6 +30,7 @@
         (gecmis === false && document.activeElement === document.body && A.odak && A.odak(slug)) ||
         document.activeElement;
     acik = slug;
+    if (A.acik) A.acik(slug);
     c.classList.remove('dolu');
     c.innerHTML = DetayIc.yaz(D, p);
     c.hidden = false;
@@ -51,6 +53,8 @@
       cik();
     });
     $('d-paylas').addEventListener('click', function () {
+      var bitti = Ortak.mesgul(this, 'Hazırlanıyor');
+      Paylas.yukle().then(bitti.bind(null, null), bitti.bind(null, null));
       Paylas.ac({ kind: 'place', slug: slug, data: D });
     });
     if (A.haritada)
@@ -79,11 +83,11 @@
     if (!u) return;
     var t = c.getBoundingClientRect().top,
       alt = u.getBoundingClientRect().bottom - t,
-      koyu = alt > 44;
+      koyu = alt > 40;
     c.style.setProperty('--sinir', Math.max(0, Math.round(alt)) + 'px'); // kaydırma çubuğunun arkası da maviyle biter
     o.classList.toggle('koyu', koyu);
     k.classList.toggle('koyu', koyu);
-    var v = c.querySelector('.d-bas').getBoundingClientRect().bottom - t < 60;
+    var v = $('d-ad').getBoundingClientRect().bottom - t < 40;
     o.classList.toggle('var', v);
     c.classList.toggle('ozetli', v);
     c.classList.toggle('mavide', koyu);
@@ -141,6 +145,7 @@
   function kapat() {
     if (!acik) return;
     acik = null;
+    if (A.acik) A.acik(null);
     var c = $('detay');
     c.classList.remove('acik');
     $('golge').classList.remove('acik');

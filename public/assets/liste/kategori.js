@@ -8,6 +8,7 @@
   'use strict';
   var $ = Ortak.id,
     esc = Ortak.esc,
+    KISA = { fiyat: 'Fiyat performans' }, // çubukta yeri dar olan ad; tam adı listenin üstünde yazar
     hazir = false; // liste gelene kadar çubuk görünmez
   function yaz(D, sira) {
     hazir = true;
@@ -26,7 +27,7 @@
             ' aria-hidden="true" style="--n:' +
             (Veri.IKON[key] == null ? 1 : Veri.IKON[key]) +
             '"></i><span>' +
-            esc(Veri.KAT[key] || c.short || c.label) +
+            esc(KISA[key] || Veri.KAT[key] || c.short || c.label) +
             '</span></button>'
           );
         })
@@ -109,24 +110,5 @@
   $('ara').addEventListener('blur', function () {
     setTimeout(dockGor, 80);
   }); // telefonda klavye açıkken çubuk listenin önünde durmaz
-  /* imlece yakın simge büyür, komşuları da biraz */
-  $('dock').addEventListener(
-    'pointermove',
-    function (e) {
-      if (e.pointerType === 'mouse' && !$('sekmeler').classList.contains('bir'))
-        Array.prototype.forEach.call(this.querySelectorAll('.sekme'), function (s) {
-          var r = s.getBoundingClientRect(),
-            u = (e.clientX - r.left - r.width / 2) / 84;
-          s.firstChild.style.setProperty('--b', (1 + 0.44 * Math.exp(-u * u)).toFixed(3));
-        });
-    },
-    { passive: true }
-  );
-  $('dock').addEventListener('pointerleave', function () {
-    Array.prototype.forEach.call(this.querySelectorAll('.sekme i'), function (i) {
-      i.style.removeProperty('--b');
-    });
-  });
-
   window.Kategori = { yaz: yaz, sec: sec, iz: dockIz, kaydir: kaydir, sigdir: sekmeOk, gor: dockGor };
 })();
