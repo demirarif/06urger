@@ -37,12 +37,12 @@
       head(
         'Pano',
         'Merhaba ' + esc(adim()) + '. Bugün nereye gidiyoruz?',
-        '<a class="ad-btn" href="' +
+        '<a class="dugme ikincil" href="' +
           esc(S.site) +
-          '/" target="_blank" rel="noopener">Siteyi aç</a><a class="ad-btn" href="#/paylas">Paylaş</a>'
+          '/" target="_blank" rel="noopener">Siteyi aç</a><a class="dugme ikincil" href="#/paylas">Paylaş</a>'
       ) +
-        '<section class="ad-hero"><div><h2>Ziyarete başla</h2><p>Mekanı seç; ne çekeceğini adım adım söyleyelim, puanını ve yorumunu orada yaz.</p></div>' +
-        '<div class="ad-heroact"><a class="ad-btn ad-btn--ana ad-btn--buyuk" href="#/ziyaret">Ziyarete başla</a><a class="ad-btn ad-btn--buyuk" href="#/mekan/yeni">Yeni mekan</a></div></section>' +
+        '<section class="ad-hero koyuda"><div><h2>Ziyarete başla</h2><p>Mekanı seç; ne çekeceğini adım adım söyleyelim, puanını ve yorumunu orada yaz.</p></div>' +
+        '<div class="ad-heroact"><a class="dugme b" href="#/ziyaret">Ziyarete başla</a><a class="dugme ikincil b" href="#/mekan/yeni">Yeni mekan</a></div></section>' +
         '<section class="ad-stats">' +
         stat(pub.length, 'Yayında') +
         stat(draft, 'Taslak') +
@@ -64,7 +64,7 @@
                   '</a><div class="ad-chips">' +
                   chips(p) +
                   '</div></div>' +
-                  '<a class="ad-btn ad-btn--kucuk ad-btn--ana" href="#/ziyaret/' +
+                  '<a class="dugme k" href="#/ziyaret/' +
                   p.id +
                   '">Çek</a></li>'
                 );

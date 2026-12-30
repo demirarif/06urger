@@ -1,0 +1,100 @@
+/* Onay penceresi (panel/sor.js) ve telefonda alttan açılan çekmece: ikisi de <dialog>, sayfanın üstünde durur. */
+.sor,
+.ad-diger {
+  width: min(440px, calc(100vw - 28px));
+  max-width: none;
+  margin: auto;
+  border: 0;
+  border-radius: var(--pencere);
+  background: var(--tuy);
+  color: var(--murekkep);
+  box-shadow: 0 34px 70px -24px rgba(3, 20, 44, 0.7);
+  overscroll-behavior: contain;
+}
+.sor {
+  padding: 28px;
+}
+.sor::backdrop,
+.ad-diger::backdrop {
+  background: rgba(8, 38, 72, 0.5);
+}
+.sor[open],
+.ad-diger[open] {
+  animation: sor-gel var(--t3) var(--cik);
+}
+@keyframes sor-gel {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.sor h2 {
+  font-size: var(--y-3);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.sor p {
+  margin-top: 10px;
+  font-size: var(--m-2);
+  text-wrap: pretty;
+}
+.sor-alt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+.sor-alt .dugme {
+  flex: 1 1 auto;
+}
+
+/* çekmece: ekranın alt kenarına oturur, satırları başparmağın altındadır */
+.ad-diger {
+  width: 100%;
+  margin: auto 0 0;
+  padding: 10px 14px calc(14px + env(safe-area-inset-bottom));
+  border-radius: var(--pencere) var(--pencere) 0 0;
+}
+.ad-diger a,
+.ad-diger button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--kose);
+  background: none;
+  font: 600 var(--m-2)/1.2 var(--metin);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ad-diger a:active,
+.ad-diger button:active {
+  background: rgba(27, 29, 36, 0.07);
+}
+.ad-diger a.is-on {
+  color: var(--mavi);
+  background: rgba(13, 78, 146, 0.08);
+}
+.ad-diger small {
+  margin-left: auto;
+  color: var(--yazi-2);
+  font-size: var(--m-4);
+  font-weight: 600;
+}
+.ad-diger:focus {
+  outline: 0;
+}
+.ad-diger :focus-visible {
+  outline-offset: -3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sor[open],
+  .ad-diger[open] {
+    animation: none;
+  }
+}

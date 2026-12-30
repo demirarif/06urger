@@ -1,99 +1,89 @@
 /* 06urger yönetim panelinin kendi renkleri ve ölçüleri; ortak olanlar ortak/jeton.css'te. */
 :root {
-  --soluk: rgba(27, 29, 36, 0.76);
+  --soluk: var(--yazi-2);
   --duman: rgba(27, 29, 36, 0.08);
   --duman-2: rgba(27, 29, 36, 0.15);
   --cizgi-2: rgba(27, 29, 36, 0.4);
   --yesil: #35701f;
-  --kirmizi: #b2301a;
   --r: 14px;
   --gecis: 160ms ease;
-  --kart: 0 0 0 1px rgba(27, 29, 36, 0.06), 0 18px 34px -26px rgba(8, 38, 72, 0.5);
+  --kart: inset 0 0 0 1px rgba(27, 29, 36, 0.07); /* kartın yalnızca çizgisi vardır, gölgesi yoktur */
+  --yan-en: 232px; /* .ad-side */
+  --cubuk-boy: 64px; /* .ad-alt, telefondaki alt çubuk */
   font-synthesis: none; /* Gloock tek kalınlıkta: sahte kalın üretilmesin */
 }
 
 /* ---------- yazı boyları: hepsi burada ----------
    Adlar göreve göredir, değere göre değil; boyu burada değiştir, sayfanın kuralına dokunma. Yanındaki not kullanıldığı seçicidir.
+   Değerler ortak/jeton.css'teki basamaklara bakar: Gloock --y-, Newsreader --m-.
    -dar telefonda ya da dik ekranda, -orta ara genişlikte, -kisa ve -yatik alçak ekranda geçerli olan boydur. */
 :root {
-  /* taban, düğme, alan */
-  --y-p-metin: 17px; /* body */
-  --y-p-kucuk: 16px; /* .ad-kucuk */
+  /* taban, alan */
+  --y-p-metin: var(--m-2); /* body */
+  --y-p-kucuk: var(--m-3); /* .ad-kucuk */
   --y-p-logo-yazi: 28px; /* .ad-logo-fallback */
-  --y-p-giris-baslik: 34px; /* .ad-authcard h1 */
-  --y-p-dugme: 17px; /* .ad-btn */
-  --y-p-dugme-kucuk: 16px; /* .ad-btn--kucuk */
-  --y-p-dugme-buyuk: 23px; /* .ad-btn--buyuk */
-  --y-p-dugme-dev: 23px; /* .ad-btn--dev */
-  --y-p-alan-not: 16px; /* .ad-field small */
-  --y-p-alan: 18px; /* input:not([type]), input … */
+  --y-p-giris-baslik: var(--y-3); /* .ad-authcard h1 */
+  --y-p-alan-not: var(--m-4); /* .ad-field small */
+  --y-p-alan: var(--m-2); /* input, select, textarea */
 
   /* menü, sayfa başlığı, kart */
-  --y-p-marka-alt: 24px; /* .ad-brand > span:last-child */
-  --y-p-menu: 18px; /* .ad-nav a */
-  --y-p-menu-dar: min(14.5px, 3.4vw); /* .ad-nav a · (max-width: 860px) */
-  --y-p-baslik: clamp(38px, 4.6vw, 62px); /* .ad-head h1 */
-  --y-p-kart-baslik: 26px; /* .ad-card h2 */
+  --y-p-marka-alt: var(--m-3); /* .ad-brand > span:last-child */
+  --y-p-menu: var(--m-3); /* .ad-nav a, .ad-sidefoot a */
+  --y-p-menu-sayi: var(--m-4); /* .ad-nav small */
+  --y-p-menu-dar: var(--m-4); /* .ad-alt */
+  --y-p-baslik: clamp(28px, 25px + 0.75vw, 38px); /* .ad-head h1 */
+  --y-p-kart-baslik: var(--y-4); /* .ad-card h2 */
 
   /* listeler */
-  --y-p-satir-sira: 21px; /* .ad-rank */
-  --y-p-satir-ad: 21px; /* .ad-rowname */
-  --y-p-satir-puan: 26px; /* .ad-total */
-  --y-p-etiket: 15.5px; /* .ad-chip, .ad-badge, .ad-kind */
+  --y-p-satir-sira: var(--m-3); /* .ad-rank, .mk-no */
+  --y-p-satir-ad: var(--m-2); /* .ad-rowname, .mk-ad b */
+  --y-p-satir-puan: var(--y-4); /* .ad-total, .mk-puan */
+  --y-p-etiket: var(--m-4); /* .ad-chip, .ad-badge, .ad-kind, .ad-hal */
 
   /* pano, misafirler, ayarlar, çekim listesi */
-  --y-p-pano-baslik: clamp(32px, 3.6vw, 46px); /* .ad-hero h2 */
-  --y-p-pano-sayi: 44px; /* .ad-stat b */
-  --y-p-pano-yazi: 27px; /* .ad-stat.is-kucuk b */
-  --y-p-pano-yazi-dar: 22px; /* .ad-stat.is-kucuk b · (max-width: 860px) */
-  --y-p-kod: 27px; /* .ad-kod, .ad-kodform input.ad-kod */
-  --y-p-logo-secim: 17px; /* .ad-logolar button */
-  --y-p-ipucu-ok: 24px; /* .ad-tipbox summary::after */
+  --y-p-pano-baslik: var(--y-2); /* .ad-hero h2 */
+  --y-p-pano-sayi: var(--y-2); /* .ad-stat b */
+  --y-p-pano-yazi: var(--y-4); /* .ad-stat.is-kucuk b */
+  --y-p-kod: var(--y-4); /* .ad-kod, .ad-kodform input.ad-kod */
+  --y-p-logo-secim: var(--m-3); /* .ad-logolar button */
 
   /* puanlama */
-  --y-p-kriter-not: 16px; /* .ad-scoredesc */
-  --y-p-kriter-sayi: 21px; /* .ad-scorectl input[type='number'] */
-  --y-p-kaynak-puan: 22px; /* .ad-kaynak b, .ad-ai b */
-  --y-p-altbaslik: 22px; /* .ad-altbaslik */
-  --y-p-not-ad: 21px; /* .ad-notad */
-  --y-p-not-sayi: 24px; /* .ad-not input[type='number'] */
-  --y-p-not-dugme: 28px; /* .ad-not button */
-  --y-p-ai-ok: 26px; /* .ad-ai summary::after */
-  --y-p-toplam: 74px; /* .ad-totalnum */
-  --y-p-toplam-dar: 44px; /* .ad-scorewrap .ad-totalnum · (max-width: 860px) */
-  --y-p-toplam-not: 16px; /* .ad-totalbox small, .vz-canli small */
-  --y-p-ben: 16px; /* .ad-ben */
-  --y-p-veren-puan: 18px; /* .ad-verenler b */
+  --y-p-kriter-not: var(--m-4); /* .ad-scoredesc */
+  --y-p-kriter-sayi: var(--y-5); /* .ad-scorectl input[type='number'] */
+  --y-p-kaynak-puan: var(--y-4); /* .ad-kaynak b, .ad-ai b */
+  --y-p-altbaslik: var(--y-4); /* .ad-altbaslik */
+  --y-p-not-ad: var(--m-2); /* .ad-notad */
+  --y-p-not-sayi: var(--y-4); /* .ad-not input[type='number'] */
+  --y-p-toplam: var(--y-1); /* .ad-totalnum */
+  --y-p-toplam-dar: 26px; /* .ad-scorewrap .ad-totalnum · (max-width: 860px) */
+  --y-p-toplam-not: var(--m-4); /* .ad-totalbox small */
+  --y-p-ben: var(--m-4); /* .ad-ben */
+  --y-p-veren-ad: var(--m-2); /* .ad-verenler b */
 
   /* fotoğraf ve video */
-  --y-p-medya-baslik: 20px; /* .ad-mediahead h3 */
-  --y-p-medya-sil: 15px; /* .ad-thumb button */
+  --y-p-medya-baslik: var(--m-2); /* .ad-mediahead h3 */
 
   /* mekan düzenleme */
-  --y-p-fiyat-baslik: 21px; /* .ad-fiyat legend */
-  --y-p-fiyat-not: 16px; /* .ad-fiyat small */
-  --y-p-form-not: 16px; /* .ad-form > small */
+  --y-p-ed-ad: var(--y-3); /* .ed-ad b */
+  --y-p-ed-ad-dar: var(--y-4); /* .ed-ad b · (max-width: 860px) */
+  --y-p-fiyat-baslik: var(--m-2); /* .ad-fiyat legend */
+  --y-p-fiyat-not: var(--m-4); /* .ad-fiyat small */
+  --y-p-form-not: var(--m-4); /* .ad-form > small */
 
   /* ziyaret modu */
-  --y-p-ziyaret-kapat: 17px; /* .vz-x */
-  --y-p-ziyaret-ad: 20px; /* .vz-title b */
-  --y-p-ziyaret-adim: 22px; /* .vz-count */
-  --y-p-ziyaret-baslik: clamp(36px, 10vw, 56px); /* .vz-h */
-  --y-p-ziyaret-ipucu: 19px; /* .vz-hint */
+  --y-p-ziyaret-ad: var(--y-5); /* .vz-title b */
+  --y-p-ziyaret-adim: var(--m-2); /* .vz-count */
+  --y-p-ziyaret-baslik: var(--y-2); /* .vz-h */
+  --y-p-ziyaret-ipucu: var(--m-2); /* .vz-hint */
   --y-p-ziyaret-telefon: 14px; /* .vz-phone em */
-  --y-p-ziyaret-tik: 16px; /* .vz-tips input:checked + i::after */
-  --y-p-ziyaret-cekim: min(23px, 4.4vw); /* .vz-actions .ad-btn--dev */
-  --y-p-ziyaret-dugme: 18px; /* .vz-foot .ad-btn */
-  --y-p-ziyaret-toplam: 40px; /* .vz-canli b */
-  --y-p-ziyaret-kriter-not: 17px; /* .vz .ad-not .ad-scoredesc */
-  --y-p-ziyaret-mekan: 21px; /* .vz-pick b */
-  --y-p-ziyaret-eksik: 22px; /* .vz-miss h2 */
+  --y-p-ziyaret-toplam: 24px; /* .vz-canli b */
+  --y-p-ziyaret-kriter-not: var(--m-3); /* .vz .ad-not .ad-scoredesc */
+  --y-p-ziyaret-mekan: var(--y-5); /* .vz-pick b */
+  --y-p-ziyaret-eksik: var(--y-4); /* .vz-miss h2 */
 
-  /* bölüm boşlukları ve kontrol boyları */
-  --boy-p-dugme: 46px; /* .ad-btn */
-  --boy-p-alan: 50px; /* input:not([type]), input … */
-  --bosluk-p-sayfa: 34px clamp(16px, 4vw, 52px) 80px; /* .ad-main */
-  --bosluk-p-sayfa-dar: 20px 14px 170px; /* .ad-main · (max-width: 860px) */
-  --bosluk-p-kart: 24px 28px; /* .ad-card */
+  /* bölüm boşlukları */
+  --bosluk-p-sayfa: 32px var(--ic) 96px; /* .ad-main */
+  --bosluk-p-sayfa-dar: 20px 14px calc(var(--cubuk-boy) + 56px + env(safe-area-inset-bottom)); /* .ad-main · (max-width: 860px): son satır çubuğun üstünde kalır */
+  --bosluk-p-kart: var(--kutu-ic); /* .ad-card */
   --bosluk-p-kart-dar: 20px 18px; /* .ad-card · (max-width: 860px) */
 }

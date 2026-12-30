@@ -1,5 +1,5 @@
-/* Panelin kabuğu: menü, sayfa başlığı, adrese göre ekran seçme (route).
-   @gerek panel/cekirdek */
+/* Panelin kabuğu: yan menü, telefonda alt çubuk ve Diğer çekmecesi, sayfa başlığı, adrese göre ekran seçme (route).
+   @gerek panel/cekirdek panel/sor ortak/ortak */
 (function () {
   'use strict';
   var P = Panel,
@@ -12,69 +12,153 @@
     sahip = P.sahip,
     adim = P.adim,
     slot = P.slot,
-    missing = P.missing;
+    missing = P.missing,
+    tattik = P.tattik,
+    ik = Ortak.ik;
 
+  /* Bölümler. say: satırın sonundaki sessiz sayı; 0 ise yazılmaz. sahip: yalnızca sahip görür */
   var NAV = [
-    { id: 'pano', label: 'Pano', icon: '<path d="M3 3h8v10H3zM13 3h8v6h-8zM13 11h8v10h-8zM3 15h8v6H3z"/>' },
+    { id: 'pano', ad: 'Pano', ik: 'pano' },
     {
       id: 'mekanlar',
-      label: 'Mekanlar',
-      kisa: 'Mekan',
-      icon: '<path d="M4 9c0-4 3.6-6 8-6s8 2 8 6H4zM3 11h18v3H3zM4 16h16c0 3-2 5-4 5H8c-2 0-4-2-4-5z"/>'
+      ad: 'Mekanlar',
+      ik: 'burger',
+      ne: 'taslak',
+      say: function (l) {
+        return l.filter(function (p) {
+          return p.status !== 'yayinda';
+        }).length;
+      }
     },
     {
       id: 'cekim',
-      label: 'Çekim listesi',
-      kisa: 'Çekim',
-      icon: '<path d="M3 6h12a2 2 0 0 1 2 2v1.5l4-2.5v10l-4-2.5V16a2 2 0 0 1-2 2H3z"/>'
+      ad: 'Çekim listesi',
+      ik: 'cekim',
+      ne: 'mekanda zorunlu dosya eksik',
+      say: function (l) {
+        return l.filter(function (p) {
+          return missing(p).length;
+        }).length;
+      }
     },
-    { id: 'paylas', label: 'Paylaş', icon: '<path d="M12 2l6 6h-4v8h-4V8H6zM3 13h4v5h10v-5h4v9H3z"/>' },
+    { id: 'paylas', ad: 'Paylaş', ik: 'paylas' },
     {
       id: 'misafirler',
-      label: 'Misafirler',
-      kisa: 'Misafir',
+      ad: 'Misafirler',
+      ik: 'kisiler',
       sahip: true,
-      icon: '<path d="M9 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM1 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5zM16 5.2a3.5 3.5 0 0 1 0 6.6zM18.6 20H23c0-3-1.9-5.2-5-6 .4 1.5.6 3.7.6 6z"/>'
+      ne: 'misafir notu ortalamada değil',
+      say: function (l) {
+        return l.reduce(function (n, p) {
+          return (
+            n +
+            (p.puanlar || []).filter(function (x) {
+              return x.tur === 'misafir' && !x.dahil;
+            }).length
+          );
+        }, 0);
+      }
     },
-    {
-      id: 'ayarlar',
-      label: 'Ayarlar',
-      icon: '<path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 4l-2.2-.9.3-2.4-2.3-.9-1-2.2-2.4.4L12 2l-1.4 2-2.4-.4-1 2.2-2.3.9.3 2.4L3 12l2.2.9-.3 2.4 2.3.9 1 2.2 2.4-.4L12 22l1.4-2 2.4.4 1-2.2 2.3-.9-.3-2.4z" fill-rule="evenodd"/>'
-    }
+    { id: 'ayarlar', ad: 'Ayarlar', ik: 'ayar' }
   ];
+  /* Telefondaki çubukta duranlar; ötekiler Diğer çekmecesinde */
+  var CUBUK = ['pano', 'mekanlar', 'paylas'];
+  function bolum(n, boy) {
+    return (
+      '<a href="#/' +
+      n.id +
+      '" data-nav="' +
+      n.id +
+      '" aria-label="' +
+      n.ad +
+      '" title="' +
+      n.ad +
+      '">' +
+      ik(n.ik, boy) +
+      '<span>' +
+      n.ad +
+      '</span>' +
+      (n.say ? '<small data-say="' + n.id + '"></small>' : '') +
+      '</a>'
+    );
+  }
   function renderShell() {
+    var l = NAV.filter(function (n) {
+        return !n.sahip || sahip();
+      }),
+      site = esc(S.site) + '/" target="_blank" rel="noopener"';
+    function cubuktan(id) {
+      return bolum(
+        l.filter(function (n) {
+          return n.id === id;
+        })[0],
+        'b'
+      ).replace(/<small.*<\/small>/, '');
+    }
     app.className = 'ad-shell';
     app.innerHTML =
-      '<aside class="ad-side"><a class="ad-brand" href="#/pano" aria-label="06urger yönetim">' +
-      logo(44, true) +
+      '<aside class="ad-side koyuda"><a class="ad-brand" href="#/pano" aria-label="06urger yönetim">' +
+      logo(40, true) +
       '<span>Yönetim</span></a>' +
+      '<a class="dugme ad-basla" href="#/ziyaret" title="Ziyarete başla">' +
+      ik('ziyaret') +
+      '<span>Ziyarete başla</span></a>' +
       '<nav class="ad-nav" aria-label="Bölümler">' +
-      NAV.filter(function (n) {
-        return !n.sahip || sahip();
-      })
+      l
         .map(function (n) {
-          return (
-            '<a href="#/' +
-            n.id +
-            '" data-nav="' +
-            n.id +
-            '"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">' +
-            n.icon +
-            '</svg><span' +
-            (n.kisa ? ' data-kisa="' + n.kisa + '"' : '') +
-            '><span>' +
-            n.label +
-            '</span></span></a>'
-          );
+          return bolum(n);
         })
         .join('') +
       '</nav>' +
-      '<div class="ad-sidefoot"><span class="ad-soluk">' +
+      '<div class="ad-sidefoot"><span class="ad-kim">' +
       esc(adim()) +
-      '</span><a class="ad-link" href="' +
-      esc(S.site) +
-      '/" target="_blank" rel="noopener">Siteyi aç</a></div></aside>' +
-      '<main class="ad-main" id="main" tabindex="-1"></main>';
+      '</span><a href="' +
+      site +
+      ' title="Siteyi aç">' +
+      ik('dis') +
+      '<span>Siteyi aç</span></a><button type="button" data-cikis title="Çıkış">' +
+      ik('cikis') +
+      '<span>Çıkış</span></button></div></aside>' +
+      '<main class="ad-main" id="main" tabindex="-1"></main>' +
+      '<nav class="ad-alt cam koyu" aria-label="Bölümler">' +
+      cubuktan(CUBUK[0]) +
+      cubuktan(CUBUK[1]) +
+      '<a class="ad-alt-ana" href="#/ziyaret"><i>' +
+      ik('ziyaret', 'bb') +
+      '</i><span>Ziyaret</span></a>' +
+      cubuktan(CUBUK[2]) +
+      '<button type="button" id="diger" aria-haspopup="dialog">' +
+      ik('liste', 'b') +
+      '<span>Diğer</span></button></nav>' +
+      '<dialog class="ad-diger" id="diger-p" tabindex="-1" aria-label="Diğer bölümler">' +
+      l
+        .filter(function (n) {
+          return CUBUK.indexOf(n.id) < 0;
+        })
+        .map(function (n) {
+          return bolum(n, 'b');
+        })
+        .join('') +
+      '<a href="' +
+      site +
+      '>' +
+      ik('dis', 'b') +
+      '<span>Siteyi aç</span></a><button type="button" data-cikis>' +
+      ik('cikis', 'b') +
+      '<span>Çıkış</span></button></dialog>';
+    var p = $('#diger-p');
+    $('#diger').addEventListener('click', function () {
+      p.showModal();
+      p.focus(); // ilk satır seçili görünmesin
+    });
+    p.addEventListener('click', function () {
+      p.close();
+    }); // satıra da pencerenin dışına da basınca kapanır
+    $$('[data-cikis]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        P.cikis();
+      });
+    });
   }
   function setNav(id) {
     $$('[data-nav]').forEach(function (a) {
@@ -83,7 +167,22 @@
       if (on) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
+    $('#diger').classList.toggle('is-on', CUBUK.indexOf(id) < 0);
+    NAV.forEach(function (n) {
+      if (!n.say) return;
+      var k = n.say(S.ov.places);
+      $$('[data-say="' + n.id + '"]').forEach(function (e) {
+        e.textContent = k || '';
+        e.title = k ? k + ' ' + n.ne : '';
+      });
+    });
   }
+  /* Klavye açıkken telefonun alt çubuğu çekilir: yazılan alanın üstünde durmasın. scale: iki parmakla büyütme klavye sanılmasın */
+  var gor = window.visualViewport;
+  if (gor)
+    gor.addEventListener('resize', function () {
+      document.body.classList.toggle('ad-klavye', gor.height * gor.scale < window.innerHeight * 0.7);
+    });
   function main(html) {
     var m = $('#main');
     m.innerHTML = html;
@@ -109,10 +208,18 @@
       })
       .join('');
   }
+  /* mekanın hali: Tattık (sitedeki etiket), Yayında ya da Taslak */
   function statusBadge(p) {
-    return p.status === 'yayinda'
-      ? '<span class="ad-badge ad-badge--ok">Yayında</span>'
-      : '<span class="ad-badge">Taslak</span>';
+    return p.status !== 'yayinda'
+      ? '<span class="ad-hal">Taslak</span>'
+      : tattik(p)
+        ? '<small class="s-tat">' + ik('onay') + 'Tattık</small>'
+        : '<span class="ad-hal is-yayin">Yayında</span>';
+  }
+
+  /* Kaydedilmemiş değişiklik varken telefonda alt çubuğun yerini kaydetme çubuğu alır (duzenle.css) */
+  function kayitVar() {
+    document.body.classList.toggle('ad-kayit', S.dirty && /^#\/mekan\//.test(location.hash));
   }
 
   /* ---------- yönlendirme ---------- */
@@ -127,17 +234,29 @@
       /^#\/mekan\//.test(S.lastHash) &&
       !/^#\/ziyaret/.test(location.hash)
     ) {
-      if (!confirm('Kaydedilmemiş değişiklikler var. Çıkmak istiyor musun?')) {
-        var back = S.lastHash;
-        S.lastHash = '';
-        location.hash = back;
-        S.lastHash = back;
-        return;
-      }
-      S.dirty = false;
-      S.draft = null;
+      var hedef = location.hash;
+      history.replaceState(null, '', S.lastHash); // karar verilene kadar ekran ve adres yerinde kalır
+      Sor({
+        baslik: 'Değişiklikler kaydedilmedi.',
+        yazi: 'Çıkarsan yazdıkların gider.',
+        evet: 'Kaydet',
+        hayir: 'Kaydetmeden çık',
+        odak: 'evet'
+      }).then(function (c) {
+        if (c === 'evet')
+          P.saveDraft().then(function () {
+            if (!S.dirty) location.hash = hedef;
+          });
+        if (c !== 'hayir') return;
+        S.dirty = false;
+        S.draft = null;
+        location.hash = hedef;
+      });
+      return;
     }
     S.lastHash = location.hash;
+    if ($('#diger-p').open) $('#diger-p').close();
+    kayitVar();
     P.studyoKapat();
     if (parts[0] !== 'ziyaret') P.closeVisit(true);
     if (parts[0] === 'mekanlar') {
@@ -180,4 +299,5 @@
   P.head = head;
   P.chips = chips;
   P.statusBadge = statusBadge;
+  P.kayitVar = kayitVar;
 })();
