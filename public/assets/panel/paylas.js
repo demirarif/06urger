@@ -31,6 +31,7 @@
     'google',
     'instagram',
     'logo',
+    'logo_url',
     'branches',
     'ziyaret_tarihi',
     'updated_at'

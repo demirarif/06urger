@@ -478,7 +478,7 @@
       if (!T_().foto) return '<p class="ts-not">Bu tasarımda fotoğraf yok.</p>';
       if (!f)
         h +=
-          '<p class="ts-not">Fotoğraf ekle. Eklemezsen mekanın logosu ve sokakları çizilir.</p><button type="button" class="dugme ikincil" data-is="fotosec">' +
+          '<p class="ts-not">Kendi hamburger fotoğrafını ekle. Eklemezsen mekanın logosu ve sokakları çizilir.</p><button type="button" class="dugme ikincil" data-is="fotosec">' +
           ik('foto') +
           '<span>Fotoğraf ekle</span></button><p class="ts-not ts-genis">Dosyayı sahneye sürükleyebilir ya da Ctrl V ile yapıştırabilirsin.</p>';
       else {
@@ -489,7 +489,7 @@
           ik('sil') +
           '<span>Kaldır</span></button><button type="button" class="dugme ikincil k" data-is="cevir">' +
           ik('dondur') +
-          '<span>Çevir</span></button></div>';
+          '<span>Çevir</span></button></div><p class="ts-not">Yerini görselin üstünde sürükleyerek ayarla.</p>';
         if (T_().cerceve && !f.kes) h += secim('cerceve', 'Çerçeve', CERCEVE, f.cerceve);
         h += surgu('yakinlik', 'Yakınlık', 100, 400, Math.round(f.z * 100), '%');
         if (!f.kes)
