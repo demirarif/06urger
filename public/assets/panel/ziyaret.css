@@ -271,6 +271,19 @@
 .vz-foot [data-vb] {
   flex: none;
 }
+/* alçak bilgisayar penceresi: çekim düğmeleri sabit şeridin altına girmesin, bildirim üstlerine gelmesin */
+@media (min-width: 861px) and (max-height: 800px) {
+  .vz-body {
+    gap: 10px;
+    padding-top: 14px;
+  }
+  .vz-guide {
+    padding-block: 14px;
+  }
+  body.vz-open .bildirim {
+    bottom: 188px;
+  }
+}
 /* canlı toplam: düğmelerin üstünde tek satır, puanlanan kriterin yerini yemesin */
 .vz-canli {
   flex: 1 0 100%;

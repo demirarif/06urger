@@ -23,7 +23,7 @@
 }
 .pn-durak h2 {
   font-size: var(--y-p-pano-baslik);
-  line-height: 1.25;
+  line-height: 1.35;
   letter-spacing: var(--a-2);
   overflow-wrap: anywhere;
 }

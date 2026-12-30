@@ -489,8 +489,12 @@
 
 @media (max-width: 1180px) and (min-width: 861px) {
   .ts-kok {
+    --ts-pay: 240px; /* düğmeler burada iki satır */
     grid-template-columns: 340px minmax(0, 1fr);
     gap: var(--b6);
+  }
+  .ts-sahne:has(.ts-kareler:not([hidden])) {
+    --ts-pay: 296px;
   }
 }
 
