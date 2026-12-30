@@ -696,9 +696,6 @@ textarea.alan {
 .ad.l-m {
   opacity: 0;
 }
-.ad {
-  isolation: isolate;
-} /* arkasındaki gölge katmanı (.toplu .ad::before, kabuk.css) harflerin altında kalsın */
 
 /* Instagram düğmesi: <a class="dugme ikincil insta"><img src="/assets/img/insta.svg"><span>@ad</span></a>; renkli işaret düğmenin ucuna oturur */
 .dugme.insta {

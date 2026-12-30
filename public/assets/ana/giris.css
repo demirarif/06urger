@@ -5,6 +5,20 @@
   height: 710vh;
   height: 710svh;
 } /* 1 ekran giriş + 1 erime + 5,1 katmanlar; ana.js'teki EV ile birlikte değişir */
+/* hikaye bitip sabit ekran yukarı çekilirken yazılar ve burger logonun altına girmeden erir. Ekran sabit dururken erime yoktur, burgerin tepesi açık kalır:
+   parça sayfayla birlikte, ekranın altı kalkmaya başlarken gelir */
+.yol {
+  position: relative;
+}
+.yol > .erime {
+  --r: 13, 78, 146;
+  display: none;
+}
+.canli .yol > .erime {
+  display: block;
+  top: calc(100% - max(100vh, 460px) + var(--by) - 25px);
+  top: calc(100% - max(100lvh, 460px) + var(--by) - 25px);
+}
 .hero {
   position: relative;
   color: var(--murekkep);

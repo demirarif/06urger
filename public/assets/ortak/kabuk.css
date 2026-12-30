@@ -50,20 +50,45 @@ body[data-sayfa='ana'] .ust:not(.toplu) .logo {
   visibility: hidden;
 }
 
-/* altından yazı geçerken harfler karışmasın: adın çevresi zeminin renginde erir. Gölge ayrı katmanda durur ki bir harfinki yanındakinin üstüne düşmesin */
-.toplu .ad::before {
-  content: 'urger';
-  position: absolute;
-  z-index: -1;
-  left: 0;
-  top: 0;
-  color: transparent;
-  -webkit-text-stroke: 0;
-  text-shadow:
-    0 0 0.1em var(--zr, transparent),
-    0 0 0.22em var(--zr, transparent),
-    0 0 0.36em var(--zr, transparent),
-    0 0 0.5em var(--zr, transparent);
+/* iki bölümün sınırı logonun üstünden geçerken renk tam o çizgide değişir (ust.js: kes). Harflerin iki kopyası sınırda ayrılır: .l-a üstte, .l-m altta kalan
+   parçadır; 06'nın kenarı ile duvarları aynı çizgide iki renklidir. Renk solarak değişmez, yoksa harfin yarısı bir an yanlış zeminde kalır.
+   Harflerin çevresinde zemin renginde hale yok: sınırda öteki zeminin rengi parlıyordu, altlarından geçen her şey zaten .erime ile eriyor */
+.logo .ad {
+  transition:
+    font-size 0.6s var(--cik),
+    margin 0.6s var(--cik);
+}
+.logo .am i {
+  transition: none;
+}
+.logo.kesik .l-a {
+  clip-path: inset(-9px -9px calc(100% - var(--k)) -9px);
+}
+.logo.kesik .l-m {
+  opacity: 1;
+  clip-path: inset(var(--k) -9px -9px -9px);
+}
+.logo.kesik.koyu .l-m {
+  color: var(--mavi);
+}
+.logo {
+  --rim-2: var(--mavi);
+  --duvar-2: #0a3c73;
+  --duvar-k2: #072d57;
+}
+.logo.sari {
+  --rim-2: var(--kehribar);
+  --duvar-2: #a8690f;
+  --duvar-k2: #86520a;
+}
+.logo.kesik-on .am-on {
+  background: linear-gradient(var(--rim) var(--ko), var(--rim-2) var(--ko));
+}
+.logo.kesik-on .am-d1 {
+  background: linear-gradient(var(--duvar) var(--ko), var(--duvar-2) var(--ko));
+}
+.logo.kesik-on .am-d2 {
+  background: linear-gradient(var(--duvar-k) var(--ko), var(--duvar-k2) var(--ko));
 }
 .logo:focus-visible {
   outline-offset: 6px;
@@ -114,6 +139,15 @@ body[data-sayfa='ana'] .ust:not(.toplu) .logo {
 }
 [data-zemin='sut'] > .erime {
   --r: 255, 254, 250;
+}
+/* alt bölümde üstteki logo çekilmiştir, yalnızca menü düğmesi durur: orada yalnız sağ köşe erir, büyük logo ile slogan bütün kalır */
+.alt > .erime {
+  left: auto;
+  bottom: 0; /* sayfanın son bölümü: altına taşan pay sayfayı uzatırdı */
+  width: calc(var(--ic) + var(--ub) + 56px);
+  clip-path: inset(0);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 48px);
+  mask: linear-gradient(90deg, transparent, #000 48px);
 }
 .menu {
   position: relative;

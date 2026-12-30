@@ -17,6 +17,7 @@ body {
   display: flex;
 }
 .gecis a {
+  position: relative;
   flex: 1;
   display: flex;
   align-items: center;
@@ -68,6 +69,12 @@ body {
   }
   .gecis a + a:hover {
     background-color: #12406d;
+  }
+  .gecis a:hover > .erime {
+    --r: 255, 199, 87;
+  }
+  .gecis a + a:hover > .erime {
+    --r: 18, 64, 109;
   }
   .gecis a:hover i {
     transform: translateX(6px);

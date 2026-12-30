@@ -25,16 +25,18 @@
       sut: '#FFFEFA'
     },
     bolge = [],
+    kutu = [],
     bekle = false,
-    altlik = '',
-    altAm = d.querySelector('.alt .am');
+    altAm = d.querySelector('.alt .am'),
+    harf = logo.querySelector('.ad'),
+    isaret = logo.querySelector('.am');
   function sinif(el, ad, var_) {
     if (el.classList.contains(ad) !== var_) el.classList.toggle(ad, var_);
   }
 
-  /* logonun ve menünün altına gelen yazılar bölümün kendi renginde erir */
+  /* logonun ve menünün altına gelen her şey bölümün kendi renginde erir; ana sayfanın sabit ekranının erimesi index.html içinde (.yol > .erime) */
   Array.prototype.forEach.call(d.querySelectorAll('[data-zemin]'), function (b) {
-    if (b.matches('.hero, .harita, .alt, .alt-serit, .yok, .gecis a')) return;
+    if (b.matches('.hero, .alt-serit, .yok')) return;
     var e = d.createElement('span');
     e.className = 'erime';
     e.setAttribute('aria-hidden', 'true');
@@ -42,9 +44,16 @@
   });
 
   /* ---------- zemin ---------- */
+  function olc() {
+    // bölümlerin ekrandaki yeri kaydırma başına bir kez okunur
+    bolge = d.querySelectorAll('[data-zemin]');
+    kutu = Array.prototype.map.call(bolge, function (b) {
+      return b.getBoundingClientRect();
+    });
+  }
   function zemin(x, y) {
     for (var i = bolge.length - 1; i >= 0; i--) {
-      var r = bolge[i].getBoundingClientRect();
+      var r = kutu[i];
       if (x >= r.left && x < r.right && y >= r.top && y < r.bottom) return bolge[i].getAttribute('data-zemin');
     }
     return null;
@@ -52,12 +61,37 @@
   function koyu(z) {
     return z === 'mavi' || z === 'lacivert';
   }
+  function kehribar(z) {
+    return z === 'kehribar';
+  }
+  /* zemin sınırı logonun üstünden geçerken renk tam o çizgide değişir: üstte kalan parça üstteki zeminin, altta kalan alttakinin rengindedir.
+     nasil(zemin) harflerde koyu mu, kenarda kehribar mı diye bakar. Sınır logonun içinde değilse kesik sınıfı yoktur (kabuk.css) */
+  function kes(x, ust, boy, nasil, renk, kesik, yer) {
+    var a = ust,
+      b = ust + boy,
+      u = zemin(x, a),
+      v = zemin(x, b),
+      o;
+    if (!u || !v) {
+      u = v = u || v || zemin(x, ust + boy / 2);
+      if (!u) return;
+    }
+    sinif(logo, renk, nasil(u));
+    sinif(logo, kesik, nasil(u) !== nasil(v));
+    if (nasil(u) === nasil(v)) return;
+    while (b - a > 0.4) {
+      o = (a + b) / 2;
+      if (nasil(zemin(x, o)) === nasil(u)) a = o;
+      else b = o;
+    }
+    logo.style.setProperty(yer, (b - ust).toFixed(1) + 'px');
+  }
   function tazele() {
     bekle = false;
-    bolge = d.querySelectorAll('[data-zemin]');
+    olc();
     var y = window.scrollY,
       H = window.innerHeight,
-      camlar = d.querySelectorAll('[data-cam]'),
+      camlar = d.querySelectorAll('[data-cam]:not(.logo)'),
       oku = [],
       i,
       r,
@@ -70,25 +104,17 @@
       z = r.width
         ? zemin(
             r.left + r.width / 2,
-            camlar[i] === logo
-              ? r.top + r.height * 0.7
-              : camlar[i] === menu && menu.classList.contains('acik')
-                ? r.top + 24
-                : r.top + r.height / 2
+            camlar[i] === menu && menu.classList.contains('acik') ? r.top + 24 : r.top + r.height / 2
           )
         : null;
       oku.push(z);
     }
     ilk = zemin(window.innerWidth / 2, 1);
-    for (i = 0; i < camlar.length; i++)
-      if (oku[i]) {
-        sinif(camlar[i], 'koyu', koyu(oku[i]));
-        if (camlar[i] === logo && altlik !== oku[i]) {
-          altlik = oku[i];
-          logo.style.setProperty('--zr', altlik === 'sahne' ? 'transparent' : RENK[altlik]);
-          sinif(logo, 'sari', altlik === 'kehribar');
-        }
-      }
+    r = harf.getBoundingClientRect();
+    z = [logo.getBoundingClientRect(), isaret.offsetTop, isaret.offsetWidth, isaret.offsetHeight];
+    for (i = 0; i < camlar.length; i++) if (oku[i]) sinif(camlar[i], 'koyu', koyu(oku[i]));
+    kes(r.left + r.width / 2, r.top, r.height, koyu, 'koyu', 'kesik', '--k');
+    kes(z[0].left + z[2] / 2, z[0].top + z[1], z[3], kehribar, 'sari', 'kesik-on', '--ko');
     r = altAm && altAm.getBoundingClientRect();
     sinif(logo, 'altta', !!r && r.height > 0 && r.top + r.height * 0.4 < H); // alttaki büyük logo görününce üstteki çekilir, ekranda iki logo durmaz
     cubukBoya(H);
@@ -110,7 +136,7 @@
       z;
     if (window.innerWidth - W < 4) return;
     for (i = 0; i < bolge.length; i++) {
-      r = bolge[i].getBoundingClientRect();
+      r = kutu[i];
       if (r.right < W - 2) continue;
       if (r.top > 0 && r.top < H) s.push(Math.round(r.top));
       if (r.bottom > 0 && r.bottom < H) s.push(Math.round(r.bottom));
