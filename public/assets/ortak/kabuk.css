@@ -2,14 +2,13 @@
 
 /* ---------- üst köşe: logo barsız, kendi başına durur; menü camın içindedir ---------- */
 body {
-  --lh: clamp(60px, 4.9vw, 92px);
-  --lk: clamp(52px, 3.7vw, 70px);
+  --lh: clamp(52px, 3.9vw, 72px);
+  --lk: clamp(44px, 3.2vw, 58px);
   --ub: clamp(52px, 3.1vw, 62px);
   --ut: 24px;
 } /* logonun ilk boyu, kaydırınca boyu, menünün boyu, üstündeki boşluk */
 body[data-sayfa='ana'] {
-  --lh: clamp(72px, min(6.3vw, 12.6vh), 122px);
-  --lk: clamp(54px, 3.9vw, 74px);
+  --lh: clamp(60px, min(5.2vw, 10.6vh), 100px);
 }
 .ust {
   position: fixed;
@@ -18,9 +17,12 @@ body[data-sayfa='ana'] {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  padding: env(safe-area-inset-top) var(--kenar) 0;
+  padding: env(safe-area-inset-top) var(--ic) 0;
   pointer-events: none;
 }
+body[data-sayfa='ana'] .ust {
+  padding-inline: var(--kenar);
+} /* açılış ekranının yazılarıyla aynı hizada */
 .ust > * {
   pointer-events: auto;
 }
@@ -71,10 +73,11 @@ body[data-sayfa='ana'] .ust:not(.toplu) .logo {
   outline-color: var(--kehribar);
 }
 
-/* yazılar ekranın tepesine yaklaşınca zeminin renginde erir (ust.js her bölüme bir tane koyar) */
+/* yazılar ekranın tepesine yaklaşınca zeminin renginde erir (ust.js her bölüme bir tane koyar): harflerin 12 piksel altına kadar düz zemin, sonra 28 pikselde açılır */
 .erime {
   --r: 242, 240, 235;
-  --by: 138px;
+  --dolu: calc(var(--ut) + (var(--ub) - var(--lk)) / 2 + var(--lk) * 1.1953 + 12px);
+  --by: calc(var(--dolu) + 28px);
   position: absolute;
   z-index: 3;
   inset: 0 0 calc(var(--by) * -1);
@@ -89,9 +92,9 @@ body[data-sayfa='ana'] .ust:not(.toplu) .logo {
   height: var(--by);
   margin-top: calc(var(--by) * -1);
   background: linear-gradient(
-    rgba(var(--r), 0.99) 56%,
-    rgba(var(--r), 0.93) 68%,
-    rgba(var(--r), 0.5) 85%,
+    rgb(var(--r)) var(--dolu),
+    rgba(var(--r), 0.76) calc(var(--dolu) + 8px),
+    rgba(var(--r), 0.26) calc(var(--dolu) + 18px),
     rgba(var(--r), 0)
   );
   opacity: 0;
@@ -130,20 +133,38 @@ body[data-sayfa='ana'] .ust:not(.toplu) .logo {
   font: 600 var(--y-menu)/1 var(--metin);
   text-decoration: none;
   white-space: nowrap;
-  transition: color 0.2s;
+  transition:
+    color var(--t2),
+    background-color var(--t2);
   -webkit-tap-highlight-color: transparent;
 }
-.menu a[aria-current],
-.menu .ustunde {
+.menu a[aria-current] {
   color: var(--murekkep);
+}
+/* kehribar hap hep bulunduğun sayfada durur; üstüne gelinen ve basılan bağlantı kendi sessiz hapını alır */
+.menu {
+  --ustu: rgba(13, 78, 146, 0.08);
+  --basi: rgba(13, 78, 146, 0.16);
+}
+.menu.koyu {
+  --ustu: rgba(255, 254, 250, 0.12);
+  --basi: rgba(255, 254, 250, 0.22);
+}
+@media (hover: hover) {
+  .menu a:not([aria-current]):hover {
+    background: var(--ustu);
+  }
+}
+.menu a.menu-insta {
+  display: none;
 }
 .menu:not(.izli) a[aria-current],
 .menu-iz {
   background: var(--kehribar-y);
   box-shadow: var(--kehribar-g);
 }
-.izli.izli a[aria-current]:not(.ustunde) {
-  color: inherit;
+.menu.menu a:not([aria-current]):active {
+  background: var(--basi);
 }
 .menu-iz {
   position: absolute;
@@ -170,20 +191,16 @@ body[data-sayfa='ana'] .ust:not(.toplu) .logo {
 }
 @media (max-width: 760px) {
   body {
-    --lh: min(56px, 14.4vw);
-    --lk: min(50px, 13.4vw);
+    --lh: min(50px, 12.9vw);
+    --lk: min(46px, 12.4vw);
     --ub: 54px;
     --ut: 16px;
   }
   body[data-sayfa='ana'] {
     --lh: min(46px, 12.4vw, calc(10vh - 18px));
-    --lk: min(50px, 13.4vw);
   }
   body[data-sayfa='ana'] .ust:not(.toplu) .logo {
     margin-top: 8px;
-  }
-  .erime {
-    --by: 104px;
   }
   /* menü düğmesi: hamburger. Açık zeminde mavi, mavi zeminde cam; açılınca katmanlar dağılır, çarpı kalır */
   .menu-dugme {
@@ -241,7 +258,7 @@ body[data-sayfa='ana'] .ust:not(.toplu) .logo {
   .js .menu {
     position: absolute;
     top: calc(var(--ut) + env(safe-area-inset-top) - 8px);
-    right: calc(var(--kenar) - 8px);
+    right: calc(var(--ic) - 8px);
     display: grid;
     gap: 2px;
     width: max-content;
@@ -279,9 +296,23 @@ body[data-sayfa='ana'] .ust:not(.toplu) .logo {
       opacity 0.16s;
   }
   .menu a {
-    min-height: 54px;
-    padding: 0 19px 1px;
+    min-height: 52px;
+    padding: 0 20px 1px;
     font: 400 var(--y-menu-dar)/1.1 var(--baslik);
+  }
+  .menu a.menu-insta {
+    display: flex;
+    gap: 10px;
+    margin-top: 13px;
+    padding-left: 14px;
+  } /* sayfalardan ince bir çizgiyle ayrılır */
+  .menu a.menu-insta::before {
+    content: '';
+    position: absolute;
+    inset: -7px 12px auto;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.2;
   }
   .menu-iz {
     display: none;
@@ -322,79 +353,139 @@ html:not(.js) .menu {
   flex-wrap: wrap;
 }
 
-/* ---------- alt bölüm ---------- */
+/* ---------- alt bölüm: on iki sütunun beşinde imza, yedisinde üç liste; en altta lacivert şerit. Yazıları sablon/alt.html içinde,
+   sayılarla tarihi Ortak.altYaz yazar. 404 sayfasında yalnızca logo ve şerit durur (<!-- ortak:alt kisa -->) ---------- */
 .alt {
   position: relative;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: end;
-  gap: 30px clamp(32px, 6vw, 120px);
-  padding: var(--bosluk-alt);
   background: var(--mavi);
   color: var(--sut);
 }
+.alt-ic {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--b5);
+  padding: var(--b8) var(--ic) var(--b7);
+}
+.alt-imza {
+  grid-column: 1 / span 5;
+  display: grid;
+  justify-items: start;
+  align-content: start;
+}
 .alt-logo {
-  --en: clamp(280px, 30vw, 540px);
-  --l: calc(var(--en) / 4.339);
-  width: var(--en);
+  --l: 56px;
   -webkit-tap-highlight-color: transparent;
 }
-.alt-yan {
-  display: grid;
-  justify-items: end;
-  gap: clamp(20px, 1.9vw, 34px);
-}
 .alt-soru {
-  font: 400 var(--y-alt-soru)/1.16 var(--baslik);
-  letter-spacing: -0.02em;
-  text-align: right;
+  margin-top: 20px;
+  font: 400 var(--y-alt-soru) / var(--s-3) var(--baslik);
+  letter-spacing: var(--a-2);
   text-wrap: balance;
 }
-.alt nav {
+.alt-imza .insta {
+  margin-top: var(--b5);
+}
+.alt-gruplar {
+  grid-column: 6 / -1;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 24em);
+  justify-content: space-between;
+  gap: var(--b7);
+  font-size: var(--y-alt-not);
+}
+.alt-gruplar h2 {
+  margin-bottom: var(--b1);
+  color: var(--yazi-2k);
+  font: 700 var(--y-alt-baslik) / 1.4 var(--metin);
+  letter-spacing: 0;
+}
+.alt-gruplar a {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 4px clamp(20px, 2.2vw, 40px);
-}
-.alt nav a {
-  display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  font-weight: 600;
-  font-size: var(--y-alt-bag);
+  width: max-content;
+  min-height: 34px;
+  font: 600 var(--y-alt-bag) / 1.2 var(--metin);
   text-decoration: none;
-}
-.alt nav a[aria-current] {
-  text-decoration: underline;
-  text-decoration-color: var(--kehribar);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 7px;
-}
-.alt nav a:not([aria-current]):hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
   text-underline-offset: 6px;
 }
-.alt :focus-visible {
-  outline-color: var(--kehribar);
+.alt-gruplar a[aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--kehribar);
+  text-decoration-thickness: 2.5px;
+}
+@media (hover: hover) {
+  .alt-gruplar a:not([aria-current]):hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+  }
+}
+.alt-puan p {
+  margin: 6px 0 var(--b1);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.alt-serit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px var(--b6);
+  padding: var(--b4) var(--ic) calc(var(--b4) + env(safe-area-inset-bottom));
+  background: var(--lacivert);
+  color: var(--yazi-2k);
+  font: 500 var(--y-alt-serit) / 1.4 var(--metin);
+}
+@media (min-width: 1400px) {
+  .alt-soru {
+    white-space: nowrap;
+  }
+}
+/* orta genişlik: imza tek sırada, listeler altında */
+@media (max-width: 1100px) {
+  .alt-ic {
+    display: block;
+  }
+  .alt-imza {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  .alt-imza .insta {
+    grid-area: 1 / 2 / span 2;
+    margin-top: 0;
+  }
+  .alt-gruplar {
+    margin-top: 40px;
+  }
 }
 @media (max-width: 760px) {
-  .alt {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    padding-bottom: calc(34px + env(safe-area-inset-bottom));
+  .alt-ic {
+    padding: var(--b7) var(--ic) var(--b6);
   }
-  .alt-yan {
-    justify-items: center;
-  }
-  .alt-soru {
-    font-size: var(--y-alt-soru-dar);
-    text-align: center;
-  }
-  .alt nav {
-    justify-content: center;
+  .alt-imza {
+    display: block;
   }
   .alt-logo {
-    --en: min(76vw, 320px);
+    --l: 48px;
   }
+  .alt-soru {
+    margin-top: var(--b4);
+  }
+  .alt-imza .insta {
+    display: flex;
+    margin-top: 20px;
+  }
+  .alt-gruplar {
+    grid-template-columns: auto auto;
+    gap: var(--b5);
+    margin-top: var(--b6);
+  }
+  .alt-gruplar a {
+    min-height: 44px;
+    font-size: var(--y-alt-bag-dar);
+  }
+  .alt-gruplar .alt-puan {
+    grid-column: 1 / -1;
+  }
+  .alt-gruplar .alt-kriter {
+    display: none;
+  } /* hemen üstteki "Site" listesinde duruyor */
 }

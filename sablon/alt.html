@@ -1,15 +1,40 @@
 <footer class="alt" data-zemin="mavi">
-  <a class="alt-logo marka koyu" href="/" aria-label="06urger ana sayfa">{{> marka gec=1}}</a>
-  <div class="alt-yan">
-    <p class="alt-soru">Bu burger nereden görünüyor?</p>
-    <a class="insta cam koyu" href="https://www.instagram.com/06urger/" target="_blank" rel="noopener" aria-label="Instagram: @06urger"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="insta-z" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFDC98"/><stop offset=".48" stop-color="#FFC24A"/><stop offset="1" stop-color="#F6A821"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#insta-z)"/><path d="M7.7 7.7a23.1 23.1 0 0 1 32.6 0" fill="none" stroke="#FFF6DF" stroke-width="1.4" stroke-linecap="round" opacity=".9"/><rect x="12.4" y="12.4" width="23.2" height="23.2" rx="7.3" fill="none" stroke="#0D4E92" stroke-width="3.4"/><circle cx="24" cy="24" r="5.5" fill="none" stroke="#0D4E92" stroke-width="3.4"/><circle cx="30.7" cy="17.4" r="1.95" fill="#0D4E92"/></svg><span>@06urger</span></a>
-    <nav aria-label="Alt menü">
-{{^ana}}
-      <a href="/">Ana sayfa</a>
-{{/ana}}
-      <a href="/benchmark">Benchmark</a>
-      <a href="/harita">Harita</a>
-      <a href="/nasil-puanliyoruz">Nasıl puanlıyoruz</a>
-    </nav>
+  <div class="alt-ic">
+    <div class="alt-imza">
+      <a class="alt-logo marka koyu" href="/" aria-label="06urger ana sayfa">{{> marka gec=1}}</a>
+{{^kisa}}
+      <p class="alt-soru">Bu burger nereden görünüyor?</p>
+      <a class="dugme ikincil insta" href="https://www.instagram.com/06urger/" target="_blank" rel="noopener" aria-label="Instagram: @06urger"><img src="/assets/img/insta.svg" alt="" width="34" height="34"><span>@06urger</span></a>
+{{/kisa}}
+    </div>
+{{^kisa}}
+    <div class="alt-gruplar">
+      <nav aria-labelledby="alt-l">
+        <h2 id="alt-l">Listeler</h2>
+        <a href="/benchmark?sira=genel">En iyi hamburgerci</a>
+        <a href="/benchmark?sira=fiyat">En iyi fiyat performans</a>
+        <a href="/benchmark?sira=smash">En iyi smash</a>
+        <a href="/benchmark?sira=et">En iyi et</a>
+        <a class="alt-hepsi" href="/benchmark">Bütün listeler</a>
+      </nav>
+      <nav aria-labelledby="alt-s">
+        <h2 id="alt-s">Site</h2>
+        <a href="/">Ana sayfa</a>
+        <a href="/benchmark">Benchmark</a>
+        <a href="/harita">Harita</a>
+        <a href="/nasil-puanliyoruz">Nasıl puanlıyoruz</a>
+      </nav>
+      <div class="alt-puan">
+        <h2>Puanlar</h2>
+        <p id="alt-not">Mekanların Google yorumları yapay zekayla analiz edildi. Gittiğimiz yerde AI etiketi kalkar, bizim puanımız gelir.</p>
+        <a class="alt-kriter" href="/nasil-puanliyoruz">Nasıl puanlıyoruz</a>
+      </div>
+    </div>
+{{/kisa}}
+  </div>
+  <div class="alt-serit" data-zemin="lacivert">
+    <p id="alt-tarih" hidden></p>
+    <p>Yol verisi © OpenStreetMap katkıcıları. Konum, yıldız ve yorumlar: Google Haritalar.</p>
+    <p>Mekan adları ve logoları sahiplerinindir.</p>
   </div>
 </footer>
