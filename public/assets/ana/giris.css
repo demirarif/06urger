@@ -16,7 +16,10 @@
   min-height: 460px;
   overflow: hidden;
   overflow: clip;
-  /* kenarlara doğru azıcık koyulaşan zemin, sahnedekiyle aynı (durbun.js: dunyaA) */
+  background: var(--tuy);
+}
+/* kenarlara doğru azıcık koyulaşan zemin, sahnedekiyle aynı (durbun.js: dunyaA). JavaScript yoksa üst çubuk ayrı bir şerittir, orada düz kalır */
+.js .kars {
   background: radial-gradient(
       circle at 50% 42svh,
       transparent 25svh,
