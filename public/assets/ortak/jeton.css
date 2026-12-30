@@ -255,7 +255,7 @@
   --bosluk-ilk5: 132px var(--ic) var(--bol); /* .ilk5 */
   --bosluk-arastirma: var(--bol) var(--ic); /* .arastirma */
   --bosluk-kart: calc(var(--kutu-ic) - 4px) var(--kutu-ic) var(--kutu-ic); /* .ar-kart */
-  --bosluk-liste-baslik: clamp(12px, 1.3vw, 24px) var(--ic) clamp(20px, 2vw, 36px); /* .b-baslik */
+  --bosluk-liste-baslik: clamp(12px, 1.3vw, 24px) var(--ic) clamp(18px, 1.68vw, 32px); /* .b-baslik */
   --bosluk-kat: clamp(16px, 1.05vw, 20px) var(--ic) clamp(4px, 0.6vw, 10px); /* .kat */
   --bosluk-liste: 0 var(--ic) 130px; /* .satirlar */
   --bosluk-detay-ic: 6px clamp(20px, 3vw, 44px) 44px; /* .d-ic */

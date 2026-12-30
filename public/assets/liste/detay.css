@@ -144,7 +144,7 @@
 /* baş: solda plaka, yanında ad, altında bir satırda sıra ve AI etiketi, sonra Instagram; puan sağda, adın taban çizgisinde */
 .d-ust {
   --y: clamp(20px, 3vw, 44px);
-  padding: 22px var(--y) 40px;
+  padding: 34px var(--y) 40px;
   background: var(--mavi);
   color: var(--sut);
 }
@@ -174,11 +174,13 @@
   margin-right: calc(74px - var(--y)); /* kapatma düğmesinin soluna oturur */
   color: var(--kehribar);
   font: 400 var(--y-detay-puan) / 1 var(--baslik);
+  /* adla aynı taban çizgisinde, ama satırı adınkinden yüksek yapmadan */
+  line-height: calc(var(--y-detay-ad) * 2.0575 - var(--y-detay-puan) * 0.9375);
   letter-spacing: var(--a-1);
 }
 .d-sira {
   grid-area: 2 / 2 / auto / -1;
-  margin-top: var(--b1);
+  margin-top: 6px;
   color: var(--yazi-2k);
   font: 500 var(--y-detay-sira) / 1.45 var(--metin);
 }
@@ -194,7 +196,7 @@
   grid-area: 3 / 2;
   justify-self: start;
   max-width: 100%;
-  margin-top: var(--b3);
+  margin-top: 10px;
 }
 .d-adres {
   margin-top: 6px;
@@ -216,7 +218,7 @@
 /* her kriter bir katman; puanı kadarı gerçek renginde, kalanı mavi */
 .d-burger {
   display: grid;
-  margin-top: clamp(20px, 3vw, 36px);
+  margin-top: 14px;
   row-gap: 5px;
 }
 .kt {
@@ -515,6 +517,12 @@
     --sutun: 45%;
     --ara: 14px;
     min-height: 50px;
+  }
+  .kt::before {
+    display: none;
+  }
+  .d-burger {
+    margin-top: var(--b5);
   }
   .d-ae {
     grid-template-columns: 1fr;

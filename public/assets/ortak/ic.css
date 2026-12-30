@@ -92,9 +92,9 @@ html:not(.js) :is(.siralama, .harita, .yontem) {
   padding: var(--bosluk-sayfa-baslik);
 }
 .h-ust h1 {
-  margin: 0 0 var(--b2) -0.03em;
+  margin: -0.06em 0 calc(10px - 0.06em) -0.03em;
   font-size: var(--y-sayfa-baslik);
-  line-height: 1;
+  line-height: var(--s-1);
   letter-spacing: var(--a-1);
 }
 .h-ust p {

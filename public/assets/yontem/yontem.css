@@ -28,7 +28,7 @@
   white-space: nowrap;
 }
 .y-metin {
-  margin: var(--b2) 0 var(--b6);
+  margin: var(--b2) 0 44px;
   max-width: 60ch;
   color: var(--ikinci);
   font-size: var(--y-yontem-metin);

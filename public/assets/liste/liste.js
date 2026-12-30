@@ -201,14 +201,18 @@
   /* aramanın sonucu: sayısı kutunun içinde, boşsa listenin yerinde bir cümle ve temizleme düğmesi */
   function aramaYaz(n) {
     $('ara-sil').hidden = !arama;
-    $('ara-say').textContent = arama.trim() ? tam(n) + ' mekan' : '';
+    $('ara-say').textContent = arama.trim() && n && sira !== 'burger' ? tam(n) + ' mekan' : '';
   }
   function yokYaz() {
     var li = document.createElement('li'),
       q = arama.trim();
     li.className = 'bos';
     li.innerHTML = '<p></p><button class="dugme yazi" type="button" data-ara-sil><span>Aramayı temizle</span></button>';
-    li.firstChild.textContent = '“' + q + '” ' + (sira === 'smash' ? 'smash listesinde yok.' : 'diye bir mekan yok.');
+    li.firstChild.textContent =
+      '“' +
+      q +
+      '” ' +
+      (sira === 'smash' ? 'smash listesinde yok.' : sira === 'burger' ? 'için sonuç yok.' : 'diye bir mekan yok.');
     return li;
   }
   function aramaSil() {
