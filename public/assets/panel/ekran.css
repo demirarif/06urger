@@ -1,56 +1,132 @@
 /* Panel ekranları: pano, misafirler, ayarlar, çekim listesi. */
 
-/* pano */
-.ad-hero {
-  display: flex;
+/* pano: sıradaki durak, duvar, bekleyen işler */
+.pn {
+  display: grid;
+  gap: 24px;
+}
+.pn .ad-card {
+  margin-bottom: 0;
+}
+.pn-durak {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin-bottom: 24px;
+  gap: 24px 28px;
   padding: var(--kutu-ic);
   border-radius: var(--pencere);
   background: var(--mavi);
   color: var(--sut);
 }
-.ad-hero h2 {
+.pn-durak .pul {
+  --lg: 96px;
+}
+.pn-durak h2 {
   font-size: var(--y-p-pano-baslik);
-  letter-spacing: -0.01em;
+  line-height: 1.25;
+  letter-spacing: var(--a-2);
+  overflow-wrap: anywhere;
 }
-.ad-hero p {
-  max-width: 46ch;
-  margin: 4px 0 0;
+.pn-ad p {
+  color: var(--yazi-2k);
+  font-size: var(--y-p-kucuk);
 }
-.ad-heroact {
+.pn-dosya {
   display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.ad-stats {
+.pn-dosya li {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 24px;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 254, 250, 0.42);
+  color: var(--yazi-2k);
 }
-.ad-stat {
-  display: grid;
-  align-content: space-between;
-  gap: 6px;
-  padding: 18px 24px;
-  border-radius: var(--pencere);
+.pn-dosya .is-var {
   background: var(--sut);
-  box-shadow: var(--kart);
+  box-shadow: none;
+  color: var(--mavi);
 }
-.ad-stat b {
-  font: 400 var(--y-p-pano-sayi)/1.1 var(--baslik);
+.pn-is {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
 }
-.ad-stat.is-uyari b {
-  color: var(--kirmizi);
+.pn-cizgi {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(27, 29, 36, 0.08);
+  overflow: hidden;
 }
-.ad-stat.is-kucuk b {
-  padding: 6px 0;
-  font-size: var(--y-p-pano-yazi);
+.pn-cizgi i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--kehribar);
 }
+.pn-duvar ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 56px);
+  justify-content: space-between;
+  gap: 0 8px;
+  margin: 12px 0 -4px;
+  padding: 0;
+  list-style: none;
+}
+.pn-duvar a {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  border-radius: 999px;
+}
+.pn-duvar .pul {
+  --lg: 32px;
+  opacity: 0.38;
+  transition: opacity var(--t2);
+}
+.pn-duvar :is(.is-tat, a:focus-visible) .pul {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .pn-duvar a:hover .pul {
+    opacity: 1;
+  }
+}
+.pn-bekleyen li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.pn-bekleyen .ik {
+  color: var(--yazi-2);
+}
+.pn-son {
+  color: var(--yazi-2);
+  font-size: var(--y-p-etiket);
+}
+/* geniş ekranda duvar ile işler yan yana durur, üç bölüm tek ekrana sığar */
+@media (min-width: 1181px) {
+  .pn {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+  .pn-durak,
+  .pn-son {
+    grid-column: 1 / -1;
+  }
+}
+
+/* misafirler */
 .ad-kodlar li,
 .ad-mnotlar li {
   border-top: 1px solid var(--cizgi);
@@ -245,15 +321,35 @@
 
 /* ---------- mobil ---------- */
 @media (max-width: 860px) {
-  .ad-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .pn {
+    gap: 16px;
   }
-  .ad-stat {
-    padding: 16px 20px;
+  .pn-durak {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 18px 16px;
+    padding: 22px 20px;
   }
-  .ad-heroact,
-  .ad-heroact .dugme {
-    width: 100%;
+  .pn-durak .pul {
+    --lg: 64px;
+  }
+  .pn-durak h2 {
+    font-size: var(--y-p-pano-baslik-dar);
+  }
+  .pn-dosya {
+    grid-column: 1 / -1;
+  }
+  .pn-is .dugme.b {
+    flex: 1 0 100%;
+  }
+  /* telefonda önce işler, sonra duvar */
+  .pn-duvar {
+    order: 1;
+  }
+  .pn-son {
+    order: 2;
+  }
+  .pn-duvar a {
+    height: 44px;
   }
   .ad-shots {
     grid-template-columns: minmax(0, 1fr);

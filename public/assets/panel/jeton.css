@@ -41,9 +41,8 @@
   --y-p-etiket: var(--m-4); /* .ad-chip, .ad-badge, .ad-kind, .ad-hal */
 
   /* pano, misafirler, ayarlar, çekim listesi */
-  --y-p-pano-baslik: var(--y-2); /* .ad-hero h2 */
-  --y-p-pano-sayi: var(--y-2); /* .ad-stat b */
-  --y-p-pano-yazi: var(--y-4); /* .ad-stat.is-kucuk b */
+  --y-p-pano-baslik: var(--y-2); /* .pn-durak h2 */
+  --y-p-pano-baslik-dar: var(--y-3);
   --y-p-kod: var(--y-4); /* .ad-kod, .ad-kodform input.ad-kod */
   --y-p-logo-secim: var(--m-3); /* .ad-logolar button */
 

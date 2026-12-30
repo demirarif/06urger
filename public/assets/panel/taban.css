@@ -34,6 +34,7 @@ textarea {
 a.ad-rowname {
   display: inline-flex;
   align-items: center;
+  min-width: 44px;
   min-height: 44px;
 }
 .ad-link {
@@ -99,7 +100,6 @@ a.ad-rowname {
 .ad-kodnot,
 .ad-field small,
 .ad-authcard p,
-.ad-hero p,
 .vz-hint,
 .ad-soluk {
   text-wrap: balance;

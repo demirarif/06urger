@@ -16,6 +16,17 @@
     tattik = P.tattik,
     ik = Ortak.ik;
 
+  /* ortalamaya katılmamış misafir notları */
+  function bekleyenNot(l) {
+    return l.reduce(function (n, p) {
+      return (
+        n +
+        (p.puanlar || []).filter(function (x) {
+          return x.tur === 'misafir' && !x.dahil;
+        }).length
+      );
+    }, 0);
+  }
   /* Bölümler. say: satırın sonundaki sessiz sayı; 0 ise yazılmaz. sahip: yalnızca sahip görür */
   var NAV = [
     { id: 'pano', ad: 'Pano', ik: 'pano' },
@@ -48,16 +59,7 @@
       ik: 'kisiler',
       sahip: true,
       ne: 'misafir notu ortalamada değil',
-      say: function (l) {
-        return l.reduce(function (n, p) {
-          return (
-            n +
-            (p.puanlar || []).filter(function (x) {
-              return x.tur === 'misafir' && !x.dahil;
-            }).length
-          );
-        }, 0);
-      }
+      say: bekleyenNot
     },
     { id: 'ayarlar', ad: 'Ayarlar', ik: 'ayar' }
   ];
@@ -300,4 +302,5 @@
   P.chips = chips;
   P.statusBadge = statusBadge;
   P.kayitVar = kayitVar;
+  P.bekleyenNot = bekleyenNot;
 })();

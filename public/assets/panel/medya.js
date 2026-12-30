@@ -45,7 +45,7 @@
           '">' +
           '<span>' +
           (s.kind === 'video' ? 'Video' : 'Fotoğraf') +
-          ' seç ya da buraya sürükle</span></label>' +
+          ' seç<span class="ad-surukle"> ya da buraya sürükle</span></span></label>' +
           '<div class="ad-prog" hidden><i></i></div>' +
           '<div class="ad-thumbs">' +
           files
