@@ -174,6 +174,8 @@ try:
     q = [x for x in a('GET', '/api/public/benchmark')[1]['places'] if x['id'] == n['id']][0]; bekle('acik listede logo', q['logo'] == 'koyu' and q['logo_url'] == u2 and q['media'] == [] and not {'logo_no', 'logo_onayli', 'logo_ton'} & set(q), q)
     s, v = yolla(PNG, 'image/png', yol='%s/%d/media/logo' % (YER, fid)); x = benim(fid); bekle('yuklenen logo onaylinin onune gecer', x['logo_url'] == v['media']['url'] and x['logo_onayli'] is True and x['logo'] == 'acik')
     a('DELETE', '/api/admin/media/%d' % x['logo_no']); x = benim(fid); bekle('silinince onayli logo doner', x['logo_url'] == '' and x['logo'] == F['logo'] and x['logo_no'] is None, x['logo'])
+    a('DELETE', '/api/admin/media/%d' % benim()['logo_no']); x = benim(); bekle('logo silinince zemin secimi de gider', (x['logo'], x['logo_url']) == (None, '') and dosya(u2) == 404, x['logo'])
+    s, v = yolla(PNG, 'image/png'); x = benim(); u2 = x['logo_url']; bekle('yeni logo acik zeminde baslar', x['logo'] == 'acik' and dosya(u2) == 200, x['logo'])
     a('PUT', '%s/%d' % (YER, n['id']), {'status': 'taslak'})
     bekle('taslak misafire gorunmez', all(x['name'] != 'Deneme Yeri' for x in g('GET', '/api/misafir/mekanlar')[1]['places']) and g('PUT', '/api/misafir/puan/%d' % n['id'], {'notlar': {'kofte': 3}})[0] == 404)
     bekle('mekanla not ve logo silinir', a('DELETE', '/api/admin/places/%d' % n['id'])[0] == 200 and con.execute('select count(*) from puan where place_id=?', (n['id'],)).fetchone()[0] == 0 and con.execute('select count(*) from media where place_id=?', (n['id'],)).fetchone()[0] == 0 and dosya(u2) == 404)

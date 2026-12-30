@@ -19,8 +19,8 @@
   --y-m-etiket: var(--m-4); /* .ms-taslak */
   --y-m-obek: var(--y-4); /* .ms-obek h2 */
   --y-m-kriter: var(--m-2); /* .ms-not label */
-  --y-m-kriter-sayi: var(--y-3); /* .ms input.yuzluk */
-  --y-m-kriter-bos: var(--m-3); /* .ms input.yuzluk::placeholder */
+  --y-m-kriter-sayi: clamp(23px, 22px + 0.25vw, 26px); /* .ms input.yuzluk */
+  --y-m-kriter-bos: max(16px, var(--m-3)); /* .ms input.yuzluk:placeholder-shown */
   --y-m-kriter-not: var(--m-4); /* .ms-acik, .ms-pay */
   --y-m-toplam: var(--y-3); /* .ms-toplam b */
   --y-m-toplam-not: var(--m-4); /* .ms-toplam small */
@@ -343,10 +343,12 @@ textarea {
   color: var(--mavi);
   scroll-margin: 120px; /* sıradaki kritere geçince alttaki çubuğun altında kalmasın */
 }
+/* boşken alanın kendi yazısı küçülür: silik yazı büyük rakamın çizgisine değil, alanın ortasına oturur. 16 pikselin altına inmez, iPhone dokununca yakınlaşmasın */
+.ms input.yuzluk:placeholder-shown {
+  font: 500 var(--y-m-kriter-bos)/1 var(--metin);
+}
 .ms input.yuzluk::placeholder {
   padding: 0;
-  font: 500 var(--y-m-kriter-bos)/1.6 var(--metin);
-  color: var(--soluk);
 }
 .ms input.yuzluk[aria-invalid] {
   box-shadow: 0 0 0 3px var(--kirmizi);
@@ -378,8 +380,7 @@ textarea {
   -webkit-tap-highlight-color: transparent;
 }
 /* not yokken yeri boş durur: ilk rakam yazılınca alan yana kaymasın */
-.ms-sil[hidden] {
-  display: grid;
+.is-bos .ms-sil {
   visibility: hidden;
 }
 .ms-sil:active {

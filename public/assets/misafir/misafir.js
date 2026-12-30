@@ -414,7 +414,6 @@
           n == null
             ? 'En çok ' + c.max + ' puan'
             : c.max + ' üzerinden ' + Ortak.sayi(Yuzluk.puan(Yuzluk.goster(n), c.max)) + ' puan';
-        $('.ms-sil', el).hidden = n == null;
       }
       var koy = Yuzluk.bagla(
         el,

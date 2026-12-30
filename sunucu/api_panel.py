@@ -121,6 +121,8 @@ class PanelApi:
                 raise ApiError(404, "Dosya bulunamadı.")
             with WRITE_LOCK:
                 con.execute("DELETE FROM media WHERE id=?", (r["id"],))
+                if r["slot"] == "logo":  # sonra yüklenecek logo yine açık zeminde başlar
+                    con.execute("UPDATE places SET logo_ton='' WHERE id=?", (r["place_id"],))
                 con.execute("UPDATE places SET updated_at=? WHERE id=?", (now_iso(), r["place_id"]))
                 con.commit()
             self.dosyalari_sil([r["path"]])

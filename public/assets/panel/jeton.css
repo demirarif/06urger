@@ -53,7 +53,7 @@
   --y-p-altbaslik: var(--y-4); /* .ad-altbaslik */
   --y-p-not-ad: var(--m-2); /* .ad-notad */
   --y-p-not-sayi: var(--y-4); /* .ad-not .yuzluk */
-  --y-p-not-bos: var(--m-2); /* .ad-not .yuzluk::placeholder */
+  --y-p-not-bos: var(--m-2); /* .ad-not .yuzluk:placeholder-shown */
   --y-p-toplam: var(--y-1); /* .ad-totalnum */
   --y-p-toplam-dar: 26px; /* .ad-scorewrap .ad-totalnum · (max-width: 860px) */
   --y-p-toplam-not: var(--m-4); /* .ad-totalbox small */

@@ -118,8 +118,11 @@
   text-align: center;
   scroll-margin: 160px; /* Enter sıradaki kritere geçince yapışan toplamın altında kalmasın */
 }
+/* boşken alanın kendi yazısı küçülür: silik yazı rakamın çizgisine değil, alanın ortasına oturur */
+.ad-not .yuzluk:placeholder-shown {
+  font: 500 var(--y-p-not-bos)/1 var(--metin);
+}
 .ad-not .yuzluk::placeholder {
-  font: 500 var(--y-p-not-bos)/1.6 var(--metin);
   color: var(--soluk);
 }
 .ad-not .yuzluk[aria-invalid] {
