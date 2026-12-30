@@ -159,6 +159,7 @@
 /* ---------- liste: puan yükseldikçe ad uzaktan okunur (--b, liste.js). Satırın bütün yazıları adın taban çizgisinde durur:
    Gloock büyük harfi satır kutusunda tam ortadadır, taban çizgisi ortadan .46875 em aşağıdadır; Newsreader'da .335 em ---------- */
 .satirlar {
+  font-variant-numeric: lining-nums tabular-nums;
   padding: var(--bosluk-liste);
 }
 .satir {
@@ -210,7 +211,6 @@
   top: calc(var(--t) - 0.335em);
   color: var(--yazi-2);
   font: 600 var(--y-satir-sira) / 1 var(--metin);
-  font-variant-numeric: tabular-nums;
 }
 .s-ad {
   min-width: 0;
@@ -378,11 +378,16 @@
 .bos .dugme {
   margin-top: var(--b2);
 }
+/* resmin üstünde ve altında boşluk var; yalnızca hamburgerin durduğu parçası görünür. Resim ve iki satır bant ile alttaki çubuğun arasına sığar */
 .bos-burger {
   display: block;
-  width: 280px;
+  width: min(320px, 44vh);
+  width: min(320px, 44svh);
   height: auto;
-  margin: 0 auto var(--b4);
+  aspect-ratio: 692 / 510;
+  margin: calc(var(--b5) * -1) auto var(--b3);
+  object-fit: cover;
+  object-position: 50% 22.9%;
 }
 .hata .dugme {
   margin-top: 18px;

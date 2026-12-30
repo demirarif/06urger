@@ -1,6 +1,7 @@
 /* Puanlama kriterleri: açılan pencere (Neye.ac) ve /nasil-puanliyoruz sayfasındaki listeler. Renkler ortak/jeton.css'te. */
 /* kriter satırları: sayı adın taban çizgisinde (Gloock: .46875 em), altında puanı kadar uzun doku çubuğu (ortak/bilesen.css, .doku) */
 .ny-liste {
+  font-variant-numeric: lining-nums tabular-nums;
   display: grid;
   align-content: start;
   gap: 14px;

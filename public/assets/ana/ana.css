@@ -35,6 +35,7 @@
 }
 /* satır: sıra, plaka, ad, puanın dağılımı, puan. Bütün yazılar adın taban çizgisinde (liste.css'teki satırla aynı hesap) */
 .tablo {
+  font-variant-numeric: lining-nums tabular-nums;
   margin-top: clamp(20px, 2vw, 32px);
   border-top: 2px solid var(--murekkep);
   border-bottom: 2px solid var(--murekkep);
@@ -165,6 +166,7 @@ html:not(.js) .tablo-bekle span {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--b6) var(--b5);
+  align-items: baseline;
   padding: var(--bosluk-arastirma);
   background: var(--kehribar);
 }
@@ -242,6 +244,7 @@ html:not(.js) .tablo-bekle span {
   min-height: 38px;
 }
 .ar-kart li b {
+  font-variant-numeric: lining-nums tabular-nums;
   grid-row: 1 / span 2;
   justify-self: end;
   font: 400 var(--y-kart-sayi) / 1 var(--baslik);

@@ -367,6 +367,11 @@
   width: 24px;
   height: 24px;
 }
+.dugme.yazi .ik {
+  --kalem: 2.5;
+  width: 14px;
+  height: 14px;
+} /* başka siteye giden bağlantının işareti */
 
 /* ---------- yazı alanı: <label class="alan-ad"> üstte, <small class="alan-not"> altta. Hata: aria-invalid ve .alan-hata ---------- */
 .alan {

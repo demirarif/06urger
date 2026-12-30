@@ -22,6 +22,7 @@
 
 /* ekranın kenarından biraz içeride duran, yuvarlak köşeli pencere; telefonda alttan çıkar, aşağı çekince kapanır */
 .detay {
+  font-variant-numeric: lining-nums tabular-nums;
   position: fixed;
   z-index: 41;
   inset: 14px 14px 14px auto;
@@ -144,7 +145,7 @@
 /* baş: solda plaka, yanında ad, altında bir satırda sıra ve AI etiketi, sonra Instagram; puan sağda, adın taban çizgisinde */
 .d-ust {
   --y: clamp(20px, 3vw, 44px);
-  padding: 34px var(--y) 40px;
+  padding: 42px var(--y) 40px;
   background: var(--mavi);
   color: var(--sut);
 }
@@ -218,7 +219,7 @@
 /* her kriter bir katman; puanı kadarı gerçek renginde, kalanı mavi */
 .d-burger {
   display: grid;
-  margin-top: 14px;
+  margin-top: var(--b2);
   row-gap: 5px;
 }
 .kt {
