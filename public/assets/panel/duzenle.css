@@ -301,3 +301,13 @@ input[data-bf][aria-invalid] {
     display: inline;
   }
 }
+/* dar telefon (380 ve altı): yazı iki düğmenin yanına sığmaz, yalnızca ekran okuyucuya kalır; düğmeler çubuğu doldurur */
+@media (max-width: 380px) {
+  .ad-dirty {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .ad-savebar .dugme {
+    flex: 1;
+  }
+}

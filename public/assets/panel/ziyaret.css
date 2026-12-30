@@ -407,3 +407,17 @@
     gap: 14px;
   }
 }
+/* dar telefon (380 ve altı): etiket puanın üstüne çıkar, sıra yazısı iki satıra sığar */
+@media (max-width: 380px) {
+  .vz-canli {
+    min-height: 54px;
+  }
+  .vz-canli > div {
+    flex-direction: column;
+    gap: 3px;
+    padding-bottom: 4px; /* rakam satırının altına taşar */
+  }
+  .vz-canli small {
+    line-height: 1.1;
+  }
+}

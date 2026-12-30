@@ -308,3 +308,20 @@
     display: none;
   }
 }
+/* telefon: etiket puanın üstüne çıkar, sıra yazısı iki satıra sığar. Yan yana kalınca şerit büyüyor, puanlanan kriteri örtüyordu */
+@media (max-width: 480px) {
+  .ad-scorewrap .ad-totalbox {
+    min-height: 68px;
+  }
+  .ad-scorewrap .ad-totalbox > div {
+    flex-direction: column;
+    gap: 3px;
+    padding-bottom: 4px; /* rakam satırının altına taşar */
+  }
+  .ad-scorewrap .ad-totalnum {
+    line-height: 1;
+  }
+  .ad-scorewrap .ad-totalbox small {
+    line-height: 1.1;
+  }
+}
