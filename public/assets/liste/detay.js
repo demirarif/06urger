@@ -35,6 +35,7 @@
     c.innerHTML = DetayIc.yaz(D, p);
     c.hidden = false;
     $('golge').hidden = false;
+    adSigdir();
     c.scrollTop = 0;
     $('sayfa').inert = true;
     c.getBoundingClientRect();
@@ -74,6 +75,16 @@
     detayCam();
     c.focus({ preventScroll: true });
   }
+  /* adın en uzun kelimesi puanın yanına sığmazsa (dar telefon: "Etmanyak", "Burgerdinho") kelime ortasından bölünmez, ad o kadar küçülür */
+  function adSigdir() {
+    var h = $('d-ad');
+    if (!h) return;
+    h.style.fontSize = '';
+    if (h.scrollWidth > h.clientWidth)
+      h.style.fontSize = 'calc(var(--y-detay-ad) * ' + (h.clientWidth / h.scrollWidth - 0.005).toFixed(3) + ')';
+  }
+  window.addEventListener('resize', adSigdir);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(adSigdir);
   /* detayın kendi cam çubuğu: altındaki zemine göre renk değiştirir, ad kaybolunca özeti gösterir */
   function detayCam() {
     var c = $('detay'),

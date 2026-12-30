@@ -386,6 +386,32 @@ html:not(.js) .menu {
   min-height: var(--ub);
   flex-wrap: wrap;
 }
+/* telefonda da JavaScript yoksa açılır menü olmaz: düğme gizlenir, bağlantılar logonun altında tek sırada durur, sığmayan yana kayar */
+@media (max-width: 760px) {
+  html:not(.js) .menu-dugme {
+    display: none;
+  }
+  html:not(.js) .menu {
+    flex-wrap: nowrap;
+    width: 100%;
+    min-height: 52px;
+    padding: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  html:not(.js) .menu a {
+    flex: none;
+    min-height: 44px;
+    padding: 0 14px 1px;
+    font: 700 var(--m-3)/1 var(--metin);
+  }
+  html:not(.js) .menu a.menu-insta {
+    margin-top: 0;
+  }
+  html:not(.js) .menu a.menu-insta::before {
+    display: none;
+  }
+}
 
 /* ---------- alt bölüm: on iki sütunun beşinde imza, yedisinde üç liste; en altta lacivert şerit. Yazıları sablon/alt.html içinde,
    sayılarla tarihi Ortak.altYaz yazar. 404 sayfasında yalnızca logo ve şerit durur (<!-- ortak:alt kisa -->) ---------- */
@@ -519,6 +545,11 @@ html:not(.js) .menu {
   }
   .alt-gruplar .alt-puan {
     grid-column: 1 / -1;
+  }
+  @media (max-width: 340px) {
+    .alt-gruplar {
+      column-gap: 10px;
+    }
   }
   .alt-gruplar .alt-kriter {
     display: none;

@@ -95,7 +95,7 @@
 .h-kaynak a::after {
   content: '';
   position: absolute;
-  inset: -14px -4px;
+  inset: -16px -4px;
 } /* parmakla basılan yer 44; alt satırın yazısı üstünü örtmez */
 .h-yok {
   position: absolute;
@@ -139,6 +139,12 @@
     padding: 8px 22px;
     font-size: var(--y-harita-kaynak-dar);
   }
+  .h-kaynak span {
+    display: none;
+  }
+  .h-kaynak span:last-child {
+    display: block;
+  } /* iki satırda aradaki nokta satır başına düşmesin */
   .h-dugme {
     right: 14px;
     bottom: calc(16px + env(safe-area-inset-bottom));

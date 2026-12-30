@@ -36,7 +36,7 @@
 
   /* logonun ve menünün altına gelen her şey bölümün kendi renginde erir; ana sayfanın sabit ekranının erimesi index.html içinde (.yol > .erime) */
   Array.prototype.forEach.call(d.querySelectorAll('[data-zemin]'), function (b) {
-    if (b.matches('.hero, .alt-serit, .yok')) return;
+    if (b.matches('.hero, .alt-serit')) return;
     var e = d.createElement('span');
     e.className = 'erime';
     e.setAttribute('aria-hidden', 'true');

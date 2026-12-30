@@ -64,6 +64,9 @@
   font-size: var(--y-kat-aciklama);
   line-height: 1.45;
 }
+.b-son {
+  white-space: nowrap;
+}
 .kat p .et-ai {
   margin: -3px 3px 0 6px;
 }
