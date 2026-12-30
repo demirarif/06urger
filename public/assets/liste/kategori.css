@@ -1,6 +1,4 @@
-/* Benchmark: ekranın altında yüzen kategori çubuğu (liste.js). */
-
-/* ---------- kategori çubuğu: ekranın altında yüzen cam ---------- */
+/* Benchmark: kategoriler (kategori.js). Masaüstünde ve tablette ekranın altında yüzen çubuk, 84 yüksek; telefonda listenin sağında yuvarlak düğmeler (dosyanın sonunda). */
 .dock {
   position: fixed;
   z-index: 20;
@@ -24,45 +22,56 @@
     transform 0.45s cubic-bezier(0.5, 0, 0.8, 0.4),
     visibility 0s 0.45s;
 }
+/* çubuğun arkasında liste zeminin renginde erir; iki ucundan yarım rakam görünmez */
+.dock-erime {
+  position: fixed;
+  z-index: 19;
+  inset: auto 0 0;
+  height: calc(114px + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--tuy) calc(100% - 46px), rgba(242, 240, 235, 0));
+  pointer-events: none;
+  transition: opacity var(--t2);
+}
+.dock.gizli + .dock-erime {
+  opacity: 0;
+}
 .sekmeler {
   position: relative;
   display: flex;
-  gap: 1px;
-  padding: 7px;
+  padding: 6px;
   border-radius: inherit;
 }
 .sekme {
-  --ik: 72px;
-  --yan: clamp(14px, 1.5vw, 27px);
+  --ik: 52px;
   position: relative;
   z-index: 1;
   flex: none;
   display: grid;
+  grid-template-rows: 52px 18px;
   justify-items: center;
-  gap: 1px;
+  align-content: center;
   min-width: 100px;
-  padding: 3px var(--yan) 14px;
+  height: 72px;
+  padding: 0 18px 2px;
   border: 0;
   border-radius: 999px;
   background: none;
   color: inherit;
-  font: 600 var(--y-kategori)/1.2 var(--metin);
+  font: 700 var(--y-kategori) / 18px var(--metin);
   white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition:
-    color 0.2s,
-    transform 0.2s var(--cik);
+    color var(--t2),
+    background-color var(--t2);
 }
 .sekme i {
   position: relative;
   width: var(--ik);
   height: var(--ik);
-  margin: -5px -12px -4px;
-  transform: scale(var(--b, 1));
-  transform-origin: 50% 92%;
-  transition: transform 0.16s ease-out;
+  margin: 0 -12px;
   pointer-events: none;
+  transition: transform var(--t2) var(--cik);
 }
 .sekme i:not(.iki),
 .iki::before,
@@ -99,11 +108,26 @@
     transition: opacity 0.5s !important;
   }
 }
+@media (hover: hover) {
+  .sekme:not([aria-pressed='true']):hover {
+    background: rgba(27, 29, 36, 0.05);
+  }
+  .dock.koyu .sekme:not([aria-pressed='true']):hover {
+    background: rgba(255, 254, 250, 0.12);
+  }
+  .sekme:hover i {
+    transform: translateY(-2px);
+  }
+}
 .sekme[aria-pressed='true'] {
   color: var(--murekkep);
 }
-.sekme:active {
-  transform: scale(0.95);
+.sekme[aria-pressed='true'] i {
+  transform: translateY(-3px);
+}
+.sekme:active i {
+  transform: translateY(1px);
+  transition-duration: var(--t1);
 }
 .sekme:focus-visible {
   outline-offset: -3px;
@@ -111,63 +135,218 @@
 .dock-iz {
   position: absolute;
   z-index: 0;
-  top: 7px;
-  bottom: 7px;
+  top: 6px;
+  bottom: 6px;
   left: 0;
   width: var(--w, 0);
   transform: translateX(var(--x, 0));
   border-radius: 999px;
-  background: linear-gradient(180deg, #ffdc98, #ffc54f 42%, #fab332);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.85),
-    inset 0 -2.5px 1px rgba(160, 90, 0, 0.2),
-    0 2px 6px rgba(60, 36, 0, 0.26);
+  background: var(--kehribar-y);
+  box-shadow: var(--kehribar-g);
   transition:
-    transform 0.55s cubic-bezier(0.3, 1.25, 0.5, 1),
-    width 0.55s cubic-bezier(0.3, 1.25, 0.5, 1);
+    transform var(--t3) var(--cik),
+    width var(--t3) var(--cik);
 }
 .dock-iz.hemen {
   transition: none;
 }
 .bir {
+  --er: 46px;
   overflow-x: auto;
   overflow-y: hidden;
+  scroll-snap-type: x proximity;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
+}
+.bir .sekme {
+  scroll-snap-align: center;
 }
 .bir::-webkit-scrollbar {
   display: none;
 } /* sığmayınca yana kayar, kenarı erir */
 .bir.sag {
-  -webkit-mask: linear-gradient(90deg, #000 calc(100% - 46px), transparent);
-  mask: linear-gradient(90deg, #000 calc(100% - 46px), transparent);
+  -webkit-mask: linear-gradient(90deg, #000 calc(100% - var(--er)), transparent);
+  mask: linear-gradient(90deg, #000 calc(100% - var(--er)), transparent);
 }
 .bir.sol {
-  -webkit-mask: linear-gradient(90deg, transparent, #000 46px);
-  mask: linear-gradient(90deg, transparent, #000 46px);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 var(--er));
+  mask: linear-gradient(90deg, transparent, #000 var(--er));
 }
 .bir.sol.sag {
-  -webkit-mask: linear-gradient(90deg, transparent, #000 46px calc(100% - 46px), transparent);
-  mask: linear-gradient(90deg, transparent, #000 46px calc(100% - 46px), transparent);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 var(--er) calc(100% - var(--er)), transparent);
+  mask: linear-gradient(90deg, transparent, #000 var(--er) calc(100% - var(--er)), transparent);
 }
 
-/* ---------- dar ekran ---------- */
+/* ---------- dar ve basık ekran (yan tutulan telefon): çubuk altta kalır, 76 yüksek ---------- */
 @media (max-width: 760px) {
-  .dock {
-    bottom: calc(10px + env(safe-area-inset-bottom));
+  .dock-erime {
+    height: calc(106px + env(safe-area-inset-bottom));
   }
   .sekme {
-    --ik: 68px;
-    --yan: 20px;
-    min-width: 92px;
-    padding: 3px var(--yan) 12px;
+    --ik: 46px;
+    grid-template-rows: 45px 18px;
+    height: 64px;
     font-size: var(--y-kategori-dar);
   }
+  .bir {
+    --er: 28px;
+  }
+}
+
+/* ---------- telefon: çubuk yerine listenin sağında yuvarlak düğmeler; içlerinde yalnızca simge, adları yazmaz (Arif, 30 Aralık 2026) ----------
+   Düğmelerin kendi sütunu vardır, satırların üstüne binmez. Listeyle birlikte gelir, başlığın altında durur, listeyle birlikte gider; hiçbiri ölçüyle değil, yapışarak olur.
+   On düğme 44'er pikselden 544 yüksekliğe sığar; daha basık ekranda yukarıdaki çubuk kalır. */
+@media (max-width: 760px) and (min-height: 544px) {
+  .siralama {
+    --adim: 44px;
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 1fr) 58px;
+  }
+  .siralama > :is(.kat, .satirlar) {
+    grid-column: 1;
+    padding-right: 0;
+  }
+  .satirlar .satir a::before {
+    right: -4px; /* basılan satırın zemini düğmelerin altına uzamaz */
+  }
+  .siralama > .dock {
+    position: sticky;
+    z-index: 2;
+    top: calc(var(--dolu) + 18px);
+    bottom: auto;
+    grid-area: 1 / 2 / -1;
+    align-self: start;
+    width: auto;
+    max-width: none;
+    margin: 8px 0 24px;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transform: none;
+    transition: opacity var(--t2);
+  }
+  .siralama > .dock.gizli {
+    opacity: 0;
+  }
+  /* boş listede yalnızca listenin adı durur: düğmede ad yazmadığı için hangi liste olduğu başka yerde görünmez */
+  .siralama > .kat.bosken {
+    display: flex;
+  }
+  .kat.bosken :is(p, .kat-sag) {
+    display: none;
+  }
+  .dock-erime {
+    display: none;
+  }
   .sekmeler {
-    padding: 6px;
+    display: grid;
+    padding: 0;
+  }
+  /* basılan yer sütunun eni kadar geniş, bir adım yüksektir; görünen daire onun ortasında */
+  .sekme {
+    --ik: 35px;
+    --cap: min(44px, var(--adim) - 4px);
+    display: grid;
+    grid-template: none;
+    place-content: center;
+    min-width: 0;
+    height: var(--adim);
+    padding: 0;
+    border-radius: 0;
+  }
+  .sekme::before,
+  .sekme:focus-visible::after,
+  .dock-iz {
+    top: calc((var(--adim) - var(--cap)) / 2);
+    left: calc(50% - var(--cap) / 2);
+    width: var(--cap);
+    height: var(--cap);
+    border-radius: 50%;
+  }
+  .sekme::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    background: var(--kabarik);
+    box-shadow: var(--kabarik-g);
+  }
+  .sekme[aria-pressed='true']::before {
+    opacity: 0;
+  }
+  .sekme:focus-visible {
+    outline: 0;
+  }
+  .sekme:focus-visible::after {
+    content: '';
+    position: absolute;
+    outline: 3px solid var(--mavi);
+    outline-offset: 1px;
   }
   .dock-iz {
-    top: 6px;
-    bottom: 6px;
+    --cap: min(44px, var(--adim) - 4px);
+    bottom: auto;
+    transform: translateY(var(--y, 0));
+  }
+  .sekme i {
+    margin: 0;
+  }
+  .sekme[aria-pressed='true'] i {
+    transform: none;
+  }
+  /* seçilen kategorinin adı düğmenin yanında kısa süre görünür (kategori.js); ekran okuyucu her zaman okur */
+  .sekme > span {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 2px);
+    height: 36px;
+    padding: 0 15px;
+    border-radius: 999px;
+    background: var(--kehribar-y);
+    color: var(--murekkep);
+    box-shadow: var(--kehribar-g);
+    line-height: 35px;
+    opacity: 0;
+    transform: translate(10px, -50%);
+    pointer-events: none;
+    transition:
+      opacity var(--t2),
+      transform var(--t2) var(--cik);
+  }
+  .sekme.adli > span,
+  .sekme:focus-visible > span {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+  .sekme:not([aria-pressed='true']):hover {
+    background: none;
+  }
+  @supports (height: 1svh) {
+    .siralama {
+      --adim: clamp(44px, (100svh - var(--dolu) - 26px - env(safe-area-inset-bottom)) / 10, 52px);
+    }
+  }
+}
+@media (max-width: 760px) and (min-height: 544px) and (hover: hover) {
+  .sekme:hover > span {
+    opacity: 1;
+    transform: translate(0, -50%);
+  } /* fareyle bakılan dar pencerede ad, üstüne gelince */
+}
+/* 320 genişlik: puan, AI etiketi ve yorum sayısı yan yana sığsın diye düğmelerin sütunu ile plaka biraz daralır */
+@media (max-width: 345px) and (min-height: 544px) {
+  .siralama {
+    grid-template-columns: minmax(0, 1fr) 52px;
+  }
+  .satirlar .satir {
+    --lg: 32px;
+  }
+  .siralama > .satirlar .satir a {
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    column-gap: 9px;
+  }
+  .satirlar .satir .s-g {
+    font-size: calc(var(--y-satir-google-dar) * 0.9);
   }
 }

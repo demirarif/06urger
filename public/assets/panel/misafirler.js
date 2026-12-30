@@ -1,5 +1,5 @@
 /* Panel, Misafirler ekranı (yalnızca sahip görür): kodlar, notlar, ortalamaya katma.
-   @gerek panel/cekirdek panel/kabuk */
+   @gerek panel/cekirdek panel/kabuk panel/sor ortak/ortak ortak/yuzluk */
 (function () {
   'use strict';
   var P = Panel,
@@ -13,7 +13,6 @@
     api = P.api,
     fail = P.fail,
     loadOverview = P.loadOverview,
-    kisa = P.kisa,
     copyText = P.copyText,
     main = P.main,
     head = P.head;
@@ -43,19 +42,21 @@
         '<small>' +
         (k ? 'Kaydedince eski kod çalışmaz, verilen notlar durur.' : 'Boş bırakırsan rastgele bir kod üretilir.') +
         '</small></label><div class="ad-kodis">' +
-        '<button type="submit" class="ad-btn ad-btn--kucuk ad-btn--ana">' +
+        '<button type="submit" class="dugme k">' +
         (k ? 'Kaydet' : 'Ekle') +
         '</button>' +
+        (k ? '<button type="button" class="dugme ikincil k" data-yenile="' + k.id + '">Rastgele üret</button>' : '') +
+        '<button type="button" class="dugme ikincil k" data-vazgec>Vazgeç</button>' +
         (k
-          ? '<button type="button" class="ad-btn ad-btn--kucuk" data-yenile="' + k.id + '">Rastgele üret</button>'
-          : '') +
-        '<button type="button" class="ad-btn ad-btn--kucuk" data-vazgec>Vazgeç</button>' +
-        (k
-          ? '<button type="button" class="ad-btn ad-btn--kucuk ad-btn--tehlike" data-kodsil="' +
+          ? '<button type="button" class="dugme tehlike k" data-kodsil="' +
             k.id +
-            '">Kodu sil</button>'
+            '"' +
+            (k.puan_sayisi ? ' disabled' : '') +
+            '>Kodu sil</button>'
           : '') +
-        '</div></form></li>'
+        '</div>' +
+        (k && k.puan_sayisi ? '<small>Bu kodla not verildi, silinemez. Kapatabilirsin.</small>' : '') +
+        '</form></li>'
       );
     }
     function duzenle(id) {
@@ -74,7 +75,7 @@
         return x.getAttribute('data-id');
       });
       el.innerHTML =
-        '<section class="ad-card"><div class="ad-cardhead"><h2>Kodlar</h2><button type="button" class="ad-btn ad-btn--kucuk" data-ekle>Kod ekle</button></div><p class="ad-kodnot">Misafir <b>' +
+        '<section class="ad-card"><div class="ad-cardhead"><h2>Kodlar</h2><button type="button" class="dugme ikincil k" data-ekle>Kod ekle</button></div><p class="ad-kodnot">Misafir <b>' +
         esc(misafirAdres()) +
         '</b> adresinde kodu ve adını yazıp girer.</p><ul class="ad-kodlar">' +
         (duzen === 0 ? kodFormu(null) : '') +
@@ -94,14 +95,16 @@
               ((k.kullananlar || []).length ? '<span>' + k.kullananlar.map(esc).join(', ') + '</span>' : '') +
               '</div><div class="ad-kodis">' +
               (k.aktif
-                ? '<button type="button" class="ad-btn ad-btn--kucuk ad-btn--ana" data-kopya="' +
+                ? '<button type="button" class="dugme ikincil k" data-kopya="' +
                   esc(k.kod) +
-                  '">Kopyala</button>'
+                  '">' +
+                  Ortak.ik('kopya') +
+                  '<span>Kopyala</span></button>'
                 : '') +
-              '<button type="button" class="ad-btn ad-btn--kucuk" data-duzen="' +
+              '<button type="button" class="dugme ikincil k" data-duzen="' +
               k.id +
               '">Düzenle</button>' +
-              '<button type="button" class="ad-btn ad-btn--kucuk" data-aktif="' +
+              '<button type="button" class="dugme ikincil k" data-aktif="' +
               k.id +
               '" data-v="' +
               (k.aktif ? 0 : 1) +
@@ -140,7 +143,13 @@
                   S.ov.tadim
                     .map(function (c) {
                       var n = (x.notlar || {})[c.key];
-                      return '<div><dt>' + esc(c.label) + '</dt><dd>' + (n == null ? 'boş' : kisa(n)) + '</dd></div>';
+                      return (
+                        '<div><dt>' +
+                        esc(c.label) +
+                        '</dt><dd>' +
+                        (n == null ? 'boş' : Yuzluk.goster(n)) +
+                        '</dd></div>'
+                      );
                     })
                     .join('') +
                   '</dl></details>' +
@@ -148,14 +157,14 @@
                   x.id +
                   '"' +
                   (x.dahil ? ' checked' : '') +
-                  '><i></i><span>Ortalamaya kat</span></label><button type="button" class="ad-btn ad-btn--kucuk ad-btn--tehlike" data-msil="' +
+                  '><i></i><span>Ortalamaya kat</span></label><button type="button" class="dugme tehlike k" data-msil="' +
                   x.id +
                   '">Sil</button></div></li>'
                 );
               })
               .join('') +
             '</ul>'
-          : '<p class="ad-bos">Henüz misafir notu yok.</p>') +
+          : '<p class="ad-bos">Henüz misafir notu yok. Kodu paylaşınca burada görünür.</p>') +
         '</section>';
     }
     function yenile(mesaj) {
@@ -212,18 +221,32 @@
         return;
       }
       if (b.hasAttribute('data-kodsil')) {
-        if (confirm('Kod silinsin mi? Bu geri alınamaz.'))
-          kodIsi('DELETE', '/' + b.getAttribute('data-kodsil'), {}, 'Kod silindi.');
+        Sor({
+          baslik: 'Kod silinsin mi?',
+          yazi: 'Bu kodla girenler bir daha giremez. Geri alınamaz.',
+          evet: 'Kodu sil',
+          sil: true
+        }).then(function (c) {
+          if (c === 'evet') kodIsi('DELETE', '/' + b.getAttribute('data-kodsil'), {}, 'Kod silindi.');
+        });
         return;
       }
       if (b.hasAttribute('data-msil')) {
         var x = puan(b.getAttribute('data-msil'));
-        if (!x || !confirm(x.ad + ' adlı misafirin ' + x.mekan + ' notu silinsin mi? Bu geri alınamaz.')) return;
-        api('DELETE', '/api/admin/puan/' + x.id)
-          .then(function () {
-            return yenile('Not silindi.');
-          })
-          .catch(fail);
+        if (!x) return;
+        Sor({
+          baslik: x.ad + ' adlı misafirin notu silinsin mi?',
+          yazi: x.mekan + ', ' + fmt(x.puan) + ' puan. Geri alınamaz.',
+          evet: 'Notu sil',
+          sil: true
+        }).then(function (c) {
+          if (c !== 'evet') return;
+          api('DELETE', '/api/admin/puan/' + x.id)
+            .then(function () {
+              return yenile('Not silindi.');
+            })
+            .catch(fail);
+        });
       }
     });
     function kodIsi(is, yol, govde, mesaj) {

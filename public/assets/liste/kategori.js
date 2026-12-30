@@ -1,6 +1,7 @@
-/* Benchmark: ekranın altında yüzen kategori çubuğu. Hangi kategoriler var, adları ve sırası ortak/veri.js'te; burası düğmeleri yazar, izi kaydırır.
+/* Benchmark: kategori düğmeleri; geniş ekranda altta yüzen çubuk, telefonda listenin sağında yuvarlak düğmeler. Hangi kategoriler var, adları ve sırası
+   ortak/veri.js'te; burası düğmeleri yazar, izi kaydırır.
    Kategori.yaz(D, sira)     düğmeleri baştan yazar
-   Kategori.sec(k)           seçili düğmeyi değiştirir (basma olayını liste.js dinler)
+   Kategori.sec(k)           seçili düğmeyi değiştirir (basma olayını liste.js dinler); telefonda adını yanında kısa süre gösterir
    Kategori.iz / kaydir / sigdir / gor   kehribar iz, seçiliyi ortaya kaydırma, sığmayınca yana kayma, listenin dışında saklanma
    @verir Kategori
    @gerek ortak/ortak ortak/veri */
@@ -8,7 +9,9 @@
   'use strict';
   var $ = Ortak.id,
     esc = Ortak.esc,
-    hazir = false; // liste gelene kadar çubuk görünmez
+    KISA = { fiyat: 'Fiyat performans' }, // çubukta yeri dar olan ad; tam adı listenin üstünde yazar
+    RAY = window.matchMedia('(max-width: 760px) and (min-height: 544px)'), // telefonda düğmeler listenin kendi sütunundadır (kategori.css): saklanmaz
+    hazir = false; // liste gelene kadar düğmeler görünmez
   function yaz(D, sira) {
     hazir = true;
     $('sekmeler').innerHTML =
@@ -26,7 +29,7 @@
             ' aria-hidden="true" style="--n:' +
             (Veri.IKON[key] == null ? 1 : Veri.IKON[key]) +
             '"></i><span>' +
-            esc(Veri.KAT[key] || c.short || c.label) +
+            esc(KISA[key] || Veri.KAT[key] || c.short || c.label) +
             '</span></button>'
           );
         })
@@ -62,6 +65,7 @@
     if (!b || !z) return;
     if (hemen) z.classList.add('hemen');
     z.style.setProperty('--x', b.offsetLeft + 'px');
+    z.style.setProperty('--y', b.offsetTop + 'px');
     z.style.setProperty('--w', b.offsetWidth + 'px');
     if (hemen) {
       z.getBoundingClientRect();
@@ -86,47 +90,59 @@
     s.classList.toggle('sol', dar && s.scrollLeft > 8);
     s.classList.toggle('sag', dar && s.scrollWidth - s.clientWidth - s.scrollLeft > 8);
   }
-  /* çubuk yalnızca liste ekrandayken durur; sonraki bölüme geçince aşağı çekilir */
+  /* çubuk yalnızca liste ekrandayken durur; sonraki bölüme geçince aşağı çekilir. Basık dar ekranda son satır ekrana girince çekilir ki o satırın üstünde durmasın ve
+     altında çubuk için boş yer kalmasın; ekranı doldurmayan kısa listede (arama, boş liste) hep durur */
   function dockGor() {
+    beklenen = false;
     var r = $('siralama').getBoundingClientRect(),
-      H = window.innerHeight;
+      H = window.innerHeight,
+      dar = window.innerWidth <= 760,
+      son = dar && $('satirlar').lastElementChild,
+      alt = son ? son.getBoundingClientRect().bottom : 0;
     $('dock').classList.toggle(
       'gizli',
-      !hazir || r.bottom < H - 60 || r.top > H - 60 || (document.activeElement === $('ara') && window.innerWidth <= 760)
+      !hazir ||
+        (!RAY.matches &&
+          (r.bottom < H - 60 ||
+            r.top > H - 60 ||
+            (dar && document.activeElement === $('ara')) ||
+            (dar && alt < H - 8 && alt - r.top > H - 90)))
     );
   }
+  var beklenen = false;
+  function dockIste() {
+    if (!beklenen) {
+      beklenen = true;
+      requestAnimationFrame(dockGor);
+    }
+  }
+  var adSaat = 0;
   function sec(k) {
+    clearTimeout(adSaat);
     Array.prototype.forEach.call($('sekmeler').querySelectorAll('.sekme'), function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-sira') === k));
+      var bu = b.getAttribute('data-sira') === k;
+      b.setAttribute('aria-pressed', String(bu));
+      b.classList.toggle('adli', bu);
     });
+    adSaat = setTimeout(function () {
+      var b = $('sekmeler').querySelector('.adli');
+      if (b) b.classList.remove('adli');
+    }, 1500); // ad yalnızca telefonda düğmenin yanında çıkar ve kalmaz
     dockIz();
     kaydir(true);
   }
 
-  $('sekmeler').addEventListener('scroll', sekmeOk, { passive: true });
-  window.addEventListener('scroll', dockGor, { passive: true });
+  $('sekmeler').addEventListener(
+    'scroll',
+    function () {
+      requestAnimationFrame(sekmeOk);
+    },
+    { passive: true }
+  );
+  window.addEventListener('scroll', dockIste, { passive: true });
   $('ara').addEventListener('focus', dockGor);
   $('ara').addEventListener('blur', function () {
     setTimeout(dockGor, 80);
   }); // telefonda klavye açıkken çubuk listenin önünde durmaz
-  /* imlece yakın simge büyür, komşuları da biraz */
-  $('dock').addEventListener(
-    'pointermove',
-    function (e) {
-      if (e.pointerType === 'mouse' && !$('sekmeler').classList.contains('bir'))
-        Array.prototype.forEach.call(this.querySelectorAll('.sekme'), function (s) {
-          var r = s.getBoundingClientRect(),
-            u = (e.clientX - r.left - r.width / 2) / 84;
-          s.firstChild.style.setProperty('--b', (1 + 0.44 * Math.exp(-u * u)).toFixed(3));
-        });
-    },
-    { passive: true }
-  );
-  $('dock').addEventListener('pointerleave', function () {
-    Array.prototype.forEach.call(this.querySelectorAll('.sekme i'), function (i) {
-      i.style.removeProperty('--b');
-    });
-  });
-
   window.Kategori = { yaz: yaz, sec: sec, iz: dockIz, kaydir: kaydir, sigdir: sekmeOk, gor: dockGor };
 })();

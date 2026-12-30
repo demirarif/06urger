@@ -17,6 +17,18 @@ MIME_EXT = {
     "image/jpeg": ("jpg", "photo"), "image/png": ("png", "photo"), "image/webp": ("webp", "photo"),
     "video/mp4": ("mp4", "video"), "video/quicktime": ("mov", "video"), "video/webm": ("webm", "video"),
 }
+# Mekanın panelden yüklenen logosu. Öteki dosyalar gibi media tablosunda ve aynı depoda durur ama çekim alanı değildir: slots tablosuna yazılmaz,
+# galeride görünmez (listeler.py ayırır), mekan başına bir tanedir. SVG alınmaz, içinde betik taşıyabilir. Onaylı logolar: db/logolar.json
+LOGO = {"key": "logo", "label": "Logo", "kind": "photo"}
+
+
+def resim_turu(bas):
+    """Dosyanın ilk baytlarına göre türü: image/jpeg, image/png, image/webp; hiçbiri değilse boş."""
+    if bas[:3] == b"\xff\xd8\xff":
+        return "image/jpeg"
+    if bas[:8] == b"\x89PNG\r\n\x1a\n":
+        return "image/png"
+    return "image/webp" if bas[:4] == b"RIFF" and bas[8:12] == b"WEBP" else ""
 
 
 class Medya:
@@ -49,13 +61,15 @@ class Medya:
         place = con.execute("SELECT * FROM places WHERE id=?", (pid,)).fetchone()
         if not place:
             raise ApiError(404, "Mekan bulunamadı.")
-        slot = con.execute("SELECT * FROM slots WHERE key=?", (slot_key,)).fetchone()
+        slot = LOGO if slot_key == LOGO["key"] else con.execute("SELECT * FROM slots WHERE key=?", (slot_key,)).fetchone()
         if not slot:
             raise ApiError(404, "Böyle bir medya alanı yok.")
         if size > MAX_UPLOAD:
             raise ApiError(413, "Dosya çok büyük (en fazla 600 MB).")
         if size <= 0:
             raise ApiError(400, "Boş dosya yüklenemez.")
+        if slot is LOGO and MIME_EXT.get(mime, ("", ""))[1] != "photo":
+            raise ApiError(400, "Logo PNG, JPEG ya da WebP olmalı.")
         if mime not in MIME_EXT:
             raise ApiError(400, "Bu dosya türü desteklenmiyor (JPEG, PNG, WebP, MP4, MOV, WebM).")
         if MIME_EXT[mime][1] != slot["kind"]:
@@ -64,13 +78,22 @@ class Medya:
             raise ApiError(400, "Mekan adresi geçersiz.")
         return "%s/%s" % (place["slug"], slot_key), slot
 
+    def logo_denetle(self, slot, mime, bas):
+        """Logo, adına değil ilk baytlarına bakılarak alınır."""
+        if slot is LOGO and resim_turu(bas) != mime:
+            raise ApiError(400, "Dosya açılamadı. Logo PNG, JPEG ya da WebP olmalı.")
+
     def medya_yaz(self, con, pid, slot, rel, mime, size, original):
-        now = now_iso()
+        now, eski = now_iso(), []
         with WRITE_LOCK:
+            if slot is LOGO:  # yenisi eskisinin yerine geçer
+                eski = [r["path"] for r in con.execute("SELECT path FROM media WHERE place_id=? AND slot=?", (pid, LOGO["key"]))]
+                con.execute("DELETE FROM media WHERE place_id=? AND slot=?", (pid, LOGO["key"]))
             cur = con.execute("INSERT INTO media(place_id,slot,kind,path,mime,size,original_name,created_at) "
                               "VALUES(?,?,?,?,?,?,?,?)", (pid, slot["key"], slot["kind"], rel, mime, size, original, now))
             con.execute("UPDATE places SET updated_at=? WHERE id=?", (now, pid))
             con.commit()
+        self.dosyalari_sil(eski)
         self.send_json(201, {"media": {"id": cur.lastrowid, "slot": slot["key"], "slot_label": slot["label"], "kind": slot["kind"],
                                        "url": "/uploads/" + rel, "mime": mime}})
 
@@ -105,6 +128,8 @@ class Medya:
                     left -= len(chunk)
             if left > 0:
                 raise ApiError(400, "Yükleme yarıda kesildi.")
+            with open(tmp, "rb") as f:
+                self.logo_denetle(slot, mime, f.read(16))
             os.replace(tmp, full)
         except BaseException:
             self.close_connection = True
@@ -135,4 +160,10 @@ class Medya:
         yer, slot = self.medya_yeri(con, pid, sub[3], tur, int(bilgi.get("size") or 0))
         if not yol.startswith(yer + "-") or con.execute("SELECT 1 FROM media WHERE path=?", (yol,)).fetchone():
             raise ApiError(400, "Bu dosya bu alana ait değil.")
+        if slot is LOGO:  # dosya sunucudan geçmedi, ilk baytları depodan okunur
+            try:
+                self.logo_denetle(slot, tur, bulut.dosya_basi(bilgi))
+            except (ApiError, bulut.Ulasilamadi) as e:
+                self.dosyalari_sil([yol])
+                raise e if isinstance(e, ApiError) else ApiError(503, "Logo denetlenemedi. Birazdan yeniden yükle.")
         return self.medya_yaz(con, pid, slot, yol, tur, int(bilgi["size"]), satir(body.get("ad"), 200))

@@ -99,7 +99,7 @@
 }
 .ad-notad {
   grid-area: 1 / 1 / 2 / 3;
-  font: 400 var(--y-p-not-ad)/1.3 var(--baslik);
+  font: 700 var(--y-p-not-ad)/1.3 var(--metin);
 }
 .ad-notpuan {
   grid-area: 2 / 1 / 3 / 3;
@@ -110,20 +110,37 @@
   font-weight: 500;
   color: var(--soluk);
 }
-.ad-not input[type='number'] {
+.ad-not .yuzluk {
   grid-area: 1 / 3 / 3 / 4;
   min-height: 52px;
   padding: 6px;
   font: 400 var(--y-p-not-sayi)/1 var(--baslik);
   text-align: center;
-  appearance: textfield;
-  -moz-appearance: textfield;
+  scroll-margin: 160px; /* Enter sıradaki kritere geçince yapışan toplamın altında kalmasın */
 }
-.ad-not input[type='number']::-webkit-inner-spin-button {
+/* boşken alanın kendi yazısı küçülür: silik yazı rakamın çizgisine değil, alanın ortasına oturur */
+.ad-not .yuzluk:placeholder-shown {
+  font: 500 var(--y-p-not-bos)/1 var(--metin);
+}
+.ad-not .yuzluk::placeholder {
+  color: var(--soluk);
+}
+.ad-not .yuzluk[aria-invalid] {
+  box-shadow: 0 0 0 3px var(--kirmizi);
+}
+.yuzluk-uyari {
+  grid-column: 1 / -1;
+  font-size: var(--y-p-kriter-not);
+  font-weight: 700;
+}
+.yuzluk-uyari.is-hata {
+  color: var(--kirmizi);
+}
+.yuzluk-uyari:empty {
   display: none;
 }
-.ad-not input::placeholder {
-  font-family: var(--metin);
+.ad-notaciklama {
+  margin: -6px 0 18px;
   color: var(--soluk);
 }
 .ad-not .ad-scoredesc {
@@ -137,9 +154,13 @@
   border-radius: 999px;
   background: var(--kabarik);
   box-shadow: var(--kabarik-g);
-  font: 700 var(--y-p-not-dugme)/1 var(--metin);
+  display: grid;
+  place-items: center;
   cursor: pointer;
   touch-action: manipulation;
+  user-select: none; /* basılı tutunca birer birer akar, yazı seçilmez */
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   transition: transform 0.2s var(--cik);
   -webkit-tap-highlight-color: transparent;
 }
@@ -154,6 +175,13 @@
 }
 .ad-not input[type='range'] {
   height: 52px;
+}
+/* boş kriterin tutamağı soluk: 0 notuyla karışmasın (misafir sayfasındaki gibi) */
+.ad-not.is-bos input[type='range']::-webkit-slider-thumb {
+  background: #a5a294;
+}
+.ad-not.is-bos input[type='range']::-moz-range-thumb {
+  background: #a5a294;
 }
 .ad-ai {
   margin-top: 28px;
@@ -171,25 +199,12 @@
 .ad-ai summary::-webkit-details-marker {
   display: none;
 }
-.ad-ai summary::after {
-  content: '+';
-  margin-left: auto;
-  font-size: var(--y-p-ai-ok);
-  line-height: 1;
-  color: var(--mavi);
-}
-.ad-ai[open] summary::after {
-  content: '×';
-}
 .ad-totalbox {
   position: sticky;
-  top: 20px;
+  top: 84px;
   padding: 22px 20px 20px;
   border-radius: var(--pencere);
-  background: linear-gradient(180deg, #155ba6, var(--mavi) 60%);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.24),
-    0 26px 40px -24px rgba(8, 38, 72, 0.8);
+  background: var(--mavi);
   color: var(--sut);
   text-align: center;
 }
@@ -236,7 +251,7 @@
   padding: 12px 0;
 }
 .ad-verenler b {
-  font-size: var(--y-p-veren-puan);
+  font-size: var(--y-p-veren-ad);
 }
 [data-rank] {
   white-space: pre-line;
@@ -247,24 +262,66 @@
   .ad-scorewrap {
     grid-template-columns: minmax(0, 1fr);
   }
+  /* yapışan başlığın hemen altında tek satır: puanlanan kriteri örtmesin */
   .ad-scorewrap .ad-totalbox {
     order: -1;
-    top: 8px;
+    top: 60px;
     z-index: 3;
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
-    padding: 10px 22px;
+    gap: 12px;
+    min-height: 64px;
+    margin: -12px -4px 0;
+    padding: 12px 24px 0;
+    border-radius: 0;
+    background: linear-gradient(var(--sut) 60%, transparent 60%);
+    text-align: left;
+  }
+  /* mavi kutu burada; üstündeki şerit kart renginde kalır, kayan yazı başlıkla kutunun arasından görünmez */
+  .ad-scorewrap .ad-totalbox::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 12px 4px 0;
+    border-radius: 999px;
+    background: var(--mavi);
+  }
+  .ad-scorewrap .ad-totalbox > div {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .ad-scorewrap .ad-totalbox small {
+    font-size: var(--y-p-kucuk);
   }
   .ad-scorewrap .ad-totalnum {
     font-size: var(--y-p-toplam-dar);
   }
-  .ad-scorewrap .ad-totalbox {
-    text-align: left;
-  }
   .ad-scorewrap .ad-totalbox p {
     margin: 0;
-    line-height: 1.3;
+    font-size: var(--y-p-kucuk);
+    line-height: 1.2;
     text-align: right;
+  }
+  .ad-scorewrap :is(.ad-totalmax, .ad-ben) {
+    display: none;
+  }
+}
+/* telefon: etiket puanın üstüne çıkar, sıra yazısı iki satıra sığar. Yan yana kalınca şerit büyüyor, puanlanan kriteri örtüyordu */
+@media (max-width: 480px) {
+  .ad-scorewrap .ad-totalbox {
+    min-height: 68px;
+  }
+  .ad-scorewrap .ad-totalbox > div {
+    flex-direction: column;
+    gap: 3px;
+    padding-bottom: 4px; /* rakam satırının altına taşar */
+  }
+  .ad-scorewrap .ad-totalnum {
+    line-height: 1;
+  }
+  .ad-scorewrap .ad-totalbox small {
+    line-height: 1.1;
   }
 }

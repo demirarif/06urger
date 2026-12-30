@@ -45,6 +45,9 @@
   grid-template-columns: 96px 1fr;
   column-gap: 14px;
 }
+.duran-hal .acilim {
+  position: relative;
+}
 .ac-kriter b {
   grid-row: 1 / span 2;
   font: 400 var(--y-kriter-sayi-duz)/1 var(--baslik);
@@ -61,7 +64,10 @@
 .canli .acilim {
   position: absolute;
   z-index: 3;
-  inset: 0;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100svh;
+  min-height: 460px;
   display: block;
   padding: 0;
   background: none;
@@ -119,9 +125,6 @@
 .canli .ac-yuz {
   display: block;
 }
-.canli .ac-yuz b {
-  font-size: var(--y-yuz);
-}
 .canli .ac-kriter li {
   grid-area: 1 / 1;
   display: block;
@@ -129,17 +132,17 @@
 }
 .canli .ac-kriter b {
   display: block;
-  font-size: var(--y-kriter-sayi);
+  font-size: var(--y-rakam);
   line-height: 0.82;
   letter-spacing: -0.045em;
   margin-left: -0.03em;
   width: max-content;
 }
 .canli .ac-kriter h3 {
-  margin-top: 0.52em;
+  margin-top: 0.62em;
   font-size: var(--y-kriter-ad);
-  line-height: 1.22;
-  letter-spacing: -0.01em;
+  line-height: 1.2;
+  letter-spacing: var(--a-2);
   text-wrap: balance;
 }
 .canli .ac-kriter p {
@@ -258,8 +261,7 @@ html:not(.canli) .ac-son em br {
 .canli .ac-son span,
 .canli .ac-son em {
   position: absolute;
-  top: 45%;
-  translate: 0 -50%;
+  bottom: 46%; /* iki cümle aynı son satırda biter */
 }
 .canli .ac-son span {
   left: var(--kenar);
@@ -273,6 +275,10 @@ html:not(.canli) .ac-son em br {
 @media (max-aspect-ratio: 86/100) {
   .acilim {
     grid-template-columns: 1fr;
+  }
+  .ac-kriter li {
+    grid-template-columns: 72px 1fr;
+    column-gap: 10px;
   }
   .ac-duran {
     grid-row: auto;
@@ -306,18 +312,18 @@ html:not(.canli) .ac-son em br {
     align-items: end;
   }
   .canli .ac-kriter b {
-    grid-row: 1 / span 2;
-    align-self: end;
-    font-size: var(--y-kriter-sayi-dar);
+    grid-row: 2;
     line-height: 0.8;
-    min-width: 1.08em;
+    min-width: 1.27em; /* açıklama her kriterde aynı yerden başlar */
   }
   .canli .ac-kriter h3 {
-    margin: 0;
+    grid-area: 1 / 1 / 2 / 3; /* ad bütün satırı kullanır, uzunu da tek satıra sığar */
+    margin: 0 0 20px;
     font-size: var(--y-kriter-ad-dar);
   }
   .canli .ac-kriter p {
-    margin-top: 5px;
+    grid-row: 2;
+    margin-top: 0;
     font-size: var(--y-kriter-metin-dar);
     line-height: 1.26;
   }
@@ -330,11 +336,11 @@ html:not(.canli) .ac-son em br {
     translate: none;
     display: flex;
     align-items: flex-end;
-    gap: 3px;
+    gap: 4px;
   }
   .ac-hesap div {
     flex: var(--p) 1 0;
-    height: 12px;
+    height: 8px;
     padding: 0;
     border: 0;
     background: rgba(255, 254, 250, 0.26);
@@ -374,15 +380,15 @@ html:not(.canli) .ac-son em br {
     right: 16px;
     width: auto;
     text-align: center;
-    translate: none;
-    top: 11.5svh;
+    bottom: auto;
+    top: max(11.5svh, 94px); /* kısa telefonda da logonun altında */
     text-wrap: balance;
   }
   .canli .ac-son em {
     top: auto;
     bottom: calc(2.6svh + env(safe-area-inset-bottom));
   }
-  .ac-son em br {
+  .ac-son br {
     display: none;
   }
 }
@@ -395,8 +401,11 @@ html:not(.canli) .ac-son em br {
   .canli .ac-bas {
     width: 26vw;
   }
-  .canli .ac-yuz b {
-    font-size: var(--y-yuz-orta);
+  .canli .ac-kriter h3 {
+    font-size: var(--y-kriter-ad-orta);
+  }
+  .canli .ac-kriter p {
+    max-width: calc(33vw - 60px - var(--kenar)); /* çizginin dirseğinden önce biter */
   }
 } /* burger kenara yaklaşınca başlık üç satıra iner */
 @media (min-aspect-ratio: 86/100) and (max-height: 459px) {
@@ -409,5 +418,12 @@ html:not(.canli) .ac-son em br {
   }
   .ac-hesap .ac-toplam b {
     font-size: var(--y-hesap-toplam-yatik);
+  }
+  .canli .ac-kriter h3 {
+    font-size: var(--y-kriter-ad-orta);
+  }
+  .canli .ac-kriter p {
+    max-width: 26vw;
+    font-size: var(--y-kriter-metin-kisa);
   }
 } /* yan tutulan telefon: sahne 460 pikselden kısalmaz, düğme ekranda kalsın */

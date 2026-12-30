@@ -1,10 +1,26 @@
-/* Ana sayfa, giriş: kule, ilk ekran, tanıtım, zirvedeki mekan, kehribar perde. Sahneyi kule.js çizer, sınıfları ana.js verir. Sıra: giriş, açılan burger (acilim.css), ilk 5 ve araştırma (ana.css). */
+/* Ana sayfa, giriş: kule, ilk ekran, tanıtım, zirvedeki mekan, kehribar perde. Sahneyi peynir.js ile kule.js çizer, sınıfları ana.js verir. Sıra: giriş, açılan burger (acilim.css), ilk 5 ve araştırma (ana.css). */
 
 /* ---------- giriş ---------- */
 .canli .yol {
   height: 710vh;
   height: 710svh;
 } /* 1 ekran giriş + 1 erime + 5,1 katmanlar; ana.js'teki EV ile birlikte değişir */
+/* hikaye bitip sabit ekran yukarı çekilirken yazılar ve burger logonun altına girmeden erir. Ekran sabit dururken erime yoktur, burgerin tepesi açık kalır:
+   parça sayfayla birlikte, ekranın altı kalkmaya başlarken gelir */
+.yol {
+  position: relative;
+}
+.yol > .erime {
+  --r: 13, 78, 146;
+  display: none;
+}
+.canli .yol > .erime {
+  display: block;
+  top: calc(100% - max(100vh, 460px) + var(--by) - 37px);
+  top: calc(
+    100% - max(100lvh, 460px) + var(--by) - 37px
+  ); /* ekranın tepesinden 78 piksel aşağısı erir: 360 genişlikte sloganın ilk satırı 88'de başlar */
+}
 .hero {
   position: relative;
   color: var(--murekkep);
@@ -18,11 +34,23 @@
   overflow: clip;
   background: var(--tuy);
 }
+/* kenarlara doğru azıcık koyulaşan zemin, sahnedekiyle aynı (peynir.js: dünya A). JavaScript yoksa üst çubuk ayrı bir şerittir, orada düz kalır */
+.js .kars {
+  background: radial-gradient(
+      circle at 50% 42svh,
+      transparent 25svh,
+      rgba(0, 0, 0, 0.0156) 47.5svh,
+      rgba(0, 0, 0, 0.05) 70svh,
+      rgba(0, 0, 0, 0.0844) 92.5svh,
+      rgba(0, 0, 0, 0.1) 115svh
+    )
+    var(--tuy);
+}
 .canli .hero {
   position: sticky;
   top: 0;
   height: 100vh;
-  height: 100svh;
+  height: 100lvh; /* telefonda adres çubuğu kapanınca altta boşluk kalmaz; yerleşim 100svh'ye göredir (.kars, .acilim, ana.js: boy) */
   min-height: 460px;
   overflow: hidden;
   overflow: clip;
@@ -31,9 +59,8 @@
 }
 .canli .kars {
   position: absolute;
-  inset: 0;
-  height: auto;
-  min-height: 0;
+  inset: 0 0 auto;
+  overflow: visible;
   background: none;
 }
 #tuval {
@@ -46,14 +73,17 @@
   opacity: 0;
 }
 .canli #tuval {
+  height: 100vh;
+  height: 100lvh;
+  min-height: 460px;
   opacity: 1;
 }
 .kurulur .hero * {
   transition: none !important;
 } /* sahne kurulurken sonraki yazılar solarak değil hemen gizlenir, yoksa sarı perdenin üstünde silik görünür */
 
-/* ilk ekranda yalnızca logo, soru ve kule var; menü, tanıtım ve düğme ekran eriyince gelir */
-.canli .gelen {
+/* ilk ekranda yalnızca logo, soru ve kule var; menü, tanıtım ve düğme ekran eriyince gelir. Sahne kurulmadan önce de görünmezler, bir an parlayıp sönmesinler */
+.js:not(.duran-hal) .gelen {
   opacity: 0;
   pointer-events: none;
   transform: translateY(28px);
@@ -61,8 +91,8 @@
     opacity 0.45s,
     transform 0.8s var(--cik);
 }
-.canli .alt-acik .tanitim .gelen,
-.canli .alt-acik .zirve.gelen {
+.js:not(.duran-hal) .alt-acik .tanitim .gelen,
+.js:not(.duran-hal) .alt-acik .zirve.gelen {
   opacity: 1;
   pointer-events: auto;
   transform: none;
@@ -91,7 +121,7 @@
     transform 1s var(--cik);
 }
 
-/* delik logonun üstünden geçerken yalnızca altında kalan parça mavi dünyanın rengini alır */
+/* delik logonun üstünden geçerken yalnızca altında kalan parça mavi dünyanın rengini alır (--delik: "yarıçap at x y", ana.js yazar) */
 .logo.delik:not(.koyu) .l-m {
   opacity: 1;
   transition: none;
@@ -109,10 +139,12 @@
 .canli .alt-acik .zirve.gelen {
   transition-delay: 0.16s;
 }
-.zirve:hover strong {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
+@media (hover: hover) {
+  .zirve:hover strong {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
 }
 .hero :focus-visible {
   outline-color: var(--kehribar);
@@ -150,26 +182,28 @@
 .zirve b {
   font: 400 var(--y-zirve-puan)/1 var(--baslik);
   letter-spacing: -0.02em;
-  margin: 6px 0 -0.12em;
+  margin: 6px 0 0;
 }
 .canli .zirve b {
   color: var(--kehribar);
 }
 
-/* canvas çalışınca başlığı o çizer; başlık ekran okuyucular için yerinde kalır */
+/* sahne çalışınca başlığı o çizer; başlık ekran okuyucular için yerinde kalır. Buradaki soru ile kule ilk resimdir: sahne üstlerine
+   tam oturur, geçiş görünmez. Bu yüzden sayılar kule.js'teki yerlestir ile yaziCiz işlevlerinden gelir: --b kulenin yuvarlak kısmının eni,
+   --f yazının boyu; 7,436 em en uzun satırın eni (“Çankaya’dan.”), 1,365 em satır arası */
 h1 {
+  --b: min(32vw, 53svh);
+  --f: min((48vw - var(--b) / 2 - max(20px, 2.22vw)) / 7.436, 20svh, var(--b) * 0.2365);
   position: absolute;
-  left: var(--kenar);
-  top: 44%;
-  translate: 0 -50%;
-  font: 400 var(--y-soru)/1.08 var(--baslik);
+  left: max(20px, 2.22vw);
+  top: calc(20.5svh + var(--b) * 0.4748 - var(--f) * 2.15 + 0.5px);
+  font: 400 var(--f)/1.365 var(--baslik);
   letter-spacing: -0.02em;
   width: min-content;
 }
 .canli h1 {
   left: 0;
   top: 0;
-  translate: none;
   width: 1px;
   height: 1px;
   overflow: hidden;
@@ -189,7 +223,7 @@ h1 {
   display: none;
 }
 
-/* açılış: kehribar perde eriyip kuleyi bırakır */
+/* açılış: kehribar perde eriyip kuleyi bırakır, logo perdeden sonra gelir. Sahne kurulamazsa perde kalkar, kule duran resim olur */
 .perde {
   display: none;
 }
@@ -214,24 +248,25 @@ h1 {
     width: auto;
     padding: 16px 20px max(18px, env(safe-area-inset-bottom));
     background: var(--kehribar);
+    box-shadow: 0 120px var(--kehribar); /* adres çubuğu kapanınca altta açılan yeri de doldurur */
   }
   .tanitim p {
     color: var(--murekkep);
     font-size: var(--y-tanitim-dar);
     margin-bottom: 13px;
   }
-  .canli .tanitim .gelen {
+  .js:not(.duran-hal) .tanitim .gelen {
     opacity: 1;
     transform: none;
   }
-  .canli .tanitim {
+  .js:not(.duran-hal) .tanitim {
     transform: translateY(101%);
     visibility: hidden;
     transition:
       transform 0.8s var(--cik),
       visibility 0s 0.8s;
   }
-  .canli .alt-acik .tanitim {
+  .js:not(.duran-hal) .alt-acik .tanitim {
     transform: none;
     visibility: visible;
     transition: transform 0.8s var(--cik);
@@ -250,19 +285,28 @@ h1 {
   .zirve {
     display: none;
   }
-  h1 {
-    left: 0;
-    right: 0;
-    top: 10svh;
-    translate: none;
-    width: min-content;
-    margin: 0 auto;
-    text-align: center;
-    font-size: var(--y-soru-dar);
-  }
+  /* kule alttaki panelin üstünde durur; panelin boyunu (--panel) ana.js ölçer. --ust sorunun başladığı yer, ana.js'teki dikUst() ile aynı */
+  h1,
   .duran {
     --b: min(74vw, 34.2svh);
-    top: calc(70svh - var(--b) * 1.34);
+    --tepe: calc(97svh - var(--panel, 173px) - var(--b) * 0.9496);
+  }
+  h1 {
+    --ust: calc(34px + clamp(112px, 30vw, 180px) * 0.4595);
+    --f: min(
+      (100vw - 2 * max(14px, 4.5vw)) / 7.436,
+      13svh,
+      (var(--tepe) - var(--b) * 0.3498 - var(--ust)) / 4.095,
+      (var(--tepe) - 1.5svh - var(--ust)) / 5.46
+    );
+    left: 0;
+    right: 0;
+    top: calc(var(--ust) - var(--f) * 0.1325 + 1px);
+    margin: 0 auto;
+    text-align: center;
+  }
+  .duran {
+    top: calc(var(--tepe) - var(--b) * 0.3913);
   }
 }
 @media (max-aspect-ratio: 86/100) and (max-height: 720px) {

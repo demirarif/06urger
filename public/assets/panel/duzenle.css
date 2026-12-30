@@ -1,4 +1,53 @@
-/* Panelde mekan düzenleme: alanlar, fiyat, anahtarlar, şubeler, kaydet çubuğu, küçük formlar. */
+/* Panelde mekan düzenleme: yapışan başlık, alanlar, fiyat, anahtarlar, şubeler, kaydet çubuğu, küçük formlar. */
+
+/* başlık: sayfa kayınca üstte kalır, altındaki satırlar içine girerken erir */
+.ed-bas {
+  position: sticky;
+  z-index: 6;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+  margin: -14px calc(var(--ed-tas, 0px) * -1) 0;
+  padding: 8px var(--ed-tas, 0px) 14px;
+  background: linear-gradient(180deg, var(--tuy) calc(100% - 14px), rgba(242, 240, 235, 0));
+}
+.ed-bas .pul {
+  --lg: 32px;
+}
+.ed-ad {
+  flex: 1;
+  min-width: 0;
+}
+.ed-ad h1 {
+  overflow: hidden;
+  font-size: var(--y-p-ed-ad);
+  line-height: 1.25;
+  letter-spacing: var(--a-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ed-ad p {
+  color: var(--yazi-2);
+  font-size: var(--y-p-alan-not);
+  line-height: 1.25;
+}
+.ed-yayin {
+  flex: none;
+}
+.ed-isler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 20px;
+}
+.ed-ilk {
+  margin: 4px 0 20px;
+}
+.ed-sil .dugme {
+  color: var(--kirmizi);
+}
 
 /* editör */
 .ad-grid {
@@ -43,6 +92,111 @@
   gap: 8px;
   margin-bottom: 8px;
 }
+.ad-branch .kn-sonuc {
+  margin: -2px 0 8px;
+}
+
+/* Google Haritalar linki: yeni mekanda adın yanında durur, sonucu altındadır; şubede satırın altında */
+.kn-ilk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 12px 16px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+.kn-sonuc {
+  grid-column: 1 / -1;
+  font-size: var(--y-p-kucuk);
+  color: var(--soluk);
+}
+.kn-sonuc:empty {
+  display: none;
+}
+.kn-sonuc p {
+  overflow-wrap: anywhere;
+}
+.kn-ok {
+  color: var(--murekkep);
+}
+.kn-ok .ik {
+  margin-right: 6px;
+  vertical-align: -3px;
+  color: var(--yesil);
+}
+.kn-yer {
+  white-space: nowrap; /* sayı adından ayrı satıra düşmesin */
+}
+.kn-sonuc .ad-link {
+  white-space: nowrap;
+}
+.kn-hata {
+  font-weight: 700;
+  color: var(--kirmizi);
+}
+input[data-konum][aria-invalid],
+input[data-bf][aria-invalid] {
+  box-shadow: 0 0 0 3px var(--kirmizi);
+}
+
+/* logo: iki zeminde yan yana, seçilen çerçevelenir */
+.lg-zemin {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.lg-zemin legend {
+  padding: 0 0 12px;
+  font-weight: 700;
+}
+.lg-zemin label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.lg-zemin input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.lg-zemin .pul {
+  --lg: 76px;
+}
+.lg-zemin input:checked + .pul {
+  outline: 3px solid var(--mavi);
+  outline-offset: 3px;
+}
+.lg-zemin input:checked ~ span:last-child {
+  font-weight: 700;
+}
+.lg-zemin input:focus-visible ~ span:last-child {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lg-simdi {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.lg-is {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 10px;
+}
+.lg-not {
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.lg-not:empty {
+  display: none;
+}
 .ad-savebar {
   position: sticky;
   bottom: 12px;
@@ -50,18 +204,34 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding: 8px;
   border-radius: 999px;
 }
 .ad-savebar.cam {
   background-color: rgba(248, 246, 241, 0.66);
 }
 .ad-dirty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-right: auto;
-  padding-left: 20px;
+  padding-left: 18px;
+  font-size: var(--y-p-kucuk);
   font-weight: 700;
-  color: var(--mavi);
+}
+.ad-dirty::before {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--kehribar);
+  box-shadow: 0 0 0 1px rgba(120, 70, 0, 0.45);
+}
+.ad-dirty .dar {
+  display: none;
 }
 .ad-form {
   display: grid;
@@ -71,7 +241,7 @@
 .ad-form h2 {
   margin: 0;
 }
-.ad-form .ad-btn {
+.ad-form .dugme {
   justify-self: start;
 }
 .ad-form > small {
@@ -81,12 +251,63 @@
 
 /* ---------- mobil ---------- */
 @media (max-width: 860px) {
+  .kn-ilk {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .ad-branch {
     grid-template-columns: minmax(0, 1fr);
     padding-bottom: 10px;
     border-bottom: 1px solid var(--cizgi);
   }
+  .ed-bas {
+    --ed-tas: 14px;
+    gap: 10px;
+  }
+  .ed-ad h1 {
+    font-size: var(--y-p-ed-ad-dar);
+  }
+  .ed-yayin span {
+    display: none;
+  } /* adın yeri daralmasın; hali anahtarın kendisi gösterir */
+  .ad-switches {
+    gap: 0 24px;
+  }
+  .ad-branch .dugme {
+    order: 1; /* konum satırı linkin hemen altında, düğme en sonda */
+    justify-self: start;
+  }
+  /* kaydedilecek bir şey varken alt çubuğun yerine geçer: iki çubuk üst üste binmez */
   .ad-savebar {
-    bottom: calc(92px + env(safe-area-inset-bottom));
+    position: fixed;
+    z-index: 51;
+    inset: auto 10px calc(10px + env(safe-area-inset-bottom));
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .ad-savebar.cam {
+    background-color: rgba(248, 246, 241, 0.86);
+  }
+  .ad-savebar .dugme {
+    --yan: 18px;
+    min-height: 48px;
+  }
+  .ad-dirty {
+    padding-left: 14px;
+  }
+  .ad-dirty .genis {
+    display: none;
+  }
+  .ad-dirty .dar {
+    display: inline;
+  }
+}
+/* dar telefon (380 ve altı): yazı iki düğmenin yanına sığmaz, yalnızca ekran okuyucuya kalır; düğmeler çubuğu doldurur */
+@media (max-width: 380px) {
+  .ad-dirty {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .ad-savebar .dugme {
+    flex: 1;
   }
 }

@@ -31,12 +31,11 @@
             ((c.max / en) * 100).toFixed(2) +
             '%;--n:' +
             (Veri.DOKU[c.katman || c.key] || 0) +
-            ((c.katman || c.key) === 'hacim' ? ';--x:-10px' : '') +
             '"><b>' +
             esc(c.max) +
             '</b><h3>' +
             esc(c.label) +
-            '</h3><i aria-hidden="true"></i>' +
+            '</h3><i class="doku" aria-hidden="true"></i>' +
             (aciklama ? '<p>' + esc(c.desc || '') + '</p>' : '') +
             '</li>'
           );
@@ -61,10 +60,19 @@
         if (e.target === pencere || e.target.closest('.ny-kapat')) pencere.close();
         else if (s) sec(s.getAttribute('data-k'));
       });
+      pencere.addEventListener(
+        'touchmove',
+        function (e) {
+          if (e.target === pencere) e.preventDefault(); // iPhone'da pencerenin dışındaki boşluktan arkadaki sayfa kaymasın
+        },
+        { passive: false }
+      );
     }
     pencere.setAttribute('aria-label', SORU[hangi]);
     pencere.innerHTML =
-      '<div class="ny-ic"><button class="ny-kapat cam koyu" type="button" aria-label="Kapat"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><div class="ny-sutunlar">' +
+      '<div class="ny-ic"><button class="ny-kapat cam koyu" type="button" aria-label="Kapat">' +
+      Ortak.ik('kapat', 'b') +
+      '</button><div class="ny-sutunlar">' +
       ['ai', 'biz']
         .map(function (k) {
           return (

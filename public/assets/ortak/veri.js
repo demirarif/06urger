@@ -43,7 +43,8 @@
           d = g[c.katman] = { k: c.katman, ad: c.grup || c.label, puan: 0, max: 0 };
           out.push(d);
         }
-        d.puan += ((Number(p.tadim[c.key]) || 0) * c.max) / 10;
+        // kayan noktanın artığı silinir: 21,75 yerine 21,7499 kalıp 21,7 görünmesin
+        d.puan = Math.round((d.puan + ((Number(p.tadim[c.key]) || 0) * c.max) / 10) * 1e6) / 1e6;
         d.max += c.max;
       });
       return out;
@@ -96,6 +97,29 @@
     liste: 8,
     hacim: 9
   }; // kategori-3.webp içindeki sıra; 10: En istikrarlı’nın ikinci oyuncusu
+  /* mekan logoları 560 x 320 plaka tuvalinde, yerleri ve boyları dosyanın içinde ayarlı. Çizim olanlar svg; resim olanlar burada sayılır.
+     Yeni bir resim (webp) logo eklenince mekanın kısa adı bu listeye de yazılır. */
+  var RESIM_LOGO = {
+    aloha: 1,
+    bromo: 1,
+    bunbro: 1,
+    bunzilla: 1,
+    etoile: 1,
+    herds: 1,
+    jammin: 1,
+    kenneth: 1,
+    'piel-roja': 1,
+    rakun: 1,
+    'smash-nout': 1,
+    thats: 1,
+    'the-juicy-lucy': 1,
+    volkies: 1
+  };
+  /* mekanın logo dosyası: panelden yüklenen varsa o (logo_url), yoksa onaylı olan. p: listedeki mekan; p.logo boşsa çağrılmaz */
+  function logoYolu(p) {
+    if (/^\/uploads\/[\w./-]+$/.test(p.logo_url || '')) return p.logo_url;
+    return '/assets/logo/plaka/' + encodeURIComponent(p.slug) + (RESIM_LOGO[p.slug] === 1 ? '.webp' : '.svg');
+  }
   function fiyatSay(p) {
     return p.fiyat ? (Number(p.fiyat.iyi) || 0) + (Number(p.fiyat.kotu) || 0) : 0;
   }
@@ -139,6 +163,32 @@
         : tam(n) + ' yorumun ' + (iyi ? Ortak.ekli(iyi) + ' olumlu' : 'hiçbiri olumlu değil');
   }
   var AI = '<small class="et-ai">AI</small>';
+  /* mekanın altı katmanı, puanı kadar uzun parçalar halinde; tam boy 100 puan. i satırın sırası: doku her satırda başka yerinden başlar.
+     Ekran okuyucu için gizlidir, sayılar satırın kendi yazısındadır */
+  function cubuk(D, p, i) {
+    var l = dilimler(D, p).filter(function (d) {
+      return d.puan > 0;
+    });
+    return (
+      '<span class="s-cubuk" aria-hidden="true">' +
+      l
+        .map(function (d, n) {
+          return (
+            '<i class="doku' +
+            (n === l.length - 1 ? ' son' : '') +
+            '" style="--n:' +
+            doku(d.k, n) +
+            ';--k:' +
+            (i % 7) +
+            ';--o:' +
+            Ortak.sinir(d.puan, 0, 100).toFixed(2) +
+            '%"></i>'
+          );
+        })
+        .join('') +
+      '</span>'
+    );
+  }
   /* bu listede mekanın puanı yapay zekadan mı geliyor; istikrar ve tavsiye tadımla değişmez, fiyat ve yorum sayısı zaten sayımdır */
   function aiMi(D, sira, p) {
     return sira === 'memnuniyet' || sira === 'liste' || (sira !== 'fiyat' && sira !== 'hacim' && !tadildi(D, p));
@@ -220,6 +270,8 @@
     tadildi: tadildi,
     dilimler: dilimler,
     doku: doku,
+    cubuk: cubuk,
+    logoYolu: logoYolu,
     katlar: katlar,
     fiyatSay: fiyatSay,
     fiyatYaz: fiyatYaz,

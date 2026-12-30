@@ -21,7 +21,10 @@
               Detay.ac(s);
             },
             pay: haritaPay,
-            engel: haritaEngel
+            engel: haritaEngel,
+            oynadi: function (v) {
+              document.querySelector('.harita').classList.toggle('oynadi', v);
+            }
           })
         : Promise.reject(new Error('harita.js yok'));
     harita.catch(function () {
@@ -55,12 +58,25 @@
     );
   }
   function haritaEngel() {
-    // başlığın, düğmelerin ve kaynak yazısının altına ad yazılmaz
-    var t = $('h-tuval').getBoundingClientRect();
-    return ['.h-dugme', '.h-kaynak', '#h-ust h1', '#h-ust p'].map(function (s) {
-      var r = document.querySelector(s).getBoundingClientRect();
-      return [r.left - t.left - 6, r.top - t.top - 4, r.right - t.left + 6, r.bottom - t.top + 4];
-    });
+    // başlığın, düğmelerin ve kaynak yazısının altına ad yazılmaz; logonun ve menünün altına da (sayfa en üstteyken durdukları yer)
+    var t = $('h-tuval').getBoundingClientRect(),
+      l = ['.h-dugme', '.h-kaynak'];
+    if (getComputedStyle($('h-ust')).visibility !== 'hidden') l.push('#h-ust h1', '#h-ust p');
+    return l
+      .map(function (s) {
+        var r = document.querySelector(s).getBoundingClientRect();
+        return [r.left - t.left - 6, r.top - t.top - 4, r.right - t.left + 6, r.bottom - t.top + 4];
+      })
+      .concat(
+        ['logo', 'menu-dugme', 'menu']
+          .filter(function (s) {
+            return $(s).offsetWidth && getComputedStyle($(s)).visibility !== 'hidden';
+          })
+          .map(function (s) {
+            var r = $(s).getBoundingClientRect();
+            return [r.left - 6, r.top - 4, r.right + 6, r.bottom + 4];
+          })
+      );
   }
   function haritaPay() {
     // ilk bakışta iğneler başlığın ve çubuğun altında kalmasın
@@ -75,6 +91,7 @@
     .then(function (d) {
       D = d;
       if (d.site) Ust.logo(d.site.logo);
+      Ortak.altYaz(d);
       var q = new URLSearchParams(location.search);
       Detay.kur(D, {
         adres: function () {

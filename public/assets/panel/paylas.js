@@ -1,12 +1,11 @@
-/* Panel, Paylaş ekranı: görsel stüdyosunu açık sitedeki veriyle açar.
-   @gerek panel/cekirdek panel/kabuk paylas/studio */
+/* Panel, Paylaş ekranı: tasarım ekranını açık sitedeki veriyle açar.
+   @gerek panel/cekirdek panel/kabuk paylas/tasarim */
 (function () {
   'use strict';
   var P = Panel,
     S = P.S,
     $ = P.$,
-    main = P.main,
-    head = P.head;
+    main = P.main;
 
   /* Görseller açık sitedeki veriyle çizilir: alanlar tek tek sayılır, kişilerin notu ve adı buraya girmez */
   var ACIK = [
@@ -31,6 +30,8 @@
     'media',
     'google',
     'instagram',
+    'logo',
+    'logo_url',
     'branches',
     'ziyaret_tarihi',
     'updated_at'
@@ -87,23 +88,20 @@
       }
   }
   function viewShare(tur, ne) {
-    var m = main(
-      head('Paylaş', 'Listeyi, bir mekanı ya da bir hamburgeri istediğin biçimde görsele çevir.') +
-        '<div id="studyo"></div>'
-    );
-    var kutu = $('#studyo', m),
-      o = { data: acikVeri(), site: S.site };
+    var m = main('<div id="studyo"></div>'),
+      kutu = $('#studyo', m),
+      o = { data: acikVeri(), kopyala: P.copyText };
     try {
       ne = ne ? decodeURIComponent(ne) : '';
     } catch (e) {
       ne = '';
     }
     if (tur === 'liste' || tur === 'mekan') {
-      o.kind = tur;
+      o.tur = tur;
       if (ne) o[tur === 'liste' ? 'key' : 'slug'] = ne;
     }
     try {
-      studyo = window.Studio.mount(kutu, o);
+      studyo = Tasarim.mount(kutu, o);
     } catch (e) {
       console.warn(e);
       kutu.innerHTML = '<p class="ad-bos">Paylaşım ekranı yüklenemedi.</p>';

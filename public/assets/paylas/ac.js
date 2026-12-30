@@ -7,7 +7,15 @@
   'use strict';
   // sırayla yüklenir; kontrol.py bu sırayı dosyaların @gerek satırlarıyla karşılaştırır
   var STIL = '/assets/paylas/studio.css',
-    BETIK = ['/assets/ortak/brand.js', '/assets/paylas/cards.js', '/assets/paylas/studio.js'],
+    BETIK = [
+      '/assets/ortak/brand.js',
+      '/assets/paylas/tuval.js',
+      '/assets/paylas/zemin.js',
+      '/assets/paylas/kareler.js',
+      '/assets/paylas/yatay.js',
+      '/assets/paylas/cards.js',
+      '/assets/paylas/studio.js'
+    ],
     soz = null;
   function yukle() {
     if (!soz) {

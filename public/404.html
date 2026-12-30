@@ -20,10 +20,10 @@
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/uploads/*"}}]},"eagerness":"moderate"}]}</script>
 <!-- /ortak:baglar -->
 <style>
-.yok { --isin-y: 44%; display: grid; align-content: center; justify-items: center; gap: clamp(26px, 4.4vh, 44px); min-height: 100vh; min-height: 100svh; padding: calc(var(--lh) + 46px) var(--kenar) 60px; color: var(--sut); text-align: center; }
-.yok { position: relative; } .yok > * { position: relative; } .yok::before { content: ''; position: absolute; inset: 0; background: radial-gradient(62% 40% at 50% 52%, rgba(15, 82, 152, .95) 34%, rgba(15, 82, 152, 0)); } /* yazının arkasında ışınlar söner */
-.yok h1 { max-width: 11em; font-size: clamp(min(42px, 12.4vw), 7.6vw, 132px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
-.yok p { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; } .yok .dugme { text-decoration: none; } .yok .dugme:focus-visible { outline-color: var(--sut); }
+.yok { --isin-y: 44%; display: grid; align-content: center; justify-items: center; gap: clamp(36px, 6vh, 60px); min-height: 100vh; min-height: 100svh; padding: calc(var(--lh) + 46px) var(--ic) 60px; color: var(--sut); text-align: center; }
+.yok { position: relative; } .yok > :not(.erime) { position: relative; } .yok::before { content: ''; position: absolute; inset: 0; background: radial-gradient(62% 40% at 50% 52%, rgba(15, 82, 152, .95) 34%, rgba(15, 82, 152, 0)); } /* yazının arkasında ışınlar söner */
+.yok h1 { max-width: 13em; font-size: clamp(34px, 5.2vw, 88px); line-height: var(--s-1); letter-spacing: var(--a-1); text-wrap: balance; }
+.yok p { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 </style>
 </head>
 <body data-sayfa="yok">
@@ -31,33 +31,33 @@
 <a class="atla" href="#ana">İçeriğe geç</a>
 <!-- ortak:ust -->
 <header class="ust" id="ust">
-  <a class="logo marka koyu" id="logo" href="/" aria-label="06urger ana sayfa" data-cam><span class="am"><i class="am-d1"></i><i class="am-d2"></i><img class="am-ic" src="/assets/logo/06-cizim.webp" alt="" width="521" height="320"><i class="am-on"></i></span><span class="ad"><i>u</i>rger</span></a>
-  <button class="menu-dugme cam koyu" id="menu-dugme" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menüyü aç" data-cam><svg viewBox="0 0 32 32" aria-hidden="true"><g class="mb-ust"><path fill="var(--ekmek)" d="M3.2 11.7C3.2 6.3 8.7 3 16 3s12.8 3.3 12.8 8.7a1.4 1.4 0 0 1-1.4 1.4H4.6a1.4 1.4 0 0 1-1.4-1.4z"/><g fill="#FFFEFA"><ellipse cx="10.7" cy="8.5" rx="1.25" ry=".85" transform="rotate(-24 10.7 8.5)"/><ellipse cx="16" cy="6.5" rx="1.25" ry=".85"/><ellipse cx="21.3" cy="8.5" rx="1.25" ry=".85" transform="rotate(24 21.3 8.5)"/></g></g><g class="mb-ic"><rect fill="#1B1D24" x="2.2" y="17.8" width="27.6" height="4.5" rx="2.25"/><path fill="#FFFEFA" d="M2.4 15h27.2c.7 0 .9.7.4 1.1l-3 2.3h-5.6l-3.2 3.1a1.1 1.1 0 0 1-1.5 0l-3.2-3.1H5l-3-2.3C1.5 15.7 1.7 15 2.4 15z"/></g><path class="mb-alt" fill="var(--ekmek)" d="M4.4 24.2h23.2a1.2 1.2 0 0 1 1.2 1.2c0 2.3-1.9 3.9-4.7 3.9H7.9c-2.8 0-4.7-1.6-4.7-3.9a1.2 1.2 0 0 1 1.2-1.2z"/><path class="mb-x" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M8.5 8.5l15 15M23.5 8.5l-15 15"/></svg></button>
+  <a class="logo marka koyu" id="logo" href="/" aria-label="06urger ana sayfa" data-cam><span class="am"><i class="am-d1"></i><i class="am-d2"></i><img class="am-ic" src="/assets/logo/06-cizim.webp" alt="" width="521" height="320"><i class="am-on"></i></span><span class="ad l-a"><i>u</i>rger</span><span class="ad l-m" aria-hidden="true"><i>u</i>rger</span></a>
+  <button class="menu-dugme cam koyu" id="menu-dugme" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menüyü aç" data-cam><span class="mb" aria-hidden="true"><i></i><i></i><i></i></span><svg class="mb-x" viewBox="0 0 32 32" aria-hidden="true"><path d="M8.5 8.5l15 15M23.5 8.5l-15 15"/></svg></button>
   <nav class="menu cam koyu" id="menu" aria-label="Ana menü" data-cam>
     <a href="/">Ana sayfa</a>
     <a href="/benchmark">Benchmark</a>
     <a href="/harita">Harita</a>
     <a href="/nasil-puanliyoruz">Nasıl puanlıyoruz</a>
+    <a class="menu-insta" href="https://www.instagram.com/06urger/" target="_blank" rel="noopener" aria-label="Instagram: @06urger"><img src="/assets/img/insta.svg" alt="" width="30" height="30"><span>@06urger</span></a>
   </nav>
 </header>
 <!-- /ortak:ust -->
 <main id="ana" class="yok isinli" data-zemin="mavi">
   <h1>Bu sayfa hiçbir yerden görünmüyor.</h1>
-  <p><a class="dugme" href="/">Ana sayfa</a><a class="dugme mavi" href="/benchmark">Benchmark</a></p>
+  <p><a class="dugme" href="/"><span>Ana sayfa</span></a><a class="dugme ikincil" href="/benchmark"><span>Benchmark</span></a></p>
 </main>
 
-<!-- ortak:alt -->
+<!-- ortak:alt kisa -->
 <footer class="alt" data-zemin="mavi">
-  <a class="alt-logo marka koyu" href="/" aria-label="06urger ana sayfa"><span class="am"><i class="am-d1"></i><i class="am-d2"></i><img class="am-ic" src="/assets/logo/06-cizim.webp" alt="" width="521" height="320" loading="lazy"><i class="am-on"></i></span><span class="ad"><i>u</i>rger</span></a>
-  <div class="alt-yan">
-    <p class="alt-soru">Bu burger nereden görünüyor?</p>
-    <a class="insta cam koyu" href="https://www.instagram.com/06urger/" target="_blank" rel="noopener" aria-label="Instagram: @06urger"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="insta-z" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFDC98"/><stop offset=".48" stop-color="#FFC24A"/><stop offset="1" stop-color="#F6A821"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#insta-z)"/><path d="M7.7 7.7a23.1 23.1 0 0 1 32.6 0" fill="none" stroke="#FFF6DF" stroke-width="1.4" stroke-linecap="round" opacity=".9"/><rect x="12.4" y="12.4" width="23.2" height="23.2" rx="7.3" fill="none" stroke="#0D4E92" stroke-width="3.4"/><circle cx="24" cy="24" r="5.5" fill="none" stroke="#0D4E92" stroke-width="3.4"/><circle cx="30.7" cy="17.4" r="1.95" fill="#0D4E92"/></svg><span>@06urger</span></a>
-    <nav aria-label="Alt menü">
-      <a href="/">Ana sayfa</a>
-      <a href="/benchmark">Benchmark</a>
-      <a href="/harita">Harita</a>
-      <a href="/nasil-puanliyoruz">Nasıl puanlıyoruz</a>
-    </nav>
+  <div class="alt-ic">
+    <div class="alt-imza">
+      <a class="alt-logo marka koyu" href="/" aria-label="06urger ana sayfa"><span class="am"><i class="am-d1"></i><i class="am-d2"></i><img class="am-ic" src="/assets/logo/06-cizim.webp" alt="" width="521" height="320" loading="lazy"><i class="am-on"></i></span><span class="ad"><i>u</i>rger</span></a>
+    </div>
+  </div>
+  <div class="alt-serit" data-zemin="lacivert">
+    <p id="alt-tarih" hidden></p>
+    <p>Yol verisi © OpenStreetMap katkıcıları. Konum, yıldız ve yorumlar: Google Haritalar.</p>
+    <p>Mekan adları ve logoları sahiplerinindir.</p>
   </div>
 </footer>
 <!-- /ortak:alt -->

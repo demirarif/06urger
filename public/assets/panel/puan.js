@@ -1,5 +1,5 @@
 /* Panelde puan: toplam ve ortalama hesabı (sunucuyla aynı kurallar), not satırları, puanın kaynağı. Düzenleme ekranı ve ziyaret modu ortak kullanır.
-   @gerek panel/cekirdek */
+   @gerek panel/cekirdek ortak/ortak ortak/yuzluk */
 (function () {
   'use strict';
   var P = Panel,
@@ -10,8 +10,7 @@
     fmtDate = P.fmtDate,
     $ = P.$,
     $$ = P.$$,
-    place = P.place,
-    kisa = P.kisa;
+    place = P.place;
 
   function total(scores) {
     var sum = 0;
@@ -20,20 +19,9 @@
     });
     return Math.round(sum * 10) / 10;
   }
-  /* Bir kişinin toplamı: 0 ile 10 arası notlar, her kriterin oranıyla 100 üzerinden toplanır */
-  /* Sunucudaki yuvarlamanın aynısı: tam ortadaysa çift haneye gider */
-  function tekHane(x) {
-    x = Number(x.toFixed(6));
-    if ((x * 4) % 2 !== 1) return Number(x.toFixed(1));
-    var f = Math.floor(x * 10);
-    return (f % 2 ? f + 1 : f) / 10;
-  }
+  /* Bir kişinin toplamı: saklanan notlar (0 ile 10 arası, sayfada 100 üzerinden görünür), her kriterin oranıyla 100 üzerinden toplanır. Hesap sunucudakinin aynısı (Ortak.tadimToplam). */
   function notToplam(d) {
-    var sum = 0;
-    S.ov.tadim.forEach(function (c) {
-      sum += ((Number(d.tadim[c.key]) || 0) * c.max) / 10;
-    });
-    return tekHane(sum);
+    return Ortak.tadimToplam(d.tadim, S.ov.tadim);
   }
   function bosNot(d) {
     return S.ov.tadim.filter(function (c) {
@@ -63,11 +51,7 @@
         .filter(function (n) {
           return n != null;
         });
-      if (v.length)
-        out[c.key] =
-          v.reduce(function (a, b) {
-            return a + Number(b);
-          }, 0) / v.length;
+      if (v.length) out[c.key] = Ortak.notOrtalama(v);
     });
     return out;
   }
@@ -84,10 +68,23 @@
   function gecerliPuan(d) {
     return d.kaynak === 'tadim' && ortVar(d) ? ortToplam(d) : total(d.scores);
   }
+  /* hiç not yokken listede ne kalır; yeni eklenen mekanın AI puanı da yoktur */
+  function notsuzKalan(d) {
+    return total(d.scores) ? 'Listede AI puanı kalır.' : 'AI puanı da yok, listede 0,0 ile en sonda durur.';
+  }
   function bosUyari(d) {
     return ortVar(d)
       ? ortBos(d) + ' kritere kimse not vermedi. Not gelene kadar toplamda 0 kalır.'
-      : 'Hiç not verilmedi. Listede AI puanı kalır.';
+      : 'Hiç not verilmedi. ' + notsuzKalan(d);
+  }
+  /* aynı uyarı onay penceresinde */
+  function bosSoru(d, evet) {
+    return {
+      baslik: ortVar(d) ? ortBos(d) + ' kritere kimse not vermedi.' : 'Hiç not verilmedi.',
+      yazi: ortVar(d) ? 'Not gelene kadar toplamda 0 kalır, puan listeye böyle geçer.' : notsuzKalan(d),
+      evet: evet,
+      hayir: 'Geri dön'
+    };
   }
   function rankFor(id, t) {
     var n = 1;
@@ -133,49 +130,33 @@
       })
       .join('');
   }
-  /* On tadım kriteri: not (0-10), oranı ve kazandırdığı puan */
+  /* On tadım kriteri: not (0 ile 100 arası görünür, Yuzluk) ve kriterin oranından kazandırdığı puan */
   function notPuan(c, n) {
-    return n == null ? 'Not yok, en çok ' + c.max + ' puan' : kisa(n) + ' → ' + kisa((n * c.max) / 10) + ' / ' + c.max;
+    return n == null
+      ? 'Not yok, en çok ' + c.max + ' puan'
+      : Ortak.sayi(Yuzluk.puan(Yuzluk.goster(n), c.max)) + ' / ' + c.max;
   }
   function notRows(d, on) {
     // on: ziyaret ekranı düzenleme ekranının üstünde açılır, kimlikler çakışmasın
     return S.ov.tadim
       .map(function (c) {
-        var n = d.tadim[c.key],
-          k = esc(c.key),
-          id = (on || 'not') + '-' + k,
-          ad = esc(c.label);
+        var id = (on || 'not') + '-' + esc(c.key),
+          y = Yuzluk.parcalar(id, c.label, d.tadim[c.key]);
         return (
-          '<div class="ad-not' +
-          (n == null ? ' is-bos' : '') +
-          '" data-not="' +
-          k +
+          '<div class="ad-not" data-not="' +
+          esc(c.key) +
           '"><label class="ad-notad" for="' +
           id +
           '">' +
-          ad +
-          '</label><span class="ad-notpuan">' +
-          notPuan(c, n) +
-          '</span>' +
-          '<input type="number" inputmode="decimal" min="0" max="10" step="0.5" value="' +
-          (n == null ? '' : n) +
-          '" aria-label="' +
-          ad +
-          ' notu, 10 üzerinden">' +
+          esc(c.label) +
+          '</label><span class="ad-notpuan"></span>' +
+          y.alan +
+          y.uyari +
           (c.desc ? '<p class="ad-scoredesc">' + esc(c.desc) + '</p>' : '') +
-          '<button type="button" data-adim="-0.5" aria-label="' +
-          ad +
-          ' notunu yarım azalt">−</button>' +
-          '<input type="range" id="' +
-          id +
-          '" min="0" max="10" step="0.5" value="' +
-          (n || 0) +
-          '" style="--p:' +
-          (n || 0) * 10 +
-          '%">' +
-          '<button type="button" data-adim="0.5" aria-label="' +
-          ad +
-          ' notunu yarım artır">+</button></div>'
+          y.eksi +
+          y.cubuk +
+          y.arti +
+          '</div>'
         );
       })
       .join('');
@@ -186,34 +167,22 @@
         c = S.ov.tadim.filter(function (x) {
           return x.key === key;
         })[0];
-      var r = $('input[type=range]', el),
-        i = $('input[type=number]', el);
-      function upd(v, src) {
-        if (v != null) v = Math.round(Math.max(0, Math.min(10, v)) * 10) / 10;
-        if (v == null) delete d.tadim[key];
-        else d.tadim[key] = v;
-        if (src !== r) r.value = v || 0;
-        if (src !== i) i.value = v == null ? '' : v;
-        r.style.setProperty('--p', (v || 0) * 10 + '%');
-        el.classList.toggle('is-bos', v == null);
-        $('.ad-notpuan', el).textContent = notPuan(c, v);
-        onChange();
+      function puanYaz() {
+        $('.ad-notpuan', el).textContent = notPuan(c, d.tadim[key]);
       }
-      r.addEventListener('input', function () {
-        upd(num(r.value), r);
-      });
-      i.addEventListener('input', function () {
-        upd(i.value === '' ? null : num(i.value), i);
-      });
-      i.addEventListener('blur', function () {
-        i.value = d.tadim[key] == null ? '' : d.tadim[key];
-      });
-      $$('[data-adim]', el).forEach(function (b) {
-        // boş kriterde ilk dokunuş ortadan başlar
-        b.addEventListener('click', function () {
-          upd(d.tadim[key] == null ? 5 : d.tadim[key] + Number(b.getAttribute('data-adim')));
-        });
-      });
+      Yuzluk.bagla(
+        el,
+        function () {
+          return d.tadim[key];
+        },
+        function (n) {
+          if (n == null) delete d.tadim[key];
+          else d.tadim[key] = n;
+          puanYaz();
+          onChange();
+        }
+      );
+      puanYaz();
     });
   }
   function burgerAlan(d) {
@@ -363,6 +332,7 @@
   P.notVar = notVar;
   P.ortBos = ortBos;
   P.bosUyari = bosUyari;
+  P.bosSoru = bosSoru;
   P.scoreRows = scoreRows;
   P.notRows = notRows;
   P.bindNotes = bindNotes;

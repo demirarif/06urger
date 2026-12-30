@@ -1,6 +1,6 @@
 /* 06urger üst çubuğu, bütün açık sayfalarda ortak: barsız duran üç boyutlu logo, altındaki zemine göre renk değiştiren cam menü,
    menüde kayan kehribar iz, telefon menüsü ve alt bölümdeki logo. Zemin, bölümlerin data-zemin özniteliğinden okunur.
-   window.Ust.pul(mekan): mekanın yuvarlak logosu
+   window.Ust.pul(mekan): mekanın logosu, yatan hap biçimindeki plakada
    window.Ust.logo(hal): sitedeki logonun hali, cizim ya da gercek (panelde seçilir, /api/public/benchmark yanıtında site.logo)
    window.Ust.tazele(): zemin kaydırma olmadan değişince (ana sayfa sahnesi) çağrılır
    window.Ust.yereDon(bitti): içerik yerleşince çağrılır, yenilenen sayfayı kaldığı yere götürür
@@ -25,16 +25,18 @@
       sut: '#FFFEFA'
     },
     bolge = [],
+    kutu = [],
     bekle = false,
-    altlik = '',
-    altAm = d.querySelector('.alt .am');
+    altAm = d.querySelector('.alt .am'),
+    harf = logo.querySelector('.ad'),
+    isaret = logo.querySelector('.am');
   function sinif(el, ad, var_) {
     if (el.classList.contains(ad) !== var_) el.classList.toggle(ad, var_);
   }
 
-  /* logonun ve menünün altına gelen yazılar bölümün kendi renginde erir */
+  /* logonun ve menünün altına gelen her şey bölümün kendi renginde erir; ana sayfanın sabit ekranının erimesi index.html içinde (.yol > .erime) */
   Array.prototype.forEach.call(d.querySelectorAll('[data-zemin]'), function (b) {
-    if (b.matches('.hero, .harita, .alt, .yok, .gecis a')) return;
+    if (b.matches('.hero, .alt-serit')) return;
     var e = d.createElement('span');
     e.className = 'erime';
     e.setAttribute('aria-hidden', 'true');
@@ -42,9 +44,16 @@
   });
 
   /* ---------- zemin ---------- */
+  function olc() {
+    // bölümlerin ekrandaki yeri kaydırma başına bir kez okunur
+    bolge = d.querySelectorAll('[data-zemin]');
+    kutu = Array.prototype.map.call(bolge, function (b) {
+      return b.getBoundingClientRect();
+    });
+  }
   function zemin(x, y) {
     for (var i = bolge.length - 1; i >= 0; i--) {
-      var r = bolge[i].getBoundingClientRect();
+      var r = kutu[i];
       if (x >= r.left && x < r.right && y >= r.top && y < r.bottom) return bolge[i].getAttribute('data-zemin');
     }
     return null;
@@ -52,12 +61,37 @@
   function koyu(z) {
     return z === 'mavi' || z === 'lacivert';
   }
+  function kehribar(z) {
+    return z === 'kehribar';
+  }
+  /* zemin sınırı logonun üstünden geçerken renk tam o çizgide değişir: üstte kalan parça üstteki zeminin, altta kalan alttakinin rengindedir.
+     nasil(zemin) harflerde koyu mu, kenarda kehribar mı diye bakar. Sınır logonun içinde değilse kesik sınıfı yoktur (kabuk.css) */
+  function kes(x, ust, boy, nasil, renk, kesik, yer) {
+    var a = ust,
+      b = ust + boy,
+      u = zemin(x, a),
+      v = zemin(x, b),
+      o;
+    if (!u || !v) {
+      u = v = u || v || zemin(x, ust + boy / 2);
+      if (!u) return;
+    }
+    sinif(logo, renk, nasil(u));
+    sinif(logo, kesik, nasil(u) !== nasil(v));
+    if (nasil(u) === nasil(v)) return;
+    while (b - a > 0.4) {
+      o = (a + b) / 2;
+      if (nasil(zemin(x, o)) === nasil(u)) a = o;
+      else b = o;
+    }
+    logo.style.setProperty(yer, (b - ust).toFixed(1) + 'px');
+  }
   function tazele() {
     bekle = false;
-    bolge = d.querySelectorAll('[data-zemin]');
+    olc();
     var y = window.scrollY,
       H = window.innerHeight,
-      camlar = d.querySelectorAll('[data-cam]'),
+      camlar = d.querySelectorAll('[data-cam]:not(.logo)'),
       oku = [],
       i,
       r,
@@ -70,25 +104,17 @@
       z = r.width
         ? zemin(
             r.left + r.width / 2,
-            camlar[i] === logo
-              ? r.top + r.height * 0.7
-              : camlar[i] === menu && menu.classList.contains('acik')
-                ? r.top + 24
-                : r.top + r.height / 2
+            camlar[i] === menu && menu.classList.contains('acik') ? r.top + 24 : r.top + r.height / 2
           )
         : null;
       oku.push(z);
     }
     ilk = zemin(window.innerWidth / 2, 1);
-    for (i = 0; i < camlar.length; i++)
-      if (oku[i]) {
-        sinif(camlar[i], 'koyu', koyu(oku[i]));
-        if (camlar[i] === logo && altlik !== oku[i]) {
-          altlik = oku[i];
-          logo.style.setProperty('--zr', altlik === 'sahne' ? 'transparent' : RENK[altlik]);
-          sinif(logo, 'sari', altlik === 'kehribar');
-        }
-      }
+    r = harf.getBoundingClientRect();
+    z = [logo.getBoundingClientRect(), isaret.offsetTop, isaret.offsetWidth, isaret.offsetHeight];
+    for (i = 0; i < camlar.length; i++) if (oku[i]) sinif(camlar[i], 'koyu', koyu(oku[i]));
+    kes(r.left + r.width / 2, r.top, r.height, koyu, 'koyu', 'kesik', '--k');
+    kes(z[0].left + z[2] / 2, z[0].top + z[1], z[3], kehribar, 'sari', 'kesik-on', '--ko');
     r = altAm && altAm.getBoundingClientRect();
     sinif(logo, 'altta', !!r && r.height > 0 && r.top + r.height * 0.4 < H); // alttaki büyük logo görününce üstteki çekilir, ekranda iki logo durmaz
     cubukBoya(H);
@@ -110,7 +136,7 @@
       z;
     if (window.innerWidth - W < 4) return;
     for (i = 0; i < bolge.length; i++) {
-      r = bolge[i].getBoundingClientRect();
+      r = kutu[i];
       if (r.right < W - 2) continue;
       if (r.top > 0 && r.top < H) s.push(Math.round(r.top));
       if (r.bottom > 0 && r.bottom < H) s.push(Math.round(r.bottom));
@@ -172,24 +198,20 @@
     if (bitti) hedef = null;
   }
 
-  /* ---------- menüdeki iz: bulunduğun sayfada durur, üstüne geldiğin bağlantıya kayar ---------- */
+  /* ---------- menüdeki iz: bulunduğun sayfada durur, sayfa değişince eski yerinden yenisine kayar ---------- */
   var iz = d.createElement('span'),
-    yer = menu.querySelector('a[aria-current]'),
-    simdi = null;
+    yer = menu.querySelector('a[aria-current]');
   iz.className = 'menu-iz hemen';
   iz.setAttribute('aria-hidden', 'true');
   menu.insertBefore(iz, menu.firstChild);
   menu.classList.add('izli');
-  function izKoy(a, hemen) {
-    if (simdi) simdi.classList.remove('ustunde');
+  function izKoy(hemen) {
     var gizliydi = !iz.classList.contains('var');
-    simdi = a;
-    sinif(iz, 'var', !!a);
-    if (!a) return;
-    a.classList.add('ustunde');
+    sinif(iz, 'var', !!yer);
+    if (!yer) return;
     sinif(iz, 'hemen', !!hemen || gizliydi);
-    iz.style.setProperty('--x', a.offsetLeft + 'px');
-    iz.style.setProperty('--w', a.offsetWidth + 'px');
+    iz.style.setProperty('--x', yer.offsetLeft + 'px');
+    iz.style.setProperty('--w', yer.offsetWidth + 'px');
     if (iz.classList.contains('hemen')) {
       iz.getBoundingClientRect();
       if (!hemen)
@@ -198,21 +220,6 @@
         });
     }
   }
-  function izYerine() {
-    izKoy(yer);
-  }
-  menu.addEventListener('pointerover', function (e) {
-    var a = e.target.closest('a');
-    if (a && e.pointerType === 'mouse' && a !== simdi) izKoy(a);
-  });
-  menu.addEventListener('pointerleave', izYerine);
-  menu.addEventListener('focusin', function (e) {
-    if (e.target.matches('a:focus-visible')) izKoy(e.target);
-  });
-  menu.addEventListener('focusout', function (e) {
-    if (!menu.contains(e.relatedTarget)) izYerine();
-  });
-  /* sayfa değişince iz eski sayfadaki yerinden yenisine kayar */
   var eski = null,
     kayiyor = false;
   try {
@@ -225,14 +232,14 @@
         sessionStorage.setItem('ust-iz', JSON.stringify([yer.offsetLeft, yer.offsetWidth, Date.now()]));
     } catch (e) {}
   });
-  izKoy(yer, true);
+  izKoy(true);
   if (yer && eski && Date.now() - eski[2] < 5000 && Math.abs(eski[0] - yer.offsetLeft) > 4) {
     kayiyor = true;
     iz.style.setProperty('--x', eski[0] + 'px');
     iz.style.setProperty('--w', eski[1] + 'px');
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
-        izKoy(simdi);
+        izKoy();
         setTimeout(function () {
           kayiyor = false;
         }, 600);
@@ -241,10 +248,10 @@
   }
   if (d.fonts)
     d.fonts.ready.then(function () {
-      izKoy(simdi, !kayiyor);
+      izKoy(!kayiyor);
     });
   window.addEventListener('resize', function () {
-    izKoy(simdi, true);
+    izKoy(true);
   });
 
   /* ---------- telefon menüsü: düğmenin içinden açılan cam pencere ---------- */
@@ -254,6 +261,8 @@
     md.setAttribute('aria-expanded', String(ac));
     md.setAttribute('aria-label', ac ? 'Menüyü kapat' : 'Menüyü aç');
     acikY = window.scrollY;
+    if (ac) menu.querySelector('a').focus({ preventScroll: true });
+    else if (menu.contains(d.activeElement)) md.focus({ preventScroll: true });
     tazele();
   }
   function menuAcik() {
@@ -274,7 +283,7 @@
   d.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && menuAcik()) {
       menuAyar(false);
-      md.focus();
+      md.focus({ preventScroll: true });
     }
   });
   window.addEventListener(
@@ -286,7 +295,7 @@
   );
   window.addEventListener('pageshow', function (e) {
     if (menuAcik()) menuAyar(false);
-    if (e.persisted) izKoy(yer, true);
+    if (e.persisted) izKoy(true);
   }); // geri tuşuyla dönülünce menü açık, iz basılan bağlantıda kalmasın
   window.addEventListener('resize', function () {
     if (menuAcik() && window.innerWidth > 760) menuAyar(false);
@@ -408,16 +417,14 @@
     }
   }
 
-  /* mekanın yuvarlak logosu; logosu olmayan mekanda adının ilk harfi. p: GET /api/public/benchmark yanıtındaki mekan */
+  /* mekanın plakası; logosu olmayan mekanda adının ilk harfi. p: GET /api/public/benchmark yanıtındaki mekan (logo: acik, koyu ya da boş) */
   function pul(p) {
     return (
       '<span class="pul' +
-      (p.logo === 'koyu' ? ' koyu' : '') +
+      (p.logo === 'koyu' ? ' koyu' : p.logo ? '' : ' harf') +
       '" aria-hidden="true">' +
       (p.logo
-        ? '<img src="/assets/logo/mekan/' +
-          encodeURIComponent(p.slug) +
-          '.webp" alt="" width="256" height="256" loading="lazy" decoding="async">'
+        ? '<img src="' + window.Veri.logoYolu(p) + '" alt="" width="560" height="320" loading="lazy" decoding="async">'
         : '<b>' +
           String(p.name || '')
             .charAt(0)

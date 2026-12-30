@@ -1,5 +1,5 @@
 /* Panele giriş: ilk kurulum, oturum açma, ilk şifreyi değiştirme, çıkış.
-   @gerek panel/cekirdek panel/kabuk */
+   @gerek panel/cekirdek panel/kabuk ortak/ortak */
 (function () {
   'use strict';
   var P = Panel,
@@ -24,7 +24,7 @@
     app.innerHTML =
       '<form class="ad-authcard cam" id="authform" autocomplete="on">' +
       '<div class="ad-authlogo">' +
-      logo(62) +
+      logo(48) +
       '</div>' +
       '<h1>' +
       (setup ? 'İlk kurulum' : 'Yönetim girişi') +
@@ -34,13 +34,13 @@
         ? 'İlk yönetici hesabını oluştur. Şifre en az 8 karakter olmalı.'
         : 'Mekan ekle, puanla, çekimleri yükle.') +
       '</p>' +
-      '<label class="ad-field"><span>Kullanıcı adı</span><input name="username" required autocomplete="username" autocapitalize="none"></label>' +
+      '<label class="ad-field"><span>Kullanıcı adı</span><input name="username" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label>' +
       '<label class="ad-field"><span>Şifre</span><input name="password" type="password" required minlength="' +
       (setup ? 8 : 1) +
       '" autocomplete="' +
       (setup ? 'new-password' : 'current-password') +
       '"></label>' +
-      '<button class="ad-btn ad-btn--ana ad-btn--blok" type="submit">' +
+      '<button class="dugme tam" type="submit">' +
       (setup ? 'Hesabı oluştur' : 'Giriş yap') +
       '</button>' +
       '<div class="ad-authalt">' +
@@ -51,7 +51,8 @@
       '</form>';
     $('#authform').addEventListener('submit', function (ev) {
       ev.preventDefault();
-      var f = ev.target;
+      var f = ev.target,
+        bitti = Ortak.mesgul($('[type=submit]', f), setup ? 'Oluşturuluyor' : 'Giriliyor');
       api('POST', '/api/admin/' + (setup ? 'setup' : 'login'), {
         username: f.username.value.trim(),
         password: f.password.value
@@ -60,7 +61,10 @@
           S.user = r.user || { username: f.username.value.trim() };
           return gir();
         })
-        .catch(fail);
+        .catch(function (e) {
+          bitti();
+          fail(e);
+        });
     });
   }
   /* Oturum açıldıktan sonra: ilk şifreyle gelen önce kendi şifresini belirler */
@@ -87,7 +91,7 @@
     app.className = 'ad-auth isinli';
     app.innerHTML =
       '<form class="ad-authcard cam" id="sifreform"><div class="ad-authlogo">' +
-      logo(62) +
+      logo(48) +
       '</div><h1>Yeni şifreni belirle</h1>' +
       '<p class="ad-soluk">Merhaba ' +
       esc(adim()) +
@@ -97,7 +101,7 @@
       '" autocomplete="username" hidden>' +
       '<label class="ad-field"><span>Yeni şifre</span><input name="yeni" type="password" required minlength="8" autocomplete="new-password"><small>En az 8 karakter.</small></label>' +
       '<label class="ad-field"><span>Yeni şifre, bir daha</span><input name="tekrar" type="password" required minlength="8" autocomplete="new-password"></label>' +
-      '<button class="ad-btn ad-btn--ana ad-btn--blok" type="submit">Kaydet ve panele geç</button>' +
+      '<button class="dugme tam" type="submit">Kaydet ve panele geç</button>' +
       '<div class="ad-authalt"><button type="button" class="ad-link" id="sifrecik">Çıkış yap</button></div></form>';
     $('#sifreform').addEventListener('submit', function (e) {
       e.preventDefault();

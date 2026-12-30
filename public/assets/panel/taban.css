@@ -1,6 +1,7 @@
-/* Panel tabanı: yazı, yükleme ve giriş ekranı, düğmeler, alanlar, anahtar, kaydırma ayarı, bildirim. */
+/* Panel tabanı: yazı, yükleme ve giriş ekranı, alanlar, anahtar, kaydırma ayarı, bildirimin yeri. Düğmeler ortak (.dugme, ortak/bilesen.css). */
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   font-size: var(--y-p-metin);
   background: var(--tuy);
 }
@@ -17,7 +18,6 @@ textarea {
   font: inherit;
   color: inherit;
 }
-.ad-rank,
 .ad-total,
 .ad-mono {
   font-family: var(--baslik);
@@ -29,6 +29,13 @@ textarea {
 .ad-kucuk {
   font-size: var(--y-p-kucuk);
   margin: 4px 0 10px;
+}
+.ad-link,
+a.ad-rowname {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
 }
 .ad-link {
   color: var(--mavi);
@@ -47,6 +54,7 @@ textarea {
 /* yükleme, giriş */
 .ad-loading {
   min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
   place-content: center;
   justify-items: center;
@@ -67,15 +75,16 @@ textarea {
 }
 .ad-auth {
   min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: 20px;
+  padding: 20px 14px calc(20px + env(safe-area-inset-bottom));
 }
 .ad-authcard {
   display: grid;
   gap: 16px;
-  width: min(460px, 100%);
-  padding: 30px 32px 30px;
+  width: min(420px, 100%);
+  padding: 28px clamp(20px, 6vw, 32px);
   border-radius: var(--pencere);
 }
 .ad-authcard.cam {
@@ -91,7 +100,6 @@ textarea {
 .ad-kodnot,
 .ad-field small,
 .ad-authcard p,
-.ad-hero p,
 .vz-hint,
 .ad-soluk {
   text-wrap: balance;
@@ -101,11 +109,6 @@ textarea {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 6px 20px;
-}
-.ad-authalt .ad-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
 }
 button.ad-link {
   padding: 0;
@@ -117,75 +120,9 @@ button.ad-link {
   margin: 0 0 4px -4px;
 }
 
-/* düğmeler, alanlar */
-.ad-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: var(--boy-p-dugme);
-  padding: 0 20px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--kabarik);
-  box-shadow: var(--kabarik-g);
-  color: inherit;
-  font: 700 var(--y-p-dugme)/1 var(--metin);
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    transform 0.25s var(--cik),
-    filter 0.2s;
-  -webkit-tap-highlight-color: transparent;
-}
-.ad-btn:hover {
-  transform: translateY(-1px);
-}
-.ad-btn:active {
-  transform: scale(0.97);
-}
-.ad-btn--ana {
-  background: var(--kehribar-y);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.85),
-    inset 0 -3px 1px rgba(160, 90, 0, 0.28),
-    0 1px 2px rgba(70, 40, 0, 0.4),
-    0 12px 22px -12px rgba(70, 40, 0, 0.5);
-  color: var(--murekkep);
-}
-.ad-btn--ana:hover {
-  filter: brightness(1.05);
-}
-.ad-btn--tehlike {
-  color: var(--kirmizi);
-}
-.ad-btn--tehlike:hover {
-  background: linear-gradient(180deg, #d2523a, #b2301a 50%, #97230f);
-  color: var(--sut);
-}
-.ad-btn--kucuk {
-  min-height: 40px;
-  padding: 0 17px;
-  font-size: var(--y-p-dugme-kucuk);
-}
-.ad-btn--buyuk {
-  min-height: 58px;
-  padding: 0 32px;
-  font: 400 var(--y-p-dugme-buyuk)/1 var(--baslik);
-}
-.ad-btn--blok {
+/* alanlar: çıplak input ve textarea da ortak .alan gibi görünür. :where özgüllüğü sıfırlar, .ara ve .alan kendi kuralıyla kazanır */
+.dugme.tam {
   width: 100%;
-}
-.ad-btn--dev {
-  width: 100%;
-  min-height: 66px;
-  font: 400 var(--y-p-dugme-dev)/1 var(--baslik);
-}
-.ad-btn:focus-visible,
-.ad-btn:has(:focus-visible) {
-  outline: 3px solid var(--mavi);
-  outline-offset: 2px;
 }
 .ad-field {
   display: grid;
@@ -199,35 +136,41 @@ button.ad-link {
   font-size: var(--y-p-alan-not);
   color: var(--soluk);
 }
-input:not([type]),
-input[type='text'],
-input[type='search'],
-input[type='password'],
-input[type='number'],
-input[type='date'],
-input[type='url'],
-select,
-textarea {
+:where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color']), select, textarea) {
   width: 100%;
-  min-height: var(--boy-p-alan);
-  padding: 9px 21px;
+  min-height: var(--boy-alan);
+  padding: 0 20px 1px;
   border: 0;
   border-radius: 999px;
   background: var(--sut);
-  box-shadow:
-    inset 0 1.5px 3px rgba(27, 29, 36, 0.15),
-    0 0 0 1px rgba(27, 29, 36, 0.22);
+  box-shadow: var(--cukur);
+  transition: box-shadow var(--t2);
+}
+.ara input,
+.ara input:focus {
+  box-shadow: none;
+} /* gölgesi ve odak halkası kutunundur */
+/* Chrome sabit boylu alanda satır boyunu yazının boyuna indirir ve g, y, ç harflerinin altını keser: boy min-height ile verilir, silik yazının altına yer açılır */
+.ara input {
+  height: auto;
+  min-height: 100%;
+  line-height: 1.6;
+}
+::placeholder {
+  padding-bottom: 0.3em;
+  color: var(--yazi-2);
+  opacity: 1;
+}
+.ad-field :is(input, select, textarea) {
   font-size: var(--y-p-alan);
 }
-textarea {
-  padding-block: 13px;
+:where(textarea) {
+  padding: 13px 18px;
   border-radius: var(--kutu);
   line-height: 1.45;
   resize: vertical;
 }
-input:focus,
-select:focus,
-textarea:focus {
+:where(input, select, textarea):focus {
   outline: 0;
   box-shadow: 0 0 0 3px var(--mavi);
 }
@@ -327,53 +270,16 @@ input[type='range']::-moz-range-thumb {
     0 8px 14px -4px rgba(2, 16, 36, 0.45);
 }
 
-/* bildirim */
-.ad-toasts {
-  position: fixed;
-  z-index: 1200;
-  left: 50%;
-  bottom: 24px;
-  transform: translateX(-50%);
-  display: grid;
-  gap: 8px;
-  width: min(440px, calc(100vw - 24px));
-  pointer-events: none;
-}
-.ad-toast {
-  padding: 14px 26px 15px;
-  border-radius: var(--pencere);
-  background: var(--murekkep);
-  box-shadow: 0 18px 34px -14px rgba(2, 14, 32, 0.7);
-  color: var(--sut);
-  font-weight: 700;
-  animation: ad-in 240ms ease-out;
-  transition:
-    opacity 400ms,
-    transform 400ms;
-}
-.ad-toast.is-ok {
-  background: var(--yesil);
-}
-.ad-toast.is-hata {
-  background: var(--kirmizi);
-}
-.ad-toast.is-out {
-  opacity: 0;
-  transform: translateY(8px);
-}
-@keyframes ad-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-
 /* ---------- mobil ---------- */
 @media (max-width: 860px) {
-  .ad-toasts {
-    bottom: 100px;
-  }
+  .bildirim {
+    bottom: calc(var(--cubuk-boy) + 40px + env(safe-area-inset-bottom));
+    width: max-content;
+  } /* alt çubuğun üstünde */
 }
+body.vz-open .bildirim {
+  bottom: calc(156px + env(safe-area-inset-bottom));
+} /* ziyarette iki sıra düğmenin üstünde */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

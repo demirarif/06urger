@@ -42,13 +42,14 @@
 <a class="atla" href="#h-kutu">Haritaya geç</a>
 <!-- ortak:ust -->
 <header class="ust" id="ust">
-  <a class="logo marka koyu" id="logo" href="/" aria-label="06urger ana sayfa" data-cam><span class="am"><i class="am-d1"></i><i class="am-d2"></i><img class="am-ic" src="/assets/logo/06-cizim.webp" alt="" width="521" height="320"><i class="am-on"></i></span><span class="ad"><i>u</i>rger</span></a>
-  <button class="menu-dugme cam koyu" id="menu-dugme" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menüyü aç" data-cam><svg viewBox="0 0 32 32" aria-hidden="true"><g class="mb-ust"><path fill="var(--ekmek)" d="M3.2 11.7C3.2 6.3 8.7 3 16 3s12.8 3.3 12.8 8.7a1.4 1.4 0 0 1-1.4 1.4H4.6a1.4 1.4 0 0 1-1.4-1.4z"/><g fill="#FFFEFA"><ellipse cx="10.7" cy="8.5" rx="1.25" ry=".85" transform="rotate(-24 10.7 8.5)"/><ellipse cx="16" cy="6.5" rx="1.25" ry=".85"/><ellipse cx="21.3" cy="8.5" rx="1.25" ry=".85" transform="rotate(24 21.3 8.5)"/></g></g><g class="mb-ic"><rect fill="#1B1D24" x="2.2" y="17.8" width="27.6" height="4.5" rx="2.25"/><path fill="#FFFEFA" d="M2.4 15h27.2c.7 0 .9.7.4 1.1l-3 2.3h-5.6l-3.2 3.1a1.1 1.1 0 0 1-1.5 0l-3.2-3.1H5l-3-2.3C1.5 15.7 1.7 15 2.4 15z"/></g><path class="mb-alt" fill="var(--ekmek)" d="M4.4 24.2h23.2a1.2 1.2 0 0 1 1.2 1.2c0 2.3-1.9 3.9-4.7 3.9H7.9c-2.8 0-4.7-1.6-4.7-3.9a1.2 1.2 0 0 1 1.2-1.2z"/><path class="mb-x" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M8.5 8.5l15 15M23.5 8.5l-15 15"/></svg></button>
+  <a class="logo marka koyu" id="logo" href="/" aria-label="06urger ana sayfa" data-cam><span class="am"><i class="am-d1"></i><i class="am-d2"></i><img class="am-ic" src="/assets/logo/06-cizim.webp" alt="" width="521" height="320"><i class="am-on"></i></span><span class="ad l-a"><i>u</i>rger</span><span class="ad l-m" aria-hidden="true"><i>u</i>rger</span></a>
+  <button class="menu-dugme cam koyu" id="menu-dugme" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menüyü aç" data-cam><span class="mb" aria-hidden="true"><i></i><i></i><i></i></span><svg class="mb-x" viewBox="0 0 32 32" aria-hidden="true"><path d="M8.5 8.5l15 15M23.5 8.5l-15 15"/></svg></button>
   <nav class="menu cam koyu" id="menu" aria-label="Ana menü" data-cam>
     <a href="/">Ana sayfa</a>
     <a href="/benchmark">Benchmark</a>
     <a href="/harita" aria-current="page">Harita</a>
     <a href="/nasil-puanliyoruz">Nasıl puanlıyoruz</a>
+    <a class="menu-insta" href="https://www.instagram.com/06urger/" target="_blank" rel="noopener" aria-label="Instagram: @06urger"><img src="/assets/img/insta.svg" alt="" width="30" height="30"><span>@06urger</span></a>
   </nav>
 </header>
 <!-- /ortak:ust -->
@@ -61,28 +62,51 @@
         <h1>Harita</h1>
         <p>Uzaktan en iyilerin adı okunur, yaklaştıkça diğerleri de çıkar.</p>
       </div>
-      <div class="h-dugme cam koyu"><button type="button" id="h-arti" aria-label="Yaklaş"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button type="button" id="h-eksi" aria-label="Uzaklaş"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
-      <p class="h-kaynak cam koyu">Yollar: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> katkıcıları · Konumlar: Google Haritalar</p>
+      <div class="h-dugme cam koyu"><button type="button" id="h-arti" aria-label="Yaklaş"><svg class="ik b" aria-hidden="true"><use href="/assets/ikon.svg#i-arti"/></svg></button><button type="button" id="h-eksi" aria-label="Uzaklaş"><svg class="ik b" aria-hidden="true"><use href="/assets/ikon.svg#i-eksi"/></svg></button></div>
+      <p class="h-kaynak cam koyu">Yollar: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> katkıcıları<span> · </span><span>Konumlar: Google Haritalar</span></p>
     </div>
   </section>
 
   <nav class="gecis" aria-label="Devamı">
-    <a href="/benchmark" data-zemin="kehribar"><span>Listeye git</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15.500M13 5.500l6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+    <a href="/benchmark" data-zemin="kehribar"><span>Listeye git</span><i aria-hidden="true"><svg class="ik bb" aria-hidden="true"><use href="/assets/ikon.svg#i-ileri"/></svg></i></a>
   </nav>
 </main>
 
 <!-- ortak:alt -->
 <footer class="alt" data-zemin="mavi">
-  <a class="alt-logo marka koyu" href="/" aria-label="06urger ana sayfa"><span class="am"><i class="am-d1"></i><i class="am-d2"></i><img class="am-ic" src="/assets/logo/06-cizim.webp" alt="" width="521" height="320" loading="lazy"><i class="am-on"></i></span><span class="ad"><i>u</i>rger</span></a>
-  <div class="alt-yan">
-    <p class="alt-soru">Bu burger nereden görünüyor?</p>
-    <a class="insta cam koyu" href="https://www.instagram.com/06urger/" target="_blank" rel="noopener" aria-label="Instagram: @06urger"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="insta-z" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFDC98"/><stop offset=".48" stop-color="#FFC24A"/><stop offset="1" stop-color="#F6A821"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#insta-z)"/><path d="M7.7 7.7a23.1 23.1 0 0 1 32.6 0" fill="none" stroke="#FFF6DF" stroke-width="1.4" stroke-linecap="round" opacity=".9"/><rect x="12.4" y="12.4" width="23.2" height="23.2" rx="7.3" fill="none" stroke="#0D4E92" stroke-width="3.4"/><circle cx="24" cy="24" r="5.5" fill="none" stroke="#0D4E92" stroke-width="3.4"/><circle cx="30.7" cy="17.4" r="1.95" fill="#0D4E92"/></svg><span>@06urger</span></a>
-    <nav aria-label="Alt menü">
-      <a href="/">Ana sayfa</a>
-      <a href="/benchmark">Benchmark</a>
-      <a href="/harita" aria-current="page">Harita</a>
-      <a href="/nasil-puanliyoruz">Nasıl puanlıyoruz</a>
-    </nav>
+  <div class="alt-ic">
+    <div class="alt-imza">
+      <a class="alt-logo marka koyu" href="/" aria-label="06urger ana sayfa"><span class="am"><i class="am-d1"></i><i class="am-d2"></i><img class="am-ic" src="/assets/logo/06-cizim.webp" alt="" width="521" height="320" loading="lazy"><i class="am-on"></i></span><span class="ad"><i>u</i>rger</span></a>
+      <p class="alt-soru">Bu burger nereden görünüyor?</p>
+      <a class="dugme ikincil insta" href="https://www.instagram.com/06urger/" target="_blank" rel="noopener" aria-label="Instagram: @06urger"><img src="/assets/img/insta.svg" alt="" width="34" height="34"><span>@06urger</span></a>
+    </div>
+    <div class="alt-gruplar">
+      <nav aria-labelledby="alt-l">
+        <h2 id="alt-l">Listeler</h2>
+        <a href="/benchmark?sira=genel">En iyi hamburgerci</a>
+        <a href="/benchmark?sira=fiyat">En iyi fiyat performans</a>
+        <a href="/benchmark?sira=smash">En iyi smash</a>
+        <a href="/benchmark?sira=et">En iyi et</a>
+        <a class="alt-hepsi" href="/benchmark">Bütün listeler</a>
+      </nav>
+      <nav aria-labelledby="alt-s">
+        <h2 id="alt-s">Site</h2>
+        <a href="/">Ana sayfa</a>
+        <a href="/benchmark">Benchmark</a>
+        <a href="/harita" aria-current="page">Harita</a>
+        <a href="/nasil-puanliyoruz">Nasıl puanlıyoruz</a>
+      </nav>
+      <div class="alt-puan">
+        <h2>Puanlar</h2>
+        <p id="alt-not">Mekanların Google yorumları yapay zekayla analiz edildi. Gittiğimiz yerde AI etiketi kalkar, bizim puanımız gelir.</p>
+        <a class="alt-kriter" href="/nasil-puanliyoruz">Nasıl puanlıyoruz</a>
+      </div>
+    </div>
+  </div>
+  <div class="alt-serit" data-zemin="lacivert">
+    <p id="alt-tarih" hidden></p>
+    <p>Yol verisi © OpenStreetMap katkıcıları. Konum, yıldız ve yorumlar: Google Haritalar.</p>
+    <p>Mekan adları ve logoları sahiplerinindir.</p>
   </div>
 </footer>
 <!-- /ortak:alt -->

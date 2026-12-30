@@ -23,7 +23,7 @@
   position: absolute;
   z-index: 1;
   left: 0;
-  top: calc(14px + var(--lh) * 1.2153);
+  top: calc(14px + var(--lh) * 1.1953);
   padding-bottom: 0;
   pointer-events: none;
 }
@@ -45,43 +45,44 @@
 .h-dugme {
   position: absolute;
   z-index: 1;
-  right: var(--kenar);
+  right: var(--ic);
   bottom: 28px;
   display: grid;
-  border-radius: 27px;
+  border-radius: 24px;
   overflow: hidden;
 }
 .h-dugme button {
   display: grid;
   place-items: center;
-  width: 54px;
-  height: 54px;
+  width: 48px;
+  height: 48px;
   padding: 0;
   border: 0;
   background: none;
   color: inherit;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background-color var(--t2);
   -webkit-tap-highlight-color: transparent;
 }
 .h-dugme button + button {
   box-shadow: 0 -1px 0 rgba(255, 254, 250, 0.22);
 }
-.h-dugme button:hover {
-  background: rgba(255, 254, 250, 0.16);
+@media (hover: hover) {
+  .h-dugme button:hover {
+    background: rgba(255, 254, 250, 0.12);
+  }
 }
 .h-dugme button:active {
-  background: rgba(255, 254, 250, 0.28);
+  background: rgba(255, 254, 250, 0.22);
 }
 .h-dugme button:focus-visible {
-  outline: 0;
-  background: var(--kehribar);
-  color: var(--murekkep);
+  outline-offset: -5px;
+  border-radius: 24px;
 }
 .h-kaynak {
   position: absolute;
   z-index: 1;
-  left: var(--kenar);
+  left: var(--ic);
   bottom: 28px;
   padding: 9px 20px;
   border-radius: 999px;
@@ -89,8 +90,13 @@
   line-height: 1.3;
 }
 .h-kaynak a {
-  padding: 15px 0;
+  position: relative;
 }
+.h-kaynak a::after {
+  content: '';
+  position: absolute;
+  inset: -16px -4px;
+} /* parmakla basılan yer 44; alt satırın yazısı üstünü örtmez */
 .h-yok {
   position: absolute;
   inset: 0;
@@ -100,16 +106,47 @@
 }
 
 /* ---------- dar ekran ---------- */
+/* telefonda harita ilk bakıştan ayrılınca (yaklaşma, sürükleme, seçilen mekan) başlık çekilir, haritanın tepesi logonun altında kendi mavisinde erir (.erime, kabuk.css):
+   iğneler ve adlar başlığa da logoya da değmez. En baştaki görünüşe dönünce başlık geri gelir */
+@media (max-width: 760px), (orientation: landscape) and (max-height: 500px) {
+  .h-kutu .h-ust {
+    transition:
+      opacity var(--t2),
+      visibility 0s;
+  }
+  .harita.oynadi .h-ust {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--t2),
+      visibility 0s var(--t2);
+  }
+  .h-kutu::after {
+    transition: opacity var(--t2);
+  }
+  .harita.oynadi .h-kutu::after {
+    opacity: 0;
+  }
+  .harita.oynadi > .erime::before {
+    opacity: 1;
+  }
+}
 @media (max-width: 640px) {
   .h-kaynak {
     left: 14px;
-    bottom: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
     max-width: calc(100% - 100px);
     padding: 8px 22px;
     font-size: var(--y-harita-kaynak-dar);
   }
+  .h-kaynak span {
+    display: none;
+  }
+  .h-kaynak span:last-child {
+    display: block;
+  } /* iki satırda aradaki nokta satır başına düşmesin */
   .h-dugme {
     right: 14px;
-    bottom: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
   }
 }

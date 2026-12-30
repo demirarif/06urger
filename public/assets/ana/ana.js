@@ -1,7 +1,7 @@
 /* 06urger ana sayfa: giriş sahnesi, katmanlarına ayrılan burger, ilk 5 ve araştırma.
-   Çizimi kule.js ile katman.js yapar; burası kaydırmayı evrelere çevirir ve yazıları yerleştirir. Veri: GET /api/public/benchmark
+   Çizimi kule.js, peynir.js ve katman.js yapar; burası kaydırmayı evrelere çevirir ve yazıları yerleştirir. Veri: GET /api/public/benchmark
    @verir Ornek
-   @gerek ortak/ust ortak/ortak ana/katman ana/kule */
+   @gerek ortak/ust ortak/ortak ortak/veri ana/katman ana/kule ana/peynir */
 (function () {
   'use strict';
   var $ = Ortak.id,
@@ -47,6 +47,10 @@
   var logo = $('logo'),
     ad = logo.querySelector('.ad'),
     ust = $('ust');
+  /* dik ekranda sorunun ve açılan burgerin üst sınırı: kaydırınca büyüyen logo ile menü düğmesi hiçbir şeyin üstüne binmez (giris.css: --ust) */
+  function dikUst() {
+    return logoAlt() + 22;
+  }
   function logoAlt() {
     var W = window.innerWidth,
       dik = W / window.innerHeight < 0.86;
@@ -59,8 +63,15 @@
     once = 0,
     donuyor = false,
     maske = '';
+  /* bir ekran boyu, telefonda adres çubuğu açıkken: çubuk kapanıp açılınca ölçü değişmez, sahne zıplamaz */
+  var olcek = document.createElement('i');
+  olcek.style.cssText = 'position:absolute;width:0;height:100vh;height:100svh;min-height:460px;visibility:hidden';
+  hero.appendChild(olcek);
+  function boy() {
+    return Math.max(olcek.offsetHeight, 1);
+  }
   function yer() {
-    return window.scrollY / Math.max(hero.offsetHeight, 1);
+    return window.scrollY / boy();
   }
   function erime() {
     return sinir(yer() / 0.88, 0, 1) * 0.55;
@@ -69,23 +80,21 @@
     if (el.classList.contains(ad) !== var_) el.classList.toggle(ad, var_);
   }
   function durum() {
-    var S = sahne && sahne.durum,
-      m = kayma > 0.12,
-      z = m ? 'mavi' : sahne ? 'sahne' : 'acik',
+    // cheddar yukarıdan aktığı için logo ile menünün altı kaydırmanın başında maviye geçer
+    var mavi = kayma > 0.12,
+      z = mavi ? 'mavi' : 'sahne',
+      D = mavi ? null : sahne.delik(),
+      x = D && D.x - logo.offsetLeft,
+      yy = D && D.y - logo.offsetTop,
       y = '';
     sinif(hero, 'alt-acik', kayma > 0.38 && q < 0.15);
     if (hero.getAttribute('data-zemin') !== z) {
       hero.setAttribute('data-zemin', z);
       if (window.Ust) Ust.tazele();
     }
-    if (!m && S && S.guc > 0.02) {
-      // ilk ekranda delik logonun üstünden geçerken logo da o kadar mavi dünyaya geçer
-      var r = 0.186 * (0.4 + 0.6 * S.guc) * S.H * 0.95,
-        x = S.fare.x - logo.offsetLeft,
-        yy = S.fare.y - logo.offsetTop;
-      if (!S.dik && x > -r && yy > -r && x < logo.offsetWidth + r && yy < logo.offsetHeight + r)
-        y = r.toFixed(0) + 'px at ' + (x - ad.offsetLeft).toFixed(0) + 'px ' + (yy - ad.offsetTop).toFixed(0) + 'px';
-    }
+    // ilk ekranda delik logonun üstünden geçerken harflerin yalnızca altında kalan parçası mavi dünyaya geçer (giris.css: .logo.delik)
+    if (D && x > -D.r && yy > -D.r && x < logo.offsetWidth + D.r && yy < logo.offsetHeight + D.r)
+      y = D.r.toFixed(0) + 'px at ' + (x - ad.offsetLeft).toFixed(0) + 'px ' + (yy - ad.offsetTop).toFixed(0) + 'px';
     if (y !== maske) {
       maske = y;
       sinif(logo, 'delik', !!y);
@@ -132,8 +141,8 @@
     alan = null;
     if (!sahne) return;
     var W = hero.clientWidth,
-      H = hero.clientHeight;
-    if (sahne.durum.dik) alan = { ust: logoAlt() + 4, alt: Math.min(kr.offsetTop, bas.offsetTop) - 16, en: W * 0.9 };
+      H = boy();
+    if (sahne.durum.dik) alan = { ust: dikUst(), alt: Math.min(kr.offsetTop, bas.offsetTop) - 16, en: W * 0.9 };
     else alan = { ust: Math.max(0.1 * H, 38), alt: 0.975 * H, en: W * 0.36 };
   }
   function ciz(k) {
@@ -151,7 +160,7 @@
     }
     var l = GRUP[k].map(function (a) {
         var r = c[a];
-        return { x: r.sol - 12, y: (r.ust + r.alt) / 2 };
+        return { x: r.sol - 12, y: r.yan };
       }),
       xm = Math.max(
         Math.min.apply(
@@ -213,8 +222,7 @@
   }
   function evre() {
     // q'nun düştüğü an
-    var S = sahne.durum;
-    if (kayma < 0.5495 || S.perde > -0.7 || S.giris < 1) return ''; // baştaki soru ekrandan çekilmeden sıradaki yazı gelmez
+    if (kayma < 0.5495 || !sahne.bitti()) return ''; // baştaki soru ekrandan çekilmeden sıradaki yazı gelmez
     if (q >= EV.bas[0] && q < EV.bas[1]) return 'bas';
     if (q >= EV.ilk && q < EV.ilk + 6 * EV.adim) return sinir(Math.floor((q - EV.ilk) / EV.adim), 0, 5);
     if (q >= EV.ilk + 6 * EV.adim && q < EV.topla[0]) return 'hepsi';
@@ -297,6 +305,7 @@
   );
 
   function dongu(ms) {
+    if (!sahne) return; // ekran kartı bağlantısı koptu, duran görsele geçildi
     var S = sahne.durum;
     if (!S.gorunur && !document.hidden && once) {
       donuyor = false;
@@ -329,11 +338,10 @@
 
   /* henüz görünmeyen bir bağlantıya klavyeyle gelinirse sahne o ana kayar */
   hero.addEventListener('focusin', function (e) {
-    if (sahne && e.target.closest('.kars .gelen') && !hero.classList.contains('alt-acik'))
-      window.scrollTo(0, hero.offsetHeight);
+    if (sahne && e.target.closest('.kars .gelen') && !hero.classList.contains('alt-acik')) window.scrollTo(0, boy());
   });
   ust.addEventListener('focusin', function (e) {
-    if (sahne && !logo.contains(e.target) && !ust.classList.contains('toplu')) window.scrollTo(0, hero.offsetHeight);
+    if (sahne && !logo.contains(e.target) && !ust.classList.contains('toplu')) window.scrollTo(0, boy());
   });
 
   /* ---------- açılış ---------- */
@@ -353,15 +361,25 @@
     }
     requestAnimationFrame(a);
   } // açılış sürerken aşağı kaydırılırsa kalanı hızla biter, yoksa sorunun üstüne sonraki yazı biner
-  function perdeAc() {
-    $('perde').hidden = true;
-  }
   function duranHal() {
-    kok.classList.add('duran-hal');
+    $('perde').hidden = true;
+    kok.classList.add('duran-hal', 'acildi');
     hero.setAttribute('data-zemin', 'acik');
     $('acilim').setAttribute('data-zemin', 'mavi');
+    // logonun altına gelen yazılar burada da mavide erir: ust.js bunu bölümlere açılışta koyar, bu bölüm zeminini şimdi aldı
+    var erir = document.createElement('span');
+    erir.className = 'erime';
+    erir.setAttribute('aria-hidden', 'true');
+    $('acilim').insertBefore(erir, $('acilim').firstChild);
     if (window.Ust) Ust.tazele();
   } // sahne yoksa kule açık, katmanlar mavi zeminde durur
+  /* dik ekranda kule, alttaki panelin üstünde durur: ilk resim de sahne de aynı boyu kullanır (giris.css: --panel) */
+  function panel() {
+    var h = document.querySelector('.tanitim').offsetHeight;
+    kok.style.setProperty('--panel', h + 'px');
+    return h;
+  }
+  panel();
   function yaziHazir() {
     return Promise.race([
       document.fonts.load("400 100px 'Gloock'", SORU.concat(CEVAP).join(' ')).catch(function () {}),
@@ -373,16 +391,18 @@
   kriterler();
   yaziHazir()
     .then(function () {
-      if (!window.Kule) throw new Error('kule.js yüklenemedi');
+      if (!window.Kule || !window.Peynir) throw new Error('sahne yüklenemedi');
       return Kule.baslat({
+        acilis: Peynir,
         tuval: tuval,
         renkler: { gok: '#F2F0EB', ates: '#0D4E92', vurgu: '#FFBE3D', krem: '#FFFEFA', murekkep: '#1B1D24' },
         yazi: YAZI,
         metin: metin(),
-        burger: 'sef',
+        burger: 'sef-3',
         katman: window.Katman,
+        boy: boy,
         bosluk: function () {
-          return { ust: logoAlt() + 10, alt: document.querySelector('.tanitim').offsetHeight };
+          return { ust: dikUst(), alt: panel() };
         },
         kayip: function () {
           kok.classList.remove('canli');
@@ -405,8 +425,6 @@
       yerlesti();
       kayma = erime();
       q = Math.max(0, yer() - 1);
-      S.perde = 1.35;
-      S.giris = 0;
       s.kaydir(kayma);
       olc();
       s.baslat();
@@ -423,29 +441,11 @@
           s.metin(metin());
         }
       }, 2000);
-      if (ortada || yer() > 0.05) {
-        perdeAc();
-        S.perde = -1;
-        S.giris = 1;
+      s.gelis(ortada || yer() > 0.05, gecis, function () {
         kok.classList.add('acildi');
-        return;
-      } // sayfa ortasından açıldıysa perde beklenmez
-      setTimeout(function () {
-        perdeAc();
-        gecis(2000, 0, function (k) {
-          S.perde = 1.35 - 2.1 * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
-        });
-        gecis(1800, 550, function (k) {
-          S.giris = 1 - Math.pow(1 - k, 3);
-        });
-        setTimeout(function () {
-          kok.classList.add('acildi');
-        }, 1150);
-      }, 120);
+      });
     })
     .catch(function (e) {
-      perdeAc();
-      kok.classList.add('acildi');
       duranHal();
       yerlesti();
       if (window.console) console.info('06urger: duran görsel gösteriliyor (' + (e && e.message) + ')');
@@ -459,12 +459,12 @@
       .then(yerlesti)
       .catch(function () {
         tablo.innerHTML =
-          '<li class="tablo-hata">Liste açılamadı.<br><button class="dugme" type="button">Yeniden dene</button></li>';
+          '<li class="tablo-hata">Liste açılamadı.<br><button class="dugme ikincil" type="button">Yeniden dene</button></li>';
         tablo.querySelector('button').addEventListener('click', veri);
       });
   }
   function tattik(p) {
-    return p.kaynak === 'tadim' && p.tadim ? ' <small class="tattik">Tattık</small>' : '';
+    return p.kaynak === 'tadim' && p.tadim ? ' <small class="s-tat">' + Ortak.ik('onay') + 'Tattık</small>' : '';
   }
   function ai(p) {
     return tattik(p) ? '' : ' <small class="et-ai">AI<span class="gizli"> puanı</span></small>';
@@ -493,6 +493,7 @@
       st = d.stats || {},
       site = d.site || {};
     if (window.Ust) Ust.logo(site.logo);
+    Ortak.altYaz(d);
     if (b) {
       $('zirve-ad').textContent = b.name;
       $('zirve-puan').textContent = puan(b.total);
@@ -500,7 +501,7 @@
       $('zirve').hidden = false;
       $('zirve-ust').innerHTML = 'Şu an zirvede' + (tattik(b) || ai(b));
       if (b.total < 100) {
-        son.querySelector('span').innerHTML = '100 alan<br>burgerci<br>henüz yok.';
+        son.querySelector('span').innerHTML = '100 alan <br>burgerci <br>henüz yok.';
         $('ac-yakin').innerHTML = 'En yakını <br>' + puan(b.total) + '.';
         son.hidden = false;
       }
@@ -520,9 +521,7 @@
       .slice(0, 5)
       .map(function (p, i) {
         return (
-          '<li><a' +
-          (KUYRUK.test(p.name) ? ' class="kuy"' : '') +
-          ' href="/m/' +
+          '<li><a href="/m/' +
           encodeURIComponent(p.slug) +
           '"><i>' +
           (i + 1) +
@@ -532,15 +531,17 @@
           esc(p.name) +
           '</span>' +
           tattik(p) +
-          '</strong><em>' +
-          puan(p.total) +
+          '</strong>' +
+          Veri.cubuk(d, p, i) +
+          '<em>' +
           ai(p) +
-          '</em></a></li>'
+          '<b>' +
+          puan(p.total) +
+          '</b></em></a></li>'
         );
       })
       .join('');
     tabloOlc();
-    $('ilk5-not').textContent = l.length + ' mekanın tamamı benchmark sayfasında.';
     $('ilk5-etiket').hidden = !tablo.querySelector('.et-ai');
     if (st.tasted > 0)
       $('ilk5-kim').innerHTML =
@@ -549,42 +550,30 @@
     oranlar($('ar-biz'), d.tadim);
     $('ar-iki').style.setProperty('--sat', Math.max(d.criteria.length, Math.ceil(d.tadim.length / 2)));
     if (st.places_examined && st.reviews_total)
-      $('ar-buyuk').textContent =
-        'Ankara’daki ' +
+      $('ar-buyuk').innerHTML =
+        'Ankara’daki <b>' +
         tam(st.places_examined) +
-        ' hamburgercinin ' +
+        '</b> hamburgercinin <b>' +
         tam(st.reviews_total) +
-        ' Google yorumunda verilen yıldızları ve en yeni yorumların metnini yapay zekayla analiz ettik.';
+        '</b> Google yorumunda verilen yıldızları ve en yeni yorumların metnini yapay zekayla analiz ettik.';
     var gun = tarih(site.updated_at || st.date);
     $('ar-tarih').textContent = gun ? ' Son\u00a0güncelleme:\u00a0' + gun.replace(/ /g, '\u00a0') + '.' : '';
   }
-  /* göz tablosu: her satır bir öncekinden küçük, uzun ad satıra sığacak kadar küçülür */
-  var ORAN = [1, 0.79, 0.63, 0.51, 0.42],
-    KUYRUK = /[gjpqyçğş]/; // kuyruklu harf varsa satırın altında daha çok yer kalır
+  /* göz tablosu: her satır bir öncekinden küçük (1536'da 64, 56, 50, 45, 40), uzun ad satıra sığacak kadar küçülür */
+  var ORAN = [1, 0.88, 0.78, 0.7, 0.63];
   function tabloOlc() {
     var x = document.createElement('canvas').getContext('2d'),
       a = tablo.querySelectorAll('a');
     if (!a.length) return;
-    var dik = window.innerWidth / window.innerHeight < 0.86,
-      W = tablo.clientWidth,
-      taban = dik ? W * 0.172 : Math.min(W * 0.127, Math.max(window.innerHeight, 640) * 0.137),
-      lg = dik ? 42 : taban * 0.88,
-      once = 1e9;
-    tablo.style.setProperty('--lk1', lg.toFixed(1) + 'px');
+    var W = tablo.clientWidth,
+      taban = window.innerWidth <= 900 ? sinir(W * 0.092, 30, 40) : sinir(W * 0.0436, 40, 76);
     x.font = '400 100px Gloock';
     Array.prototype.forEach.call(a, function (s, i) {
-      var ad = s.querySelector('strong span'),
-        et = s.querySelector('.tattik'),
-        en = x.measureText(ad.textContent).width * (1 - 0.0) - 2.5 * ad.textContent.length,
-        yer =
-          W -
-          (dik ? 3.3 : 2.8) * parseFloat(getComputedStyle(s).fontSize) -
-          (dik ? 0.06 * window.innerWidth + lg + 12 : 0.09 * window.innerWidth + 2 * lg) -
-          (et && !dik ? 2 * et.offsetWidth + 28 : 0); // etiket adın sağında durur, ad ortada kalsın diye iki yandan pay
-      var b = Math.min(taban * ORAN[i], (yer / Math.max(en, 1)) * 100, once * 0.88);
-      once = b;
-      s.style.setProperty('--b', b.toFixed(1) + 'px');
-      s.style.setProperty('--lg', Math.max(lg * ORAN[i], dik ? 28 : 46).toFixed(1) + 'px');
+      var ad = s.querySelector('strong'),
+        et = s.querySelector('.s-tat'),
+        en = x.measureText(ad.firstChild.textContent).width,
+        yer = ad.clientWidth - (et ? et.offsetWidth + 12 : 0);
+      s.style.setProperty('--b', Math.min(taban * ORAN[i], (yer / Math.max(en, 1)) * 100).toFixed(1) + 'px');
     });
   }
   window.addEventListener('resize', tabloOlc);

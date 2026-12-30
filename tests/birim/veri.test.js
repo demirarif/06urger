@@ -17,6 +17,24 @@ const mekan = (slug, total, rank, ek) =>
 const liste = (places, ek) => Object.assign({ criteria: KRITER, tadim: TADIM, places, burgerler: [] }, ek);
 const sira = (D, k) => duz(Veri.sirala(D, k)).map((x) => [x.no, x.p.slug, x.yaz]);
 
+test('logonun yolu: yüklenen logo onaylının önüne geçer', () => {
+  assert.equal(Veri.logoYolu({ slug: 'etmanyak', logo_url: '' }), '/assets/logo/plaka/etmanyak.svg');
+  assert.equal(Veri.logoYolu({ slug: 'bunzilla' }), '/assets/logo/plaka/bunzilla.webp');
+  const yuk = '/uploads/etmanyak/logo-1a2b.png';
+  assert.equal(Veri.logoYolu({ slug: 'etmanyak', logo_url: yuk }), yuk);
+  for (const kotu of ['https://ornek.com/a.png', '/uploads/a"onerror=1', '//ornek.com/a.png'])
+    assert.equal(Veri.logoYolu({ slug: 'etmanyak', logo_url: kotu }), '/assets/logo/plaka/etmanyak.svg');
+});
+
+test('mekan penceresindeki kriter puanı paneldekiyle aynı yuvarlanır', () => {
+  for (const c of TADIM)
+    for (let y = 0; y <= 100; y++) {
+      const p = { kaynak: 'tadim', tadim: { [c.key]: y / 10 } };
+      const d = Veri.dilimler({ tadim: TADIM, criteria: [] }, p).find((x) => x.k === c.katman);
+      assert.equal(Ortak.sayi(d.puan), Ortak.sayi(Ortak.tadimToplam(p.tadim, [c])), c.key + ' ' + y); // köfte 87: 21,8
+    }
+});
+
 test('genel liste sunucunun sırasını kullanır', () => {
   const D = liste([mekan('a', 80, 1), mekan('b', 70.55, 2)]);
   assert.deepEqual(sira(D, 'genel'), [

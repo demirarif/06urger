@@ -9,20 +9,30 @@
 <link rel="stylesheet" href="/assets/ortak/taban.css">
 <link rel="stylesheet" href="/assets/ortak/bilesen.css">
 <link rel="stylesheet" href="/assets/paylas/studio.css">
+<link rel="stylesheet" href="/assets/paylas/tasarim.css">
 </head>
 <body>
 <!-- Paylaşım bileşeni tek başına. Seçenekler:
      tur, key, slug, burger   açılışta seçili gelen (tur: liste, mekan, hamburger)
      deneme=1                 tarayıcıdaki veriyi değiştirir: üç mekan tadılmış, beş örnek hamburger, bir uzun ad; hiçbir yere yazılmaz
-     foto=<adres>             kapak fotoğraflı kart
+     ekran=tasarim            paneldeki tasarım ekranı (Tasarim.mount), oturum açmadan
      pencere=1                bileşen yerine Studio.open penceresi
-     is=liste:genel:10,mekan:etmanyak,hamburger   bileşen açılmaz, yalnızca kareler çizilir (f, tema, logo, h, kapak ile) -->
+     is=liste:genel:10,mekan:etmanyak,skor:bromo,hamburger   bileşen açılmaz, yalnızca kareler çizilir (f, tema, desen, logo, h, kapak, foto ile)
+     foto=<adres>             is ile: karelerde bu fotoğraf durur (cerceve=tam, cerceve ya da durbun) -->
 <div id="kutu" style="padding:20px"></div>
 <script src="/assets/ortak/brand.js"></script>
 <script src="/assets/ortak/ortak.js"></script>
 <script src="/assets/ortak/veri.js"></script>
+<script src="/assets/paylas/tuval.js"></script>
+<script src="/assets/paylas/zemin.js"></script>
+<script src="/assets/paylas/kareler.js"></script>
+<script src="/assets/paylas/yatay.js"></script>
 <script src="/assets/paylas/cards.js"></script>
 <script src="/assets/paylas/studio.js"></script>
+<script src="/assets/paylas/foto.js"></script>
+<script src="/assets/paylas/secici.js"></script>
+<script src="/assets/paylas/izgara.js"></script>
+<script src="/assets/paylas/tasarim.js"></script>
 <script>
   (function () {
     var q = new URLSearchParams(location.search), kutu = document.getElementById('kutu');
@@ -38,8 +48,11 @@
           return { ad: b[0], slug: b[1], place: (D.places.filter(function (p) { return p.slug === b[1]; })[0] || {}).name, puan: b[2], kisi: b[3] };
         });
       }
-      if (q.get('foto')) D.places.forEach(function (x) { x.cover = { kind: 'photo', url: q.get('foto') }; });
       if (q.get('handle')) D.site.instagram = q.get('handle');
+      if (q.get('ekran')) {
+        window.tasarim = Tasarim.mount(kutu, { data: D, tur: q.get('tur'), key: q.get('key'), slug: q.get('slug'), kopyala: function (y) { window.kopya = y; return Promise.resolve(); } });
+        return;
+      }
       if (!q.get('is')) {
         var o = { data: D, kind: q.get('tur'), key: q.get('key'), slug: q.get('slug'), burger: q.get('burger') };
         window.studyo = q.get('pencere') ? Studio.open(o) : Studio.mount(kutu, o);
@@ -48,16 +61,17 @@
       var f = q.get('f') || 'post', say = 0, isler = [];
       kutu.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;padding:8px;background:#888';
       q.get('is').split(',').forEach(function (s) {
-        var a = s.split(':'), o = a[0] === 'liste' ? { key: a[1], count: a[2] } : a[0] === 'mekan' ? { slug: a[1] } : { burger: a[1] };
+        var a = s.split(':'), o = a[0] === 'liste' ? { key: a[1], count: a[2] } : { slug: a[1], slug2: a[2] };
         o.format = f; if (q.get('kapak')) o.kapak = q.get('kapak') === '1';
         Cards.slides(a[0], o, D).forEach(function (x) { isler.push(x); });
       });
-      Cards.ready().then(function () {
-        return Promise.all(isler.map(function (x, i) {
-          var c = document.createElement('canvas'), t = q.get('tema');
+      (q.get('foto') ? Foto.indir(q.get('foto')).then(Foto.ac) : Promise.resolve(null)).then(function (foto) {
+        if (foto && q.get('cerceve')) foto.cerceve = q.get('cerceve');
+        return Promise.all(isler.map(function (x) {
+          var c = document.createElement('canvas');
           c.style.cssText = 'height:' + (q.get('h') || 640) + 'px;width:auto;max-width:none';
           kutu.appendChild(c);
-          return Cards.render(c, x, { format: f, theme: t === 'hepsi' ? ['mavi', 'acik', 'kehribar'][i % 3] : t || 'mavi', logo: q.get('logo') || 'yazi', data: D }).then(function () { say++; });
+          return Cards.render(c, x, { format: f, zemin: q.get('tema'), desen: q.get('desen'), logo: q.get('logo'), foto: foto, data: D }).then(function () { say++; });
         }));
       }).then(function () { window.bitti = say; });
     });

@@ -1,12 +1,13 @@
-/* 06urger paylaşım ekranı: listeyi, mekanı ya da tek bir hamburgeri istenen biçimde görsele çevirir, indirir, paylaşır.
-   Sayfaya yerleşir:   var s = Studio.mount(kutu, { data, site, kind, key, slug, burger, format, theme, logo, hal, count });  s.destroy();
+/* Açık sitedeki paylaşım penceresi: listeyi, mekanı ya da tek bir hamburgeri istenen biçimde görsele çevirir, indirir, paylaşır. Kendi fotoğrafını koyma ve yazı değiştirme burada yoktur, onlar paneldeki tasarım ekranında (tasarim.js).
+   Sayfaya yerleşir:   var s = Studio.mount(kutu, { data, site, kind, key, slug, burger, format, zemin, logo, hal, count });  s.destroy();
      data    /api/public/benchmark yanıtı; verilmezse site + '/api/public/benchmark' okunur
      kind    'liste' | 'mekan' | 'hamburger' (eski adlar da olur: benchmark, podium, criterion, place)
      key     liste anahtarı (genel, burger, smash …), slug: mekan, burger: { ad, slug } ya da hamburgerin adı
    Pencerede açılır:   Studio.open({ aynı seçenekler });  Studio.close();
+     zemin   zemin.js'teki adlardan biri; verilmezse her mekanın ve listenin kendi zemini
    Çizim cards.js'tedir. Renk ve yazılar ortak/jeton.css'ten gelir; panele bağlı değildir.
    @verir Studio
-   @gerek ortak/brand ortak/ortak paylas/cards */
+   @gerek ortak/brand ortak/ortak paylas/zemin paylas/cards */
 (function () {
   'use strict';
 
@@ -90,7 +91,7 @@
             : 10,
       kapak: null,
       format: C.FORMATS[o.format] ? o.format : 'post',
-      theme: C.THEMES[o.theme] ? o.theme : 'mavi',
+      zemin: Zemin.ZEMIN[o.zemin] ? o.zemin : '', // boşsa mekanın ya da listenin kendi zemini
       logo: C.LOGOS[o.logo] ? o.logo : 'durbun-yazi',
       hal: HALLER[o.hal] ? o.hal : '',
       ara: ''
@@ -117,6 +118,9 @@
     kutu.appendChild(root);
     function q(s) {
       return root.querySelector(s);
+    }
+    function zemin() {
+      return st.zemin || (slides[0] ? C.varsayilan(slides[0]).zemin : 'mavi');
     }
     function say(m) {
       if (!dead) q('.st-durum').textContent = m || '';
@@ -218,6 +222,7 @@
     }
     function controls() {
       var h = '',
+        ton = Zemin.tonlar(zemin()).ust,
         bos = !C.burgers(data).length;
       if (st.kind === 'liste') {
         h += field(
@@ -243,7 +248,7 @@
                 ['0', 'Olmasın']
               ],
               slides.some(function (s) {
-                return s.type === 'cover';
+                return s.tur === 'kapak';
               })
                 ? '1'
                 : '0'
@@ -280,15 +285,14 @@
         )
       );
       h += field(
-        'theme',
+        'zemin',
         'Renk',
         seg(
-          'theme',
-          Object.keys(C.THEMES).map(function (k) {
-            var t = C.THEMES[k];
-            return [k, '<i class="st-renk" style="background:' + t.bg + '"></i>' + esc(t.label)];
+          'zemin',
+          Object.keys(Zemin.ZEMIN).map(function (k) {
+            return [k, '<i class="st-renk" style="background:' + Zemin.css(k) + '"></i>' + esc(Zemin.ZEMIN[k].ad)];
           }),
-          st.theme
+          zemin()
         )
       );
       h += field(
@@ -299,19 +303,14 @@
           Object.keys(C.LOGOS).map(function (k) {
             return [
               k,
-              (window.Brand ? Brand.kucuk(k, { hal: st.hal, version: C.THEMES[st.theme].logo }) : '') +
+              (window.Brand ? Brand.kucuk(k, { hal: st.hal, version: ton.logo }) : '') +
                 '<span>' +
                 esc(C.LOGOS[k].label) +
                 '</span>'
             ];
           }),
           st.logo,
-          'st-logolar" style="--zemin:' +
-            C.THEMES[st.theme].bg +
-            ';--yazi:' +
-            C.THEMES[st.theme].text +
-            ';--ad:' +
-            (st.theme === 'mavi' ? C.THEMES.mavi.text : C.THEMES.mavi.bg)
+          'st-logolar" style="--zemin:' + ton.bg + ';--yazi:' + ton.yazi + ';--ad:' + (ton.koyu ? '#FFFEFA' : '#0D4E92')
         ) +
           (st.logo === 'yazi'
             ? ''
@@ -374,11 +373,11 @@
         empty,
         n;
       slides = C.slides(
-        st.kind,
+        st.kind === 'mekan' ? 'kart' : st.kind,
         { key: st.key, count: st.count, kapak: st.kapak, slug: st.slug, burger: st.burger, format: st.format },
         data
       );
-      empty = slides[0].type === 'empty';
+      empty = slides[0].tur === 'bos';
       n = slides.length;
       canvases = [];
       refresh();
@@ -387,7 +386,7 @@
       q('.st-onizleme').classList.toggle('st-sabit', !empty && n < 3);
       wrap.className = 'st-kareler st-f-' + st.format + (n === 1 ? ' st-tekli' : '');
       if (empty) {
-        wrap.innerHTML = '<p class="st-bos">' + esc(slides[0].note) + '</p>';
+        wrap.innerHTML = '<p class="st-bos">' + esc(slides[0].not) + '</p>';
         slides = [];
         return;
       }
@@ -403,7 +402,7 @@
         fig.className = 'st-kare';
         cv.width = F.w;
         cv.height = F.h;
-        cv.style.background = C.THEMES[st.theme].bg; // resimler inene kadar kart kendi renginde durur
+        cv.style.background = Zemin.tonlar(zemin()).ust.bg; // resimler inene kadar kart kendi renginde durur
         cv.setAttribute('role', 'img');
         cv.setAttribute('aria-label', n > 1 ? n + ' karenin ' + (i + 1) + '. karesi' : 'Hazırlanan görsel');
         fig.appendChild(cv);
@@ -429,17 +428,15 @@
         }
         wrap.appendChild(fig);
       });
-      var look = { format: st.format, theme: st.theme, logo: st.logo, hal: st.hal, data: data },
-        cvs = canvases,
-        sl = slides;
-      rendering = C.ready().then(function () {
-        if (dead || my !== token) return;
-        return Promise.all(
-          sl.map(function (s, i) {
-            return C.render(cvs[i], s, look);
-          })
-        );
-      });
+      var look = { format: st.format, zemin: zemin(), logo: st.logo, hal: st.hal, data: data },
+        cvs = canvases;
+      rendering = Promise.all(
+        slides.map(function (s, i) {
+          return C.hazirla(s, look).then(function () {
+            if (!dead && my === token) C.ciz(cvs[i], s, look);
+          });
+        })
+      );
       var yazi = 'Görseller hazırlanıyor.',
         gec = setTimeout(function () {
           if (my === token) say(yazi);
@@ -713,7 +710,7 @@
       slug: p.get('slug'),
       key: p.get('kriter'),
       format: p.get('format'),
-      theme: p.get('tema'),
+      zemin: p.get('tema'),
       logo: p.get('logo'),
       hal: p.get('hal'),
       count: p.get('adet')
