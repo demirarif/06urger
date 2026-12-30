@@ -157,7 +157,7 @@
       ? '<span class="pul' +
           (p.logo === 'koyu' ? ' koyu' : '') +
           '" aria-hidden="true"><img src="' +
-          esc(Veri.logoYolu(p.slug)) +
+          esc(Veri.logoYolu(p)) +
           '" alt="" width="560" height="320" loading="lazy" decoding="async"></span>'
       : '<span class="pul harf" aria-hidden="true"><b>' + esc(String(p.name || '?').charAt(0)) + '</b></span>';
   }

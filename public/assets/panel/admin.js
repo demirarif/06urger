@@ -1,5 +1,5 @@
 /* 06urger yönetim paneli, başlangıç: oturumu sorar, giriş ekranını ya da paneli açar. Klasik betik, bağımlılık yok.
-   @gerek panel/sor panel/cekirdek panel/puan panel/medya panel/kabuk panel/giris panel/pano panel/mekanlar panel/duzenle panel/cekim panel/paylas panel/ayarlar panel/misafirler panel/ziyaret */
+   @gerek panel/sor panel/cekirdek panel/puan panel/medya panel/konum panel/logo panel/kabuk panel/giris panel/pano panel/mekanlar panel/duzenle panel/cekim panel/paylas panel/ayarlar panel/misafirler panel/ziyaret */
 (function () {
   'use strict';
   var P = Panel,

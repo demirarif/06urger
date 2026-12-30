@@ -43,7 +43,8 @@
           d = g[c.katman] = { k: c.katman, ad: c.grup || c.label, puan: 0, max: 0 };
           out.push(d);
         }
-        d.puan += ((Number(p.tadim[c.key]) || 0) * c.max) / 10;
+        // kayan noktanın artığı silinir: 21,75 yerine 21,7499 kalıp 21,7 görünmesin
+        d.puan = Math.round((d.puan + ((Number(p.tadim[c.key]) || 0) * c.max) / 10) * 1e6) / 1e6;
         d.max += c.max;
       });
       return out;
@@ -114,8 +115,10 @@
     'the-juicy-lucy': 1,
     volkies: 1
   };
-  function logoYolu(slug) {
-    return '/assets/logo/plaka/' + encodeURIComponent(slug) + (RESIM_LOGO[slug] === 1 ? '.webp' : '.svg');
+  /* mekanın logo dosyası: panelden yüklenen varsa o (logo_url), yoksa onaylı olan. p: listedeki mekan; p.logo boşsa çağrılmaz */
+  function logoYolu(p) {
+    if (/^\/uploads\/[\w./-]+$/.test(p.logo_url || '')) return p.logo_url;
+    return '/assets/logo/plaka/' + encodeURIComponent(p.slug) + (RESIM_LOGO[p.slug] === 1 ? '.webp' : '.svg');
   }
   function fiyatSay(p) {
     return p.fiyat ? (Number(p.fiyat.iyi) || 0) + (Number(p.fiyat.kotu) || 0) : 0;

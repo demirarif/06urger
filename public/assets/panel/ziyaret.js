@@ -148,7 +148,9 @@
       ik('ara') +
       '</label><input id="vq" type="search" placeholder="Mekan ara" autocomplete="off" enterkeyhint="search"></div>' +
       '<ul class="vz-pick" id="vlist"></ul>' +
-      '<form class="vz-new" id="vnew"><label class="ad-field"><span>Listede yok mu? Yeni mekan oluştur</span><input name="name" placeholder="Mekan adı" required></label><button class="dugme" type="submit">Oluştur ve başla</button></form></div>';
+      '<form class="vz-new" id="vnew"><label class="ad-field"><span>Listede yok mu? Yeni mekan oluştur</span><input name="name" placeholder="Mekan adı" required></label>' +
+      P.konumAlani('') +
+      '<button class="dugme" type="submit">Oluştur ve başla</button></form></div>';
     function draw() {
       var q = norm($('#vq').value);
       var ps = S.ov.places.filter(function (p) {
@@ -187,18 +189,43 @@
     $('[data-vx]', vz).addEventListener('click', function () {
       closeVisit();
     });
-    $('#vnew').addEventListener('submit', function (e) {
+    var yeni = $('#vnew'),
+      link = $('[data-konum]', yeni),
+      dugme = $('button', yeni),
+      konum = P.konumBagla(link, $('.kn-sonuc', yeni), function () {}, true);
+    yeni.addEventListener('submit', function (e) {
       e.preventDefault();
-      var name = e.target.name.value.trim();
-      if (!name) return;
-      api('POST', '/api/admin/places', { name: name, ziyaret_tarihi: bugun() })
-        .then(function (r) {
-          return loadOverview().then(function () {
-            if (r.place && r.place.id) location.hash = '#/ziyaret/' + r.place.id;
-            else (toast('Mekan oluşturuldu; listeden seç.', 'ok'), draw());
+      var name = yeni.elements.name.value.trim();
+      if (!name || dugme.disabled) return;
+      dugme.disabled = true;
+      var bitti = Ortak.mesgul(dugme, 'Konum okunuyor');
+      function birak() {
+        bitti();
+        dugme.disabled = false;
+      }
+      konum
+        .bekle()
+        .then(function (k) {
+          if (!k) {
+            birak();
+            if (!konum.link()) toast('Google Haritalar linki gerekli.', 'hata');
+            link.focus();
+            return;
+          }
+          return api('POST', '/api/admin/places', {
+            name: name,
+            maps_url: konum.link(),
+            ziyaret_tarihi: bugun()
+          }).then(function (r) {
+            return loadOverview().then(function () {
+              location.hash = '#/ziyaret/' + r.place.id;
+            });
           });
         })
-        .catch(fail);
+        .catch(function (h) {
+          birak();
+          fail(h);
+        });
     });
   }
 

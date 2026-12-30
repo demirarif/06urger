@@ -108,7 +108,7 @@
         D.tadim
           .map(function (c) {
             var n = p.tadim[c.key],
-              v = ((Number(n) || 0) * c.max) / 10,
+              v = Ortak.tadimToplam(p.tadim, [c]), // panelde görünen puanın aynısı: 87 not, köftede 21,8
               en = Math.max.apply(
                 null,
                 D.tadim.map(function (x) {

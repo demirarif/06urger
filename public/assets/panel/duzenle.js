@@ -1,5 +1,5 @@
 /* Panel, mekan düzenleme ekranı: taslak, alanlar, şubeler, kaydetme (Ctrl+S).
-   @gerek panel/cekirdek panel/puan panel/medya panel/kabuk panel/sor ortak/ortak */
+   @gerek panel/cekirdek panel/puan panel/medya panel/konum panel/logo panel/kabuk panel/sor ortak/ortak */
 (function () {
   'use strict';
   var P = Panel,
@@ -67,6 +67,8 @@
     d.f_iyi = p && p.fiyat ? String(p.fiyat.iyi) : '';
     d.f_kotu = p && p.fiyat ? String(p.fiyat.kotu) : '';
     d.branches = JSON.parse(JSON.stringify((p && p.branches) || []));
+    d.maps_url = ''; // yalnızca yeni mekanda: ilk konum bu linkten gelir
+    d.logo = null; // yalnızca yeni mekanda: seçilen logo, mekan kaydedilince yüklenir
     return d;
   }
   function fiyatOf(d) {
@@ -75,6 +77,7 @@
   }
   function payload(d) {
     var b = { scores: {}, smash: d.smash, fiyat: fiyatOf(d) };
+    if (!d.id) b.maps_url = d.maps_url;
     if (d.touched.not) {
       b.tadim = notVar(d) ? d.tadim : null;
       b.burger = d.burger.trim();
@@ -163,7 +166,9 @@
             '" aria-label="Harita linki">' +
             '<button type="button" class="dugme tehlike k" data-brm="' +
             i +
-            '" aria-label="Şubeyi kaldır">Kaldır</button></div>'
+            '" aria-label="Şubeyi kaldır">Kaldır</button><div class="kn-sonuc" role="status">' +
+            P.konumKayitli(b) +
+            '</div></div>'
           );
         })
         .join('') || '<p class="ad-bos">Henüz şube yok.</p>'
@@ -216,10 +221,15 @@
                 '<span>Sitede gör</span></a>'
               : '') +
             '</div>'
-          : '<p class="ed-ilk">Önce adı yazıp kaydet; medya yüklemek için kayıt gerekir.</p>') +
+          : '<p class="ed-ilk">Adı ve Google Haritalar linki yeter, kalanını sonra da doldurursun. Fotoğraf ve video kayıttan sonra yüklenir.</p>') +
         '<form id="edform" class="ad-editor" novalidate>' +
-        '<section class="ad-card"><h2>Bilgiler</h2><div class="ad-grid">' +
-        field('Mekan adı', 'name', d, 'required') +
+        '<section class="ad-card"><h2>Bilgiler</h2>' +
+        (p
+          ? '<div class="ad-grid">' + field('Mekan adı', 'name', d, 'required')
+          : '<div class="kn-ilk">' +
+            field('Mekan adı', 'name', d, 'required') +
+            P.konumAlani(d.maps_url) +
+            '</div><div class="ad-grid">') +
         field('Semt', 'semt', d) +
         field('Adres', 'adres', d) +
         field('Instagram', 'instagram', d, 'placeholder="kullaniciadi" autocapitalize="none"') +
@@ -235,6 +245,7 @@
         '<label class="ad-switch"><input type="checkbox" data-c="smash"' +
         (d.smash ? ' checked' : '') +
         '><i></i><span>Smash burger yapıyor</span></label></div></section>' +
+        '<section class="ad-card" id="logo-kart"></section>' +
         '<section class="ad-card"><h2>Puan</h2>' +
         kaynakSec(d) +
         '<h3 class="ad-altbaslik">Senin notun</h3><p class="ad-notaciklama">Her kritere 100 üzerinden not ver. Oranlar farklı, toplam kendiliğinden hesaplanır.</p><div class="ad-scorewrap"><div class="ad-notlar">' +
@@ -257,11 +268,15 @@
         area('Artılar', 'artilar', d, 3, 'Maddeleri noktalı virgülle ayır') +
         area('Eksiler', 'eksiler', d, 3, 'Maddeleri noktalı virgülle ayır') +
         '</div></section>' +
-        '<section class="ad-card"><div class="ad-cardhead"><h2>Şubeler</h2><button type="button" class="dugme ikincil k" id="br-add">' +
-        ik('arti') +
-        '<span>Şube ekle</span></button></div><div id="branches">' +
-        branchRows(d) +
-        '</div></section>' +
+        '<section class="ad-card">' +
+        (p
+          ? '<div class="ad-cardhead"><h2>Şubeler</h2><button type="button" class="dugme ikincil k" id="br-add">' +
+            ik('arti') +
+            '<span>Şube ekle</span></button></div><div id="branches">' +
+            branchRows(d) +
+            '</div>'
+          : '<h2>Şubeler</h2><p class="ad-bos">İlk konum yukarıdaki linkten gelir. Başka şubesi varsa kaydettikten sonra eklersin.</p>') +
+        '</section>' +
         '<section class="ad-card"><h2>Medya</h2>' +
         (p
           ? '<div class="ad-mediagrid" id="media">' + mediaCards(p) + '</div>'
@@ -321,30 +336,91 @@
         puanla();
       });
     });
-    var br = $('#branches');
-    br.addEventListener('input', function (e) {
-      var i = e.target.getAttribute('data-b');
-      if (i == null) return;
-      d.branches[i][e.target.getAttribute('data-bf')] = e.target.value;
-      d.touched.branches = true;
-      touch();
+    P.logoBagla($('#logo-kart'), p, d, function () {
+      if (!p) return touch();
+      var es = $('.ed-bas .pul', m);
+      if (es) es.outerHTML = P.plaka(place(p.id));
     });
-    br.addEventListener('click', function (e) {
-      var i = e.target.getAttribute('data-brm');
-      if (i == null) return;
-      d.branches.splice(Number(i), 1);
-      d.touched.branches = true;
-      touch();
-      br.innerHTML = branchRows(d);
-    });
-    $('#br-add').addEventListener('click', function () {
-      d.branches.push({ name: '', adres: '', maps_url: '' });
-      d.touched.branches = true;
-      touch();
-      br.innerHTML = branchRows(d);
-      var ins = $$('[data-bf="name"]', br);
-      ins[ins.length - 1].focus();
-    });
+    if (p) subeler();
+    else {
+      var link = $('[data-konum]', m),
+        ilk = P.konumBagla(
+          link,
+          $('.kn-ilk .kn-sonuc', m),
+          function (k, l) {
+            d.maps_url = l;
+          },
+          true
+        );
+      link.addEventListener('input', function () {
+        d.maps_url = link.value;
+        touch();
+      });
+      // konumu okunamayan yeni mekan kaydedilmez
+      konumBekle = function () {
+        return ilk.bekle().then(function (k) {
+          if (k) return true;
+          toast(ilk.link() ? 'Konum okunamadı, mekan kaydedilmedi.' : 'Google Haritalar linki gerekli.', 'hata');
+          link.focus();
+          return false;
+        });
+      };
+    }
+    function subeler() {
+      var br = $('#branches'),
+        linkler = [];
+      konumBekle = function () {
+        return Promise.all(
+          linkler.map(function (l) {
+            return l.bekle();
+          })
+        ).then(function () {
+          return true;
+        });
+      };
+      // şubenin linki değişince konumu da gelir; okunamazsa eski konum kalır
+      function bagla() {
+        linkler = $$('[data-bf="maps_url"]', br).map(function (i) {
+          var b = d.branches[Number(i.getAttribute('data-b'))];
+          return P.konumBagla(i, $('.kn-sonuc', i.parentNode), function (k, l) {
+            b.maps_url = l;
+            if (k) {
+              b.lat = k.lat;
+              b.lng = k.lng;
+            }
+            d.touched.branches = true;
+            touch();
+            return b.lat != null && b.lng != null ? 'Eski konum duruyor.' : '';
+          });
+        });
+      }
+      function ciz() {
+        d.touched.branches = true;
+        touch();
+        br.innerHTML = branchRows(d);
+        bagla();
+      }
+      bagla();
+      br.addEventListener('input', function (e) {
+        var i = e.target.getAttribute('data-b');
+        if (i == null) return;
+        d.branches[i][e.target.getAttribute('data-bf')] = e.target.value;
+        d.touched.branches = true;
+        touch();
+      });
+      br.addEventListener('click', function (e) {
+        var i = e.target.getAttribute('data-brm');
+        if (i == null) return;
+        d.branches.splice(Number(i), 1);
+        ciz();
+      });
+      $('#br-add').addEventListener('click', function () {
+        d.branches.push({ name: '', adres: '', maps_url: '' });
+        ciz();
+        var ins = $$('[data-bf="name"]', br);
+        ins[ins.length - 1].focus();
+      });
+    }
     $('#edform').addEventListener('submit', function (e) {
       e.preventDefault();
       saveDraft();
@@ -396,9 +472,13 @@
     window.scrollTo(0, y);
   }
 
+  /* açık ekranda okunmakta olan konumlar; kaydetmek onları bekler, false gelirse kayıt durur */
+  var konumBekle = null,
+    suruyor = false;
   function saveDraft() {
-    var d = S.draft;
-    if (!d) return Promise.resolve();
+    var d = S.draft,
+      dugme = $('#kayit [type=submit]');
+    if (!d || suruyor) return Promise.resolve(); // kayıt sürerken ikinci kez basılırsa mekan iki kez açılmasın
     if (!String(d.name).trim()) {
       toast('Mekan adı gerekli.', 'hata');
       var n = $('[data-f="name"]');
@@ -412,11 +492,21 @@
         return Promise.resolve();
       }
     }
-    if (d.touched.yayin && d.status === 'yayinda' && d.kaynak === 'tadim' && ortBos(d))
-      return Sor(bosSoru(d, 'Yine de kaydet')).then(function (c) {
-        return c === 'evet' ? yolla(d) : undefined;
+    suruyor = true;
+    var okundu = dugme ? Ortak.mesgul(dugme, 'Konum okunuyor') : function () {};
+    return konumBekle()
+      .then(function (tamam) {
+        okundu();
+        if (!tamam) return;
+        if (d.touched.yayin && d.status === 'yayinda' && d.kaynak === 'tadim' && ortBos(d))
+          return Sor(bosSoru(d, 'Yine de kaydet')).then(function (c) {
+            return c === 'evet' ? yolla(d) : undefined;
+          });
+        return yolla(d);
+      })
+      .then(function () {
+        suruyor = false;
       });
-    return yolla(d);
   }
   function yolla(d) {
     var dugme = $('#kayit [type=submit]'),
@@ -429,7 +519,22 @@
       .then(function (r) {
         S.dirty = false;
         S.draft = null;
-        toast(isNew ? 'Mekan eklendi.' : 'Kaydedildi.', 'ok');
+        if (!isNew || !d.logo) {
+          toast(isNew ? 'Mekan eklendi.' : 'Kaydedildi.', 'ok');
+          return r;
+        }
+        return P.logoYolla(r.place.id, d.logo).then(
+          function () {
+            toast('Mekan ve logosu eklendi.', 'ok');
+            return r;
+          },
+          function () {
+            toast('Mekan eklendi, logosu yüklenemedi. Logoyu bu ekrandan yeniden yükle.', 'hata');
+            return r;
+          }
+        );
+      })
+      .then(function (r) {
         return loadOverview().then(function () {
           var id = r.place && r.place.id ? r.place.id : d.id;
           if (isNew) {

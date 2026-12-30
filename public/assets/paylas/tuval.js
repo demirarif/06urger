@@ -191,7 +191,7 @@
   /* ---------- mekanın plakası: sitedeki .pul ----------
      Logo 560 x 320 tuvalde yerleştirilmiş gelir (Veri.logoYolu); burada büyütülmez, boyanmaz, kesilmez. Logosu olmayan mekanda baş harfi durur. */
   function plakaResmi(p) {
-    return p && p.logo ? Veri.logoYolu(p.slug) : '';
+    return p && p.logo ? Veri.logoYolu(p) : '';
   }
   function plaka(ctx, p, x, y, w, h, ton) {
     var i = plakaResmi(p) && hazir(plakaResmi(p)),
@@ -201,8 +201,11 @@
     ctx.fillStyle = i && p.logo === 'koyu' ? '#1B1D24' : '#FFFEFA';
     ctx.fill();
     ctx.clip();
-    if (i) ctx.drawImage(i, x, y, w, h);
-    else {
+    if (i) {
+      // panelden yüklenen logo başka oranda olsa da uzamaz: sığdırılır, ortalanır
+      var k = Math.min(w / i.width, h / i.height);
+      ctx.drawImage(i, x + (w - i.width * k) / 2, y + (h - i.height * k) / 2, i.width * k, i.height * k);
+    } else {
       bas(ctx, h * 0.42);
       yaz(ctx, String(p.name || '?').charAt(0), x + w / 2, y + h / 2 + boy(ctx) / 2, '#0D4E92', 'center');
     }

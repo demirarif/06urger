@@ -769,6 +769,7 @@ textarea.alan {
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: contain; /* panelden yüklenen logo başka oranda olsa da uzamaz */
 }
 .pul b {
   font: 400 var(--y-5)/1 var(--baslik);

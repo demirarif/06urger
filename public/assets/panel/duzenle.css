@@ -92,6 +92,111 @@
   gap: 8px;
   margin-bottom: 8px;
 }
+.ad-branch .kn-sonuc {
+  margin: -2px 0 8px;
+}
+
+/* Google Haritalar linki: yeni mekanda adın yanında durur, sonucu altındadır; şubede satırın altında */
+.kn-ilk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 12px 16px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+.kn-sonuc {
+  grid-column: 1 / -1;
+  font-size: var(--y-p-kucuk);
+  color: var(--soluk);
+}
+.kn-sonuc:empty {
+  display: none;
+}
+.kn-sonuc p {
+  overflow-wrap: anywhere;
+}
+.kn-ok {
+  color: var(--murekkep);
+}
+.kn-ok .ik {
+  margin-right: 6px;
+  vertical-align: -3px;
+  color: var(--yesil);
+}
+.kn-yer {
+  white-space: nowrap; /* sayı adından ayrı satıra düşmesin */
+}
+.kn-sonuc .ad-link {
+  white-space: nowrap;
+}
+.kn-hata {
+  font-weight: 700;
+  color: var(--kirmizi);
+}
+input[data-konum][aria-invalid],
+input[data-bf][aria-invalid] {
+  box-shadow: 0 0 0 3px var(--kirmizi);
+}
+
+/* logo: iki zeminde yan yana, seçilen çerçevelenir */
+.lg-zemin {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  min-width: 0;
+  margin: 0;
+  padding: 0 4px;
+  border: 0;
+}
+.lg-zemin legend {
+  padding: 0 0 12px;
+  font-weight: 700;
+}
+.lg-zemin label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.lg-zemin input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.lg-zemin .pul {
+  --lg: 76px;
+}
+.lg-zemin input:checked + .pul {
+  outline: 3px solid var(--mavi);
+  outline-offset: 3px;
+}
+.lg-zemin input:checked ~ span:last-child {
+  font-weight: 700;
+}
+.lg-zemin input:focus-visible ~ span:last-child {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lg-simdi {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.lg-is {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 10px;
+}
+.lg-not {
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.lg-not:empty {
+  display: none;
+}
 .ad-savebar {
   position: sticky;
   bottom: 12px;
@@ -146,6 +251,9 @@
 
 /* ---------- mobil ---------- */
 @media (max-width: 860px) {
+  .kn-ilk {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .ad-branch {
     grid-template-columns: minmax(0, 1fr);
     padding-bottom: 10px;

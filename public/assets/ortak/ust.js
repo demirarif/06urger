@@ -424,9 +424,7 @@
       (p.logo === 'koyu' ? ' koyu' : p.logo ? '' : ' harf') +
       '" aria-hidden="true">' +
       (p.logo
-        ? '<img src="' +
-          window.Veri.logoYolu(p.slug) +
-          '" alt="" width="560" height="320" loading="lazy" decoding="async">'
+        ? '<img src="' + window.Veri.logoYolu(p) + '" alt="" width="560" height="320" loading="lazy" decoding="async">'
         : '<b>' +
           String(p.name || '')
             .charAt(0)

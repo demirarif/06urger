@@ -231,11 +231,11 @@
   var logolar = null;
   function plaka(p) {
     var l = logolar && logolar[p.slug];
-    return l
+    return l && l.logo
       ? '<span class="pul' +
-          (l === 'koyu' ? ' koyu' : '') +
+          (l.logo === 'koyu' ? ' koyu' : '') +
           '" aria-hidden="true"><img src="' +
-          esc(Veri.logoYolu(p.slug)) +
+          esc(Veri.logoYolu(l)) +
           '" alt="" width="560" height="320" loading="lazy" decoding="async"></span>'
       : '<span class="pul harf" aria-hidden="true"><b>' + esc(p.name.charAt(0)) + '</b></span>';
   }
@@ -245,7 +245,7 @@
     Ortak.al()
       .then(function (d) {
         d.places.forEach(function (p) {
-          logolar[p.slug] = p.logo;
+          logolar[p.slug] = p;
         });
         sonra();
       })
