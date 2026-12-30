@@ -404,8 +404,8 @@
   position: relative;
   min-height: 100vh;
   min-height: 100svh;
-  scroll-margin-top: var(--bas, 84px);
-} /* kısa listede de alttaki çubuk ekranda kalır */
+  scroll-margin-top: calc(var(--dolu) + 10px);
+} /* kısa listede de alttaki çubuk ekranda kalır; başına dönülünce (liste.js: secKat) adı üst çubuğun altında erimez */
 
 /* ---------- dar ekran ---------- */
 @media (max-width: 1160px) {

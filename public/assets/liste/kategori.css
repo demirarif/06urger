@@ -201,7 +201,6 @@
     --adim: 44px;
     display: grid;
     grid-template: auto 1fr / minmax(0, 1fr) 58px;
-    --bas: 96px; /* scroll-margin-top: listenin başına dönülünce adı başlığın altında erimez, düğmeler de yerinden oynamaz */
   }
   .siralama > :is(.kat, .satirlar) {
     grid-column: 1;

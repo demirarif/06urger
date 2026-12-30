@@ -177,8 +177,7 @@
         ny = F.y / B;
       if (!S.iz) S.iz = [nx, ny];
       var hiz = Math.min((Math.hypot(nx - S.iz[0], ny - S.iz[1]) / Math.max(d, 0.2)) * 14, 1);
-      var yar =
-        (((S.dik ? 0.118 : 0.186) * H) / B) * (1 + 0.05 * Math.sin(n * 1.7) + 0.16 * hiz) * (0.4 + 0.6 * S.guc);
+      var yar = (((S.dik ? 0.118 : 0.186) * H) / B) * (1 + 0.05 * Math.sin(n * 1.7) + 0.16 * hiz) * (0.4 + 0.6 * S.guc);
 
       gl.disable(gl.BLEND);
       gl.useProgram(P.iz.p);
