@@ -148,7 +148,7 @@
   --y-acilim-metin: var(--m-1); /* .ac-bas p */
   --y-acilim-metin-dar: var(--m-2); /* .canli .ac-bas p · (max-aspect-ratio: 86/100) */
   --y-kriter-sayi-duz: 54px; /* .ac-kriter b */
-  --y-kriter-ad-duz: 27px; /* .ac-kriter h3 */
+  --y-kriter-ad-duz: var(--y-4); /* .ac-kriter h3 */
   --y-kriter-ad: var(--y-2); /* .canli .ac-kriter h3 */
   --y-kriter-ad-dar: var(--y-4); /* .canli .ac-kriter h3 · (max-aspect-ratio: 86/100) */
   --y-kriter-metin: var(--m-1); /* .canli .ac-kriter p */

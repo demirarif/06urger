@@ -403,6 +403,11 @@
     hero.setAttribute('data-zemin', 'acik');
     sag.setAttribute('data-zemin', 'acik');
     $('acilim').setAttribute('data-zemin', 'mavi');
+    // logonun altına gelen yazılar burada da mavide erir: ust.js bunu bölümlere açılışta koyar, bu bölüm zeminini şimdi aldı
+    var erir = document.createElement('span');
+    erir.className = 'erime';
+    erir.setAttribute('aria-hidden', 'true');
+    $('acilim').insertBefore(erir, $('acilim').firstChild);
     if (window.Ust) Ust.tazele();
   } // sahne yoksa kule açık, katmanlar mavi zeminde durur
   /* dik ekranda kule, alttaki panelin üstünde durur: ilk resim de sahne de aynı boyu kullanır (giris.css: --panel) */

@@ -45,6 +45,9 @@
   grid-template-columns: 96px 1fr;
   column-gap: 14px;
 }
+.duran-hal .acilim {
+  position: relative;
+}
 .ac-kriter b {
   grid-row: 1 / span 2;
   font: 400 var(--y-kriter-sayi-duz)/1 var(--baslik);
@@ -272,6 +275,10 @@ html:not(.canli) .ac-son em br {
 @media (max-aspect-ratio: 86/100) {
   .acilim {
     grid-template-columns: 1fr;
+  }
+  .ac-kriter li {
+    grid-template-columns: 72px 1fr;
+    column-gap: 10px;
   }
   .ac-duran {
     grid-row: auto;
