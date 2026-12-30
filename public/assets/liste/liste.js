@@ -69,6 +69,7 @@
         bilgi +
         '</span>';
     // bilgi işareti son kelimeyle birlikte alt satıra iner, satırda tek başına kalmaz
+    $('kat-not').className = '';
     $('kat-not').innerHTML = h.replace(/(\S+ <a .*?<\/a>)/, '<span class="b-son">$1</span>');
     $('su-dagilim').classList.toggle('yok', !toplam);
     $('su-google').classList.toggle('yok', fiyat || sira === 'burger');

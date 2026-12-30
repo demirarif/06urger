@@ -380,12 +380,11 @@
   height: 14px;
 } /* başka siteye giden bağlantının işareti */
 
-/* ---------- yazı alanı: <label class="alan-ad"> üstte, <small class="alan-not"> altta. Hata: aria-invalid ve .alan-hata ---------- */
+/* ---------- yazı alanı: <label class="alan-ad"> üstte, <small class="alan-not"> altta. Hata: aria-invalid ve .alan-hata.
+   Boyu height ile değil min-height ile verilir: boyu sabit alanda Chrome satırı yazının boyuna indirir, g, y, j ve ç'nin kuyruğu kesilir ---------- */
 .alan {
   width: 100%;
-  min-height: var(
-    --boy-alan
-  ); /* height değil: boyu sabit alanda Chrome satırı yazı boyuna indirir, g, y, j ve ç'nin kuyruğu kesilir */
+  min-height: var(--boy-alan);
   padding: 0 20px 1px;
   border: 0;
   border-radius: 999px;

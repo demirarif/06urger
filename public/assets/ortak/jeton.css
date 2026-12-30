@@ -162,10 +162,7 @@
   --y-hesap-toplam-yatik: 46px; /* .ac-hesap .ac-toplam b · (min-aspect-ratio: 86/100) and (max-height: 459px) */
   --y-son-duz: var(--y-2); /* .ac-son */
   --y-son: var(--y-3); /* .canli .ac-son */
-  --y-son-dar: min(
-    var(--y-2),
-    8.7vw
-  ); /* .canli .ac-son · (max-aspect-ratio: 86/100); 320 genişlikte de iki satır kalır, üçüncüsü burgerin üstüne biniyordu */
+  --y-son-dar: min(var(--y-2), 8.7vw); /* .canli .ac-son · (max-aspect-ratio: 86/100); 320'de de iki satır */
 
   /* ana sayfa: ilk 5 ve araştırma */
   --y-ilk5-baslik: var(--y-1); /* .ilk5-ust h2 */
