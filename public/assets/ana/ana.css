@@ -125,7 +125,7 @@
   }
 }
 @media (hover: hover) and (min-width: 901px) {
-  .tablo a:hover :is(strong, .pul, i:first-child) {
+  .tablo a:hover > :is(strong, .pul, i) {
     transform: translateX(var(--kay));
   }
   .tablo a:hover em {

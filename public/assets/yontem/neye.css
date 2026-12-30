@@ -4,7 +4,7 @@
   font-variant-numeric: lining-nums tabular-nums;
   display: grid;
   align-content: start;
-  gap: 14px;
+  gap: 11px;
 }
 .ny-liste li {
   --rakam: calc(24px + var(--m) * 0.57px);
