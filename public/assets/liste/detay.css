@@ -139,7 +139,9 @@
   opacity: 1;
   transform: none;
 }
+/* Gloock harfleri yazılandan büyük çizilir: dolgu olmadan g ve y kuyruğu kesilir */
 .d-ozet span {
+  padding-block: 0.3em;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
