@@ -1,7 +1,7 @@
-/* Peynirli açılış: 29 Aralık 2026'da onaylanan ilk ekran. İmlecin geçtiği yer erimiş cheddar gibi açılır, kaydırınca cheddar ekranı yukarıdan örter.
-   Adresi /?acilis=peynir; varsayılan açılış durbun.js. Görünüşü ve davranışı kule.js'ten ayrılırken değişmedi, eski burger görselleriyle çalışır.
+/* 06urger açılışı: imlecin geçtiği yer erimiş cheddar gibi açılır, kaydırınca cheddar ekranı yukarıdan örter. 29 Aralık 2026'da onaylandı;
+   30 Aralık'ta yerine dürbün denendi, Arif istemedi ("eski hali daha iyi").
    Üç geçiş: iz (sıvı alan) → maske (iz + akan perde) → görüntü. Ortak işleri (tuval, görseller, yazılar, kaydırma) kule.js yapar.
-   Bu açılış seçilmezse silinecekler: bu dosya; ana.js, giris.css ve index.html içinde "peynirli açılış" diye işaretli yerler; img/burger-sef(-m).webp ve img/burger-katman(-m).webp.
+   Uzunluklar tuvalin boyu (S.B) cinsindendir: telefonda adres çubuğu kapanınca açılan yer de çizilir. Kule ile yazılar S.H'ye göre durur.
    @verir Peynir */
 (function () {
   'use strict';
@@ -58,7 +58,7 @@
     var GORUNTU =
       ORTAK +
       'uniform sampler2D uMaske,uYazi,uA,uB;uniform vec2 uBoy,uMTx;uniform vec4 uKonum,uKay;' +
-      'uniform float uSatir,uOrta,uOn,uYaziAlfa,uPerdeAcik,uSis,uZ,uSal;uniform vec3 cGok,cAtes,cVurgu,cKrem;const float D=' +
+      'uniform float uSatir,uOrta,uOn,uYaziAlfa,uPerdeAcik,uSis,uZ,uSal,uH;uniform vec3 cGok,cAtes,cVurgu,cKrem;const float D=' +
       DELTA.toFixed(2) +
       ';\n' +
       'vec3 peynir(float t,vec2 yon,vec2 px){float s=2.*t-1.;float z=pow(max(1.-pow(abs(s),2.6),0.),.3846);' +
@@ -84,7 +84,7 @@
       'vec2 t=(px-uKonum.xy)/uKonum.zw;vec4 kA=al(uA,t),kB=al(uB,t+vec2(0.,uSal));' +
       'float yer=smoothstep(uBoy.y,uBoy.y*.55,px.y);float sis=1.-uSis*(1.-yer);kA*=sis;kB*=sis;' +
       // dünya A: Ankara
-      'float par=1.-.10*smoothstep(.25,1.15,length((px-vec2(uOrta,uBoy.y*.42))/uBoy.y));vec3 gA=cGok*par;' +
+      'float par=1.-.10*smoothstep(.25,1.15,length((px-vec2(uOrta,uH*.42))/uH));vec3 gA=cGok*par;' +
       'vec3 A=mix(gA,cKrem,max(yz.r,yz.b*(1.-uOn)));A=A*(1.-kA.a)+kA.rgb;A=mix(A,mix(cKrem,gA,kA.a),yz.b*uOn);' +
       // dünya B: 06urger
       'vec3 gB=cAtes;vec3 B=mix(gB,cVurgu,max(yz.g,yz.b*(1.-uOn)));B=B*(1.-kB.a)+kB.rgb;B=mix(B,mix(cVurgu,gB,kB.a),yz.b*uOn);' +
@@ -104,7 +104,6 @@
     S.kal = [0.989, 0.001]; // açılan yerin kapanma hızı
     S.guc = 0;
     S.iz = S.gercek = null;
-    S.salGuc = 1; // burger baştan beri havada hafifçe salınır
 
     function hedef(w, h) {
       var t = gl.createTexture(),
@@ -133,8 +132,8 @@
       sil(S.alan);
       sil(S.alan2);
       sil(S.maske);
-      var ah = Math.min(260, Math.round(S.H / 3.6)),
-        aw = Math.round((ah * S.W) / S.H);
+      var ah = Math.min(260, Math.round(S.B / 3.6)),
+        aw = Math.round((ah * S.W) / S.B);
       S.alan = hedef(aw, ah);
       S.alan2 = hedef(aw, ah);
       S.maske = hedef(Math.round(tuval.width / 2), Math.round(tuval.height / 2));
@@ -144,6 +143,7 @@
     function kare(dt) {
       var W = S.W,
         H = S.H,
+        B = S.B,
         K = S.kule,
         F = S.fare,
         n = S.z,
@@ -173,18 +173,19 @@
       F.x += (hx - F.x) * yak;
       F.y += (hy - F.y) * yak;
       S.guc += ((S.giris > 0.55 && !S.bekle ? 1 : 0) - S.guc) * (1 - Math.pow(gercek ? 0.88 : 0.95, d));
-      var nx = F.x / H,
-        ny = F.y / H;
+      var nx = F.x / B,
+        ny = F.y / B;
       if (!S.iz) S.iz = [nx, ny];
       var hiz = Math.min((Math.hypot(nx - S.iz[0], ny - S.iz[1]) / Math.max(d, 0.2)) * 14, 1);
-      var yar = (S.dik ? 0.118 : 0.186) * (1 + 0.05 * Math.sin(n * 1.7) + 0.16 * hiz) * (0.4 + 0.6 * S.guc);
+      var yar =
+        (((S.dik ? 0.118 : 0.186) * H) / B) * (1 + 0.05 * Math.sin(n * 1.7) + 0.16 * hiz) * (0.4 + 0.6 * S.guc);
 
       gl.disable(gl.BLEND);
       gl.useProgram(P.iz.p);
       u = P.iz.u;
       bagla(0, S.alan.t, u.uOnce);
       gl.uniform2f(u.uTx, 1 / S.alan.w, 1 / S.alan.h);
-      gl.uniform1f(u.uEn, W / H);
+      gl.uniform1f(u.uEn, W / B);
       gl.uniform1f(u.uYar, yar);
       gl.uniform1f(u.uGuc, S.guc * 1.02);
       gl.uniform1f(u.uSon, S.kal[0]);
@@ -204,7 +205,7 @@
       gl.useProgram(P.maske.p);
       u = P.maske.u;
       bagla(0, S.alan.t, u.uAlan);
-      gl.uniform1f(u.uEn, W / H);
+      gl.uniform1f(u.uEn, W / B);
       gl.uniform1f(u.uSel, p > 0.0005 ? -0.4 + kSel * 1.75 : -9);
       gl.uniform1f(u.uSelUz, selUz);
       gl.uniform1f(u.uBant, bant);
@@ -224,7 +225,8 @@
       bagla(1, A.doku.yazi, u.uYazi);
       bagla(2, A.doku.kule, u.uA);
       bagla(3, A.doku.burger, u.uB);
-      gl.uniform2f(u.uBoy, W, H);
+      gl.uniform2f(u.uBoy, W, B);
+      gl.uniform1f(u.uH, H);
       gl.uniform2f(u.uMTx, 1 / S.maske.w, 1 / S.maske.h);
       gl.uniform4f(u.uKonum, W / 2 - (W / 2 - K.x) * yk, K.cy - (K.cy - K.y) * yk + inis, K.w * yk, K.h * yk);
       var gx = (1 - S.giris) * W * 0.12;
@@ -281,14 +283,10 @@
         S.fare.x = S.fare.hx;
         S.fare.y = S.fare.hy;
       },
-      /* ekrandaki nokta mavi dünyada mı: cheddar yukarıdan aktığı için üst köşeler kaydırmanın başında maviye geçer */
-      zemin: function () {
-        return S.kaydir > 0.12 ? 'mavi' : '';
-      },
-      /* ilk ekranda delik logonun üstünden geçerken logo da o kadar mavi dünyaya geçer */
+      /* imlecin açtığı deliğin ekrandaki yeri: logonun üstünden geçerken logo da o kadar mavi dünyaya geçer (dik ekranda logoya uzanmaz) */
       delik: function () {
-        if (S.dik || S.guc <= 0.02 || S.kaydir > 0.12) return null;
-        return { x: S.fare.x, y: S.fare.y, x2: S.fare.x, r: 0.186 * (0.4 + 0.6 * S.guc) * S.H * 0.95 };
+        if (S.dik || S.guc <= 0.02) return null;
+        return { x: S.fare.x, y: S.fare.y, r: 0.186 * (0.4 + 0.6 * S.guc) * S.H * 0.95 };
       },
       yokEt: function () {
         sil(S.alan);
@@ -301,5 +299,5 @@
     };
   }
 
-  window.Peynir = { kur: kur, burger: 'sef', katman: 'katman' };
+  window.Peynir = { kur: kur };
 })();
