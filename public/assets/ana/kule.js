@@ -154,7 +154,10 @@
       window.innerWidth < 800;
     var ek = kucuk ? '-m' : '',
       yol = o.yol || '/assets/img/';
-    var isler = [yukle(yol + 'kule-aksam' + ek + '.webp'), yukle(yol + 'burger-' + (o.burger || 'sef') + ek + '.webp')],
+    var isler = [
+        yukle(yol + 'kule-aksam' + ek + '.webp'),
+        yukle(yol + 'burger-' + (o.burger || 'sef-3') + ek + '.webp')
+      ],
       biten = 0;
     isler.forEach(function (i) {
       i.then(

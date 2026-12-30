@@ -17,7 +17,7 @@ def kucult(im, en):
 
 
 if __name__ == "__main__":
-    kaynak = Image.open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(IMG, "burger-sef.webp")).convert("RGBA")
+    kaynak = Image.open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(IMG, "burger-sef-3.webp")).convert("RGBA")
     kaynak = kaynak.crop(kaynak.getchannel("A").point(lambda a: 255 if a > 40 else 0).getbbox())
     for ad, en in (("burger-dugme.webp", 96), ("burger-dugme-b.webp", 144)):
         im = kucult(kaynak, en)

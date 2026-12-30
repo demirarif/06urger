@@ -274,10 +274,10 @@ body[data-sayfa='ana'] .ust:not(.toplu) .logo {
       opacity 0.18s;
   }
   .mb i:nth-child(1) {
-    clip-path: inset(0 0 60%);
+    clip-path: inset(0 0 63%);
   }
   .mb i:nth-child(2) {
-    clip-path: inset(39% 0 15%);
+    clip-path: inset(36% 0 15%);
   }
   .mb i:nth-child(3) {
     clip-path: inset(84% 0 0);

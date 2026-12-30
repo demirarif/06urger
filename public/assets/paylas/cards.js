@@ -45,7 +45,7 @@
   var DOSYA = {
     kat: '/assets/img/detay-katman.webp',
     katMavi: '/assets/img/detay-katman-mavi.webp',
-    kapak: '/assets/img/burger-sef.webp',
+    kapak: '/assets/img/burger-sef-3.webp',
     tek: '/assets/img/burger-tek.webp'
   };
   // resimlerin içinde burgerin durduğu yer: [x, y, w, h]

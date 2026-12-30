@@ -160,7 +160,7 @@
     }
     var l = GRUP[k].map(function (a) {
         var r = c[a];
-        return { x: r.sol - 12, y: (r.ust + r.alt) / 2 };
+        return { x: r.sol - 12, y: r.yan };
       }),
       xm = Math.max(
         Math.min.apply(
@@ -398,7 +398,7 @@
         renkler: { gok: '#F2F0EB', ates: '#0D4E92', vurgu: '#FFBE3D', krem: '#FFFEFA', murekkep: '#1B1D24' },
         yazi: YAZI,
         metin: metin(),
-        burger: 'sef',
+        burger: 'sef-3',
         katman: window.Katman,
         boy: boy,
         bosluk: function () {
