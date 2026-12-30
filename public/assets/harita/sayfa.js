@@ -75,6 +75,7 @@
     .then(function (d) {
       D = d;
       if (d.site) Ust.logo(d.site.logo);
+      Ortak.altYaz(d);
       var q = new URLSearchParams(location.search);
       Detay.kur(D, {
         adres: function () {

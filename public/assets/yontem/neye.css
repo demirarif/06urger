@@ -1,107 +1,73 @@
 /* Puanlama kriterleri: açılan pencere (Neye.ac) ve /nasil-puanliyoruz sayfasındaki listeler. Renkler ortak/jeton.css'te. */
-.ny-i {
-  --p: 4px;
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: 1.35em;
-  height: 1.35em;
-  background: var(--kehribar);
-  color: var(--murekkep);
-  font: 400 0.92em/1 var(--baslik);
-  text-decoration: none;
-  clip-path: polygon(
-    var(--p) 0,
-    calc(100% - var(--p)) 0,
-    100% var(--p),
-    100% calc(100% - var(--p)),
-    calc(100% - var(--p)) 100%,
-    var(--p) 100%,
-    0 calc(100% - var(--p)),
-    0 var(--p)
-  );
-}
-
-/* kriter satırları: sayı, ad, puanı kadar uzun doku çubuğu */
+/* kriter satırları: sayı adın taban çizgisinde (Gloock: .46875 em), altında puanı kadar uzun doku çubuğu (ortak/bilesen.css, .doku) */
 .ny-liste {
   display: grid;
   align-content: start;
-  gap: clamp(15px, 1.25vw, 26px);
+  gap: 14px;
 }
 .ny-liste li {
+  --rakam: calc(24px + var(--m) * 0.57px);
   display: grid;
-  grid-template-columns: clamp(72px, 6vw, 122px) minmax(0, 1fr);
-  column-gap: 12px;
+  grid-template-columns: 64px minmax(0, 1fr);
+  column-gap: 18px;
 }
 .ny-liste b {
   grid-row: 1 / span 3;
-  margin-top: -0.12em;
-  font: 400 calc((23px + var(--m) * 0.95px) * var(--kat, 1))/1.2 var(--baslik);
-  letter-spacing: -0.02em;
+  justify-self: end;
+  margin-top: calc(var(--y-neye-ad) * 1.09875 - var(--rakam) * 0.96875);
+  font: 400 var(--rakam) / 1 var(--baslik);
+  letter-spacing: -0.01em;
 }
 .ny-liste h3 {
   font-size: var(--y-neye-ad);
-  line-height: 1.25;
+  line-height: 1.26;
+  letter-spacing: var(--a-3);
 }
 .ny-liste i,
 .ny-liste p {
   grid-column: 2;
 }
 .ny-liste i {
+  --h: 12px;
   position: relative;
-  display: block;
   width: var(--w);
+  height: var(--h);
+  margin: 7px 0 6px;
   border-radius: 999px;
   overflow: hidden;
-  box-shadow: 0 5px 9px -4px rgba(8, 26, 52, 0.55);
-  height: clamp(16px, 1.25vw, 24px);
-  margin: 6px 0 5px;
-  background: var(--murekkep) url(/assets/img/cubuk.webp) var(--x, 0) calc(var(--n) * -30px - 2px) / 512px 180px;
 }
 .ny-liste i::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.1),
-    rgba(255, 255, 255, 0.42) 17%,
-    rgba(255, 255, 255, 0.06) 42%,
-    rgba(27, 29, 36, 0) 60%,
-    rgba(20, 10, 0, 0.4)
-  );
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 45%, rgba(27, 29, 36, 0.16));
 }
 .ny-liste p {
+  color: var(--ikinci);
   font-size: var(--y-neye-metin);
-  line-height: 1.36;
-  text-wrap: balance;
-}
-@media (min-width: 1700px) {
-  .ny-liste {
-    --kat: 1.35;
-  }
+  line-height: 1.4;
+  text-wrap: pretty;
 }
 .ny-liste.kisa {
-  gap: 7px;
+  gap: 6px;
 }
 .ny-liste.kisa li {
-  grid-template-columns: 44px 196px minmax(0, 1fr);
-  column-gap: 8px;
+  grid-template-columns: 32px 196px minmax(0, 1fr);
+  column-gap: 14px;
   align-items: center;
-  min-height: 32px;
+  min-height: 34px;
 }
 .ny-liste.kisa b {
   grid-row: 1;
   margin: 0;
   font-size: var(--y-neye-kisa-sayi);
-  line-height: 1.15;
 }
 .ny-liste.kisa h3 {
-  font: 600 var(--y-neye-kisa-ad)/1.2 var(--metin);
+  font: 700 var(--y-neye-kisa-ad) / 1.25 var(--metin);
+  letter-spacing: 0;
 }
 .ny-liste.kisa i {
   grid-column: 3;
-  height: 18px;
   margin: 0;
 }
 
@@ -128,17 +94,17 @@
   background: none;
 }
 .neye[open] {
-  animation: ny-gel 0.35s var(--cik);
+  animation: ny-gel var(--t3) var(--cik);
 }
 .neye::backdrop {
-  background: rgba(8, 26, 52, 0.44);
-  -webkit-backdrop-filter: blur(7px);
-  backdrop-filter: blur(7px);
+  background: rgba(8, 38, 72, 0.42);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 @keyframes ny-gel {
   from {
     opacity: 0;
-    transform: translateY(22px) scale(0.965);
+    transform: translateY(16px);
   }
 }
 .ny-ic {
@@ -151,8 +117,8 @@
   right: 18px;
   display: grid;
   place-items: center;
-  width: 50px;
-  height: 50px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -258,23 +224,20 @@ body:has(> .neye[open]) {
     position: sticky;
     top: 14px;
     right: auto;
-    margin: 0 14px -50px auto;
+    margin: 0 14px -44px auto;
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.03) 60%) rgba(10, 56, 108, 0.9);
   } /* burada krem zeminin üstünde durur */
   .ny-sutun h2 {
     max-width: 100%;
     margin-left: 0;
     padding: 10px 20px 9px;
-    font-size: var(--y-neye-baslik-dar);
   }
   .ny-sutun:not(.secili) h2 {
     padding-inline: 0;
   }
   .ny-liste.kisa li {
-    grid-template-columns: 38px 146px minmax(0, 1fr);
-  }
-  .ny-liste.kisa h3 {
-    font-size: var(--y-neye-kisa-ad-dar);
+    grid-template-columns: 30px 150px minmax(0, 1fr);
+    column-gap: 12px;
   }
   .ny-son {
     padding: 12px 20px 22px;

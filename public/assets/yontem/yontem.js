@@ -25,6 +25,7 @@
   Ortak.al()
     .then(function (d) {
       if (d.site) Ust.logo(d.site.logo);
+      Ortak.altYaz(d);
       yaz(d);
       Ust.yereDon(true);
     })
