@@ -4,7 +4,8 @@
     python araclar/yayin/prova.py [--kayit HEAD]
 
 1. Kaydı geçici bir klasöre çıkarır ve hızlı denetimleri orada çalıştırır: bu bilgisayarda duran ama git'e eklenmemiş dosya burada yoktur.
-2. vercel.json içindeki excludeFiles kalıplarına uyan dosyaları siler; kalan, canlı sitedeki Python işlevinin gördüğü klasördür.
+2. .vercelignore satırlarına ve vercel.json içindeki excludeFiles kalıplarına uyan dosyaları siler; kalan, canlı sitedeki Python
+   işlevinin gördüğü klasördür.
 3. api/index.py dosyasını oradan, Vercel'in yaptığı gibi yükler, boş bir geçici veriyle birkaç isteğe yanıt aldırır. Proje klasöründen
    tek bir dosya bile açılırsa ya da beklenen yanıt gelmezse hata verir."""
 import argparse
@@ -75,6 +76,27 @@ def haric(yol, kalip):
     return any(yol.startswith(k[:-2]) if k.endswith("/**") else "/" not in yol and fnmatch.fnmatch(yol, k) for k in kalip)
 
 
+def yoksay(klasor):
+    """.vercelignore satırlarına uyan yolu bulan işlev: / ile başlayan satır kökten, başlamayan her klasörde aranır"""
+    yol = os.path.join(klasor, ".vercelignore")
+    if not os.path.isfile(yol):
+        return lambda y: False
+    with open(yol, encoding="utf-8") as f:
+        satirlar = [x.strip().rstrip("/") for x in f if x.strip() and not x.startswith("#")]
+    if any(x.startswith("!") for x in satirlar):
+        raise SystemExit("prova.py .vercelignore içindeki ! satırlarını bilmiyor; yoksay() işlevine ekle")
+
+    def uyar(y):
+        p = y.split("/")
+        for k in satirlar:
+            n = k[1:].split("/")
+            if k.startswith("/") and len(p) >= len(n) and all(map(fnmatch.fnmatch, p, n)) or any(fnmatch.fnmatch(a, k) for a in p):
+                return True
+        return False
+
+    return uyar
+
+
 def prova(kayit="HEAD"):
     """Sorunları liste olarak döndürür; ikinci değer kısa özet."""
     ortam = {k: v for k, v in os.environ.items() if k not in ("DATABASE_URL", "DATABASE_URL_UNPOOLED", "BLOB_READ_WRITE_TOKEN", "ALAN", "VEKIL", "PORT", "HOST")}
@@ -88,11 +110,11 @@ def prova(kayit="HEAD"):
         p = subprocess.run([sys.executable, os.path.join(klasor, "araclar", "kontrol.py")], cwd=klasor, env=ortam, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8")
         if p.returncode:
             return ["git'teki kayıt tek başına denetimden geçmiyor (eklenmemiş dosya olabilir):\n" + p.stdout], ""
-        kalip, kalan = kaliplar(klasor), []
+        kalip, yoksayilir, kalan = kaliplar(klasor), yoksay(klasor), []
         for k, _, ds in os.walk(klasor):
             for f in ds:
                 yol = os.path.relpath(os.path.join(k, f), klasor).replace(os.sep, "/")
-                if haric(yol, kalip):
+                if haric(yol, kalip) or yoksayilir(yol):
                     os.remove(os.path.join(k, f))
                 else:
                     kalan.append(yol)
