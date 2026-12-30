@@ -39,9 +39,9 @@ Buradaki kopya denemek içindir. Canlı sitenin verisi ayrıdır: burada verilen
 
 ## Bir mekanı ziyaret edince
 
-1. Panelde **Ziyarete başla** ile mekanı seç ya da yeni mekan ekle.
+1. Panelde **Ziyarete başla** ile mekanı seç ya da yeni mekan ekle. Yeni mekan için adı ve Google Haritalar linki gerekir; konum linkten okunur, kaydetmeden önce görünür.
 2. Fotoğraf ve videoları sırayla çek ya da galeriden seç.
-3. On kritere 0 ile 10 arasında not ver, yediğin hamburgerin adını yaz.
+3. On kritere 0 ile 100 arasında tam sayı not ver, yediğin hamburgerin adını yaz. Her notun kaç puan ettiği yanında yazar.
 4. Yorumunu yaz ve yayınla. Mekanın AI puanı yerine artık sizin puanınız geçerli olur, AI etiketi kalkar, liste yeniden sıralanır.
 
 İki kişi not verdiyse puan, notların ortalamasıdır. Boş bırakılan kriter o kişinin hesabına katılmaz.

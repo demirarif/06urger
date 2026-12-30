@@ -237,7 +237,7 @@
         '><i></i><span>Smash burger yapıyor</span></label></div></section>' +
         '<section class="ad-card"><h2>Puan</h2>' +
         kaynakSec(d) +
-        '<h3 class="ad-altbaslik">Senin notun</h3><div class="ad-scorewrap"><div class="ad-notlar">' +
+        '<h3 class="ad-altbaslik">Senin notun</h3><p class="ad-notaciklama">Her kritere 100 üzerinden not ver. Oranlar farklı, toplam kendiliğinden hesaplanır.</p><div class="ad-scorewrap"><div class="ad-notlar">' +
         burgerAlan(d) +
         notRows(d) +
         '</div>' +

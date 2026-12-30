@@ -161,9 +161,6 @@
           '" alt="" width="560" height="320" loading="lazy" decoding="async"></span>'
       : '<span class="pul harf" aria-hidden="true"><b>' + esc(String(p.name || '?').charAt(0)) + '</b></span>';
   }
-  function kisa(n) {
-    return String(Math.round(n * 10) / 10).replace('.', ',');
-  }
   function placeMedia(p, key) {
     return ((p && p.media) || []).filter(function (m) {
       return m.slot === key;
@@ -204,7 +201,6 @@
     $: $,
     $$: $$,
     place: place,
-    kisa: kisa,
     toast: toast,
     api: api,
     fail: fail,

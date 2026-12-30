@@ -9,7 +9,9 @@ import unittest
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from sunucu import puanlama as P  # noqa: E402
+from sunucu.alanlar import clean_tadim  # noqa: E402
 from sunucu.ayar import BURGER, TADIM  # noqa: E402
+from sunucu.metin import ApiError  # noqa: E402
 
 HEPSI = {c["key"]: 10 for c in TADIM}
 KRITER = [{"key": "et", "max": 35}, {"key": "denge", "max": 20}, {"key": "ozgunluk", "max": 20}, {"key": "memnuniyet", "max": 15}]
@@ -29,6 +31,17 @@ class Puan(unittest.TestCase):
         self.assertEqual(P.tadim_puan({"kofte": 10}), 25)
         self.assertEqual(P.tadim_puan({"kofte": 8, "ekmek": None}), 20)
         self.assertEqual(P.tadim_puan(HEPSI, "sos", "malzeme"), 17)
+
+    def test_yuz_uzerinden_yazilan_not(self):
+        """Sayfada 87 yazan 8.7 gönderir (ortak/yuzluk.js); köfteden 21,75 kazanır, 21,8 görünür."""
+        self.assertEqual(clean_tadim({"kofte": 8.7, "ekmek": 0, "denge": 10, "sos": None}), {"kofte": 8.7, "ekmek": 0.0, "denge": 10.0})
+        self.assertEqual(P.yuvarla(P.tadim_puan({"kofte": 8.7})), 21.8)
+        for y in range(101):
+            self.assertEqual(clean_tadim({"kofte": y / 10}), {"kofte": y / 10})
+        for kotu in ("iyi", [8], {"n": 8}):
+            with self.assertRaises(ApiError) as h:
+                clean_tadim({"kofte": kotu})
+            self.assertIn("0 ile 100", str(h.exception.args))
 
     def test_ortalamada_bos_kriter_sayilmaz(self):
         self.assertEqual(P.ortalama([verilen({"kofte": 8, "ekmek": 6}), verilen({"kofte": 6})]), {"kofte": 7.0, "ekmek": 6.0})

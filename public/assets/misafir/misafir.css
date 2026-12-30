@@ -19,8 +19,8 @@
   --y-m-etiket: var(--m-4); /* .ms-taslak */
   --y-m-obek: var(--y-4); /* .ms-obek h2 */
   --y-m-kriter: var(--m-2); /* .ms-not label */
-  --y-m-kriter-sayi: var(--y-3); /* .ms-sayi */
-  --y-m-kriter-bos: var(--m-3); /* .is-bos .ms-sayi */
+  --y-m-kriter-sayi: var(--y-3); /* .ms input.yuzluk */
+  --y-m-kriter-bos: var(--m-3); /* .ms input.yuzluk::placeholder */
   --y-m-kriter-not: var(--m-4); /* .ms-acik, .ms-pay */
   --y-m-toplam: var(--y-3); /* .ms-toplam b */
   --y-m-toplam-not: var(--m-4); /* .ms-toplam small */
@@ -334,14 +334,34 @@ textarea {
   font-weight: 500;
   white-space: nowrap;
 }
-.ms-sayi {
-  text-align: right;
+.ms input.yuzluk {
+  width: 76px;
+  min-height: 46px;
+  padding: 0 6px;
+  text-align: center;
   font: 400 var(--y-m-kriter-sayi)/1 var(--baslik);
   color: var(--mavi);
+  scroll-margin: 120px; /* sıradaki kritere geçince alttaki çubuğun altında kalmasın */
 }
-.is-bos .ms-sayi {
+.ms input.yuzluk::placeholder {
+  padding: 0;
   font: 500 var(--y-m-kriter-bos)/1.6 var(--metin);
   color: var(--soluk);
+}
+.ms input.yuzluk[aria-invalid] {
+  box-shadow: 0 0 0 3px var(--kirmizi);
+}
+.yuzluk-uyari {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  font-size: var(--y-m-kriter-not);
+  font-weight: 700;
+}
+.yuzluk-uyari.is-hata {
+  color: var(--kirmizi);
+}
+.yuzluk-uyari:empty {
+  display: none;
 }
 .ms-sil {
   display: grid;
@@ -356,6 +376,11 @@ textarea {
   color: var(--soluk);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+}
+/* not yokken yeri boş durur: ilk rakam yazılınca alan yana kaymasın */
+.ms-sil[hidden] {
+  display: grid;
+  visibility: hidden;
 }
 .ms-sil:active {
   background: rgba(27, 29, 36, 0.08);
@@ -377,6 +402,9 @@ textarea {
 }
 .ms-ayar .dugme {
   touch-action: manipulation;
+  user-select: none; /* basılı tutunca birer birer akar, yazı seçilmez */
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .ms input[type='range'] {
@@ -464,8 +492,7 @@ textarea {
   color: var(--kehribar);
 }
 .ms-toplam b,
-.ms-sonpuan b,
-.ms-sayi {
+.ms-sonpuan b {
   white-space: nowrap;
 }
 .ms-toplam {

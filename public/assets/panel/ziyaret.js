@@ -336,7 +336,7 @@
         p,
         steps,
         n,
-        '<h1 class="vz-h">Puanla</h1><p class="vz-hint">Her kritere 10 üzerinden not ver. Oranlar farklı, toplam kendiliğinden hesaplanır.</p>' +
+        '<h1 class="vz-h">Puanla</h1><p class="vz-hint">Her kritere 100 üzerinden not ver. Oranlar farklı, toplam kendiliğinden hesaplanır.</p>' +
           '<div class="ad-notlar">' +
           burgerAlan(v.d) +
           notRows(v.d, 'vz') +

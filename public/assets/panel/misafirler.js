@@ -1,5 +1,5 @@
 /* Panel, Misafirler ekranı (yalnızca sahip görür): kodlar, notlar, ortalamaya katma.
-   @gerek panel/cekirdek panel/kabuk panel/sor ortak/ortak */
+   @gerek panel/cekirdek panel/kabuk panel/sor ortak/ortak ortak/yuzluk */
 (function () {
   'use strict';
   var P = Panel,
@@ -13,7 +13,6 @@
     api = P.api,
     fail = P.fail,
     loadOverview = P.loadOverview,
-    kisa = P.kisa,
     copyText = P.copyText,
     main = P.main,
     head = P.head;
@@ -144,7 +143,13 @@
                   S.ov.tadim
                     .map(function (c) {
                       var n = (x.notlar || {})[c.key];
-                      return '<div><dt>' + esc(c.label) + '</dt><dd>' + (n == null ? 'boş' : kisa(n)) + '</dd></div>';
+                      return (
+                        '<div><dt>' +
+                        esc(c.label) +
+                        '</dt><dd>' +
+                        (n == null ? 'boş' : Yuzluk.goster(n)) +
+                        '</dd></div>'
+                      );
                     })
                     .join('') +
                   '</dl></details>' +

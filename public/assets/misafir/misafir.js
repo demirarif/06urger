@@ -1,5 +1,5 @@
 /* 06urger misafir sayfası: giriş, mekan seçimi, puanlama. Kriterler ve oranlar API'den gelir.
-   @gerek ortak/brand ortak/ortak ortak/veri panel/sor */
+   @gerek ortak/brand ortak/ortak ortak/veri ortak/yuzluk panel/sor */
 (function () {
   'use strict';
   var kok = document.getElementById('ms');
@@ -314,9 +314,9 @@
 
   /* ---- 3. puanlama ---- */
   function kriter(c, d) {
-    var n = d.notlar[c.key],
-      k = esc(c.key),
-      ad = esc(c.label);
+    var k = esc(c.key),
+      ad = esc(c.label),
+      y = Yuzluk.parcalar('n-' + k, c.label, d.notlar[c.key], 'dugme ikincil ikon');
     return (
       '<div class="ms-not" data-k="' +
       k +
@@ -324,33 +324,22 @@
       k +
       '">' +
       ad +
-      ' <small class="ms-pay"></small></label><output class="ms-sayi" for="n-' +
-      k +
-      '"></output><button type="button" class="ms-sil" aria-label="' +
+      ' <small class="ms-pay"></small></label>' +
+      y.alan +
+      '<button type="button" class="ms-sil" aria-label="' +
       ad +
       ' notunu sil" title="Notu sil">' +
       ik('kapat', 'k') +
       '</button>' +
-      '<p class="ms-acik" id="a-' +
-      k +
-      '">' +
+      y.uyari +
+      '<p class="ms-acik">' +
       esc(c.desc) +
       '</p>' +
-      '<div class="ms-ayar"><button type="button" class="dugme ikincil ikon" data-adim="-0.5" aria-label="' +
-      ad +
-      ': yarım azalt">' +
-      ik('eksi', 'b') +
-      '</button><input type="range" id="n-' +
-      k +
-      '" min="0" max="10" step="0.5" value="' +
-      (n || 0) +
-      '" aria-describedby="a-' +
-      k +
-      '"><button type="button" class="dugme ikincil ikon" data-adim="0.5" aria-label="' +
-      ad +
-      ': yarım artır">' +
-      ik('arti', 'b') +
-      '</button></div></div>'
+      '<div class="ms-ayar">' +
+      y.eksi +
+      y.cubuk +
+      y.arti +
+      '</div></div>'
     );
   }
   /* on kriter iki öbekte: önce burgerin kendisi (tadim.json'da burger), sonra mekan */
@@ -374,7 +363,7 @@
       ust('<a class="ms-geri" href="#/">' + ik('geri') + '<span>Mekanlar</span></a>') +
         '<form class="ms-puan" novalidate><div class="ms-ic"><h1 tabindex="-1">' +
         esc(p.name) +
-        '</h1><p class="ms-alt"><span>Her kritere 0 ile 10 arası not ver.</span> <span>Fikrin yoksa boş bırak.</span></p></div>' +
+        '</h1><p class="ms-alt"><span>Her kritere 0 ile 100 arası not ver.</span> <span>Fikrin yoksa boş bırak.</span></p></div>' +
         '<div class="ms-alan"><label for="burger">Hangi hamburgeri yedin? <small>İsteğe bağlı</small></label><input id="burger" type="text" maxlength="60" autocomplete="off" placeholder="Prime Burger" value="' +
         esc(d.burger) +
         '"></div>' +
@@ -418,51 +407,32 @@
       var k = el.getAttribute('data-k'),
         c = S.tadim.filter(function (x) {
           return x.key === k;
-        })[0],
-        r = $('input', el);
-      function goster() {
-        var n = d.notlar[k],
-          yok = n == null;
-        el.classList.toggle('is-bos', yok);
-        r.value = n || 0;
-        r.style.setProperty('--p', (n || 0) * 10 + '%');
-        r.setAttribute('aria-valuetext', yok ? 'Boş' : fmt(n));
-        $('output', el).textContent = yok ? 'Boş' : fmt(n);
-        $('.ms-pay', el).textContent = yok
-          ? 'En çok ' + fmt(c.max) + ' puan'
-          : fmt(c.max) + ' üzerinden ' + fmt((n * c.max) / 10) + ' puan';
-        $('.ms-sil', el).hidden = yok;
+        })[0];
+      function pay() {
+        var n = d.notlar[k];
+        $('.ms-pay', el).textContent =
+          n == null
+            ? 'En çok ' + c.max + ' puan'
+            : c.max + ' üzerinden ' + Ortak.sayi(Yuzluk.puan(Yuzluk.goster(n), c.max)) + ' puan';
+        $('.ms-sil', el).hidden = n == null;
       }
-      function ver(n) {
-        if (n == null) delete d.notlar[k];
-        else d.notlar[k] = Math.max(0, Math.min(10, n));
-        goster();
-        degisti();
-      }
-      r.addEventListener('input', function () {
-        ver(Number(r.value));
-      });
-      // boşken 0'a dokunmak değeri değiştirmez, "input" gelmez; yine de 0 notu sayılır
-      r.addEventListener('click', function () {
-        if (d.notlar[k] == null) ver(Number(r.value));
-      });
-      r.addEventListener('keydown', function (e) {
-        if (d.notlar[k] == null && /^(Home|ArrowLeft|ArrowDown|PageDown)$/.test(e.key)) {
-          e.preventDefault();
-          ver(0);
+      var koy = Yuzluk.bagla(
+        el,
+        function () {
+          return d.notlar[k];
+        },
+        function (n) {
+          if (n == null) delete d.notlar[k];
+          else d.notlar[k] = n;
+          pay();
+          degisti();
         }
-      });
-      $$('[data-adim]', el).forEach(function (b) {
-        // boşken ilk dokunuş ortadan başlar, panelde olduğu gibi
-        b.addEventListener('click', function () {
-          ver(d.notlar[k] == null ? 5 : d.notlar[k] + Number(b.getAttribute('data-adim')));
-        });
-      });
+      );
+      pay();
       $('.ms-sil', el).addEventListener('click', function () {
-        ver(null);
-        r.focus({ preventScroll: true });
+        koy(null);
+        $('input[type=range]', el).focus({ preventScroll: true });
       });
-      goster();
     });
     $('#burger').addEventListener('input', function () {
       d.burger = this.value;
