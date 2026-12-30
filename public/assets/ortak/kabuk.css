@@ -6,7 +6,8 @@ body {
   --lk: clamp(44px, 3.2vw, 58px);
   --ub: clamp(52px, 3.1vw, 62px);
   --ut: 24px;
-} /* logonun ilk boyu, kaydırınca boyu, menünün boyu, üstündeki boşluk */
+  --dolu: calc(env(safe-area-inset-top) + var(--ut) + (var(--ub) - var(--lk)) / 2 + var(--lk) * 1.1953 + 12px);
+} /* logonun ilk boyu, kaydırınca boyu, menünün boyu, üstündeki boşluk; harflerin 12 piksel altı (.erime oraya kadar düz) */
 body[data-sayfa='ana'] {
   --lh: clamp(60px, min(5.2vw, 10.6vh), 100px);
 }
@@ -101,7 +102,6 @@ body[data-sayfa='ana'] .ust:not(.toplu) .logo {
 /* yazılar ekranın tepesine yaklaşınca zeminin renginde erir (ust.js her bölüme bir tane koyar): harflerin 12 piksel altına kadar düz zemin, sonra 28 pikselde açılır */
 .erime {
   --r: 242, 240, 235;
-  --dolu: calc(env(safe-area-inset-top) + var(--ut) + (var(--ub) - var(--lk)) / 2 + var(--lk) * 1.1953 + 12px);
   --by: calc(var(--dolu) + 28px);
   position: absolute;
   z-index: 3;

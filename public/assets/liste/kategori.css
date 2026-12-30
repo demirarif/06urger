@@ -1,4 +1,4 @@
-/* Benchmark: ekranın altında yüzen kategori çubuğu (kategori.js). 84 yüksek, telefonda 76. */
+/* Benchmark: kategoriler (kategori.js). Masaüstünde ve tablette ekranın altında yüzen çubuk, 84 yüksek; telefonda listenin sağında yuvarlak düğmeler (dosyanın sonunda). */
 .dock {
   position: fixed;
   z-index: 20;
@@ -177,7 +177,7 @@
   mask: linear-gradient(90deg, transparent, #000 var(--er) calc(100% - var(--er)), transparent);
 }
 
-/* ---------- dar ekran ---------- */
+/* ---------- dar ve basık ekran (yan tutulan telefon): çubuk altta kalır, 76 yüksek ---------- */
 @media (max-width: 760px) {
   .dock-erime {
     height: calc(106px + env(safe-area-inset-bottom));
@@ -190,5 +190,164 @@
   }
   .bir {
     --er: 28px;
+  }
+}
+
+/* ---------- telefon: çubuk yerine listenin sağında yuvarlak düğmeler; içlerinde yalnızca simge, adları yazmaz (Arif, 30 Aralık 2026) ----------
+   Düğmelerin kendi sütunu vardır, satırların üstüne binmez. Listeyle birlikte gelir, başlığın altında durur, listeyle birlikte gider; hiçbiri ölçüyle değil, yapışarak olur.
+   On düğme 44'er pikselden 544 yüksekliğe sığar; daha basık ekranda yukarıdaki çubuk kalır. */
+@media (max-width: 760px) and (min-height: 544px) {
+  .siralama {
+    --adim: 44px;
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 1fr) 58px;
+    --bas: 96px; /* scroll-margin-top: listenin başına dönülünce adı başlığın altında erimez, düğmeler de yerinden oynamaz */
+  }
+  .siralama > :is(.kat, .satirlar) {
+    grid-column: 1;
+    padding-right: 0;
+  }
+  .satirlar .satir a::before {
+    right: -4px; /* basılan satırın zemini düğmelerin altına uzamaz */
+  }
+  .siralama > .dock {
+    position: sticky;
+    z-index: 2;
+    top: calc(var(--dolu) + 18px);
+    bottom: auto;
+    grid-area: 1 / 2 / -1;
+    align-self: start;
+    width: auto;
+    max-width: none;
+    margin: 8px 0 24px;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transform: none;
+    transition: opacity var(--t2);
+  }
+  .siralama > .dock.gizli {
+    opacity: 0;
+  }
+  /* boş listede yalnızca listenin adı durur: düğmede ad yazmadığı için hangi liste olduğu başka yerde görünmez */
+  .siralama > .kat.bosken {
+    display: flex;
+  }
+  .kat.bosken :is(p, .kat-sag) {
+    display: none;
+  }
+  .dock-erime {
+    display: none;
+  }
+  .sekmeler {
+    display: grid;
+    padding: 0;
+  }
+  /* basılan yer sütunun eni kadar geniş, bir adım yüksektir; görünen daire onun ortasında */
+  .sekme {
+    --ik: 35px;
+    --cap: min(44px, var(--adim) - 4px);
+    display: grid;
+    grid-template: none;
+    place-content: center;
+    min-width: 0;
+    height: var(--adim);
+    padding: 0;
+    border-radius: 0;
+  }
+  .sekme::before,
+  .sekme:focus-visible::after,
+  .dock-iz {
+    top: calc((var(--adim) - var(--cap)) / 2);
+    left: calc(50% - var(--cap) / 2);
+    width: var(--cap);
+    height: var(--cap);
+    border-radius: 50%;
+  }
+  .sekme::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    background: var(--kabarik);
+    box-shadow: var(--kabarik-g);
+  }
+  .sekme[aria-pressed='true']::before {
+    opacity: 0;
+  }
+  .sekme:focus-visible {
+    outline: 0;
+  }
+  .sekme:focus-visible::after {
+    content: '';
+    position: absolute;
+    outline: 3px solid var(--mavi);
+    outline-offset: 1px;
+  }
+  .dock-iz {
+    --cap: min(44px, var(--adim) - 4px);
+    bottom: auto;
+    transform: translateY(var(--y, 0));
+  }
+  .sekme i {
+    margin: 0;
+  }
+  .sekme[aria-pressed='true'] i {
+    transform: none;
+  }
+  /* seçilen kategorinin adı düğmenin yanında kısa süre görünür (kategori.js); ekran okuyucu her zaman okur */
+  .sekme > span {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 2px);
+    height: 36px;
+    padding: 0 15px;
+    border-radius: 999px;
+    background: var(--kehribar-y);
+    color: var(--murekkep);
+    box-shadow: var(--kehribar-g);
+    line-height: 35px;
+    opacity: 0;
+    transform: translate(10px, -50%);
+    pointer-events: none;
+    transition:
+      opacity var(--t2),
+      transform var(--t2) var(--cik);
+  }
+  .sekme.adli > span,
+  .sekme:focus-visible > span {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+  .sekme:not([aria-pressed='true']):hover {
+    background: none;
+  }
+  @supports (height: 1svh) {
+    .siralama {
+      --adim: clamp(44px, (100svh - var(--dolu) - 26px - env(safe-area-inset-bottom)) / 10, 52px);
+    }
+  }
+}
+@media (max-width: 760px) and (min-height: 544px) and (hover: hover) {
+  .sekme:hover > span {
+    opacity: 1;
+    transform: translate(0, -50%);
+  } /* fareyle bakılan dar pencerede ad, üstüne gelince */
+}
+/* 320 genişlik: puan, AI etiketi ve yorum sayısı yan yana sığsın diye düğmelerin sütunu ile plaka biraz daralır */
+@media (max-width: 345px) and (min-height: 544px) {
+  .siralama {
+    grid-template-columns: minmax(0, 1fr) 52px;
+  }
+  .satirlar .satir {
+    --lg: 32px;
+  }
+  .siralama > .satirlar .satir a {
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    column-gap: 9px;
+  }
+  .satirlar .satir .s-g {
+    font-size: calc(var(--y-satir-google-dar) * 0.9);
   }
 }

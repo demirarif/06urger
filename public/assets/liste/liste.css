@@ -51,6 +51,9 @@
   gap: var(--b4) var(--b6);
   padding: var(--bosluk-kat);
 }
+.kat.bosken {
+  display: none;
+} /* boş listede (liste.js: not); telefonda adı durur (kategori.css) */
 .kat-yazi {
   min-width: 0;
 }
@@ -401,6 +404,7 @@
   position: relative;
   min-height: 100vh;
   min-height: 100svh;
+  scroll-margin-top: var(--bas, 84px);
 } /* kısa listede de alttaki çubuk ekranda kalır */
 
 /* ---------- dar ekran ---------- */
@@ -448,6 +452,12 @@
     grid-area: 1 / 2;
     line-height: 1.12;
   }
+  .iki-kat .s-ad {
+    white-space: normal;
+  }
+  .iki-kat :is(.s-no, .s-puan) {
+    align-self: start;
+  } /* sıra ile puan adın ilk satırında kalır */
   .satir .s-son {
     display: contents;
   }
