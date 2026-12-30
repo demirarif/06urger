@@ -68,16 +68,20 @@
   function gecerliPuan(d) {
     return d.kaynak === 'tadim' && ortVar(d) ? ortToplam(d) : total(d.scores);
   }
+  /* hiç not yokken listede ne kalır; yeni eklenen mekanın AI puanı da yoktur */
+  function notsuzKalan(d) {
+    return total(d.scores) ? 'Listede AI puanı kalır.' : 'AI puanı da yok, listede 0,0 ile en sonda durur.';
+  }
   function bosUyari(d) {
     return ortVar(d)
       ? ortBos(d) + ' kritere kimse not vermedi. Not gelene kadar toplamda 0 kalır.'
-      : 'Hiç not verilmedi. Listede AI puanı kalır.';
+      : 'Hiç not verilmedi. ' + notsuzKalan(d);
   }
   /* aynı uyarı onay penceresinde */
   function bosSoru(d, evet) {
     return {
       baslik: ortVar(d) ? ortBos(d) + ' kritere kimse not vermedi.' : 'Hiç not verilmedi.',
-      yazi: ortVar(d) ? 'Not gelene kadar toplamda 0 kalır, puan listeye böyle geçer.' : 'Listede AI puanı kalır.',
+      yazi: ortVar(d) ? 'Not gelene kadar toplamda 0 kalır, puan listeye böyle geçer.' : notsuzKalan(d),
       evet: evet,
       hayir: 'Geri dön'
     };
