@@ -156,7 +156,7 @@
     ol.classList.remove('fiyat');
     if (!L.length) {
       ol.innerHTML =
-        '<li class="bos"><img class="bos-burger" src="/assets/img/burger-tek-2-m.webp" alt="" width="692" height="1384">Bu liste henüz boş.<small>Mekanlarda yediğimiz hamburgerleri tek tek puanladıkça dolacak.</small></li>';
+        '<li class="bos"><img class="bos-burger" src="/assets/img/burger-tek-m.webp" alt="" width="692" height="1384">Bu liste henüz boş.<small>Mekanlarda yediğimiz hamburgerleri tek tek puanladıkça dolacak.</small></li>';
       return;
     }
     L.forEach(function (b, i) {

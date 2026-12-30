@@ -43,10 +43,10 @@
   var KARE_PAY = 166; // profil ızgarası kareyi 3:4 gösterir, iki yandan 135 keser; yazı kesiğe değmesin
 
   var DOSYA = {
-    kat: '/assets/img/detay-katman-2.webp',
-    katMavi: '/assets/img/detay-katman-2-mavi.webp',
-    kapak: '/assets/img/burger-sef-2.webp',
-    tek: '/assets/img/burger-tek-2.webp'
+    kat: '/assets/img/detay-katman.webp',
+    katMavi: '/assets/img/detay-katman-mavi.webp',
+    kapak: '/assets/img/burger-sef.webp',
+    tek: '/assets/img/burger-tek.webp'
   };
   // resimlerin içinde burgerin durduğu yer: [x, y, w, h]
   var YER = { kapak: [168, 370, 995, 1014], tek: [166, 409, 999, 934] };

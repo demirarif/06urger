@@ -69,7 +69,7 @@
   };
   // fiyat listesine girmek için en az bu kadar yorumda fiyattan söz edilmeli
   var FIYAT_ESIK = 10;
-  // cubuk-2.webp içindeki doku satırı
+  // cubuk.webp içindeki doku satırı
   var DOKU = { et: 0, denge: 1, ozgunluk: 2, memnuniyet: 3, liste: 4, hacim: 5 };
   function doku(k, i) {
     return DOKU[k] != null ? DOKU[k] : i % 6;

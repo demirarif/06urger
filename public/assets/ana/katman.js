@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  // burger-katman-2.webp (eskisiyle aynı yerleşim): [dosyada x, y, en, boy, sahnede x, y]; sahne 1330x2661, burgerin ortası (665, 876.5). Susamlar 'susam' şeridinin içindedir.
+  // burger-katman.webp: [dosyada x, y, en, boy, sahnede x, y]; sahne 1330x2661, burgerin ortası (665, 876.5). Susamlar 'susam' şeridinin içindedir.
   var BOY = [1000, 2044],
     MX = 665,
     MY = 876.5,
@@ -195,7 +195,7 @@
   }
 
   function kur(gl, arac) {
-    return arac.yukle(arac.yol + 'burger-' + arac.ad + arac.ek + '.webp').then(function (gorsel) {
+    return arac.yukle(arac.yol + 'burger-katman' + arac.ek + '.webp').then(function (gorsel) {
       var PK = arac.program(KATMAN, KOSE),
         PI = arac.program(IPLER, KOSE),
         tK = arac.doku(gorsel, true);

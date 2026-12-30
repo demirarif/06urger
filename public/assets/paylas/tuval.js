@@ -215,7 +215,7 @@
 
   /* ---------- burger dokulu çubuk: sitedeki .s-cubuk ----------
      parcalar: [[kriter, 0..1 arası pay]]; o.tam: parçalar çubuğu doldurur (imza şeridi); o.duz: uçları köşeli; o.kay: doku her satırda başka yerinden başlar */
-  var DOKU = '/assets/img/cubuk-2.webp';
+  var DOKU = '/assets/img/cubuk.webp';
   function cubuk(ctx, x, y, w, h, parcalar, ton, o) {
     o = o || {};
     parcalar = parcalar.filter(function (p) {

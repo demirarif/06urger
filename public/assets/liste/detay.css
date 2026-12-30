@@ -247,12 +247,12 @@
 }
 .kt-g {
   position: relative;
-  background: url(/assets/img/detay-katman-2-mavi.webp) 0 var(--y) / 100% auto;
+  background: url(/assets/img/detay-katman-mavi.webp) 0 var(--y) / 100% auto;
 }
 .kt-g i {
   position: absolute;
   inset: 0;
-  background: url(/assets/img/detay-katman-2.webp) 0 var(--y) / 100% auto;
+  background: url(/assets/img/detay-katman.webp) 0 var(--y) / 100% auto;
   clip-path: inset(0 calc(100% - var(--d) * 1%) 0 0);
   transition: clip-path 1s calc(0.18s + var(--i) * 0.07s) var(--cik);
 }
