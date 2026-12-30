@@ -326,7 +326,7 @@ h1 {
     );
     left: 0;
     right: 0;
-    top: calc(var(--ust) - var(--f) * 0.1325 + 0.5px);
+    top: calc(var(--ust) - var(--f) * 0.1325 + 1px);
     margin: 0 auto;
     text-align: center;
   }

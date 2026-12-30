@@ -14,7 +14,6 @@
       tuval = A.tuval,
       ORTAK = A.ortak,
       ara = A.ara,
-      sinir = A.sinir,
       yumusa = A.yumusa,
       bagla = A.bagla,
       ciz = A.ciz,
