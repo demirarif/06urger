@@ -226,6 +226,11 @@
   }
 
   /* ---------- yönlendirme ---------- */
+  /* açık taslağın ekranları: düzenleme ve ziyaret */
+  function taslakta(h) {
+    var b = h.split('/');
+    return (b[1] === 'mekan' || b[1] === 'ziyaret') && b[2] === String(S.draftId);
+  }
   function route() {
     if (!S.user || !S.ov) return;
     var h = location.hash.replace(/^#\/?/, '') || 'pano';
@@ -234,24 +239,26 @@
       S.dirty &&
       S.lastHash &&
       S.lastHash !== location.hash &&
-      (/^#\/onay\//.test(S.lastHash) || (/^#\/mekan\//.test(S.lastHash) && !/^#\/ziyaret/.test(location.hash)))
+      (/^#\/onay\//.test(S.lastHash) || (taslakta(S.lastHash) && !taslakta(location.hash)))
     ) {
       var hedef = location.hash,
-        onay = /^#\/onay/.test(S.lastHash); // orada kaydetmek yayınlamaktır, çıkarken yapılmaz
+        onay = /^#\/onay/.test(S.lastHash), // orada kaydetmek yayınlamaktır, çıkarken yapılmaz
+        foto = onay ? '' : P.gidecek(S.draft);
       history.replaceState(null, '', S.lastHash); // karar verilene kadar ekran ve adres yerinde kalır
       Sor({
         baslik: 'Değişiklikler kaydedilmedi.',
+        yazi: foto && 'Kaydetmeden çıkarsan ' + foto + ' silinir.',
         evet: onay ? 'Geri dön' : 'Kaydet',
         hayir: 'Kaydetmeden çık',
         odak: 'evet'
       }).then(function (c) {
         if (c === 'evet' && !onay)
-          P.saveDraft().then(function () {
-            if (!S.dirty) location.hash = hedef;
+          P.saveDraft().then(function (r) {
+            if (r) location.hash = hedef;
           });
         if (c !== 'hayir') return;
-        S.dirty = false;
-        S.draft = null;
+        if (onay) S.dirty = false;
+        else P.taslakBirak();
         location.hash = hedef;
       });
       return;

@@ -160,7 +160,7 @@
   }
 
   /* ---- kart ----
-     p: kayıtlı mekan ya da null; l: yeni mekanda seçilen, henüz yüklenmemiş logo ({blob, url, ton}) ya da null */
+     p: kayıtlı mekan ya da null; d: mekanın taslağı. Seçilen logo (d.logo) ve yüklü logonun değişen zemini (d.logo_ton) taslakta bekler, Kaydet'le gider */
   function plaka(url, ton) {
     return (
       '<span class="pul' +
@@ -170,9 +170,12 @@
       '" alt="" width="560" height="320"></span>'
     );
   }
-  function kart(p, l) {
-    var url = l ? l.url : p ? p.logo_url : '',
-      ton = l ? l.ton : p && p.logo;
+  function zemini(p, d) {
+    return d.logo ? d.logo.ton : d.logo_ton || (p && p.logo);
+  }
+  function kart(p, d) {
+    var url = d.logo ? d.logo.url : p ? p.logo_url : '',
+      ton = zemini(p, d);
     return (
       '<h2>Logo</h2>' +
       (url
@@ -211,42 +214,26 @@
     );
   }
 
-  /* kok: kartın kendisi (section). Kayıtlı mekanda her iş hemen sunucuya gider; yeni mekanda seçilen logo taslakta (d.logo) bekler, mekan kaydedilince yüklenir */
+  /* kok: kartın kendisi (section). degisti(): taslak ya da yüklü logo değişti */
   function bagla(kok, p, d, degisti) {
     function ciz() {
       if (!kok.isConnected) return;
       if (p) p = P.place(p.id) || p;
-      kok.innerHTML = kart(p, d.logo);
+      kok.innerHTML = kart(p, d);
       bag();
     }
     function yaz(t) {
       var n = $('.lg-not', kok);
       if (n) n.textContent = t;
     }
-    function sonra(mesaj) {
-      return P.loadOverview().then(function () {
-        ciz();
-        toast(mesaj, 'ok');
-        if (degisti) degisti();
-      });
-    }
     function sec(file) {
       if (!file) return;
       yaz('Logo hazırlanıyor…');
       hazirla(file)
         .then(function (l) {
-          if (!p) {
-            d.logo = { blob: l.blob, url: l.url, ton: 'acik' };
-            ciz();
-            degisti();
-            return;
-          }
-          return P.upload(p.id, YUVA, l.blob, function (f) {
-            yaz('Yükleniyor… %' + Math.round(f * 100));
-          }).then(function () {
-            URL.revokeObjectURL(l.url);
-            return sonra('Logo yüklendi.');
-          });
+          d.logo = { blob: l.blob, url: l.url, ton: (p && p.logo_url && zemini(p, d)) || 'acik' };
+          ciz();
+          degisti();
         })
         .catch(function (e) {
           yaz('');
@@ -260,27 +247,18 @@
       });
       $$('[name=logo_ton]', kok).forEach(function (r) {
         r.addEventListener('change', function () {
-          if (!p) {
-            d.logo.ton = r.value;
-            degisti();
-            return;
-          }
-          api('PUT', '/api/admin/places/' + p.id, { logo_ton: r.value })
-            .then(function () {
-              return sonra('Logonun zemini değişti.');
-            })
-            .catch(function (e) {
-              ciz();
-              fail(e);
-            });
+          if (d.logo) d.logo.ton = r.value;
+          else d.logo_ton = r.value === p.logo ? '' : r.value;
+          degisti();
         });
       });
       var sil = $('[data-logosil]', kok);
       if (!sil) return;
       sil.addEventListener('click', function () {
-        if (!p) {
-          d.logo = null;
+        if (d.logo) {
+          d.logo = null; // daha gitmedi: yüklü logo varsa o geri gelir
           ciz();
+          degisti();
           return;
         }
         Sor({
@@ -290,8 +268,12 @@
         }).then(function (c) {
           if (c !== 'evet') return;
           api('DELETE', '/api/admin/media/' + p.logo_no)
+            .then(P.loadOverview)
             .then(function () {
-              return sonra('Logo kaldırıldı.');
+              d.logo_ton = '';
+              ciz();
+              degisti();
+              toast('Logo kaldırıldı.', 'ok');
             })
             .catch(fail);
         });
@@ -299,11 +281,9 @@
     }
     ciz();
   }
-  /* yeni mekan kaydedildikten sonra: seçilen logoyu ve zeminini gönderir */
+  /* seçilen logo; zemini mekanın kaydıyla gider (panel/taslak.js) */
   function yolla(id, l) {
-    return P.upload(id, YUVA, l.blob).then(function () {
-      return l.ton === 'koyu' ? api('PUT', '/api/admin/places/' + id, { logo_ton: 'koyu' }) : null;
-    });
+    return P.upload(id, YUVA, l.blob).then(P.siteyiTazele);
   }
 
   P.logoBagla = bagla;

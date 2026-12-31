@@ -17,7 +17,6 @@
     dirty: false,
     filter: { q: '', status: 'hepsi' },
     slotFilter: 'hepsi',
-    visit: null,
     lastHash: '' // kaydedilmemiş taslaktan çıkarken sormak için son adres (kabuk.js, route)
   };
   var esc = Ortak.esc;
@@ -165,7 +164,7 @@
           '" alt="" width="560" height="320" loading="lazy" decoding="async"></span>'
       : '<span class="pul harf" aria-hidden="true"><b>' + esc(String(p.name || '?').charAt(0)) + '</b></span>';
   }
-  /* alanın sitede görünen fotoğrafları; seçilmeyip panelde duranlar yalnızca düzenleme ekranındadır (panel/medya.js) */
+  /* alanın sitede görünen fotoğrafları; kaydedilmemiş ve seçilmemiş olanlar yalnızca düzenleme ekranında ve ziyarettedir (panel/medya.js) */
   function placeMedia(p, key) {
     return ((p && p.media) || []).filter(function (m) {
       return m.slot === key && m.secili;

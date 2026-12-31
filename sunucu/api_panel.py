@@ -10,11 +10,10 @@ import shutil
 from . import ayar
 from .alanlar import apply_place_fields, kendi_notum
 from .ayar import UZAK
-from .degerlendirme import geri_al, medya_sec, onayla, sil, yollari
+from .degerlendirme import geri_al, onayla, secimi_yaz, sil, yollari
 from .hesap import hesap, hesap_ac, kod_metni, yeni_kod
 from .konum import konum_oku
 from .listeler import LOGO_HAL, admin_overview, admin_place, degerlendirmeler, misafir_kodu, panel_ayar
-from .medya import LOGO
 from .metin import ApiError, anahtar, now_iso, satir, slugify
 from .veritabani import WRITE_LOCK, unique_slug
 
@@ -40,7 +39,8 @@ class PanelApi:
         raise ApiError(404, "Böyle bir adres yok.")
 
     def panel_mekan(self, con, m, sub, user):
-        """POST places; PUT, DELETE places/<no>; PUT places/<no>/media/<alan>: fotoğraf yükleme, medya.py içinde"""
+        """POST places; PUT, DELETE places/<no>; PUT places/<no>/media/<alan>: fotoğraf yükleme, medya.py içinde.
+        Yüklenen fotoğraf sitede ancak PUT places/<no> onu medya içinde açınca görünür: panelde Kaydet'e basılmadan siteye bir şey çıkmaz"""
         if m == "POST" and sub == ["places"]:
             body = self.read_json()
             ad = satir(body.get("name"), 200)
@@ -82,6 +82,8 @@ class PanelApi:
                     for k, v in score_vals.items():
                         con.execute("INSERT OR REPLACE INTO scores VALUES(?,?,?)", (pid, k, v))
                     kendi_notum(con, pid, user, body)
+                    if "medya" in body:
+                        secimi_yaz(con, pid, body["medya"])
                     con.commit()
                 return self.send_json(200, {"place": admin_place(con, pid, user)})
             if m == "DELETE":
@@ -112,25 +114,16 @@ class PanelApi:
         raise ApiError(404, "Böyle bir adres yok.")
 
     def panel_medya(self, con, m, sub, user):
-        """PUT media/<no>: fotoğraf sitede görünsün mü ({secili}). DELETE media/<no>"""
-        if m in ("PUT", "DELETE") and len(sub) == 2 and sub[1].isdigit():
-            body = self.read_json()
-            if m == "PUT" and not isinstance(body.get("secili"), bool):
-                raise ApiError(400, "Fotoğraf sitede görünsün mü, evet ya da hayır olmalı.")
+        """DELETE media/<no>: fotoğraf ya da logo"""
+        if m == "DELETE" and len(sub) == 2 and sub[1].isdigit():
+            self.read_json()
             with WRITE_LOCK:
-                r = con.execute("SELECT m.*, n.dahil FROM media m LEFT JOIN puan n ON n.id=m.puan_id WHERE m.id=?", (int(sub[1]),)).fetchone()
-                if not r or m == "PUT" and r["slot"] == LOGO["key"]:
+                r = con.execute("SELECT * FROM media WHERE id=?", (int(sub[1]),)).fetchone()
+                if not r:
                     raise ApiError(404, "Dosya bulunamadı.")
-                if m == "DELETE":
-                    yollar = self.medya_sil(con, r)
-                elif r["puan_id"] and not r["dahil"]:
-                    raise ApiError(409, "Bu fotoğrafın değerlendirmesi yayında değil.")
-                else:
-                    medya_sec(con, r, body["secili"])
-                    con.execute("UPDATE places SET updated_at=? WHERE id=?", (now_iso(), r["place_id"]))
+                yollar = self.medya_sil(con, r)
                 con.commit()
-            if m == "DELETE":
-                self.dosyalari_sil(yollar)
+            self.dosyalari_sil(yollar)
             return self.send_json(200, {"ok": True})
 
         raise ApiError(404, "Böyle bir adres yok.")

@@ -427,8 +427,8 @@
               oteki = kapaklar.filter(function (m) {
                 return m.id !== no;
               });
-            // onay bekleyende seçili kapak silinince yerine öteki kapakların en yenisi seçilir; yayındakini sunucu tamamlar
-            if (!x.dahil && oteki.length && oteki.length < kapaklar.length && secili.length < d.dosyalar.length)
+            // seçili kapak silinince yerine öteki kapakların en yenisi işaretlenir, siteye düğmeye basılınca geçer
+            if (oteki.length && oteki.length < kapaklar.length && secili.length < d.dosyalar.length)
               secili.push(oteki[oteki.length - 1].id);
             return yenile(secili);
           })

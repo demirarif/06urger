@@ -16,7 +16,17 @@ const bos = new Proxy(function () {}, {
 });
 
 module.exports = function (...betikler) {
-  const pencere = { document: bos, navigator: bos, location: bos, console, Promise, Intl, setTimeout, clearTimeout };
+  const pencere = {
+    document: bos,
+    navigator: bos,
+    location: bos,
+    addEventListener: bos,
+    console,
+    Promise,
+    Intl,
+    setTimeout,
+    clearTimeout
+  };
   pencere.window = pencere;
   const c = vm.createContext(pencere);
   const yuklenen = new Set();

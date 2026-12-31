@@ -1,5 +1,6 @@
 /* Panel, ziyaret modu: mekandayken adım adım çekim, not ve yorum; tam ekran açılır (#vz).
-   @gerek panel/cekirdek panel/puan panel/medya panel/kabuk panel/duzenle panel/sor ortak/ortak ortak/yukle */
+   Adımlar düzenleme ekranının taslağını doldurur (panel/taslak.js); hepsi özetteki son düğmeyle birlikte kaydedilir. Yarıda kapatılırsa düzenleme ekranında bekler.
+   @gerek panel/cekirdek panel/puan panel/medya panel/konum panel/kabuk panel/taslak panel/duzenle panel/sor ortak/ortak ortak/yukle */
 (function () {
   'use strict';
   var P = Panel,
@@ -16,7 +17,8 @@
     slotsOrdered = P.slotsOrdered,
     slot = P.slot,
     missing = P.missing,
-    placeMedia = P.placeMedia,
+    gorunecek = P.gorunecek,
+    eksikler = P.eksikler,
     norm = P.norm,
     bugun = P.bugun,
     notVar = P.notVar,
@@ -32,8 +34,6 @@
     benYazi = P.benYazi,
     totalBox = P.totalBox,
     refreshTotals = P.refreshTotals,
-    upload = P.upload,
-    makeDraft = P.makeDraft,
     area = P.area;
 
   function closeVisit(silent) {
@@ -41,7 +41,6 @@
     vz.hidden = true;
     vz.innerHTML = '';
     document.body.classList.remove('vz-open');
-    S.visit = null;
     if (!silent) location.hash = '#/pano';
   }
   function viewVisit(id, step) {
@@ -53,9 +52,7 @@
       visitPicker();
       return;
     }
-    if (!S.visit || S.visit.id !== p.id) {
-      S.visit = { id: p.id, d: makeDraft(p), skipped: {}, saved: { puan: false, yorum: false } };
-    }
+    var d = P.taslak(p.id);
     var steps = slotsOrdered()
       .map(function (s) {
         return { t: 'slot', s: s };
@@ -65,17 +62,18 @@
     if (!(n >= 1)) {
       n = 1;
       for (var i = 0; i < steps.length; i++) {
-        if (steps[i].t !== 'slot' || !placeMedia(p, steps[i].s.key).length) {
+        if (steps[i].t !== 'slot' || !gorunecek(d, steps[i].s.key).length) {
           n = i + 1;
           break;
         }
       }
     }
-    if (n > steps.length) visitSummary(p, steps);
-    else visitStep(p, steps, n);
+    if (n > steps.length) visitSummary(p, d, steps);
+    else visitStep(p, d, steps, n);
   }
-  function vzFrame(p, steps, n, body, foot) {
+  function vzFrame(p, d, steps, n, body, foot) {
     var done = n > steps.length;
+    var dolu = { puan: notVar(d), yorum: !!d.notlar.trim() };
     vz.innerHTML =
       '<div class="vz-top"><button type="button" class="dugme ikincil ikon vz-x" data-vx aria-label="Ziyaret modunu kapat" title="Kapat">' +
       ik('kapat') +
@@ -92,7 +90,7 @@
       '<ol class="vz-dots">' +
       steps
         .map(function (st, i) {
-          var ok = st.t === 'slot' ? placeMedia(p, st.s.key).length > 0 : S.visit.saved[st.t];
+          var ok = st.t === 'slot' ? gorunecek(d, st.s.key).length > 0 : dolu[st.t];
           var lab = st.t === 'slot' ? st.s.label : st.t === 'puan' ? 'Puanla' : 'Yorumunu yaz';
           return (
             '<li><a href="#/ziyaret/' +
@@ -128,10 +126,6 @@
       sira = $('.vz-dots', vz);
     if (bu) sira.scrollLeft = bu.offsetLeft - sira.offsetLeft - (sira.clientWidth - bu.offsetWidth) / 2; // sığmayan adımlar yana kayar, bulunulan adım ortada
     vz.scrollTop = 0;
-  }
-  /* Düzenleme ekranında açık kalan taslak, ziyarette kaydedileni eski değerle ezmesin */
-  function syncDraft(id, f) {
-    if (S.draft && String(S.draft.id) === String(id)) Object.assign(S.draft, f);
   }
   function goStep(p, n) {
     location.hash = '#/ziyaret/' + p.id + '/' + n;
@@ -228,15 +222,15 @@
     });
   }
 
-  function visitStep(p, steps, n) {
-    var st = steps[n - 1],
-      v = S.visit;
+  function visitStep(p, d, steps, n) {
+    var st = steps[n - 1];
     var back = n > 1 ? '<button type="button" class="dugme ikincil" data-vb>Geri</button>' : '';
     if (st.t === 'slot') {
       var s = st.s,
-        files = placeMedia(p, s.key);
+        files = gorunecek(d, s.key);
       vzFrame(
         p,
+        d,
         steps,
         n,
         '<div class="vz-kicker">' +
@@ -284,45 +278,41 @@
         inp.value = '';
         if (!f) return;
         var prev = $('#vprev'),
+          ileri = $('[data-vn]', vz),
           url = URL.createObjectURL(f);
         prev.hidden = false;
         prev.innerHTML =
           '<img src="' +
           url +
           '" alt="Seçilen fotoğraf"><div class="ad-prog"><i style="width:2%"></i></div><p class="vz-upmsg" id="vmsg">Yükleniyor… %0</p>';
-        $('#vact').hidden = true;
-        upload(p.id, s, f, function (fr) {
+        // yüklenirken sıradaki adıma geçilebilir, son düğme bitmesini bekler; buradan sonrası çıkılmış adımın kendi öğelerine yazar
+        var msg = $('#vmsg'),
+          act = $('#vact');
+        function ilerlet(evet) {
+          ileri.textContent = evet ? 'Sıradaki' : 'Sonra yüklerim';
+          ileri.classList.toggle('ikincil', !evet);
+        }
+        act.hidden = true;
+        ilerlet(true);
+        P.taslagaYukle(d, s.key, f, function (fr) {
           var pc = Math.round(fr * 100);
           $('.ad-prog i', prev).style.width = pc + '%';
-          var m = $('#vmsg');
-          if (m) m.textContent = 'Yükleniyor… %' + pc;
+          msg.textContent = 'Yükleniyor… %' + pc;
         })
-          .then(function () {
-            return loadOverview();
-          })
-          .then(function () {
-            if (!S.visit) return;
-            var m = $('#vmsg');
-            if (m) {
-              m.innerHTML = ik('onay') + 'Yüklendi';
-              m.classList.add('is-ok');
-            }
+          .then(function (m) {
+            if (!m) return;
+            msg.innerHTML = ik('onay') + 'Yüklendi';
+            msg.classList.add('is-ok');
             $('.ad-prog i', prev).style.width = '100%';
-            $('#vact').hidden = false;
-            var nb = $('[data-vn]', vz);
-            nb.textContent = 'Sıradaki';
-            nb.classList.remove('ikincil');
+            act.hidden = false;
             toast('Yüklendi: ' + s.label, 'ok');
           })
           .catch(function (e) {
             prev.hidden = !!e.alinmaz; // dosyanın kendisi açılmıyorsa gösterilecek fotoğraf da yok
-            var m = $('#vmsg');
-            if (m) {
-              m.textContent = 'Yüklenemedi. Tekrar dene ya da sonra yükle.';
-              m.classList.add('is-hata');
-            }
-            var a = $('#vact');
-            if (a) a.hidden = false;
+            msg.textContent = 'Yüklenemedi. Tekrar dene ya da sonra yükle.';
+            msg.classList.add('is-hata');
+            act.hidden = false;
+            ilerlet(gorunecek(d, s.key).length);
             fail(e);
           });
       };
@@ -332,93 +322,55 @@
       $('#vgal').addEventListener('change', function () {
         pick(this);
       });
-      $('[data-vn]', vz).addEventListener('click', function () {
-        if (!placeMedia(place(p.id), s.key).length) v.skipped[s.key] = true;
-        goStep(p, n + 1);
-      });
     } else if (st.t === 'puan') {
       vzFrame(
         p,
+        d,
         steps,
         n,
-        '<h1 class="vz-h">Puanla</h1>' + '<div class="ad-notlar">' + burgerAlan(v.d) + notRows(v.d, 'vz') + '</div>',
+        '<h1 class="vz-h">Puanla</h1>' + '<div class="ad-notlar">' + burgerAlan(d) + notRows(d, 'vz') + '</div>',
         '<div class="vz-canli"><div><small>Bizim puanımız</small><b data-total>' +
-          toplamYazi(v.d) +
+          toplamYazi(d) +
           '</b></div><p><span data-rank>' +
-          siraYazi(v.d) +
+          siraYazi(d) +
           '</span><span class="ad-ben" data-ben>' +
-          benYazi(v.d) +
+          benYazi(d) +
           '</span></p></div>' +
           back +
-          '<button type="button" class="dugme" data-vn>Kaydet, sıradaki</button>'
+          '<button type="button" class="dugme" data-vn>Sıradaki</button>'
       );
-      bindNotes(vz, v.d, function () {
-        refreshTotals(vz, v.d);
+      bindNotes(vz, d, function () {
+        if (!d.ziyaret_tarihi) d.ziyaret_tarihi = bugun();
+        P.notDegisti();
+        refreshTotals(vz, d);
       });
       $('[data-burger]', vz).addEventListener('input', function (e) {
-        v.d.burger = e.target.value;
+        d.burger = e.target.value;
+        d.touched.not = true;
+        P.taslakDegisti();
       });
-      $('[data-vn]', vz).addEventListener('click', function () {
-        if (!notVar(v.d) && !p.tadim) {
-          toast('Not vermedin, puan değişmedi.');
-          goStep(p, n + 1);
-          return;
-        }
-        if (p.status === 'yayinda' && ortBos(v.d))
-          Sor(bosSoru(v.d, 'Yine de kaydet')).then(function (c) {
-            if (c === 'evet') kaydet();
-          });
-        else kaydet();
-      });
-      var kaydet = function () {
-        var body = { tadim: notVar(v.d) ? v.d.tadim : null, burger: v.d.burger.trim(), kaynak: 'tadim' };
-        if (!v.d.ziyaret_tarihi) body.ziyaret_tarihi = bugun();
-        api('PUT', '/api/admin/places/' + p.id, body)
-          .then(function () {
-            v.saved.puan = true;
-            syncDraft(p.id, { tadim: Object.assign({}, v.d.tadim), burger: v.d.burger, kaynak: 'tadim' });
-            return loadOverview();
-          })
-          .then(function () {
-            toast('Puan kaydedildi.', 'ok');
-            goStep(p, n + 1);
-          })
-          .catch(fail);
-      };
     } else {
       vzFrame(
         p,
+        d,
         steps,
         n,
         '<h1 class="vz-h">Yorumunu yaz</h1>' +
-          area('Bizim yorumumuz', 'notlar', v.d, 6) +
-          area('Artılar', 'artilar', v.d, 3) +
-          area('Eksiler', 'eksiler', v.d, 3),
-        back + '<button type="button" class="dugme" data-vn>Kaydet, özete geç</button>'
+          area('Bizim yorumumuz', 'notlar', d, 6) +
+          area('Artılar', 'artilar', d, 3) +
+          area('Eksiler', 'eksiler', d, 3),
+        back + '<button type="button" class="dugme" data-vn>Özete geç</button>'
       );
       $$('[data-f]', vz).forEach(function (i) {
         i.addEventListener('input', function () {
-          v.d[i.getAttribute('data-f')] = i.value;
+          d[i.getAttribute('data-f')] = i.value;
+          P.taslakDegisti();
         });
       });
-      $('[data-vn]', vz).addEventListener('click', function () {
-        api('PUT', '/api/admin/places/' + p.id, {
-          notlar: v.d.notlar.trim(),
-          artilar: v.d.artilar.trim(),
-          eksiler: v.d.eksiler.trim()
-        })
-          .then(function () {
-            v.saved.yorum = true;
-            syncDraft(p.id, { notlar: v.d.notlar, artilar: v.d.artilar, eksiler: v.d.eksiler });
-            return loadOverview();
-          })
-          .then(function () {
-            toast('Yorum kaydedildi.', 'ok');
-            goStep(p, n + 1);
-          })
-          .catch(fail);
-      });
     }
+    $('[data-vn]', vz).addEventListener('click', function () {
+      goStep(p, n + 1);
+    });
     var bb = $('[data-vb]', vz);
     if (bb)
       bb.addEventListener('click', function () {
@@ -426,19 +378,20 @@
       });
   }
 
-  function visitSummary(p, steps) {
-    var v = S.visit,
-      miss = missing(p);
+  /* Son adım: buraya kadar yapılan her şey bu ekranın düğmesiyle birlikte kaydedilir. Yayındaki mekanda tek düğme vardır, durumu değişmez */
+  function visitSummary(p, d, steps) {
+    var miss = eksikler(d),
+      yayinda = d.ilk.status === 'yayinda';
     var opt = S.ov.slots.filter(function (s) {
-      return !s.required && !placeMedia(p, s.key).length;
+      return !s.required && !gorunecek(d, s.key).length;
     });
-    var kayit = makeDraft(p); // yayına giden, kaydedilmiş notlardır
     vzFrame(
       p,
+      d,
       steps,
       steps.length + 1,
       '<h1 class="vz-h">Ziyaret özeti</h1>' +
-        totalBox(kayit) +
+        totalBox(d) +
         (miss.length
           ? '<div class="vz-miss"><h2>Eksik kalan zorunlu içerik</h2><ul>' +
             miss
@@ -470,61 +423,69 @@
               .join(', ') +
             '</p>'
           : '') +
-        (!String(v.d.notlar || '').trim() ? '<p class="ad-soluk ad-kucuk">Yorum henüz yazılmadı.</p>' : '') +
-        (ortBos(kayit)
+        (!d.notlar.trim() ? '<p class="ad-soluk ad-kucuk">Yorum henüz yazılmadı.</p>' : '') +
+        (ortBos(d)
           ? '<p class="ad-soluk ad-kucuk">' +
-            bosUyari(kayit) +
+            bosUyari(d) +
             ' <a class="ad-link" href="#/ziyaret/' +
             p.id +
             '/' +
             (steps.length - 1) +
             '">Puanla</a></p>'
           : ''),
-      '<button type="button" class="dugme ikincil" data-fin="taslak">Taslak olarak bırak</button><button type="button" class="dugme" data-fin="yayinda">Yayınla</button>'
+      yayinda
+        ? '<button type="button" class="dugme" data-fin>Kaydet</button>'
+        : '<button type="button" class="dugme ikincil" data-fin="taslak">Taslak olarak kaydet</button><button type="button" class="dugme" data-fin="yayinda">Yayınla</button>'
     );
+    /* yayına girerken eksik fotoğraf ve boş kriter sorulur; bu ekran açıkken biten yükleme de sayılsın diye eksiklere yeniden bakılır */
+    function sor() {
+      var eksik = eksikler(d);
+      if (d.status !== 'yayinda' || !(eksik.length || ortBos(d))) return true;
+      var q = bosSoru(d, yayinda ? 'Yine de kaydet' : 'Yine de yayınla');
+      if (eksik.length) {
+        q.baslik = 'Zorunlu içerik eksik.';
+        q.yazi =
+          eksik.length +
+          ' fotoğraf henüz yüklenmedi: ' +
+          eksik
+            .map(function (k) {
+              return slot(k).label;
+            })
+            .join(', ') +
+          '.' +
+          (ortBos(d) ? ' ' + bosUyari(d) : '');
+      }
+      return Sor(q).then(function (c) {
+        return c === 'evet';
+      });
+    }
+    var govde = $('.vz-body', vz),
+      basildi = false;
+    /* süren yükleme bittiyse eksikler listesi eskimiştir */
+    function yenile() {
+      if (govde.isConnected && !basildi && eksikler(d).join() !== miss.join()) visitSummary(p, d, steps);
+    }
     $$('[data-fin]', vz).forEach(function (b) {
       b.addEventListener('click', function () {
-        var st = b.getAttribute('data-fin');
-        if (st !== 'yayinda' || !(miss.length || ortBos(kayit))) {
-          bitir(st);
-          return;
-        }
-        var q = bosSoru(kayit, 'Yine de yayınla');
-        if (miss.length) {
-          q.baslik = 'Zorunlu içerik eksik.';
-          q.yazi =
-            miss.length +
-            ' fotoğraf henüz yüklenmedi: ' +
-            miss
-              .map(function (k) {
-                return slot(k).label;
-              })
-              .join(', ') +
-            '.' +
-            (ortBos(kayit) ? ' ' + bosUyari(kayit) : '');
-        }
-        Sor(q).then(function (c) {
-          if (c === 'evet') bitir(st);
+        if (basildi) return;
+        basildi = true;
+        var onceki = d.status;
+        d.status = b.getAttribute('data-fin') || onceki;
+        P.saveDraft(b, sor).then(function (r) {
+          if (r) {
+            location.hash = '#/mekan/' + p.id;
+            return;
+          }
+          basildi = false;
+          d.status = onceki;
+          yenile();
         });
       });
     });
-    function bitir(st) {
-      api('PUT', '/api/admin/places/' + p.id, { status: st })
-        .then(loadOverview)
-        .then(function () {
-          toast(st === 'yayinda' ? 'Yayında. Liste güncellendi.' : 'Taslak olarak bırakıldı.', 'ok');
-          S.draft = null;
-          S.dirty = false;
-          location.hash = '#/mekan/' + p.id;
-        })
-        .catch(fail);
-    }
+    if (d.suren.length) P.yuklemeler(d).then(yenile);
   }
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !vz.hidden && !$('dialog[open]')) {
-      if (S.visit) location.hash = '#/mekan/' + S.visit.id;
-      else closeVisit();
-    }
+    if (e.key === 'Escape' && !vz.hidden && !$('dialog[open]')) $('[data-vx]', vz).click();
   });
 
   P.closeVisit = closeVisit;

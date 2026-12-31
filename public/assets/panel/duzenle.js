@@ -1,5 +1,5 @@
-/* Panel, mekan düzenleme ekranı: taslak, alanlar, şubeler, kaydetme (Ctrl+S).
-   @gerek panel/cekirdek panel/puan panel/medya panel/konum panel/logo panel/kabuk panel/sor ortak/ortak */
+/* Panel, mekan düzenleme ekranı: alanlar, şubeler, kaydetme (Ctrl+S). Doldurduğu taslak panel/taslak.js içinde.
+   @gerek panel/cekirdek panel/puan panel/medya panel/konum panel/logo panel/kabuk panel/taslak panel/sor ortak/ortak */
 (function () {
   'use strict';
   var P = Panel,
@@ -7,7 +7,6 @@
     S = P.S,
     esc = P.esc,
     fmt = P.fmt,
-    num = P.num,
     $ = P.$,
     $$ = P.$$,
     toast = P.toast,
@@ -16,9 +15,6 @@
     loadOverview = P.loadOverview,
     place = P.place,
     total = P.total,
-    notVar = P.notVar,
-    ortBos = P.ortBos,
-    bosSoru = P.bosSoru,
     ik = Ortak.ik,
     scoreRows = P.scoreRows,
     notRows = P.notRows,
@@ -31,90 +27,10 @@
     bindScores = P.bindScores,
     mediaCards = P.mediaCards,
     bindMedia = P.bindMedia,
+    touch = P.taslakDegisti,
     main = P.main,
     head = P.head;
 
-  var TEXT_FIELDS = [
-    'name',
-    'semt',
-    'adres',
-    'instagram',
-    'menu',
-    'artilar',
-    'eksiler',
-    'notlar',
-    'etiket',
-    'kaynak',
-    'status',
-    'ziyaret_tarihi'
-  ];
-  function makeDraft(p) {
-    var d = { id: p ? p.id : null, scores: {}, touched: {} };
-    TEXT_FIELDS.forEach(function (f) {
-      d[f] = p && p[f] != null ? p[f] : '';
-    });
-    if (!p) {
-      d.kaynak = 'tadim';
-      d.status = 'taslak';
-    }
-    S.ov.criteria.forEach(function (c) {
-      d.scores[c.key] = p && p.scores ? Number(p.scores[c.key]) || 0 : 0;
-    });
-    d.g_rating = p && p.google && p.google.rating != null ? String(p.google.rating) : '';
-    d.g_reviews = p && p.google && p.google.reviews != null ? String(p.google.reviews) : '';
-    d.tadim = Object.assign({}, p && p.tadim); // giriş yapan kişinin kendi notu
-    d.burger = (p && p.burger) || '';
-    d.smash = !!(p && p.smash);
-    d.f_iyi = p && p.fiyat ? String(p.fiyat.iyi) : '';
-    d.f_kotu = p && p.fiyat ? String(p.fiyat.kotu) : '';
-    d.branches = JSON.parse(JSON.stringify((p && p.branches) || []));
-    d.maps_url = ''; // yalnızca yeni mekanda: ilk konum bu linkten gelir
-    d.logo = null; // yalnızca yeni mekanda: seçilen logo, mekan kaydedilince yüklenir
-    return d;
-  }
-  function fiyatOf(d) {
-    if (d.f_iyi === '' && d.f_kotu === '') return null;
-    return { iyi: Math.max(0, Math.round(num(d.f_iyi))), kotu: Math.max(0, Math.round(num(d.f_kotu))) };
-  }
-  function payload(d) {
-    var b = { scores: {}, smash: d.smash, fiyat: fiyatOf(d) };
-    if (!d.id) b.maps_url = d.maps_url;
-    if (d.touched.not) {
-      b.tadim = notVar(d) ? d.tadim : null;
-      b.burger = d.burger.trim();
-    }
-    TEXT_FIELDS.forEach(function (f) {
-      b[f] = typeof d[f] === 'string' ? d[f].trim() : d[f];
-    });
-    S.ov.criteria.forEach(function (c) {
-      b.scores[c.key] = d.scores[c.key];
-    });
-    if (d.touched.google && (d.g_rating !== '' || d.g_reviews !== '')) {
-      b.google = {
-        rating: Math.max(0, Math.min(5, num(d.g_rating))),
-        reviews: Math.max(0, Math.round(num(d.g_reviews)))
-      };
-    }
-    if (d.touched.branches) {
-      b.branches = d.branches
-        .filter(function (x) {
-          return (x.name || '').trim();
-        })
-        .map(function (x) {
-          var o = {
-            name: x.name.trim(),
-            adres: (x.adres || '').trim(),
-            maps_url: (x.maps_url || '').trim(),
-            lat: x.lat == null ? null : x.lat,
-            lng: x.lng == null ? null : x.lng
-          };
-          if (x.reviews != null) o.reviews = x.reviews;
-          if (x.rating != null) o.rating = x.rating;
-          return o;
-        });
-    }
-    return b;
-  }
   function field(label, f, d, attrs, hint) {
     return (
       '<label class="ad-field"><span>' +
@@ -182,12 +98,7 @@
       main(head('Mekan bulunamadı') + '<p class="ad-bos"><a class="ad-link" href="#/mekanlar">Listeye dön</a></p>');
       return;
     }
-    if (!S.draft || String(S.draftId) !== String(id)) {
-      S.draft = makeDraft(p);
-      S.draftId = id;
-      S.dirty = false;
-    }
-    var d = S.draft;
+    var d = P.taslak(id);
     var m = main(
       '<header class="ed-bas"><a class="dugme ikincil ikon ed-geri" href="#/mekanlar" aria-label="Mekanlara dön" title="Mekanlara dön">' +
         ik('geri') +
@@ -277,7 +188,7 @@
             '<span>Şube ekle</span></button></div><div id="branches">' +
             branchRows(d) +
             '</div></section><section class="ad-card"><h2>Fotoğraflar</h2><div class="ad-mediagrid" id="media">' +
-            mediaCards(p) +
+            mediaCards(d) +
             '</div></section>'
           : '') +
         '<div class="ad-savebar cam" id="kayit"' +
@@ -288,11 +199,6 @@
         (p ? '<p class="ed-sil"><button type="button" class="dugme yazi" id="btn-del">Mekanı sil</button></p>' : '')
     );
 
-    function touch() {
-      S.dirty = true;
-      $('#kayit').hidden = false;
-      P.kayitVar();
-    }
     P.kayitVar();
     $$('[data-f]', m).forEach(function (i) {
       i.addEventListener('input', function () {
@@ -318,14 +224,10 @@
       touch();
     }
     bindScores(m, d, puanla);
-    // ilk not girilince listedeki puan AI'dan bizimkine geçer; kaynağı elle seçen seçtiğinde kalır
     bindNotes(m, d, function () {
-      d.touched.yayin = d.touched.not = true;
-      if (!d.touched.kaynak && notVar(d)) {
-        d.kaynak = 'tadim';
-        $('[name=kaynak][value=tadim]', m).checked = true;
-      }
-      puanla();
+      P.notDegisti();
+      $('[name=kaynak][value=' + d.kaynak + ']', m).checked = true;
+      refreshTotals(m, d);
     });
     $('[data-burger]', m).addEventListener('input', function (e) {
       d.burger = e.target.value;
@@ -340,9 +242,9 @@
       });
     });
     P.logoBagla($('#logo-kart'), p, d, function () {
-      if (!p) return touch();
       var es = $('.ed-bas .pul', m);
       if (es) es.outerHTML = P.plaka(place(p.id));
+      P.taslakHali();
     });
     if (p) subeler();
     else {
@@ -360,7 +262,7 @@
         touch();
       });
       // konumu okunamayan yeni mekan kaydedilmez
-      konumBekle = function () {
+      d.konum = function () {
         return ilk.bekle().then(function (k) {
           if (k) return true;
           toast(ilk.link() ? 'Konum okunamadı, mekan kaydedilmedi.' : 'Google Haritalar linki gerekli.', 'hata');
@@ -372,7 +274,7 @@
     function subeler() {
       var br = $('#branches'),
         linkler = [];
-      konumBekle = function () {
+      d.konum = function () {
         return Promise.all(
           linkler.map(function (l) {
             return l.bekle();
@@ -426,27 +328,28 @@
     }
     $('#edform').addEventListener('submit', function (e) {
       e.preventDefault();
-      saveDraft();
+      kaydet();
     });
     $('#btn-vaz').addEventListener('click', function () {
+      var foto = P.gidecek(d);
       Sor({
-        baslik: 'Yazdıkların silinsin mi?',
-        yazi: p ? 'Mekan son kaydedilen haline döner.' : 'Yeni mekan boş haline döner.',
+        baslik: 'Değişiklikler silinsin mi?',
+        yazi: p
+          ? 'Mekan son kaydedilen haline döner' + (foto ? ', ' + foto + ' silinir.' : '.')
+          : 'Yeni mekan boş haline döner.',
         evet: 'Değişiklikleri sil',
         hayir: 'Geri dön',
         sil: true
       }).then(function (c) {
         if (c !== 'evet') return;
-        S.dirty = false;
-        S.draft = null;
+        P.taslakBirak();
         yerinde(id);
       });
     });
     function sil() {
       api('DELETE', '/api/admin/places/' + p.id)
         .then(function () {
-          S.dirty = false;
-          S.draft = null;
+          P.taslakBitti(d);
           toast('Mekan silindi.');
           return loadOverview();
         })
@@ -466,7 +369,7 @@
         if (c === 'evet') sil();
       });
     });
-    bindMedia($('#media', m), p);
+    bindMedia($('#media', m), d);
   }
   /* ekranı yeniden çizer, sayfa kaldığı yerde durur */
   function yerinde(id) {
@@ -475,91 +378,21 @@
     window.scrollTo(0, y);
   }
 
-  /* açık ekranda okunmakta olan konumlar; kaydetmek onları bekler, false gelirse kayıt durur */
-  var konumBekle = null,
-    suruyor = false;
-  function saveDraft() {
-    var d = S.draft,
-      dugme = $('#kayit [type=submit]');
-    if (!d || suruyor) return Promise.resolve(); // kayıt sürerken ikinci kez basılırsa mekan iki kez açılmasın
-    if (!String(d.name).trim()) {
-      toast('Mekan adı gerekli.', 'hata');
-      var n = $('[data-f="name"]');
-      if (n) n.focus();
-      return Promise.resolve();
-    }
-    for (var i = 0; i < d.branches.length; i++) {
-      var u = (d.branches[i].maps_url || '').trim();
-      if (u && u.indexOf('https://') !== 0) {
-        toast('Harita linki https:// ile başlamalı.', 'hata');
-        return Promise.resolve();
-      }
-    }
-    suruyor = true;
-    var okundu = dugme ? Ortak.mesgul(dugme, 'Konum okunuyor') : function () {};
-    return konumBekle()
-      .then(function (tamam) {
-        okundu();
-        if (!tamam) return;
-        if (d.touched.yayin && d.status === 'yayinda' && d.kaynak === 'tadim' && ortBos(d))
-          return Sor(bosSoru(d, 'Yine de kaydet')).then(function (c) {
-            return c === 'evet' ? yolla(d) : undefined;
-          });
-        return yolla(d);
-      })
-      .then(function () {
-        suruyor = false;
-      });
-  }
-  function yolla(d) {
-    var dugme = $('#kayit [type=submit]'),
-      bitti = dugme ? Ortak.mesgul(dugme, 'Kaydediliyor') : function () {};
-    var isNew = !d.id;
-    var req = isNew
-      ? api('POST', '/api/admin/places', payload(d))
-      : api('PUT', '/api/admin/places/' + d.id, payload(d));
-    return req
-      .then(function (r) {
-        S.dirty = false;
-        S.draft = null;
-        if (!isNew || !d.logo) {
-          toast(isNew ? 'Mekan eklendi.' : 'Kaydedildi.', 'ok');
-          return r;
-        }
-        return P.logoYolla(r.place.id, d.logo).then(
-          function () {
-            toast('Mekan ve logosu eklendi.', 'ok');
-            return r;
-          },
-          function () {
-            toast('Mekan eklendi, logosu yüklenemedi.', 'hata');
-            return r;
-          }
-        );
-      })
-      .then(function (r) {
-        return loadOverview().then(function () {
-          var id = r.place && r.place.id ? r.place.id : d.id;
-          if (isNew) {
-            S.lastHash = '';
-            location.hash = id ? '#/mekan/' + id : '#/mekanlar';
-          } else yerinde(id);
-        });
-      })
-      .catch(function (e) {
-        bitti();
-        fail(e);
-      });
+  function kaydet() {
+    P.saveDraft($('#kayit [type=submit]')).then(function (r) {
+      if (!r) return;
+      if (location.hash === '#/mekan/' + r.place.id) return yerinde(r.place.id);
+      S.lastHash = '';
+      location.hash = '#/mekan/' + r.place.id;
+    });
   }
   document.addEventListener('keydown', function (e) {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && $('#edform') && vz.hidden && !$('dialog[open]')) {
       e.preventDefault();
-      saveDraft();
+      kaydet();
     }
   });
 
   P.viewEditor = viewEditor;
-  P.saveDraft = saveDraft;
-  P.makeDraft = makeDraft;
   P.area = area;
 })();

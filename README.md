@@ -45,7 +45,9 @@ Buradaki kopya denemek içindir. Canlı sitenin verisi ayrıdır: burada verilen
 1. Panelde **Ziyarete başla** ile mekanı seç ya da yeni mekan ekle. Yeni mekan için adı ve Google Haritalar linki gerekir; konum linkten okunur, kaydetmeden önce görünür.
 2. Fotoğrafları sırayla çek ya da galeriden seç.
 3. On kritere 0 ile 100 arasında tam sayı not ver, yediğin hamburgerin adını yaz. Her notun kaç puan ettiği yanında yazar.
-4. Yorumunu yaz ve yayınla. Mekanın AI puanı yerine artık sizin puanınız geçerli olur, AI etiketi kalkar, liste yeniden sıralanır.
+4. Yorumunu yaz, özet ekranında **Kaydet**'e bas (yayında olmayan mekanda **Yayınla** ya da **Taslak olarak kaydet**). Mekanın AI puanı yerine artık sizin puanınız geçerli olur, AI etiketi kalkar, liste yeniden sıralanır.
+
+Kaydedilene kadar hiçbir şey siteye çıkmaz: yüklenen fotoğraf, notlar, yazılar ve logo bekler. Kaydetmeden çıkmak istenirse panel sorar, çıkılırsa o sırada yüklenen fotoğraflar silinir. Tarayıcı kapanırsa yarım kalan ziyaret iki gün içinde aynı cihazda kaldığı yerden açılır.
 
 Birden çok kişi not verdiyse puan, notların ağırlıklı ortalamasıdır; onaylanan misafir değerlendirmeleri de buna girer. Arif'in ve Uğur'un notu bir misafirinkinin bir buçuk katı sayılır, misafirlerin payı toplamda yarıyı geçmez. Boş bırakılan kriter o kişinin hesabına katılmaz.
 
@@ -76,9 +78,9 @@ Oranları değiştirmek için `db/tadim.json` dosyasındaki `max` değerlerini d
 
 ## Logo
 
-Panelde **Ayarlar** bölümünde logonun çizim ya da gerçek görüntülü hali seçilir; site, panel ve misafir sayfası birlikte değişir.
+Panelde **Ayarlar** bölümünde logonun çizim ya da gerçek görüntülü hali seçilip kaydedilir; site, panel ve misafir sayfası birlikte değişir.
 
-Mekanın kendi logosu, mekanın panel ekranındaki **Logo** bölümünden yüklenir (PNG, JPEG ya da WebP) ve listede, mekanın penceresinde, paylaşım görsellerinde görünür. Onaylı logosu olan mekanda onun yerine geçer; kaldırınca onaylı logo geri gelir.
+Mekanın kendi logosu, mekanın panel ekranındaki **Logo** bölümünden seçilir (PNG, JPEG ya da WebP), **Kaydet**'e basınca listede, mekanın penceresinde, paylaşım görsellerinde görünür. Onaylı logosu olan mekanda onun yerine geçer; kaldırınca onaylı logo geri gelir.
 
 Mekanın menüsü aynı ekrandaki **Menü linki** alanına yazılır (https:// ile başlar). Yazılınca mekanın penceresinde, Instagram'ın yanında **Menü** düğmesi çıkar; silinince kalkar.
 

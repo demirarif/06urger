@@ -10,7 +10,7 @@ from urllib.parse import unquote
 import bulut
 from . import ayar, resim
 from .ayar import MAX_UPLOAD, MISAFIR_DOSYA, UZAK
-from .degerlendirme import acik_kayit, dosya_gelsin, kapagi_tamamla, medya_sec, yollari
+from .degerlendirme import acik_kayit, dosya_gelsin, yollari
 from .metin import ApiError, now_iso, satir
 from .veritabani import WRITE_LOCK
 
@@ -125,24 +125,21 @@ class Medya:
             if slot is LOGO:  # yenisi eskisinin yerine geçer
                 eski = [y for r in con.execute("SELECT * FROM media WHERE place_id=? AND slot=?", (pid, LOGO["key"])) for y in yollari(r)]
                 con.execute("DELETE FROM media WHERE place_id=? AND slot=?", (pid, LOGO["key"]))
+                con.execute("UPDATE places SET updated_at=? WHERE id=?", (now, pid))
             no = con.execute("INSERT INTO media(place_id,slot,kind,path,kucuk,mime,size,original_name,created_at,puan_id,user_id,secili) VALUES(?,?,'photo',?,?,?,?,?,?,?,?,0)",
                              (pid, slot["key"], self.yazilan[0], self.yazilan[1] if len(self.yazilan) > 1 else "", resim.TUR, self.boy, ad, now, puan_id,
                               user["id"] if user else None)).lastrowid
-            r = con.execute("SELECT * FROM media WHERE id=?", (no,)).fetchone()
-            if not g:  # ekibin fotoğrafı hemen sitededir; misafirinki onaylanana kadar görünmez, mekan değişmiş sayılmaz
-                medya_sec(con, r, True)
-                con.execute("UPDATE places SET updated_at=? WHERE id=?", (now, pid))
+            r = con.execute("SELECT * FROM media WHERE id=?", (no,)).fetchone()  # fotoğraf sitede görünmeden bekler: ekibinki Kaydet'i, misafirinki onayı
             con.commit()
         self.yazilan = ()
         self.dosyalari_sil(eski)
         self.send_json(201, {"media": medya_satiri(r, slot["label"])})
 
     def medya_sil(self, con, r):
-        """Kaydı siler, depodan silinecek dosyaları döner. Onaylanmamış misafir dosyası silinince mekan değişmiş sayılmaz."""
+        """Kaydı siler, depodan silinecek dosyaları döner. Sitede görünmeyen fotoğraf silinince mekan değişmiş sayılmaz."""
         con.execute("DELETE FROM media WHERE id=?", (r["id"],))
         if r["slot"] == LOGO["key"]:  # sonra yüklenecek logo yine açık zeminde başlar
             con.execute("UPDATE places SET logo_ton='' WHERE id=?", (r["place_id"],))
-        if r["puan_id"] is None or con.execute("SELECT 1 FROM puan WHERE id=? AND dahil=1", (r["puan_id"],)).fetchone():
-            kapagi_tamamla(con, r["place_id"], [r])
+        if r["secili"] or r["slot"] == LOGO["key"]:
             con.execute("UPDATE places SET updated_at=? WHERE id=?", (now_iso(), r["place_id"]))
         return yollari(r)

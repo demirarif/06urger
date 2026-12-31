@@ -72,13 +72,15 @@ try:
     # yeniden açılınca veri durur
     P[0].terminate(); P[0].wait(); P[0] = ac(8681); s, v = a('GET', '/api/admin/misafir'); y = a('GET', '/api/admin/puan')[1]['puanlar']; bekle('yeniden acilis', s == 200 and v['kodlar'][-1]['kod'] == 'bulutkod1' and [(r['id'], r['dahil'], len(r['media'])) for r in y] == [(x[0]['id'], True, 4)], (v, y))
     s, v = a('DELETE', '/api/admin/puan/%d' % x[0]['id'], {}); q = mekan(); bekle('degerlendirme depodaki dosyalariyla silinir', s == 200 and q['kaynak'] == ILK['kaynak'] and q['total'] == ILK['total'] and q['media'] == [] and misafirin() is None and not any(bulut.dosya(u) for u in sil), v)
-    # ekibin fotoğrafı: iki boyu da depoda WebP olarak açılır, silinince ikisi de gider
+    # ekibin fotoğrafı: iki boyu da depoda WebP olarak açılır, sitede mekan kaydedilince görünür, silinince iki dosyası da gider
     yer = '/api/admin/places/%d/media/' % ids[0]; bekle('olmayan alan', a('PUT', yer + 'yok', foto.foto())[0] == 404)
     s, v = yukle(a, yer + 'kapak', foto.foto(boy=(2400, 1600)), 8681); bekle('fotograf', s == 201 and len(set(sil[-2:])) == 2, v); no = v.get('media', {}).get('id')
     for yol, boy in zip(sil[-2:], ((1200, 800), (2000, 1333))):
         with urllib.request.urlopen('https://%s.public.blob.vercel-storage.com/%s' % (os.environ['BLOB_READ_WRITE_TOKEN'].split('_')[3], yol), timeout=30) as r:
             bekle('dosya acilir', foto.ac(r.read()).size == boy and r.headers['Content-Type'] == 'image/webp' and 'max-age=31536000' in r.headers['Cache-Control'], (yol, dict(r.headers)))
-    bekle('oteki sunucuda kapak', [p['cover'] for p in b('GET', '/api/public/benchmark')[1]['places'] if p['id'] == ids[0]] == [{k: v['media'][k] for k in ('url', 'kucuk')}])
+    def kapagi(): return [p['cover'] for p in b('GET', '/api/public/benchmark')[1]['places'] if p['id'] == ids[0]]
+    bekle('kaydedilmeden sitede yok', kapagi() == [None], kapagi())
+    s, _ = a('PUT', '/api/admin/places/%d' % ids[0], {'medya': {str(no): True}}); bekle('kaydedilince oteki sunucuda kapak', s == 200 and kapagi() == [{k: v['media'][k] for k in ('url', 'kucuk')}], kapagi())
     s, v = a('DELETE', '/api/admin/media/%s' % no); bekle('fotograf silinir', s == 200 and not any(bulut.dosya(y) for y in sil[-2:]), v)
     n = yonet.execute('SELECT count(*), max(surum), pg_size_pretty(sum(length(veri))) FROM %s.depo' % SEMA).fetchone(); print('surumler', n)
 finally:

@@ -23,7 +23,7 @@
         esc(st.instagram) +
         '" placeholder="06urger" autocapitalize="none"></label>' +
         '<button class="dugme" type="submit">Kaydet</button></form>' +
-        '<div class="ad-card ad-form"><h2 id="logo-ad">Logo</h2><div class="ad-logolar" id="logolar" role="group" aria-labelledby="logo-ad">' +
+        '<form class="ad-card ad-form" id="f-logo"><h2 id="logo-ad">Logo</h2><div class="ad-logolar" id="logolar" role="group" aria-labelledby="logo-ad">' +
         [
           ['cizim', 'Çizim'],
           ['gercek', 'Gerçek görüntülü']
@@ -42,7 +42,7 @@
             );
           })
           .join('') +
-        '</div></div>' +
+        '</div><button class="dugme" type="submit">Kaydet</button></form>' +
         '<form class="ad-card ad-form" id="f-pass"><h2>Şifre değiştir</h2><input type="text" name="username" value="' +
         esc(S.user.username || '') +
         '" autocomplete="username" hidden><label class="ad-field"><span>Mevcut şifre</span><input name="current" type="password" required autocomplete="current-password"></label>' +
@@ -79,19 +79,21 @@
         .catch(fail);
     });
     $('#logolar', m).addEventListener('click', function (e) {
-      // basınca kaydeder
-      var b = e.target.closest('button'),
-        hal = b && b.getAttribute('data-hal');
-      if (!hal || hal === S.ov.settings.logo) return;
+      var b = e.target.closest('button');
+      if (!b) return;
+      $$('button', this).forEach(function (x) {
+        x.setAttribute('aria-pressed', String(x === b));
+      });
+    });
+    $('#f-logo', m).addEventListener('submit', function (e) {
+      e.preventDefault();
+      var hal = $('#logolar [aria-pressed=true]').getAttribute('data-hal');
       api('PUT', '/api/admin/settings', { logo: hal })
         .then(function (r) {
           S.ov.settings = r.settings;
           Brand.hal(hal);
           $('.ad-side .am-ic').src = '/assets/logo/06-' + hal + '.webp';
-          $$('#logolar button').forEach(function (x) {
-            x.setAttribute('aria-pressed', String(x.getAttribute('data-hal') === hal));
-          });
-          toast('Logo değişti.', 'ok');
+          toast('Logo kaydedildi.', 'ok');
         })
         .catch(fail);
     });

@@ -198,7 +198,8 @@ try:
 
     # ---- ekibin kendi değerlendirmesiyle birlikte
     s, v = arif("PUT", "/api/admin/places/%d/media/kapak" % no, PNG, "image/png")
-    arif("PUT", "/api/admin/places/%d" % no, {"tadim": {k: 7 for k in tam}, "notlar": "Bizim yorumumuz.", "artilar": "Sos"})
+    bekle("yuklenen fotograf kaydedilmeden sitede yok", s == 201 and site()[0] == q and [(m["id"], m["secili"]) for m in mekan(no)["media"] if m["slot"] == "kapak"] == [(v["media"]["id"], False), (kapak["id"], True)], v)
+    arif("PUT", "/api/admin/places/%d" % no, {"tadim": {k: 7 for k in tam}, "notlar": "Bizim yorumumuz.", "artilar": "Sos", "medya": {str(v["media"]["id"]): True, str(kapak["id"]): False}})
     q2 = site()[0]
     bekle("agirlikli ortalama ve yazilar birlesir", q2["total"] == 78.0 and q2["notlar"] == "Bizim yorumumuz.\n\nKöfte sulu, ekmek taze." and q2["artilar"] == "Sos\nKöfte\nEkmek", (q2["total"], q2["notlar"]))
     bekle("ekibin yeni kapagi gosterilir, misafirinki panelde kalir", q2["cover"]["url"] == v["media"]["url"] and sorted(m["slot"] for m in q2["media"]) == ["kapak", "kesit", "menu"]
@@ -263,18 +264,26 @@ try:
     bekle("misafir secimi gormez", all("secili" not in m for m in benim(ata, n2)["media"]) and len(benim(ata, n2)["media"]) == 4)
 
     def sec(kim, m, secili):
-        return kim("PUT", "/api/admin/media/%d" % m["id"], {"secili": secili})[0]
+        return kim("PUT", "/api/admin/places/%d" % n2, {"medya": {str(m["id"]): secili}})[0]
 
     bekle("panelden secilir", sec(arif, ke, True) == 200 and sec(ugur, me, False) == 200 and gorunen() == {k1["id"], ke["id"]})
     bekle("kapak tektir", sec(arif, k2, True) == 200 and gorunen() == {k2["id"], ke["id"]} and acik()["cover"]["url"] == k2["url"])
     bekle("kapaksiz da olur", sec(arif, k2, False) == 200 and acik()["cover"] is None and mekan(n2)["missing"] == ["kapak"] and sec(arif, k2, True) == 200)
-    bekle("secim yetkisi ve govdesi", sec(ata, ke, True) == 401 and sec(ziyaretci, ke, True) == 401 and sec(arif, {"id": 99999}, True) == 404 and [sec(arif, ke, x) for x in (1, None, "evet")] == [400] * 3)
+    bekle("secim yetkisi ve govdesi", sec(ata, ke, False) == 401 and sec(ziyaretci, ke, False) == 401 and [sec(arif, ke, x) for x in (1, None, "evet")] == [400] * 3
+          and arif("PUT", "/api/admin/places/%d" % n2, {"medya": [ke["id"]]})[0] == 400 and gorunen() == {k2["id"], ke["id"]})
+    s, v = arif("PUT", "/api/admin/places/%d" % n2, {"eksiler": "Deneme", "medya": {str(k1["id"]): True, str(k2["id"]): True, "99999": True, "yok": False}})
+    bekle("olmayan fotograf atlanir, kapak yine tek kalir", s == 200 and gorunen() == {k2["id"], ke["id"]} and mekan(n2)["eksiler"] == "Deneme", v)
+    s, v = arif("PUT", "/api/admin/places/%d" % no, {"medya": {str(ke["id"]): False}})
+    bekle("baska mekanin fotografina dokunulmaz", s == 200 and gorunen() == {k2["id"], ke["id"]})
+    s, v = arif("PUT", "/api/admin/media/%d" % ke["id"], {"secili": False})
+    bekle("isaretin baska yolu yok", s == 404 and gorunen() == {k2["id"], ke["id"]}, v)
+    arif("PUT", "/api/admin/places/%d" % n2, {"eksiler": iki["eksiler"]})
 
     # ikinci misafir: dolu alanlar önerilmez, iki misafirin ortalaması alınır
     vk, vm = koy(veli, "kapak", 71), koy(veli, "menu", 72)
     x = gonderilen(veli, 90, yorum="Veli yazdı.", artilar="Köfte")
     bekle("dolu alan onerilmez", {m["id"] for m in x["media"] if m["secili"]} == {vm["id"]} and x["sonuc"] == 75.0, x)
-    bekle("bekleyenin fotografi secilemez", sec(arif, vk, True) == 409 and vk["id"] not in {m["id"] for m in mekan(n2)["media"]})
+    bekle("bekleyenin fotografi secilemez", sec(arif, vk, True) == 200 and gorunen() == {k2["id"], ke["id"]} and vk["id"] not in {m["id"] for m in mekan(n2)["media"]})
     bekle("onaysiz misafir ortalamaya girmez", acik()["total"] == 60.0)
     s, v = yayinla(x, dosyalar=[], yazi=False)
     q = acik()
@@ -292,16 +301,17 @@ try:
     ugur("PUT", "/api/admin/places/%d" % n2, {"tadim": {k: 8 for k in tam}})
     bekle("iki ekip iki misafir", acik()["total"] == 79.5, acik()["total"])
 
-    # kapak gidince: önce ekibinki gelir, misafirin bırakılmış fotoğrafı kendiliğinden çıkmaz
+    # hiçbir fotoğraf kendiliğinden siteye çıkmaz: ne yüklenince ne de sitedeki kapak gidince
+    once = acik()
     e1, e2 = koy(arif, "kapak", 81), koy(ugur, "kapak", 82)
-    bekle("ekibin son kapagi", acik()["cover"]["url"] == e2["url"] and [m["ad"] for m in mekan(n2)["media"] if m["slot"] == "kapak"][:2] == ["Uğur D", "Arif D"])
-    sec(arif, vk, True)
-    ugur("PUT", "/api/admin/puan/%d" % x["id"], {"dahil": False})
-    bekle("yayindan kalkan kapagin yerine ekibinki", acik()["cover"]["url"] == e2["url"], acik()["cover"])
-    arif("DELETE", "/api/admin/media/%d" % e2["id"])
-    bekle("silinen kapagin yerine onceki", acik()["cover"]["url"] == e1["url"])
+    bekle("ekibinki de kaydedilmeden cikmaz", acik() == once and once["cover"]["url"] == vk["url"] and [m["ad"] for m in mekan(n2)["media"] if m["slot"] == "kapak"][:2] == ["Uğur D", "Arif D"])
     arif("DELETE", "/api/admin/media/%d" % e1["id"])
-    bekle("misafirin birakilmis kapagi cikmaz", acik()["cover"] is None and len([m for m in mekan(n2)["media"] if m["slot"] == "kapak"]) == 2)
+    bekle("kaydedilmemis fotografi silmek siteyi degistirmez", acik() == once and ata("GET", e1["url"])[0] == 404)
+    ugur("PUT", "/api/admin/puan/%d" % x["id"], {"dahil": False})
+    bekle("yayindan kalkan kapagin yeri bos kalir", acik()["cover"] is None and mekan(n2)["missing"] == ["kapak"], acik()["cover"])
+    bekle("kaydedilince cikar", sec(ugur, e2, True) == 200 and acik()["cover"]["url"] == e2["url"])
+    arif("DELETE", "/api/admin/media/%d" % e2["id"])
+    bekle("silinen kapagin yerine kendiliginden bir sey cikmaz", acik()["cover"] is None and len([m for m in mekan(n2)["media"] if m["slot"] == "kapak"]) == 2)
     for x in [x for x in gelen() if x["place_id"] == n2]:
         arif("DELETE", "/api/admin/puan/%d" % x["id"])
     arif("PUT", "/api/admin/places/%d" % n2, {"tadim": None})
