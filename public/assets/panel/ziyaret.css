@@ -99,9 +99,6 @@
   flex-wrap: wrap;
   align-items: center;
 }
-.vz-kicker .ad-kind {
-  margin: 0;
-}
 .vz-h {
   font-size: var(--y-p-ziyaret-baslik);
   line-height: 1.22;
@@ -122,7 +119,6 @@
   box-shadow: var(--kart);
 }
 .vz-phone {
-  position: relative;
   display: grid;
   place-content: center;
   justify-items: center;
@@ -133,32 +129,10 @@
   background: var(--mavi);
   color: var(--sut);
 }
-.vz-phone.is-video {
-  aspect-ratio: 9 / 16;
-}
 .vz-phone em {
   font-style: normal;
   font-size: var(--y-p-ziyaret-telefon);
   font-weight: 600;
-}
-.vz-rec {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  display: none;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #ff6a4d;
-  animation: vz-blink 1.2s steps(2) infinite;
-}
-.vz-phone.is-video .vz-rec {
-  display: block;
-}
-@keyframes vz-blink {
-  50% {
-    opacity: 0.2;
-  }
 }
 .vz-actions {
   display: grid;
@@ -169,6 +143,16 @@
   --yan: 12px;
   font-size: min(var(--y-4), 4.4vw);
 }
+@media (max-width: 360px) {
+  .vz-actions {
+    grid-template-columns: auto auto;
+  }
+  .vz-actions .dugme {
+    --yan: 8px;
+    gap: 6px;
+    font-size: 4.1vw;
+  }
+}
 .vz-preview {
   padding: 10px;
   border-radius: var(--pencere);
@@ -176,8 +160,7 @@
   box-shadow: var(--kart);
   overflow: hidden;
 }
-.vz-preview img,
-.vz-preview video {
+.vz-preview img {
   display: block;
   width: 100%;
   max-height: 46vh;
@@ -200,7 +183,16 @@
   color: var(--kirmizi);
 }
 .vz-thumbs {
+  display: grid;
   grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 8px;
+}
+.vz-thumbs img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r);
+  object-fit: cover;
+  background: var(--duman-2);
 }
 .vz-foot {
   position: sticky;

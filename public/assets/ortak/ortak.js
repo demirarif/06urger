@@ -44,13 +44,22 @@
     });
     return Math.floor((t + 5000) / 10000) / 10;
   }
-  // tek haneli notların ortalaması, dört haneli
-  function notOrtalama(v) {
-    var t = 0;
-    v.forEach(function (n) {
-      t += tamKat(n, 10);
+  // bir kişinin ortalamadaki ağırlığı, [ekipten birinin, bir misafirin]; kural sunucudaki agirlik() içinde yazar
+  function agirlik(ekip, misafir) {
+    if (!ekip || !misafir) return [1, 1];
+    return 3 * ekip >= 2 * misafir ? [3, 2] : [misafir, ekip];
+  }
+  // tek haneli notların ağırlıklı ortalaması, dört haneli; ekibin ve misafirlerin notları ayrı listelerde gelir
+  function notOrtalama(ekip, misafir) {
+    var a = agirlik(ekip.length, misafir.length),
+      n = a[0] * ekip.length + a[1] * misafir.length,
+      t = 0;
+    [ekip, misafir].forEach(function (l, i) {
+      l.forEach(function (x) {
+        t += tamKat(x, 10) * a[i];
+      });
     });
-    return Math.floor((t * 2000 + v.length) / (2 * v.length)) / 10000;
+    return Math.floor((t * 2000 + n) / (2 * n)) / 10000;
   }
   /* sayıya iyelik eki: 14’ü, 6’sı, 20’si, 90’ı */
   function ekli(n) {
@@ -221,6 +230,7 @@
     tam: tam,
     ekli: ekli,
     tadimToplam: tadimToplam,
+    agirlik: agirlik,
     notOrtalama: notOrtalama,
     AYLAR: AYLAR,
     tarih: tarih,

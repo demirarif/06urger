@@ -8,7 +8,7 @@
    Detay.ac(slug), Detay.kapat(), Detay.yolIsle()   aç, kapat, adresteki mekanı aç
    Pencerenin içindekiler detay-ic.js'te yazılır.
    @verir Detay
-   @gerek ortak/ortak ortak/veri paylas/ac liste/detay-ic */
+   @gerek ortak/ortak ortak/veri ortak/buyut paylas/ac liste/detay-ic */
 (function () {
   'use strict';
   var $ = Ortak.id,
@@ -53,6 +53,11 @@
     }
     $('d-kapat').addEventListener('click', function () {
       cik();
+    });
+    Array.prototype.forEach.call(c.querySelectorAll('[data-foto]'), function (b) {
+      b.addEventListener('click', function () {
+        Buyut(DetayIc.fotolar(p), Number(b.getAttribute('data-foto')));
+      });
     });
     $('d-paylas').addEventListener('click', function () {
       var bitti = Ortak.mesgul(this, 'Hazırlanıyor');
@@ -173,11 +178,6 @@
     c.classList.remove('acik');
     $('golge').classList.remove('acik');
     $('sayfa').inert = false;
-    Array.prototype.forEach.call(c.querySelectorAll('video'), function (v) {
-      try {
-        v.pause();
-      } catch (e) {}
-    });
     kapanma = setTimeout(function () {
       c.hidden = true;
       $('golge').hidden = true;
@@ -246,7 +246,7 @@
     if (D) yolIsle();
   }); // geri tuşu açık paylaşım ekranını da kapatır
   document.addEventListener('keydown', function (e) {
-    if (!acik || document.querySelector('.st-root')) return; // stüdyo açıkken tuşlar onundur
+    if (!acik || document.querySelector('.st-root, dialog[open]')) return; // stüdyo ya da büyük fotoğraf açıkken tuşlar onundur
     if (e.key === 'Escape') {
       e.preventDefault();
       cik();
@@ -254,7 +254,7 @@
     }
     if (e.key !== 'Tab') return;
     var c = $('detay'),
-      f = Array.prototype.filter.call(c.querySelectorAll('a[href], button, video[controls]'), function (x) {
+      f = Array.prototype.filter.call(c.querySelectorAll('a[href], button'), function (x) {
         return x.offsetParent !== null;
       }),
       i = f.indexOf(document.activeElement);

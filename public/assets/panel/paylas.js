@@ -7,7 +7,7 @@
     $ = P.$,
     main = P.main;
 
-  /* Görseller açık sitedeki veriyle çizilir: alanlar tek tek sayılır, kişilerin notu ve adı buraya girmez */
+  /* Görseller açık sitedeki veriyle çizilir: alanlar tek tek sayılır, kişilerin notu ve adı buraya girmez. Sitede seçilmemiş fotoğraflar da gelir, gönderiye onlar da konabilir */
   var ACIK = [
     'id',
     'slug',
@@ -27,7 +27,6 @@
     'total',
     'rank',
     'cover',
-    'media',
     'google',
     'instagram',
     'logo',
@@ -45,6 +44,9 @@
         var o = {};
         ACIK.forEach(function (k) {
           if (p[k] !== undefined) o[k] = p[k];
+        });
+        o.media = p.media.map(function (m) {
+          return { slot_label: m.slot_label, url: m.url, kucuk: m.kucuk };
         });
         o.tadim = p.kaynak === 'tadim' && p.ortalama ? p.ortalama : null;
         return Object.assign(o, p.yayin); // yorum, artılar ve eksiler sitedeki gibi: ekibin yazdığı, ardından onaylanan misafirlerinki

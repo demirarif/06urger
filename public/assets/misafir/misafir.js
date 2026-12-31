@@ -1,4 +1,4 @@
-/* 06urger misafir sayfası: giriş, mekan seçimi, değerlendirme (dosyalar, notlar, yazılar), onaya gönderme. Kriterler, oranlar ve çekim alanları API'den gelir.
+/* 06urger misafir sayfası: giriş, mekan seçimi, değerlendirme (fotoğraflar, notlar, yazılar), onaya gönderme. Kriterler, oranlar ve çekim alanları API'den gelir.
    Değerlendirme panelde onaylanınca yayınlanır; yayındayken burada yalnızca okunur.
    @gerek ortak/brand ortak/ortak ortak/veri ortak/yuzluk panel/sor misafir/dosya */
 (function () {
@@ -514,7 +514,7 @@
     yaz();
     odak('h1');
 
-    /* gönderme: önce notlar, sonra yüklemeler, sonra eksik dosyalar sorulur */
+    /* gönderme: önce notlar, sonra yüklemeler, sonra eksik fotoğraflar sorulur */
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       if (dug.disabled) return;
@@ -545,14 +545,14 @@
         bitti();
         dug.disabled = false;
         if (Dosya.kalan(p.id)) {
-          hata.textContent = 'Yüklenemeyen dosya var.';
+          hata.textContent = 'Yüklenemeyen fotoğraf var.';
           $('.ms-karolar .is-hata', f).focus();
           return;
         }
         var ek = Dosya.eksik(p);
         if (!ek.length) return yolla();
         Sor({
-          baslik: ek.length + ' dosya eksik.',
+          baslik: ek.length + ' fotoğraf eksik.',
           yazi:
             ek
               .map(function (a) {
@@ -623,7 +623,7 @@
           ? '<ul class="ms-resimler">' +
             b.media
               .map(function (m) {
-                return '<li title="' + esc(m.slot_label) + '">' + Dosya.goruntu(m.kind, Dosya.adresi(m)) + '</li>';
+                return '<li title="' + esc(m.slot_label) + '">' + Dosya.resim(Dosya.adresi(m)) + '</li>';
               })
               .join('') +
             '</ul>'

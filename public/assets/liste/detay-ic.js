@@ -1,5 +1,6 @@
 /* Mekan detayı penceresinin içi: başlık, puan, katman katman burger, tek tek puanlar, artılar ve eksiler, Google, şubeler, galeri.
-   DetayIc.yaz(D, p)   HTML döner; pencerenin açılıp kapanması detay.js'te. Verisi olmayan bölüm yazılmaz.
+   DetayIc.yaz(D, p)     HTML döner; pencerenin açılıp kapanması detay.js'te. Verisi olmayan bölüm yazılmaz.
+   DetayIc.fotolar(p)    mekanın fotoğrafları; data-foto="sırası" taşıyan düğme o fotoğrafı büyütür
    @verir DetayIc
    @gerek ortak/ust ortak/ortak ortak/veri */
 (function () {
@@ -45,8 +46,17 @@
       '</small></b></div></div>'
     );
   }
+  function fotolar(p) {
+    return (p.media || []).filter(function (m) {
+      return guvenli(m.url);
+    });
+  }
   function yaz(D, p) {
     var tadildi = Veri.tadildi(D, p),
+      med = fotolar(p),
+      kapak = med.findIndex(function (m) {
+        return p.cover && m.url === p.cover.url;
+      }),
       sirali = ['hacim', 'denge', 'ozgunluk', 'et', 'liste', 'memnuniyet'],
       kr = Veri.dilimler(D, p).sort(function (a, b) {
         return sirali.indexOf(a.k) - sirali.indexOf(b.k);
@@ -106,8 +116,17 @@
       (p.smash ? '<p class="d-adres">Menüsünde smash burger var.</p>' : '') +
       (p.adres ? '<p class="d-adres">' + esc(p.adres) + '</p>' : '') +
       (p.ziyaret_tarihi ? '<p class="d-adres">Ziyaret: ' + esc(tarih(p.ziyaret_tarihi)) + '</p>' : '') +
-      (p.cover && p.cover.kind === 'photo' && guvenli(p.cover.url)
-        ? '<img class="d-kapak" src="' + esc(p.cover.url) + '" alt="' + esc(p.name) + '">'
+      // kapak bütünüyle görünür; yanında yer kalırsa orayı aynı fotoğrafın bulanık hali doldurur
+      (kapak >= 0
+        ? '<button type="button" class="d-kapak" data-foto="' +
+          kapak +
+          '" style="--foto:url(' +
+          esc(p.cover.kucuk) +
+          ')" aria-label="Kapak fotoğrafını büyüt"><img src="' +
+          esc(p.cover.kucuk) +
+          '" alt="' +
+          esc(p.name) +
+          '"></button>'
         : '') +
       '<div class="d-burger">' +
       kr
@@ -241,25 +260,23 @@
           })
           .join('') +
         '</ul></section>';
-    var med = (p.media || []).filter(function (m) {
-      return guvenli(m.url);
-    });
     if (med.length)
       h +=
-        '<section class="d-blok"><h3>Fotoğraf ve video</h3><div class="d-galeri">' +
+        '<section class="d-blok"><h3>Fotoğraflar</h3><div class="d-galeri">' +
         med
-          .map(function (m) {
+          .map(function (m, i) {
             return (
-              '<figure>' +
-              (m.kind === 'video'
-                ? '<video controls preload="metadata" playsinline src="' + esc(m.url) + '"></video>'
-                : '<img loading="lazy" src="' +
-                  esc(m.url) +
-                  '" alt="' +
-                  esc(p.name + ', ' + (m.slot_label || 'fotoğraf')) +
-                  '">') +
-              (m.slot_label ? '<figcaption>' + esc(m.slot_label) + '</figcaption>' : '') +
-              '</figure>'
+              '<figure><button type="button" data-foto="' +
+              i +
+              '" aria-label="' +
+              esc(m.slot_label) +
+              ', büyüt"><img loading="lazy" src="' +
+              esc(m.kucuk) +
+              '" alt="' +
+              esc(p.name + ', ' + m.slot_label) +
+              '"></button><figcaption>' +
+              esc(m.slot_label) +
+              '</figcaption></figure>'
             );
           })
           .join('') +
@@ -273,5 +290,5 @@
     return h + '</div>';
   }
 
-  window.DetayIc = { yaz: yaz };
+  window.DetayIc = { yaz: yaz, fotolar: fotolar };
 })();

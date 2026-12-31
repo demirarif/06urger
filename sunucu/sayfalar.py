@@ -31,7 +31,7 @@ class Sayfalar:
         self.route()
 
     def route(self):
-        self.govde = None
+        self.govde, self.yazilan = None, ()
         try:
             adres = urlsplit(self.path)
             raw_path, sorgu = adres.path, "?" + adres.query if adres.query else ""
@@ -68,7 +68,7 @@ class Sayfalar:
                 full = safe_join(ayar.UPLOADS, path[len("/uploads/"):])
                 if not full:
                     return self.send_plain(404, "Bulunamadı")
-                return self.send_file(full, ranged=True, cache="private, max-age=3600")
+                return self.send_file(full, cache="private, max-age=3600")
             full = safe_join(PUBLIC, path.lstrip("/")) if path.startswith("/") and not path.startswith("//") else None
             if not full or not os.path.isfile(full):
                 return self.send_plain(404, "Bulunamadı") if path.startswith("/assets/") else self.yok()

@@ -4,7 +4,7 @@ Ankara'nın burgercilerini 100 üzerinden puanlayan site: ana sayfa, listeler, h
 
 **Canlı:** https://06urger.com
 
-Bilgisayarda yalnızca Python standart kütüphanesiyle çalışır; kurulum gerekmez (Python 3.11 ve üzeri).
+Bilgisayarda Python'un standart kütüphanesiyle çalışır (Python 3.11 ve üzeri). Yalnızca fotoğraf yüklemek için Pillow gerekir: `pip install pillow`.
 
 ## Bilgisayarda başlatma
 
@@ -30,23 +30,31 @@ Buradaki kopya denemek içindir. Canlı sitenin verisi ayrıdır: burada verilen
 |---|---|---|
 | Arif (sahip) | kullanıcı adı ve şifre | her şey; misafirlerin adını ve kodlarını yalnızca bu hesap görür |
 | Uğur (ekip) | kullanıcı adı ve şifre | mekanları düzenler, kendi notunu verir, misafirlerin değerlendirmesini onaylar |
-| Misafir | kod ve adı | mekanı baştan sona değerlendirir: fotoğraf, video, on kritere not, yorum. Mekanın bilgilerini değiştiremez, başkasınınkini görmez |
+| Misafir | kod ve adı | mekanı baştan sona değerlendirir: fotoğraf, on kritere not, yorum. Mekanın bilgilerini değiştiremez, başkasınınkini görmez |
 
 - İlk şifreyle girince panel açılmadan önce yeni şifre istenir. Şifreler veritabanında yalnızca özet olarak durur.
 - Panelde **Misafirler** bölümü kodları gösterir. Kod eklenir, elle değiştirilir, yenilenir, kapatılır; gönderilmiş değerlendirmesi olmayan kod silinebilir.
-- Misafirin gönderdiği değerlendirme iki hesabın da panelinde **Onay** bölümüne düşer, birinin onayı yeter. Onaylayan yazıları düzeltebilir, dosya silebilir. Onaylanınca notlar ortalamaya girer, fotoğraflar ve yazılar sitede görünür, mekan “Tattık” olur.
+- Misafirin gönderdiği değerlendirme iki hesabın da panelinde **Onay** bölümüne düşer, birinin onayı yeter. Onaylayan sitede görünecek fotoğrafları tek tek seçer, yazıyı düzeltir ya da kapatır; isterse yalnızca puanı yayınlar. Onaylanınca notlar ortalamaya girer, seçilenler sitede görünür, mekan “Tattık” olur.
+- Kapak fotoğrafı tektir, öteki alanlarda birkaç kişinin fotoğrafı yan yana durabilir. Seçim sonradan mekanın düzenleme ekranından değişir; seçilmeyen fotoğraf silinmez, panelde kalır.
 - Yayındaki değerlendirmeyi misafir değiştiremez. “Yayından kaldır” denince yeniden onay bekler; mekanda başka not kalmadıysa AI puanı geri gelir.
-- Misafir bir çekim alanına en çok 5 dosya koyar, tek dosya en çok 200 MB olur. Gönderilmeyen değerlendirme 14 gün dokunulmazsa dosyalarıyla silinir.
+- Misafir bir çekim alanına en çok 5 fotoğraf koyar. Gönderilmeyen değerlendirme 14 gün dokunulmazsa dosyalarıyla silinir.
 - Hesapları ilk kez açmak: `python araclar/hesap/kur.py`. Şifre unutulursa: `python araclar/hesap/kur.py --sifre ugur` (canlı site için aşağıya bak).
 
 ## Bir mekanı ziyaret edince
 
 1. Panelde **Ziyarete başla** ile mekanı seç ya da yeni mekan ekle. Yeni mekan için adı ve Google Haritalar linki gerekir; konum linkten okunur, kaydetmeden önce görünür.
-2. Fotoğraf ve videoları sırayla çek ya da galeriden seç.
+2. Fotoğrafları sırayla çek ya da galeriden seç.
 3. On kritere 0 ile 100 arasında tam sayı not ver, yediğin hamburgerin adını yaz. Her notun kaç puan ettiği yanında yazar.
 4. Yorumunu yaz ve yayınla. Mekanın AI puanı yerine artık sizin puanınız geçerli olur, AI etiketi kalkar, liste yeniden sıralanır.
 
-Birden çok kişi not verdiyse puan, notların ortalamasıdır; onaylanan misafir değerlendirmeleri de buna girer. Boş bırakılan kriter o kişinin hesabına katılmaz.
+Birden çok kişi not verdiyse puan, notların ağırlıklı ortalamasıdır; onaylanan misafir değerlendirmeleri de buna girer. Arif'in ve Uğur'un notu bir misafirinkinin bir buçuk katı sayılır, misafirlerin payı toplamda yarıyı geçmez. Boş bırakılan kriter o kişinin hesabına katılmaz.
+
+| Misafir | Arif ve Uğur birlikteyse | Yalnızca biri varsa | İkisi de yoksa |
+|---|---|---|---|
+| 1 | 37,5 + 37,5 + 25 | 60 + 40 | 100 |
+| 2 | 30 + 30 + 20 + 20 | 50 + 25 + 25 | eşit |
+| 3 | 25 + 25 + üç kez 16,7 | 50 + üç kez 16,7 | eşit |
+| 4 ve üstü | 25 + 25, kalan 50 eşit bölünür | 50, kalan 50 eşit bölünür | eşit |
 
 | Kriter | Puan | | Kriter | Puan |
 |---|---|---|---|---|
@@ -80,7 +88,7 @@ Panelde **Paylaş**: liste, mekan ya da tek hamburger seç; hikaye, gönderi, ka
 
 ## Bilgisayardaki veriler ve yedek
 
-Her şey `data/` klasöründedir: `data/06urger.db` (tek dosyalık SQLite veritabanı: mekanlar, puanlar, hesaplar, misafir kodları, kimin hangi mekana ne verdiği) ve `data/uploads/` (fotoğraf, video). `yedekle.bat` bu klasörün zip kopyasını `yedekler/` içine alır. `data/` silinirse site Aralık 2026 verisiyle yeniden kurulur; hesaplar, notlar ve yüklenen dosyalar geri gelmez.
+Her şey `data/` klasöründedir: `data/06urger.db` (tek dosyalık SQLite veritabanı: mekanlar, puanlar, hesaplar, misafir kodları, kimin hangi mekana ne verdiği) ve `data/uploads/` (fotoğraflar). `yedekle.bat` bu klasörün zip kopyasını `yedekler/` içine alır. `data/` silinirse site Aralık 2026 verisiyle yeniden kurulur; hesaplar, notlar ve yüklenen dosyalar geri gelmez.
 
 ## Dosyalar
 
@@ -107,8 +115,8 @@ Sitenin çalışması ve yayınlanması için Node gerekmez, derleme adımı yok
 ## Canlı site (Vercel)
 
 - `main` dalına gönderilen her değişiklik bir iki dakikada kendiliğinden yayına girer. Göndermeden önce `python araclar/yayin/gonder.py` bakılacakları tek tek denetler ve hiçbir şey göndermez; gönderme yalnızca `--gonder` ile olur.
-- Sayfalar Vercel'den, `/api/...` istekleri aynı yerdeki Python işlevinden gelir. Veritabanı Neon'da, fotoğraf ve videolar Vercel Blob'da durur; yayına almak bunlara dokunmaz. Sitedeki liste Vercel'in sakladığı son kopyadan hemen gelir; panelde kaydedilen değişiklik birkaç saniye içinde sitede görünür.
-- **Yedek:** `vercel env run -e production -- python araclar/yayin/veri.py indir` canlı veritabanını `yedekler/canli-<tarih>.db` olarak indirir. Fotoğraf ve videolar Vercel Blob'da kalır. Neon'da ayrıca son 100 kayıt ve son 60 günün birer kopyası durur.
+- Sayfalar Vercel'den, `/api/...` istekleri aynı yerdeki Python işlevinden gelir. Veritabanı Neon'da, fotoğraflar Vercel Blob'da durur; yayına almak bunlara dokunmaz. Sitedeki liste Vercel'in sakladığı son kopyadan hemen gelir; panelde kaydedilen değişiklik birkaç saniye içinde sitede görünür.
+- **Yedek:** `vercel env run -e production -- python araclar/yayin/veri.py indir` canlı veritabanını `yedekler/canli-<tarih>.db` olarak indirir. Fotoğraflar Vercel Blob'da kalır. Neon'da ayrıca son 100 kayıt ve son 60 günün birer kopyası durur.
 - **Şifre unutulursa:** `vercel env run -e production -- python araclar/hesap/kur.py --sifre ugur`
 - Bu komutlar için `pip install -r requirements.txt` ve `vercel login` gerekir. Bağlantı bilgileri Vercel'in ortam değişkenlerindedir (`DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `BLOB_READ_WRITE_TOKEN`, `ALAN`); hiçbir dosyaya yazılmaz.
-- Ücretsiz planların yer sınırı vardır (fotoğraf ve videoların toplamı 1 GB); dolarsa eski büyük videoları panelden silmek yeter. Tek dosya en çok 600 MB olabilir.
+- Yüklenen fotoğraf kendiliğinden WebP olur ve iki boyda saklanır (en çok 2000 ve 1200 piksel), aslı saklanmaz; ikisi birlikte 0,4 MB kadardır. Ücretsiz deponun yeri 1 GB'tır (2.000 fotoğraftan fazlası sığar), bir ayda 1.000 kadar fotoğraf yüklenebilir.

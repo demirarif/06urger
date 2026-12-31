@@ -9,7 +9,7 @@ from .veritabani import WRITE_LOCK
 
 
 class MisafirApi:
-    """/api/misafir/...: misafirin girişi, değerlendirmesi ve dosyaları. Mekanın bilgilerine buradan dokunulmaz."""
+    """/api/misafir/...: misafirin girişi, değerlendirmesi ve fotoğrafları. Mekanın bilgilerine buradan dokunulmaz."""
 
     def misafir_api(self, con, m, sub):
         g = self.current_guest(con)
@@ -52,12 +52,8 @@ class MisafirApi:
                 con.commit()
             return self.send_json(200, {"benim": self.benim(con, pid, g)})
 
-        # dosyalar panelle aynı yoldan yüklenir (medya.py): önce adres, sonra ya depoya ya buraya, sonunda tamam
-        if len(sub) in (4, 5) and sub[0] == "places" and sub[1].isdigit() and sub[2] == "media":
-            if m == "PUT" and len(sub) == 4:
-                return self.upload(con, int(sub[1]), sub[3], g)
-            if m == "POST" and sub[4:] in (["adres"], ["tamam"]):
-                return self.depo_yuklemesi(con, sub, g)
+        if m == "PUT" and len(sub) == 4 and sub[0] == "places" and sub[1].isdigit() and sub[2] == "media":  # fotoğraf; panelle aynı yol (medya.py)
+            return self.upload(con, int(sub[1]), sub[3], g=g)
 
         if m == "DELETE" and len(sub) == 2 and sub[0] == "media" and sub[1].isdigit():
             self.read_json()
@@ -67,10 +63,10 @@ class MisafirApi:
                 if not d:
                     raise ApiError(404, "Dosya bulunamadı.")
                 r = acik_kayit(con, d["place_id"], g)
-                self.medya_sil(con, d)
+                yollar = self.medya_sil(con, d)
                 dosya_gitsin(con, r)
                 con.commit()
-            self.dosyalari_sil([d["path"]])
+            self.dosyalari_sil(yollar)
             return self.send_json(200, {"benim": self.benim(con, d["place_id"], g)})
 
         raise ApiError(404, "Böyle bir adres yok.")

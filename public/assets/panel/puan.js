@@ -31,7 +31,7 @@
   function notVar(d) {
     return bosNot(d) < S.ov.tadim.length;
   }
-  /* Sitedeki puan: ortalamaya katılan notlar ile ekrandaki kendi notumun kriter kriter ortalaması. Boş bırakan o kriterin hesabına girmez. */
+  /* Sitedeki puan: ortalamaya katılan notlar ile ekrandaki kendi notumun kriter kriter ağırlıklı ortalaması. Boş bırakan o kriterin hesabına girmez. */
   function ortalama(d) {
     var p = d.id ? place(d.id) : null,
       out = {};
@@ -39,19 +39,20 @@
       .filter(function (x) {
         return x.dahil && !x.ben;
       })
-      .map(function (x) {
-        return x.notlar || {};
-      })
-      .concat([d.tadim]);
+      .concat([{ tur: 'ekip', notlar: d.tadim }]);
     S.ov.tadim.forEach(function (c) {
-      var v = hepsi
-        .map(function (n) {
-          return n[c.key];
-        })
-        .filter(function (n) {
-          return n != null;
-        });
-      if (v.length) out[c.key] = Ortak.notOrtalama(v);
+      function notu(tur) {
+        return hepsi
+          .filter(function (x) {
+            return x.tur === tur && x.notlar[c.key] != null;
+          })
+          .map(function (x) {
+            return x.notlar[c.key];
+          });
+      }
+      var e = notu('ekip'),
+        m = notu('misafir');
+      if (e.length + m.length) out[c.key] = Ortak.notOrtalama(e, m);
     });
     return out;
   }
@@ -211,9 +212,18 @@
       '</span></p></div>'
     );
   }
-  /* Bu mekana not verenler; misafirin adını sunucu yalnızca sahibe gönderir */
+  /* Bu mekana not verenler, her birinin ortalamadaki payıyla; misafirin adını sunucu yalnızca sahibe gönderir */
   function verenler(p) {
-    var l = (p && p.puanlar) || [];
+    var l = (p && p.puanlar) || [],
+      n = { ekip: 0, misafir: 0 };
+    l.forEach(function (x) {
+      if (x.dahil) n[x.tur]++;
+    });
+    var a = Ortak.agirlik(n.ekip, n.misafir),
+      hepsi = a[0] * n.ekip + a[1] * n.misafir;
+    function pay(x) {
+      return ' %' + Ortak.kisa((100 * a[x.tur === 'ekip' ? 0 : 1]) / hepsi);
+    }
     return (
       '<h3 class="ad-altbaslik">Not verenler</h3>' +
       (l.length
@@ -231,7 +241,7 @@
                 '</span><div class="ad-chips">' +
                 (misafir && x.ad !== 'Misafir' ? '<span class="ad-chip">Misafir</span>' : '') +
                 (x.dahil
-                  ? '<span class="ad-chip ad-chip--ok">Ortalamada</span>'
+                  ? '<span class="ad-chip ad-chip--ok">Ortalamada' + pay(x) + '</span>'
                   : '<span class="ad-chip">' + (misafir ? 'Onay bekliyor' : 'Ortalamaya girmiyor') + '</span>') +
                 '</div></div><span class="ad-total">' +
                 fmt(x.puan) +

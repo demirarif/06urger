@@ -1,5 +1,5 @@
-/* Panelde fotoğraf ve video: küçültme, yükleme, sıraya dizme, silme.
-   @gerek panel/cekirdek panel/sor ortak/ortak ortak/yukle */
+/* Panelde fotoğraflar: yükleme, silme, sitede görünecekleri seçme, büyütme. Fotoğraf kartını (foto) Onay ekranı da kullanır.
+   @gerek panel/cekirdek panel/sor ortak/ortak ortak/yukle ortak/buyut */
 (function () {
   'use strict';
   var P = Panel,
@@ -15,79 +15,123 @@
     slotsOrdered = P.slotsOrdered,
     slot = P.slot,
     placeMedia = P.placeMedia,
-    KABUL = Yukle.KABUL;
+    ik = Ortak.ik;
+  var KAPAK = 'kapak'; // sitede tek fotoğraf gösterilen alan, sunucudaki eşi sunucu/degerlendirme.py
 
+  /* fotoğraf sitede görünsün mü */
+  function isaret(m, secili) {
+    return (
+      '<button type="button" class="ft-sec" data-sec="' +
+      m.id +
+      '" aria-pressed="' +
+      secili +
+      '" aria-label="Sitede göster" title="Sitede göster">' +
+      ik('onay', 'k') +
+      '</button>'
+    );
+  }
+  /* seçilebilen fotoğraf: resme basınca büyür, köşesinde işareti durur. alt: resmin altındaki yazı */
+  function foto(m, secili, alt) {
+    return (
+      '<li class="ft"><button type="button" class="ft-resim" data-buyut="' +
+      m.id +
+      '" aria-label="' +
+      esc(m.slot_label) +
+      ', büyüt"><img src="' +
+      esc(m.kucuk) +
+      '" alt="" loading="lazy"></button>' +
+      isaret(m, secili) +
+      '<div><span>' +
+      esc(alt) +
+      '</span><button type="button" class="ft-sil" data-fsil="' +
+      m.id +
+      '" aria-label="Fotoğrafı sil" title="Fotoğrafı sil">' +
+      ik('sil', 'k') +
+      '</button></div></li>'
+    );
+  }
+  function sorSil() {
+    return Sor({ baslik: 'Bu fotoğraf silinsin mi?', evet: 'Fotoğrafı sil', sil: true }).then(function (c) {
+      return c === 'evet';
+    });
+  }
+
+  /* bir alanın mekana yüklenmiş bütün fotoğrafları: ekibinkiler ve yayındaki misafirlerinkiler */
+  function alandakiler(p, key) {
+    return p.media.filter(function (m) {
+      return m.slot === key;
+    });
+  }
+  function alanKarti(p, s) {
+    var l = alandakiler(p, s.key);
+    return (
+      '<div class="ad-media" data-slot="' +
+      s.key +
+      '"><div class="ad-mediahead"><h3>' +
+      esc(s.label) +
+      '</h3>' +
+      (placeMedia(p, s.key).length
+        ? '<span class="ad-badge ad-badge--ok">Tamam</span>'
+        : s.required
+          ? '<span class="ad-badge ad-badge--eksik">Eksik</span>'
+          : '<span class="ad-badge">İsteğe bağlı</span>') +
+      '</div>' +
+      (l.length
+        ? '<ul class="ft-dizi">' +
+          l
+            .map(function (m) {
+              return foto(m, m.secili, m.ad);
+            })
+            .join('') +
+          '</ul>'
+        : '') +
+      '<label class="ad-drop">' +
+      ik('kamera', 'bb') +
+      '<input type="file" hidden accept="' +
+      Yukle.KABUL +
+      '"><span>Fotoğraf seç</span></label><div class="ad-prog" hidden><i></i></div></div>'
+    );
+  }
   function mediaCards(p) {
     return slotsOrdered()
       .map(function (s) {
-        var files = placeMedia(p, s.key);
-        var ok = files.length > 0;
-        return (
-          '<div class="ad-media" data-slot="' +
-          s.key +
-          '"><div class="ad-mediahead"><h3>' +
-          esc(s.label) +
-          '</h3>' +
-          (ok
-            ? '<span class="ad-badge ad-badge--ok">Tamam</span>'
-            : s.required
-              ? '<span class="ad-badge ad-badge--eksik">Eksik</span>'
-              : '<span class="ad-badge">İsteğe bağlı</span>') +
-          '</div>' +
-          '<label class="ad-drop" data-drop="' +
-          s.key +
-          '">' +
-          Ortak.ik(s.kind === 'video' ? 'video' : 'kamera', 'bb') +
-          '<input type="file" hidden accept="' +
-          KABUL[s.kind] +
-          '" data-up="' +
-          s.key +
-          '">' +
-          '<span>' +
-          (s.kind === 'video' ? 'Video' : 'Fotoğraf') +
-          ' seç</span></label>' +
-          '<div class="ad-prog" hidden><i></i></div>' +
-          '<div class="ad-thumbs">' +
-          files
-            .map(function (m) {
-              return (
-                '<figure class="ad-thumb">' +
-                (m.kind === 'video'
-                  ? '<video src="' + esc(m.url) + '" preload="metadata" muted playsinline controls></video>'
-                  : '<img src="' + esc(m.url) + '" alt="' + esc(s.label) + '" loading="lazy">') +
-                '<button type="button" data-mdel="' +
-                m.id +
-                '" aria-label="Dosyayı sil" title="Dosyayı sil">' +
-                Ortak.ik('sil') +
-                '</button></figure>'
-              );
-            })
-            .join('') +
-          '</div></div>'
-        );
+        return alanKarti(p, s);
       })
       .join('');
   }
 
-  /* söz döner; yüklenen dosya { media } içindedir */
+  /* söz döner; yüklenen fotoğraf { media } içindedir */
   function upload(placeId, s, file, onProgress) {
     return Yukle({
       yer: '/api/admin/places/' + placeId + '/media/' + encodeURIComponent(s.key),
-      tur: s.kind,
       dosya: file,
-      api: api,
-      enCok: 600,
       ilerle: onProgress,
       kapandi: function () {
         S.user = null;
         P.renderAuth('login');
       }
-    }).soz;
+    }).soz.then(function (r) {
+      P.siteyiTazele();
+      return r;
+    });
   }
-  function bindMedia(root, p) {
-    function go(key, file, card) {
+  /* kok: düzenleme ekranında alan kartlarının kutusu. Her işten sonra yalnızca o alanın kartı yeniden yazılır, ötekilerde süren yükleme görünür kalır */
+  function bindMedia(kok, p) {
+    function karti(key) {
+      return $('[data-slot="' + key + '"]', kok);
+    }
+    function alani(e) {
+      return e.target.closest('[data-slot]').getAttribute('data-slot');
+    }
+    function yenile(key) {
+      return loadOverview().then(function () {
+        p = place(p.id);
+        if (p && kok.isConnected) karti(key).outerHTML = alanKarti(p, slot(key));
+      });
+    }
+    function yukle(key, file) {
       if (!file) return;
-      var bar = $('.ad-prog', card),
+      var bar = $('.ad-prog', karti(key)),
         fill = $('i', bar);
       bar.hidden = false;
       fill.style.width = '2%';
@@ -96,71 +140,96 @@
       })
         .then(function () {
           toast('Yüklendi: ' + slot(key).label, 'ok');
-          return loadOverview();
-        })
-        .then(function () {
-          var np = place(p.id);
-          if (np && $('#media')) {
-            $('#media').innerHTML = mediaCards(np);
-            bindMedia(root, np);
-          }
+          return yenile(key);
         })
         .catch(function (e) {
           bar.hidden = true;
           fail(e);
         });
     }
-    $$('[data-up]', root).forEach(function (i) {
-      i.addEventListener('change', function () {
-        go(i.getAttribute('data-up'), i.files[0], i.closest('.ad-media'));
-        i.value = '';
-      });
-    });
-    $$('[data-drop]', root).forEach(function (z) {
-      ['dragenter', 'dragover'].forEach(function (ev) {
-        z.addEventListener(ev, function (e) {
-          e.preventDefault();
-          z.classList.add('is-over');
+    function sec(key, b) {
+      var no = b.getAttribute('data-sec'),
+        secili = b.getAttribute('aria-pressed') !== 'true';
+      // yanıt beklenmez; kaydedilemezse yenile() eski haline döndürür
+      if (secili && key === KAPAK)
+        $$('[data-sec]', karti(key)).forEach(function (x) {
+          x.setAttribute('aria-pressed', 'false');
         });
-      });
-      ['dragleave', 'drop'].forEach(function (ev) {
-        z.addEventListener(ev, function (e) {
-          e.preventDefault();
-          z.classList.remove('is-over');
-        });
-      });
-      z.addEventListener('drop', function (e) {
-        go(z.getAttribute('data-drop'), e.dataTransfer.files[0], z.closest('.ad-media'));
-      });
-    });
-    $$('[data-mdel]', root).forEach(function (b) {
-      b.addEventListener('click', function () {
-        Sor({
-          baslik: 'Bu dosya silinsin mi?',
-          evet: 'Dosyayı sil',
-          sil: true
-        }).then(function (c) {
-          if (c === 'evet') sil(b.getAttribute('data-mdel'));
-        });
-      });
-    });
-    function sil(no) {
-      api('DELETE', '/api/admin/media/' + no)
-        .then(loadOverview)
+      b.setAttribute('aria-pressed', String(secili));
+      b.disabled = true;
+      api('PUT', '/api/admin/media/' + no, { secili: secili })
+        .catch(fail)
         .then(function () {
-          var np = place(p.id);
-          if (np && $('#media')) {
-            $('#media').innerHTML = mediaCards(np);
-            bindMedia(root, np);
-          }
-          toast('Dosya silindi.', 'ok');
+          return yenile(key);
+        })
+        .then(function () {
+          var yeni = $('[data-sec="' + no + '"]', kok);
+          if (yeni) yeni.focus({ preventScroll: true });
         })
         .catch(fail);
     }
+    function sil(key, no) {
+      sorSil().then(function (evet) {
+        if (!evet) return;
+        api('DELETE', '/api/admin/media/' + no)
+          .then(function () {
+            return yenile(key);
+          })
+          .then(function () {
+            toast('Fotoğraf silindi.', 'ok');
+          })
+          .catch(fail);
+      });
+    }
+    kok.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      if (b.hasAttribute('data-sec')) sec(alani(e), b);
+      else if (b.hasAttribute('data-fsil')) sil(alani(e), b.getAttribute('data-fsil'));
+      else if (b.hasAttribute('data-buyut')) buyut(alandakiler(p, alani(e)), b.getAttribute('data-buyut'));
+    });
+    kok.addEventListener('change', function (e) {
+      yukle(alani(e), e.target.files[0]);
+      e.target.value = '';
+    });
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(function (ev) {
+      kok.addEventListener(ev, function (e) {
+        var z = e.target.closest('.ad-drop');
+        if (!z) return;
+        e.preventDefault();
+        z.classList.toggle('is-over', ev === 'dragenter' || ev === 'dragover');
+        if (ev === 'drop') yukle(alani(e), e.dataTransfer.files[0]);
+      });
+    });
   }
 
+  /* büyük hali; başlığındaki işaret, altındaki ekranda o fotoğrafın işaretine basar */
+  function buyut(l, no) {
+    Buyut(
+      l,
+      l.findIndex(function (m) {
+        return String(m.id) === no;
+      }),
+      function (m) {
+        function alttaki() {
+          return $('[data-sec="' + m.id + '"]', P.app);
+        }
+        var k = document.createElement('div');
+        k.innerHTML = isaret(m, alttaki().getAttribute('aria-pressed') === 'true');
+        k.firstChild.addEventListener('click', function () {
+          alttaki().click();
+          this.setAttribute('aria-pressed', alttaki().getAttribute('aria-pressed'));
+        });
+        return k.firstChild;
+      }
+    );
+  }
+
+  P.KAPAK = KAPAK;
+  P.foto = foto;
+  P.sorSil = sorSil;
+  P.buyut = buyut;
   P.mediaCards = mediaCards;
   P.bindMedia = bindMedia;
-  P.KABUL = KABUL;
   P.upload = upload;
 })();

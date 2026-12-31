@@ -1,7 +1,7 @@
 /* Panelde mekanın logosu: seçilen resmi sitedeki plakaya yerleştirir, yükler, zeminini seçtirir, kaldırır.
    Kural onaylı logolarınkiyle aynıdır: resim 560 x 320 plakanın ortasında durur (iki katı çizilir), uzatılmaz, kesilmez, yatan hapın yuvarlak uçlarına değmez.
    Kenarındaki boşluk kırpılır. Beyaz zemin saydamlaşır, plakanın kendi rengi görünür; başka tek renk zemin plakayı doldurur. İkisi de kutu gibi durmaz.
-   @gerek panel/cekirdek panel/medya panel/sor ortak/ortak */
+   @gerek panel/cekirdek panel/medya panel/sor ortak/ortak ortak/yukle */
 (function () {
   'use strict';
   var P = Panel,
@@ -14,7 +14,7 @@
   var EN = 560,
     BOY = 320,
     KAT = 2,
-    YUVA = { key: 'logo', kind: 'photo', label: 'Logo' };
+    YUVA = { key: 'logo', label: 'Logo' };
 
   function tuval(w, h) {
     var c = document.createElement('canvas');
@@ -22,7 +22,7 @@
     c.height = h;
     return c;
   }
-  /* sunucu da ilk baytlara bakar (sunucu/medya.py); burada bakılması yüklemeden önce söylemek için */
+  /* sunucu da bakar (sunucu/resim.py); burada bakılması yüklemeden önce söylemek için */
   function tanidik(file) {
     return file
       .slice(0, 12)
@@ -98,7 +98,6 @@
   }
   /* dosyadan plakaya: {blob, url, kendi: resmin kendi zemini kaldı mı} */
   function hazirla(file) {
-    if (file.size > 600 * 1024 * 1024) return Promise.reject(new Error('Dosya 600 MB sınırını aşıyor.'));
     return tanidik(file)
       .then(function (ok) {
         if (!ok) throw new Error('Logo PNG, JPEG ya da WebP olmalı.');
@@ -201,7 +200,7 @@
           ? '<div class="lg-simdi">' + P.plaka(p) + '</div>'
           : '') +
       '<div class="lg-is"><label class="dugme ikincil k"><input type="file" hidden data-logo accept="' +
-      P.KABUL.photo +
+      Yukle.KABUL +
       '">' +
       Ortak.ik('foto') +
       '<span>' +

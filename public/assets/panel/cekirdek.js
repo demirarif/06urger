@@ -140,7 +140,7 @@
     return (
       S.ov.slots.filter(function (s) {
         return s.key === key;
-      })[0] || { key: key, label: key, kind: 'photo', tips: [] }
+      })[0] || { key: key, label: key, tips: [] }
     );
   }
   function missing(p) {
@@ -165,9 +165,10 @@
           '" alt="" width="560" height="320" loading="lazy" decoding="async"></span>'
       : '<span class="pul harf" aria-hidden="true"><b>' + esc(String(p.name || '?').charAt(0)) + '</b></span>';
   }
+  /* alanın sitede görünen fotoğrafları; seçilmeyip panelde duranlar yalnızca düzenleme ekranındadır (panel/medya.js) */
   function placeMedia(p, key) {
     return ((p && p.media) || []).filter(function (m) {
-      return m.slot === key;
+      return m.slot === key && m.secili;
     });
   }
   function norm(s) {
@@ -207,6 +208,7 @@
     place: place,
     toast: toast,
     api: api,
+    siteyiTazele: siteyiTazele,
     fail: fail,
     loadOverview: loadOverview,
     slotsOrdered: slotsOrdered,

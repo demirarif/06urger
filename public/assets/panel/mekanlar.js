@@ -87,7 +87,7 @@
     });
     drawPlaces();
   }
-  /* yedi dosya alanı küçük çubuklar halinde: dolu mavi, zorunlu ve eksik kırmızı çizgi, isteğe bağlı ve eksik soluk */
+  /* fotoğraf alanları küçük çubuklar halinde: dolu mavi, zorunlu ve eksik kırmızı çizgi, isteğe bağlı ve eksik soluk */
   function dosyalar(p) {
     var bos = [],
       var_ = 0,
@@ -99,7 +99,7 @@
           return '<i class="' + (v ? 'is-var' : s.required ? 'is-eksik' : '') + '"></i>';
         })
         .join('');
-    return { html: h, var: var_, not: bos.length ? bos.join(', ') + ' eksik' : 'Zorunlu dosyalar tamam' };
+    return { html: h, var: var_, not: bos.length ? bos.join(', ') + ' eksik' : 'Zorunlu fotoğraflar tamam' };
   }
   function drawPlaces() {
     var q = Ortak.sade(S.filter.q),
@@ -132,7 +132,7 @@
               d.var +
               ' / ' +
               S.ov.slots.length +
-              ' dosya</span></small></span><span class="mk-hal">' +
+              ' foto</span></small></span><span class="mk-hal">' +
               hal +
               '</span><span class="mk-dosya" title="' +
               esc(d.not) +

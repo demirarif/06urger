@@ -6,12 +6,13 @@ import mimetypes
 import os
 import re
 import secrets
+import shutil
 import threading
 import time
 from http.server import BaseHTTPRequestHandler
 
 import bulut
-from .ayar import ALAN, BULUT, MAX_JSON, MISAFIR_GUN, PUBLIC, SESSION_DAYS, UZAK, VEKIL
+from .ayar import ALAN, BULUT, MAX_JSON, MAX_UPLOAD, MISAFIR_GUN, PUBLIC, SESSION_DAYS, UZAK, VEKIL
 from .hesap import hesap
 from .metin import ApiError, anahtar
 
@@ -19,8 +20,7 @@ STATIC_MIME = {
     ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
     ".js": "application/javascript; charset=utf-8", ".json": "application/json; charset=utf-8",
     ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
-    ".webp": "image/webp", ".ico": "image/x-icon", ".woff2": "font/woff2", ".woff": "font/woff",
-    ".ttf": "font/ttf", ".mp4": "video/mp4", ".mov": "video/quicktime", ".webm": "video/webm",
+    ".webp": "image/webp", ".ico": "image/x-icon", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf",
     ".txt": "text/plain; charset=utf-8", ".webmanifest": "application/manifest+json",
 }
 FAILS = {}
@@ -120,7 +120,7 @@ class Istek(BaseHTTPRequestHandler):
         if self.command != "HEAD":
             self.wfile.write(govde)
 
-    def send_file(self, full, ranged=False, cache="no-cache"):
+    def send_file(self, full, cache="no-cache"):
         ext = os.path.splitext(full)[1].lower()
         ctype = STATIC_MIME.get(ext) or mimetypes.guess_type(full)[0] or "application/octet-stream"
         try:
@@ -129,14 +129,14 @@ class Istek(BaseHTTPRequestHandler):
             f = open(full, "rb")
         except OSError:
             return self.send_plain(404, "Bulunamadı")
-        if etag in (self.headers.get("If-None-Match") or "") and not self.headers.get("Range"):
+        if etag in (self.headers.get("If-None-Match") or ""):
             f.close()  # tarayıcıdaki kopya güncel
             self.send_response(304)
             self.send_header("ETag", etag)
             self.send_header("Cache-Control", cache)
             self.end_headers()
             return
-        if ext in SIKISAN and size > 1024 and not ranged and self.gzip_olur():
+        if ext in SIKISAN and size > 1024 and self.gzip_olur():
             f.close()
             data = sikistir(full, etag)
             self.send_response(200)
@@ -152,64 +152,49 @@ class Istek(BaseHTTPRequestHandler):
                 self.wfile.write(data)
             return
         with f:
-            start, end, status = 0, size - 1, 200
-            rng = self.headers.get("Range") if ranged else None
-            if rng:
-                m = re.match(r"^bytes=(\d*)-(\d*)$", rng.strip())
-                if m and (m.group(1) or m.group(2)):
-                    if m.group(1):
-                        start = int(m.group(1))
-                        if m.group(2):
-                            end = min(int(m.group(2)), size - 1)
-                    else:
-                        start = max(0, size - int(m.group(2)))
-                    if start > end or start >= size:
-                        self.send_response(416)
-                        self.send_header("Content-Range", "bytes */%d" % size)
-                        self.send_header("Content-Length", "0")
-                        self.end_headers()
-                        return
-                    status = 206
-            length = end - start + 1 if size else 0
-            self.send_response(status)
+            self.send_response(200)
             self.send_header("Content-Type", ctype)
-            self.send_header("Content-Length", str(length))
+            self.send_header("Content-Length", str(size))
             self.send_header("Cache-Control", cache)
             self.send_header("ETag", etag)
             if ext in SIKISAN:
                 self.send_header("Vary", "Accept-Encoding")
             self.send_header("X-Content-Type-Options", "nosniff")
-            if ranged:
-                self.send_header("Accept-Ranges", "bytes")
-            if status == 206:
-                self.send_header("Content-Range", "bytes %d-%d/%d" % (start, end, size))
             self.end_headers()
             if self.command == "HEAD":
                 return
-            f.seek(start)
-            left = length
             try:
-                while left > 0:
-                    chunk = f.read(min(256 * 1024, left))
-                    if not chunk:
-                        break
-                    self.wfile.write(chunk)
-                    left -= len(chunk)
+                shutil.copyfileobj(f, self.wfile, 256 * 1024)
             except (ConnectionError, OSError):
                 self.close_connection = True
 
     # ---------- istek yardımcıları ----------
-    def read_json(self):
-        try:
-            n = int(self.headers.get("Content-Length") or 0)
-        except ValueError:
-            n = 0
-        if n > MAX_JSON:
-            self.close_connection = True
-            raise ApiError(413, "İstek çok büyük.")
+    def govde_boyu(self):
+        cl = (self.headers.get("Content-Length") or "").strip()
+        return int(cl) if cl.isdigit() else 0
+
+    def govde_oku(self, en_cok, buyukse, kod=None):
+        """İsteğin gövdesi. Bir kez okunur; istek baştan çalışırsa (bulut.Cakisma) aynısı verilir."""
+        n = self.govde_boyu()
+        if n > en_cok:
+            raise ApiError(413, buyukse, kod)
         if self.govde is None:
-            self.govde = self.rfile.read(n) if n > 0 else b""
-        raw = self.govde
+            self.govde = self.rfile.read(n)
+            if len(self.govde) < n:
+                self.close_connection = True
+                raise ApiError(400, "Yükleme yarıda kesildi.")
+        return self.govde
+
+    def govdeyi_bitir(self):
+        """Hata yanıtından önce: okunmamış gövde okunup atılır, yoksa tarayıcı yanıtı değil kopan bağlantıyı görür. Çok büyükse bağlantı kapanır."""
+        if self.govde is None and self.govde_boyu() > 0:
+            if self.govde_boyu() <= 2 * MAX_UPLOAD:
+                self.govde = self.rfile.read(self.govde_boyu())
+            else:
+                self.close_connection = True
+
+    def read_json(self):
+        raw = self.govde_oku(MAX_JSON, "İstek çok büyük.")
         if not raw.strip():
             return {}
         try:

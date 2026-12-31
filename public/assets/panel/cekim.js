@@ -40,7 +40,7 @@
     main(
       head(
         'Çekim listesi',
-        count + ' eksik zorunlu dosya, ' + groups.length + ' mekan',
+        count + ' eksik zorunlu fotoğraf, ' + groups.length + ' mekan',
         '<button class="dugme ikincil" type="button" id="copy">' +
           Ortak.ik('kopya') +
           '<span>Listeyi kopyala</span></button>'
@@ -80,14 +80,7 @@
                   '<span>Çek</span></a></div>' +
                   g.miss
                     .map(function (k) {
-                      var s = slot(k);
-                      return (
-                        '<p class="ad-cekilecek"><span class="ad-kind">' +
-                        (s.kind === 'video' ? 'Video' : 'Foto') +
-                        '</span>' +
-                        esc(s.label) +
-                        '</p>'
-                      );
+                      return '<p class="ad-cekilecek">' + esc(slot(k).label) + '</p>';
                     })
                     .join('') +
                   '</article>'

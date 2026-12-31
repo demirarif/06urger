@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Misafirin değerlendirmesi: dosyaları, gönderilmesi, panelde onaylanması ve yayından kalkması.
+"""Misafirin değerlendirmesi: fotoğrafları, gönderilmesi, panelde onaylanması ve yayından kalkması. Sitede hangi fotoğrafın görüneceği de burada.
 
 puan tablosundaki satırın üç hali var: taslak=1 dosya yüklendi, daha gönderilmedi (panelde görünmez); taslak=0 ve dahil=0 onay bekliyor; dahil=1 yayında.
-Yayındayken misafir değiştiremez. Dosyaları media.puan_id ile satıra bağlıdır; notu, yazısı ve dosyaları sitede yalnızca yayındayken görünür (listeler.py).
+Yayındayken misafir değiştiremez. Fotoğrafları media.puan_id ile satıra bağlıdır; sitede yalnızca yayındaki değerlendirmenin seçilmiş (media.secili)
+fotoğrafları görünür, yazısı puan.yazi açıksa görünür, notu her zaman ortalamaya girer (listeler.py).
 Buradaki işlevler yazar ama kaydetmez: kilidi ve commit'i çağıran taşır."""
 import hashlib
 import json
@@ -13,6 +14,7 @@ from .ayar import TADIM
 from .metin import ApiError, now_iso, satir
 
 YAZI = {"yorum": 3000, "artilar": 1500, "eksiler": 1500}  # alanların en uzun hali
+KAPAK = "kapak"  # tek fotoğraf gösterilen alan; ötekilerde birden çok seçilebilir
 BAYAT_GUN = 14  # gönderilmeden bu kadar gün duran değerlendirme dosyalarıyla silinir; yoksa kimsenin görmediği dosyalar depoda yer tutar
 
 
@@ -29,6 +31,41 @@ def acik_kayit(con, pid, g):
     return r
 
 
+# ---------- fotoğraflar ----------
+def yollari(r):
+    """Fotoğrafın depodaki dosyaları."""
+    return [y for y in (r["path"], r["kucuk"]) if y]
+
+
+def medya_sec(con, r, secili):
+    """Fotoğraf sitede görünsün mü. Kapak tektir: yenisi seçilince önceki bırakılır; bırakılan silinmez, panelde durur."""
+    if secili and r["slot"] == KAPAK:
+        con.execute("UPDATE media SET secili=0 WHERE place_id=? AND slot=?", (r["place_id"], KAPAK))
+    con.execute("UPDATE media SET secili=? WHERE id=?", (1 if secili else 0, r["id"]))
+
+
+def kapagi_tamamla(con, pid, gidenler):
+    """Sitedeki kapak silinince ya da yayından kalkınca ekibin en yeni kapağı yerine geçer. Misafirin bırakılmış fotoğrafı kendiliğinden siteye çıkmaz."""
+    if any(r["slot"] == KAPAK and r["secili"] for r in gidenler):
+        r = con.execute("SELECT * FROM media WHERE place_id=? AND slot=? AND puan_id IS NULL ORDER BY created_at DESC, id DESC", (pid, KAPAK)).fetchone()
+        if r:
+            medya_sec(con, r, True)
+
+
+def dolu_alanlar(con):
+    """{mekan no: sitede fotoğrafı olan alanlar}"""
+    out = {}
+    for r in con.execute("SELECT DISTINCT m.place_id, m.slot FROM media m LEFT JOIN puan n ON n.id=m.puan_id WHERE m.secili=1 AND (m.puan_id IS NULL OR n.dahil=1)"):
+        out.setdefault(r["place_id"], set()).add(r["slot"])
+    return out
+
+
+def onerilen(dosyalar, dolu):
+    """Onay ekranına işaretli gelen fotoğrafların numaraları: sitede fotoğrafı olmayan alanlarınkiler, kapakta yalnızca en yenisi."""
+    bos = [m for m in dosyalar if m["slot"] not in dolu]
+    return [m["id"] for m in bos if m["slot"] != KAPAK] + [m["id"] for m in bos if m["slot"] == KAPAK][-1:]
+
+
 def dosya_gelsin(con, pid, g):
     """Misafirin dosyası bu değerlendirmeye yazılır; yoksa taslak açılır. (satırın numarası, silinecek eski dosyalar) döner."""
     r, now = acik_kayit(con, pid, g), now_iso()
@@ -41,7 +78,7 @@ def dosya_gelsin(con, pid, g):
 
 
 def dosya_gitsin(con, r):
-    """Misafir dosyasını sildikten sonra: içinde hiç dosya kalmayan taslak da gider."""
+    """Misafir fotoğrafını sildikten sonra: içinde hiç fotoğraf kalmayan taslak da gider."""
     if r["taslak"] and not dosya_nolari(con, r["id"]):
         con.execute("DELETE FROM puan WHERE id=?", (r["id"],))
     else:
@@ -89,11 +126,21 @@ def surum(r, dosyalar):
 
 
 def onayla(con, r, user, body):
-    """Yayına alır; onaylayan yazıları düzeltmiş olabilir. Yayındaki değerlendirmede yalnızca yazılar değişir."""
+    """Yayına alır. Onaylayan yazıları düzeltmiş, yazıyı kapatmış (yazi) ya da fotoğrafların bir kısmını seçmiş (dosyalar) olabilir; hiçbirini seçmezse
+    yalnızca puanı yayınlanır. Yayındaki değerlendirmede de bunlar değişir, notlar değişmez."""
     if body.get("surum") != surum(r, dosya_nolari(con, r["id"])):
         raise ApiError(409, "Bu değerlendirme az önce değişti. Yeni halini gözden geçir.", "degisti")
-    y, now = yazilar(body, r), now_iso()
-    con.execute("UPDATE puan SET burger=?, yorum=?, artilar=?, eksiler=? WHERE id=?", (y["burger"], y["yorum"], y["artilar"], y["eksiler"], r["id"]))
+    y, now, secilen = yazilar(body, r), now_iso(), body.get("dosyalar")
+    dosyalar = con.execute("SELECT * FROM media WHERE puan_id=? ORDER BY id", (r["id"],)).fetchall()
+    if secilen is None and not r["dahil"]:
+        secilen = onerilen(dosyalar, dolu_alanlar(con).get(r["place_id"], ()))
+    if secilen is not None:
+        if not isinstance(secilen, list) or not all(type(n) is int for n in secilen):
+            raise ApiError(400, "Seçilen fotoğraflar bir numara listesi olmalı.")
+        for m in dosyalar:
+            medya_sec(con, m, m["id"] in secilen)
+    con.execute("UPDATE puan SET burger=?, yorum=?, artilar=?, eksiler=?, yazi=? WHERE id=?",
+                (y["burger"], y["yorum"], y["artilar"], y["eksiler"], int(body["yazi"] if isinstance(body.get("yazi"), bool) else r["yazi"]), r["id"]))
     if not r["dahil"]:
         con.execute("UPDATE puan SET dahil=1, onay_user=?, onay_at=? WHERE id=?", (user["id"], now, r["id"]))
         con.execute("UPDATE places SET kaynak='tadim' WHERE id=?", (r["place_id"],))
@@ -102,22 +149,25 @@ def onayla(con, r, user, body):
 
 def geri_al(con, r):
     """Yayından kaldırır; değerlendirme yeniden onay bekler."""
+    gidenler = con.execute("SELECT * FROM media WHERE puan_id=?", (r["id"],)).fetchall()
     con.execute("UPDATE puan SET dahil=0, onay_user=NULL, onay_at='' WHERE id=?", (r["id"],))
+    con.execute("UPDATE media SET secili=0 WHERE puan_id=?", (r["id"],))
     if r["dahil"]:
-        yayindan_cik(con, r["place_id"])
+        yayindan_cik(con, r["place_id"], gidenler)
 
 
 def sil(con, r):
     """Dosyalarıyla siler; depodan silinecek yolları döner."""
-    yollar = [x["path"] for x in con.execute("SELECT path FROM media WHERE puan_id=?", (r["id"],))]
+    gidenler = con.execute("SELECT * FROM media WHERE puan_id=?", (r["id"],)).fetchall()
     con.execute("DELETE FROM media WHERE puan_id=?", (r["id"],))
     con.execute("DELETE FROM puan WHERE id=?", (r["id"],))
     if r["dahil"]:
-        yayindan_cik(con, r["place_id"])
-    return yollar
+        yayindan_cik(con, r["place_id"], gidenler)
+    return [y for m in gidenler for y in yollari(m)]
 
 
-def yayindan_cik(con, pid):
+def yayindan_cik(con, pid, gidenler):
+    kapagi_tamamla(con, pid, gidenler)
     con.execute("UPDATE places SET updated_at=? WHERE id=?", (now_iso(), pid))
     if not con.execute("SELECT 1 FROM puan WHERE place_id=? AND dahil=1", (pid,)).fetchone():
         # geride not kalmadı: AI puanı olan mekan ona döner, puanı hiç olmayan yeni mekan olduğu gibi kalır

@@ -27,6 +27,7 @@ class Api:
             except bulut.Ulasilamadi as e:
                 sys.stderr.write("VERİTABANI %s %s: %s\n" % (self.command, path, e))
                 break
+        self.yazilani_birak()
         self.close_connection = True
         self.send_json(503, {"error": "Veritabanına ulaşılamadı. Birazdan yeniden dene."})
 
@@ -37,12 +38,9 @@ class Api:
                 self.api_inner(con, path)
             except ApiError as e:
                 con.rollback()
-                extra = None
-                if self.command in ("POST", "PUT") and e.status in (401, 403, 413, 400, 404, 411):
-                    # gövde okunmamış olabilir; bağlantıyı kapat
-                    self.close_connection = True
-                    extra = [("Connection", "close")]
-                self.send_json(e.status, {"error": e.message, "kod": e.kod} if e.kod else {"error": e.message}, extra)
+                self.govdeyi_bitir()
+                self.send_json(e.status, {"error": e.message, "kod": e.kod} if e.kod else {"error": e.message},
+                               [("Connection", "close")] if self.close_connection else None)
             except sqlite3.IntegrityError:
                 con.rollback()
                 self.send_json(409, {"error": "Bu kayıt zaten var."})

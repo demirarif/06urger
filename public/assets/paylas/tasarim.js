@@ -471,9 +471,7 @@
     IC.foto = function () {
       var f = st.foto,
         p = mekan(),
-        l = ((p && p.media) || []).filter(function (m) {
-          return m.kind === 'photo' && m.url;
-        }),
+        l = (p && p.media) || [],
         h = '';
       if (!T_().foto) return '<p class="ts-not">Bu tasarımda fotoğraf yok.</p>';
       if (!f)
@@ -506,11 +504,11 @@
                 '<button type="button" data-is="medya" data-v="' +
                 esc(m.url) +
                 '" aria-label="' +
-                esc(m.slot_label || 'Fotoğraf') +
+                esc(m.slot_label) +
                 '" title="' +
-                esc(m.slot_label || 'Fotoğraf') +
+                esc(m.slot_label) +
                 '"><img src="' +
-                esc(m.url) +
+                esc(m.kucuk) +
                 '" alt="" loading="lazy"></button>'
               );
             })

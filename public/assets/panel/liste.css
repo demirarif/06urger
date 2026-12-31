@@ -55,8 +55,7 @@ a.ad-rowname:hover {
   gap: 6px;
 }
 .ad-chip,
-.ad-badge,
-.ad-kind {
+.ad-badge {
   display: inline-flex;
   align-items: center;
   min-height: 24px;
@@ -77,11 +76,6 @@ a.ad-rowname:hover {
 .ad-badge--ok {
   background: rgba(53, 112, 31, 0.12);
   color: var(--yesil);
-}
-.ad-kind {
-  margin-right: 8px;
-  background: var(--mavi);
-  color: var(--sut);
 }
 /* yayının hali: nokta doluysa yayında, boş halkaysa taslak */
 .ad-hal {

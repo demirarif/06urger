@@ -47,7 +47,6 @@
   {
    "key": "kapak",
    "label": "Kapak fotoğrafı",
-   "kind": "photo",
    "required": true,
    "hint": "Burgerin en iyi açısı. Dikey 4:5, doğal ışık, sade arka plan.",
    "tips": [
@@ -60,7 +59,6 @@
   {
    "key": "kesit",
    "label": "Kesit fotoğrafı",
-   "kind": "photo",
    "required": true,
    "hint": "Burgeri ortadan kes; köftenin pişme derecesi ve katmanlar görünsün.",
    "tips": [
@@ -70,34 +68,8 @@
    ]
   },
   {
-   "key": "giris_video",
-   "label": "Giriş videosu",
-   "kind": "video",
-   "required": true,
-   "hint": "Tabela ve kapıdan içeri giriş. 3 ila 5 saniye, dikey 9:16.",
-   "tips": [
-    "Telefonu dik tut (9:16).",
-    "Önce tabelayı kadraja al, sonra kapıdan içeri yürü.",
-    "3 ila 5 saniye, tek plan, yavaş ve sabit hareket."
-   ]
-  },
-  {
-   "key": "isirik_video",
-   "label": "İlk ısırık videosu",
-   "kind": "video",
-   "required": true,
-   "hint": "İlk ısırık ve ilk tepki. 5 ila 10 saniye, dikey 9:16.",
-   "tips": [
-    "Telefonu dik tut (9:16).",
-    "Burgeri kameraya göster, sonra ilk ısırığı al.",
-    "İlk tepkin görünsün; konuşacaksan kısa tut.",
-    "5 ila 10 saniye."
-   ]
-  },
-  {
    "key": "menu",
    "label": "Menü fotoğrafı",
-   "kind": "photo",
    "required": false,
    "hint": "Fiyatlar okunacak netlikte.",
    "tips": [
@@ -108,24 +80,11 @@
   {
    "key": "mekan",
    "label": "Mekan fotoğrafı",
-   "kind": "photo",
    "required": false,
    "hint": "İç mekan ya da tezgah; kalabalıksa yüzler görünmesin.",
    "tips": [
     "İç mekanı ya da tezgahı geniş açıyla çek.",
     "Kalabalıksa yüzler görünmesin."
-   ]
-  },
-  {
-   "key": "yapim_video",
-   "label": "Yapım videosu",
-   "kind": "video",
-   "required": false,
-   "hint": "Izgara, smash anı ya da montaj. 5 ila 15 saniye.",
-   "tips": [
-    "Izgarayı, smash anını ya da montajı çek.",
-    "5 ila 15 saniye, mümkünse yakın plan.",
-    "Çekmeden önce mekandan izin al."
    ]
   }
  ],

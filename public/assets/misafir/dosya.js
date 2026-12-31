@@ -1,16 +1,15 @@
-/* Misafir sayfasında fotoğraf ve video: karolar, karoya basınca açılan pencere, arkada süren yükleme.
-   Dosya seçilir seçilmez yüklenir, misafir o sırada puan vermeyi sürdürür. Yüklenenler p.benim.media içindedir; süren ve yarıda kalan işler burada durur.
+/* Misafir sayfasında fotoğraflar: karolar, karoya basınca açılan pencere, arkada süren yükleme.
+   Fotoğraf seçilir seçilmez yüklenir, misafir o sırada puan vermeyi sürdürür. Yüklenenler p.benim.media içindedir; süren ve yarıda kalan işler burada durur.
    Dosya.kur({ api, alanlar, mekan(no), kapandi }) bir kez; sonra karolar(p), bagla(kok, p), eksik(p), suren(no), kalan(no), bekle(no), kapat(), birak()
    @verir Dosya
    @gerek ortak/ortak ortak/yukle panel/sor */
 (function () {
   'use strict';
-  var EN_COK = 5, // bir alandaki dosya ve bir dosyanın MB sınırı; sunucudaki eşi sunucu/ayar.py
-    MB = 200,
+  var EN_COK = 5, // bir alandaki fotoğraf sayısı; sunucudaki eşi sunucu/ayar.py, MISAFIR_DOSYA
     AYNI_ANDA = 2;
   var O = null, // kur() ile gelenler
     isler = [], // { no: mekan, alan, dosya, url, oran, is, hata }
-    yerel = {}, // yüklenen dosyanın telefondaki kopyası: kendi fotoğrafını yeniden indirmesin
+    yerel = {}, // yüklenen fotoğrafın telefondaki kopyası: kendi fotoğrafını yeniden indirmesin
     kap = null, // ekrandaki karolar ve mekanı
     acik = null; // açık pencere: { d, a }
   var ik = Ortak.ik,
@@ -43,19 +42,17 @@
   function kalan(no) {
     return isleri(no).length - suren(no);
   }
-  /* hiç dosyası olmayan zorunlu alanlar */
+  /* hiç fotoğrafı olmayan zorunlu alanlar */
   function eksik(p) {
     return O.alanlar.filter(function (a) {
       return a.required && !dosyalar(p, a.key).length;
     });
   }
-  function goruntu(kind, url) {
-    return kind === 'video'
-      ? '<video src="' + esc(url) + '#t=0.1" preload="metadata" muted playsinline tabindex="-1"></video>'
-      : '<img src="' + esc(url) + '" alt="">';
+  function resim(url) {
+    return '<img src="' + esc(url) + '" alt="">';
   }
   function adresi(m) {
-    return yerel[m.id] || m.url;
+    return yerel[m.id] || m.kucuk;
   }
 
   /* ---- karolar ---- */
@@ -68,7 +65,7 @@
       ilk = l[0] ? adresi(l[0]) : s[0] && s[0].url,
       n = l.length;
     return (
-      (ilk ? goruntu(a.kind, ilk) : '') +
+      (ilk ? resim(ilk) : '') +
       '<i class="ms-karo-hal">' +
       (yuk.length
         ? '<span class="halka"></span>'
@@ -76,7 +73,7 @@
           ? ik('uyari', 'k')
           : n > 1
             ? n
-            : ik(n ? 'onay' : a.kind === 'video' ? 'video' : 'kamera', n ? 'k' : '')) +
+            : ik(n ? 'onay' : 'kamera', n ? 'k' : '')) +
       '</i><span class="ms-karo-ad">' +
       esc(a.label) +
       (a.required || ilk ? '' : '<small>İsteğe bağlı</small>') +
@@ -99,7 +96,7 @@
           : s.length
             ? ', yüklenemedi'
             : n
-              ? ', ' + n + ' dosya'
+              ? ', ' + n + ' fotoğraf'
               : a.required
                 ? ''
                 : ', isteğe bağlı')
@@ -109,7 +106,7 @@
   }
   function karolar() {
     return (
-      '<section class="ms-obek"><h2>Fotoğraf ve video</h2><div class="ms-karolar">' +
+      '<section class="ms-obek"><h2>Fotoğraflar</h2><div class="ms-karolar">' +
       O.alanlar
         .map(function (a) {
           return (
@@ -133,7 +130,7 @@
   function karosu(k) {
     return kap && kap.kok.isConnected ? kap.kok.querySelector('[data-alan="' + k + '"]') : null;
   }
-  /* bir alanın dosyaları değişti: karosu ve açıksa penceresi yeniden yazılır */
+  /* bir alanın fotoğrafları değişti: karosu ve açıksa penceresi yeniden yazılır */
   function tazele(no, k) {
     var p = O.mekan(no),
       b = kap && kap.no === no ? karosu(k) : null;
@@ -207,12 +204,12 @@
       })[0];
   }
   var dokunmatik = window.matchMedia('(pointer: coarse)').matches;
-  function secici(a, yazi, simge, sinif, kamera) {
+  function secici(yazi, simge, sinif, kamera) {
     return (
       '<label class="dugme' +
       sinif +
       '"><input type="file" class="gizli" accept="' +
-      Yukle.KABUL[a.kind] +
+      Yukle.KABUL +
       '"' +
       (kamera ? ' capture="environment"' : ' multiple') +
       '>' +
@@ -245,10 +242,10 @@
             .map(function (m) {
               return (
                 '<li>' +
-                goruntu(m.kind, adresi(m)) +
+                resim(adresi(m)) +
                 '<button type="button" class="ms-resim-sil" data-sil="' +
                 m.id +
-                '" aria-label="Dosyayı sil" title="Dosyayı sil">' +
+                '" aria-label="Fotoğrafı sil" title="Fotoğrafı sil">' +
                 ik('sil') +
                 '</button></li>'
               );
@@ -262,7 +259,7 @@
                 '" data-is="' +
                 i.sira +
                 '">' +
-                goruntu(a.kind, i.url) +
+                resim(i.url) +
                 (i.hata
                   ? '<button type="button" class="ms-resim-yeni" data-yeniden="' +
                     i.sira +
@@ -285,14 +282,9 @@
         ? ''
         : '<div class="ms-p-is">' +
           (dokunmatik
-            ? secici(
-                a,
-                n ? 'Bir daha çek' : 'Şimdi çek',
-                a.kind === 'video' ? 'video' : 'kamera',
-                n ? ' ikincil' : '',
-                1
-              ) + secici(a, 'Galeriden seç', 'galeri', ' ikincil')
-            : secici(a, n ? 'Bir daha seç' : 'Dosya seç', 'galeri', n ? ' ikincil' : '')) +
+            ? secici(n ? 'Bir daha çek' : 'Şimdi çek', 'kamera', n ? ' ikincil' : '', 1) +
+              secici('Galeriden seç', 'galeri', ' ikincil')
+            : secici(n ? 'Bir daha seç' : 'Fotoğraf seç', 'galeri', n ? ' ikincil' : '')) +
           '</div>') +
       (n ? '<button type="button" class="dugme" data-sira>' + (sira ? 'Sıradaki' : 'Tamam') + '</button>' : '');
     uyar(acik.uyari);
@@ -331,7 +323,7 @@
       k = acik.a.key,
       yer = EN_COK - dosyalar(O.mekan(no), k).length - isleri(no, k).length;
     if (!l.length) return;
-    uyar(l.length > yer ? 'Bu alana en fazla ' + EN_COK + ' dosya yüklenir.' : '');
+    uyar(l.length > yer ? 'Bu alana en fazla ' + EN_COK + ' fotoğraf yüklenir.' : '');
     l.slice(0, yer).forEach(function (f) {
       isler.push({
         sira: ++sayac,
@@ -350,7 +342,7 @@
   function sil(no, b) {
     var yer = acik.no,
       k = acik.a.key;
-    Sor({ baslik: 'Bu dosya silinsin mi?', evet: 'Dosyayı sil', sil: true }).then(function (c) {
+    Sor({ baslik: 'Bu fotoğraf silinsin mi?', evet: 'Fotoğrafı sil', sil: true }).then(function (c) {
       if (c !== 'evet') return;
       b.disabled = true;
       O.api('DELETE', '/api/misafir/media/' + no)
@@ -395,10 +387,7 @@
   function yolla(i) {
     i.is = Yukle({
       yer: '/api/misafir/places/' + i.no + '/media/' + encodeURIComponent(i.alan),
-      tur: alan(i.alan).kind,
       dosya: i.dosya,
-      api: O.api,
-      enCok: MB,
       kapandi: O.kapandi,
       ilerle: function (oran) {
         i.oran = oran;
@@ -408,7 +397,7 @@
     i.is.soz
       .then(function (r) {
         var p = O.mekan(i.no);
-        // son anda vazgeçildi, dosya yine de kaydedildi: geri silinir
+        // son anda vazgeçildi, fotoğraf yine de kaydedildi: geri silinir
         if (i.vazgec)
           return O.api('DELETE', '/api/misafir/media/' + r.media.id).then(function (c) {
             if (p) p.benim = c.benim;
@@ -493,7 +482,7 @@
     kur: kur,
     karolar: karolar,
     bagla: bagla,
-    goruntu: goruntu,
+    resim: resim,
     adresi: adresi,
     eksik: eksik,
     suren: suren,

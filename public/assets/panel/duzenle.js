@@ -270,13 +270,13 @@
         area('Artılar', 'artilar', d, 3) +
         area('Eksiler', 'eksiler', d, 3) +
         '</div></section>' +
-        // şubeler ve dosyalar kayıtlı mekana eklenir; yeni mekanda bu iki kart yoktur
+        // şubeler ve fotoğraflar kayıtlı mekana eklenir; yeni mekanda bu iki kart yoktur
         (p
           ? '<section class="ad-card"><div class="ad-cardhead"><h2>Şubeler</h2><button type="button" class="dugme ikincil k" id="br-add">' +
             ik('arti') +
             '<span>Şube ekle</span></button></div><div id="branches">' +
             branchRows(d) +
-            '</div></section><section class="ad-card"><h2>Medya</h2><div class="ad-mediagrid" id="media">' +
+            '</div></section><section class="ad-card"><h2>Fotoğraflar</h2><div class="ad-mediagrid" id="media">' +
             mediaCards(p) +
             '</div></section>'
           : '') +
@@ -318,8 +318,13 @@
       touch();
     }
     bindScores(m, d, puanla);
+    // ilk not girilince listedeki puan AI'dan bizimkine geçer; kaynağı elle seçen seçtiğinde kalır
     bindNotes(m, d, function () {
       d.touched.yayin = d.touched.not = true;
+      if (!d.touched.kaynak && notVar(d)) {
+        d.kaynak = 'tadim';
+        $('[name=kaynak][value=tadim]', m).checked = true;
+      }
       puanla();
     });
     $('[data-burger]', m).addEventListener('input', function (e) {
@@ -330,7 +335,7 @@
     $$('[name=kaynak]', m).forEach(function (r) {
       r.addEventListener('change', function () {
         d.kaynak = r.value;
-        d.touched.yayin = true;
+        d.touched.yayin = d.touched.kaynak = true;
         puanla();
       });
     });
@@ -461,7 +466,7 @@
         if (c === 'evet') sil();
       });
     });
-    bindMedia(m, p);
+    bindMedia($('#media', m), p);
   }
   /* ekranı yeniden çizer, sayfa kaldığı yerde durur */
   function yerinde(id) {

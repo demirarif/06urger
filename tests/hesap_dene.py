@@ -3,8 +3,9 @@
 Kendi geçici verisini kurar ve siler; gerçek data/ klasörüne dokunmaz. 8671 ve 8672 kapılarını kullanır."""
 import http.client, json, os, shutil, sqlite3, subprocess, sys, tempfile, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SUNUCU = os.path.join(ROOT, 'server.py')
-sys.dont_write_bytecode = True; sys.path.insert(0, ROOT); sys.stdout.reconfigure(encoding='utf-8')
+sys.dont_write_bytecode = True; sys.path[:0] = [ROOT, os.path.join(ROOT, 'tests')]; sys.stdout.reconfigure(encoding='utf-8')
 import server
+from foto import foto
 veri = tempfile.mkdtemp(prefix='06urger-dene-'); server.veri_klasoru(veri)
 ilk = server.db(); server.hesap_ac(ilk, 'deneme', 'deneme-1234', '', 'sahip'); ilk.commit(); ilk.close()
 hata, sayac = [], [0]
@@ -111,8 +112,8 @@ try:
     bekle('acik yanit', q['kaynak'] == 'tadim' and q['tadim']['kofte'] == 7.0 and q['total'] == 77.5 and not {'puanlar', 'ortalama', 'burger', 'tattik', 'status', 'missing'} & set(q) and 'Ali' not in json.dumps(pub, ensure_ascii=False) and pub['stats']['tasted'] == 1, list(q))
     bekle('hamburger listesi', len(pub['burgerler']) == 1 and pub['burgerler'][0] == {'ad': 'prime burger', 'place': 'Fourway', 'slug': 'fourway', 'puan': 80.0, 'kisi': 1}, pub['burgerler'])
     # misafirin değerlendirmesi onaylanınca ortalamaya girer (dosyaları, iki hesabın onayı ve kilit: tests/misafir_dene.py)
-    s, v = a('PUT', '/api/admin/puan/%d' % pid, {'dahil': True, 'surum': gelen()[0]['surum']}); q = v['place']; bekle('onay', s == 200 and q['ortalama']['kofte'] == 8.0 and q['ortalama']['ekmek'] == 9.0 and q['ortalama']['tutum'] == 6.5, v)
-    pub = a('GET', '/api/public/benchmark')[1]; bekle('hamburger iki kisi', pub['burgerler'][0]['kisi'] == 2 and pub['burgerler'][0]['puan'] == 90.0 and 'Ali' not in json.dumps(pub, ensure_ascii=False), pub['burgerler'])
+    s, v = a('PUT', '/api/admin/puan/%d' % pid, {'dahil': True, 'surum': gelen()[0]['surum']}); q = v['place']; bekle('onay, agirlikli ortalama', s == 200 and q['ortalama']['kofte'] == 7.75 and q['ortalama']['ekmek'] == 8.8 and q['ortalama']['tutum'] == 6.8, v)  # köftede iki ekip bir misafir, ötekilerde bir ve bir
+    pub = a('GET', '/api/public/benchmark')[1]; bekle('hamburger iki kisi', pub['burgerler'][0]['kisi'] == 2 and pub['burgerler'][0]['puan'] == 88.0 and 'Ali' not in json.dumps(pub, ensure_ascii=False), pub['burgerler'])
     s, v = g('PUT', '/api/misafir/puan/%d' % fid, {'notlar': dict(mn, kofte=1), 'burger': 'Prime Burger'}); x = gelen(); bekle('yayindaki degismez', s == 409 and len(x) == 1 and x[0]['dahil'] is True and x[0]['notlar'] == mn, (s, v, x))
     a('PUT', '/api/admin/puan/%d' % pid, {'dahil': False}); s, v = g('PUT', '/api/misafir/puan/%d' % fid, {'notlar': dict(mn, kofte=1), 'burger': 'Prime Burger'}); x = gelen(); bekle('yayindan kalkinca degisir', s == 200 and len(x) == 1 and x[0]['dahil'] is False and x[0]['notlar']['kofte'] == 1.0, x)
     g2 = K(P); g2('POST', '/api/misafir/giris', {'kod': 'tursu2222', 'ad': 'ali can'}); v = g2('GET', '/api/misafir/mekanlar')[1]; bekle('ayni ad ayni not', [x['benim'] for x in v['places'] if x['id'] == fid][0]['notlar']['kofte'] == 1.0)
@@ -170,15 +171,15 @@ try:
     s, v = a('PUT', '%s/%d' % (YER, fid), {'menu': ''}); bekle('menu linki silindi', s == 200 and acik(fid)['menu'] == '' and a('PUT', '%s/%d' % (YER, fid), {'semt': F['semt']})[1]['place']['menu'] == '', v)
     a('PUT', '%s/%d' % (YER, fid), {'menu': F['menu']}); bekle('menu linki geri', acik(fid)['menu'] == F['menu'] == MENULER['fourway'])
     # yüklenen logo: yükle, değiştir, sil; yanlış tür, sahte uzantı, çok büyük
-    LG = '%s/%d/media/logo' % (YER, n['id']); PNG = b'\x89PNG\r\n\x1a\n' + b'0' * 40; WEBP = b'RIFF\x20\0\0\0WEBPVP8 ' + b'0' * 20
+    LG = '%s/%d/media/logo' % (YER, n['id']); PNG = foto('PNG', (112, 64), (200, 30, 30, 0)); WEBP = foto('WEBP', (112, 64)); SAHTE = b'\x89PNG\r\n\x1a\n' + b'0' * 40
     def yolla(govde, tur, boy=None, kim=a, yol=LG): return kim('PUT', yol, govde, dict({'Content-Type': tur}, **({'Content-Length': str(boy)} if boy else {})))
     def benim(k=None): return [x for x in a('GET', '/api/admin/overview')[1]['places'] if x['id'] == (k or n['id'])][0]
     def dosya(u): return K(P)('GET', u)[0]
     bekle('logosuz mekan', (n['logo'], n['logo_url'], n['logo_no'], n['logo_onayli']) == (None, '', None, False), n)
-    bekle('logo turu', [yolla(b'<svg xmlns="http://www.w3.org/2000/svg"/>', t)[0] for t in ('image/svg+xml', 'image/png', 'image/gif', 'video/mp4')] == [400] * 4 and yolla(PNG, 'image/jpeg')[0] == 400 and yolla(b'', 'image/png')[0] == 400 and benim()['logo_url'] == '')
+    bekle('logo turu', [yolla(b'<svg xmlns="http://www.w3.org/2000/svg"/>', t)[0] for t in ('image/svg+xml', 'image/png')] == [400] * 2 and yolla(SAHTE, 'image/png') == (400, {'error': 'Dosya açılamadı. Logo JPEG, PNG ya da WebP olmalı.', 'kod': 'dosya'}) and yolla(b'', 'image/png')[0] == 400 and benim()['logo_url'] == '')
     s, v = yolla(b'', 'image/png', 600 * 1024 * 1024 + 1); bekle('logo cok buyuk', s == 413 and benim()['logo_url'] == '', v)
     bekle('logo oturum ister', yolla(PNG, 'image/png', kim=g)[0] == 401)
-    s, v = yolla(PNG, 'image/png'); x = benim(); u1 = x['logo_url']; bekle('logo yuklendi', s == 201 and u1 == v['media']['url'] and u1.startswith('/uploads/deneme-yeri/logo-') and u1.endswith('.png') and x['logo'] == 'acik' and x['logo_no'] == v['media']['id'] and x['media'] == [] and dosya(u1) == 200, (v, x['logo']))
+    s, v = yolla(PNG, 'image/png'); x = benim(); u1 = x['logo_url']; bekle('logo yuklendi', s == 201 and u1 == v['media']['url'] and u1.startswith('/uploads/deneme-yeri/logo-') and u1.endswith('.webp') and x['logo'] == 'acik' and x['logo_no'] == v['media']['id'] and x['media'] == [] and dosya(u1) == 200, (v, x['logo']))
     s, v = a('PUT', '%s/%d' % (YER, n['id']), {'logo_ton': 'koyu', 'status': 'yayinda'}); bekle('logo zemini', v['place']['logo'] == 'koyu' and a('PUT', '%s/%d' % (YER, n['id']), {'logo_ton': 'mor'})[0] == 400, v)
     s, v = yolla(WEBP, 'image/webp'); x = benim(); u2 = x['logo_url']; bekle('logo degisti', s == 201 and u2 != u1 and u2.endswith('.webp') and dosya(u2) == 200 and dosya(u1) == 404 and con.execute("select count(*) from media where slot='logo'").fetchone()[0] == 1, (u1, u2))
     q = [x for x in a('GET', '/api/public/benchmark')[1]['places'] if x['id'] == n['id']][0]; bekle('acik listede logo', q['logo'] == 'koyu' and q['logo_url'] == u2 and q['media'] == [] and not {'logo_no', 'logo_onayli', 'logo_ton'} & set(q), q)

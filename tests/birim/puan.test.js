@@ -62,12 +62,30 @@ test('kişinin toplamı sunucununkiyle aynı', () => {
   for (const o of ORNEK.kisi) assert.equal(Ortak.tadimToplam(o.notlar, T), o.toplam, JSON.stringify(o.notlar));
 });
 
+test('ortalamada kimin payı ne kadar', () => {
+  const pay = (ekip, misafir) => {
+    const [a, b] = Ortak.agirlik(ekip, misafir),
+      n = a * ekip + b * misafir;
+    return [(100 * a) / n, (100 * b) / n].map((x) => Math.round(x * 10) / 10);
+  };
+  assert.deepEqual(pay(1, 1), [60, 40]);
+  assert.deepEqual(pay(1, 2), [50, 25]);
+  assert.deepEqual(pay(2, 1), [37.5, 25]);
+  assert.deepEqual(pay(2, 2), [30, 20]);
+  assert.deepEqual(pay(2, 3), [25, 16.7]);
+  assert.deepEqual(pay(2, 4), [25, 12.5]);
+  assert.equal(pay(2, 0)[0], 50);
+  assert.equal(pay(0, 4)[1], 25);
+});
+
 test('ortalama ve toplamı sunucununkiyle aynı', () => {
   for (const o of ORNEK.ortak) {
     const ort = {};
     for (const c of T) {
-      const v = o.kisiler.map((k) => k[c.key]).filter((n) => n != null);
-      if (v.length) ort[c.key] = Ortak.notOrtalama(v);
+      const [e, m] = [o.kisiler.slice(0, o.ekip), o.kisiler.slice(o.ekip)].map((l) =>
+        l.map((k) => k[c.key]).filter((n) => n != null)
+      );
+      if (e.length + m.length) ort[c.key] = Ortak.notOrtalama(e, m);
     }
     assert.deepEqual(ort, o.ortalama, JSON.stringify(o.kisiler));
     assert.equal(Ortak.tadimToplam(ort, T), o.toplam, JSON.stringify(o.kisiler));

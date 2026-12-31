@@ -4,17 +4,14 @@
 - Veritabanı Neon'da (Postgres) durur. Sunucu her yerde aynı SQLite kodunu çalıştırır; burada SQLite dosyasının
   tamamı bellekte açılır ve her kayıtta Neon'a yeni bir sürüm olarak yazılır. İki kayıt aynı ana denk gelirse
   ikincisi Cakisma alır, istek yeni veriyle baştan çalışır. Eski sürümler bir süre yedek olarak kalır.
-- Fotoğraf ve videolar Vercel Blob'da durur. Tarayıcı dosyayı kısa ömürlü imzalı bir adrese doğrudan yükler.
+- Fotoğraflar Vercel Blob'da durur. Sunucu gelen fotoğrafı küçültüp (sunucu/resim.py) oraya yazar.
 
 DATABASE_URL ve BLOB_READ_WRITE_TOKEN değişkenlerini Vercel'deki bağlantılar kendisi ekler. DATABASE_URL yoksa
 server.py bu dosyayı kullanmaz, veriyi data/ klasöründe tutar.
 """
-import base64
 import hashlib
-import hmac
 import json
 import os
-import re
 import secrets
 import sqlite3
 import threading
@@ -156,54 +153,36 @@ def hatali_ekle(tur, ip):
 BLOB = "https://vercel.com/api/blob"
 
 
-def blob(yol, govde=None):
+def blob(yontem, yol, veri=None, baslik=None):
+    """Deponun API'si; istekler @vercel/blob paketininkilerle aynı. Olmayan dosyada None."""
     anahtar = os.environ.get("BLOB_READ_WRITE_TOKEN") or ""
     if not anahtar:
         raise Ulasilamadi("BLOB_READ_WRITE_TOKEN yok")
-    istek = urllib.request.Request(BLOB + yol, method="GET" if govde is None else "POST",
-                                   data=None if govde is None else json.dumps(govde).encode("utf-8"),
-                                   headers={"Authorization": "Bearer " + anahtar, "x-api-version": "13",
-                                            "x-vercel-blob-store-id": anahtar.split("_")[3], "Content-Type": "application/json"})
+    istek = urllib.request.Request(BLOB + yol, method=yontem, data=veri,
+                                   headers=dict({"Authorization": "Bearer " + anahtar, "x-api-version": "13", "x-vercel-blob-store-id": anahtar.split("_")[3]}, **(baslik or {})))
     try:
         with urllib.request.urlopen(istek, timeout=20) as r:
             return json.loads(r.read() or b"null")
     except urllib.error.HTTPError as e:
         if e.code == 404:
             return None
-        raise Ulasilamadi("Blob %s: %s %s" % (yol.split("?")[0], e.code, e.read(300).decode("utf-8", "replace")))
+        raise Ulasilamadi("Blob %s %s: %s %s" % (yontem, yol.split("?")[0], e.code, e.read(300).decode("utf-8", "replace")))
     except OSError as e:
         raise Ulasilamadi("Blob: %s" % e)
 
 
-def yukleme_adresi(yol, tur, boyut):
-    """Yalnızca bu dosyanın, bu tür ve en çok bu boyutla yüklenebileceği, bir saat geçerli adres (@vercel/blob presignUrl ile aynı)."""
-    izin = blob("/signed-token", {"pathname": yol, "operations": ["put"], "validUntil": int(time.time() * 1000) + 3600000,
-                                  "maximumSizeInBytes": boyut, "allowedContentTypes": [tur]})
-    ayar = {"vercel-blob-add-random-suffix": "false", "vercel-blob-allow-overwrite": "false", "vercel-blob-cache-control-max-age": "31536000"}
-    metin = "\n".join(sorted(["operation=put", "pathname=" + yol] + ["%s=%s" % x for x in ayar.items()], key=lambda s: s.encode("utf-8")))
-    imza = hmac.new(izin["clientSigningToken"].encode("utf-8"), metin.encode("utf-8"), hashlib.sha256).digest()
-    return BLOB + "/?" + urlencode(dict(ayar, pathname=yol, **{"vercel-blob-delegation": izin["delegationToken"],
-                                                               "vercel-blob-signature": base64.urlsafe_b64encode(imza).decode().rstrip("=")}))
+def dosya_yaz(yol, veri, tur):
+    """Dosyayı herkese açık depoya koyar. Adı bir daha kullanılmaz, bu yüzden tarayıcılar bir yıl saklar."""
+    blob("PUT", "/?" + urlencode({"pathname": yol}), veri, {
+        "x-vercel-blob-access": "public", "x-content-type": tur, "x-add-random-suffix": "0", "x-allow-overwrite": "0", "x-cache-control-max-age": "31536000",
+        "Content-Type": tur})
 
 
 def dosya(yol):
-    """Yüklenmiş dosyanın {size, contentType, ...} bilgisi; dosya yoksa None."""
-    return blob("/?" + urlencode({"url": yol}))
-
-
-def dosya_basi(bilgi, n=16):
-    """Yüklenmiş dosyanın ilk n baytı. bilgi: dosya() yanıtı; içindeki url herkese açık depo adresidir."""
-    adres = str(bilgi.get("url") or "")
-    if not re.match(r"^https://[a-z0-9]+\.public\.blob\.vercel-storage\.com/", adres):
-        raise Ulasilamadi("Blob adresi beklenmedik")
-    istek = urllib.request.Request(adres, headers={"Range": "bytes=0-%d" % (n - 1)})
-    try:
-        with urllib.request.urlopen(istek, timeout=10) as r:
-            return r.read(n)
-    except OSError as e:
-        raise Ulasilamadi("Blob: %s" % e)
+    """Dosyanın {size, contentType, ...} bilgisi; dosya yoksa None."""
+    return blob("GET", "/?" + urlencode({"url": yol}))
 
 
 def dosya_sil(yollar):
     if yollar:
-        blob("/delete", {"urls": list(yollar)})
+        blob("POST", "/delete", json.dumps({"urls": list(yollar)}).encode("utf-8"), {"Content-Type": "application/json"})

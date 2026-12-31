@@ -25,13 +25,24 @@ def tadim_puan(notlar, *anahtar):
     return sum((tam(notlar.get(c["key"]) or 0) * c["max"] for c in TADIM if not anahtar or c["key"] in anahtar), Decimal(0)) / 10
 
 
+def agirlik(ekip, misafir):
+    """Ortalamada bir kişinin ağırlığı, (ekipten birinin, bir misafirin): ekipten birinin notu misafirinkinin bir buçuk katı sayılır.
+    Misafirler çoğalınca hepsi birlikte en çok yarısını alır, ekibi geçemez. Taraflardan biri yoksa herkes eşittir.
+    Bir ve bir 60-40, iki ve bir 37,5-37,5-25, iki ve iki 30-30-20-20, iki ve dört 25-25-12,5-12,5-12,5-12,5."""
+    if not ekip or not misafir:
+        return 1, 1
+    return (3, 2) if 3 * ekip >= 2 * misafir else (misafir, ekip)
+
+
 def ortalama(satirlar):
-    """Kriter kriter ortalama. Bir kriteri boş bırakan kişi o kriterin hesabına girmez."""
-    notlar, out = [jload(r["notlar"], {}) for r in satirlar], {}
+    """Kriter kriter ağırlıklı ortalama. Bir kriteri boş bırakan kişi o kriterin hesabına girmez."""
+    notlar, out = [(r["user_id"] is not None, jload(r["notlar"], {})) for r in satirlar], {}
     for c in TADIM:
-        v = [tam(n[c["key"]]) for n in notlar if n.get(c["key"]) is not None]
+        v = [(e, tam(n[c["key"]])) for e, n in notlar if n.get(c["key"]) is not None]
         if v:
-            out[c["key"]] = yuvarla(sum(v, Decimal(0)) / len(v), 4)
+            ekip = sum(1 for e, _ in v if e)
+            a, b = agirlik(ekip, len(v) - ekip)
+            out[c["key"]] = yuvarla(sum((n * (a if e else b) for e, n in v), Decimal(0)) / (a * ekip + b * (len(v) - ekip)), 4)
     return out or None
 
 

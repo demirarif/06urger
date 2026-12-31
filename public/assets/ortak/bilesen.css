@@ -889,6 +889,59 @@ textarea.alan {
   box-shadow: inset -2px 0 0 var(--ara-r, var(--tuy));
 } /* parçaların arası zeminin rengi; son parçada olmaz, ucu yuvarlak biter */
 
+/* ---------- fotoğrafın büyük hali (ortak/buyut.js): her fotoğraf bir ekran, şerit fotoğraf fotoğraf kayar ---------- */
+.buyut {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: calc(14px + env(safe-area-inset-top)) 0 calc(14px + env(safe-area-inset-bottom));
+  border: 0;
+  background: var(--murekkep);
+  color: var(--sut);
+  overflow: hidden;
+}
+.buyut[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+}
+.buyut header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+}
+.buyut header b {
+  flex: 1;
+}
+.buyut-serit {
+  display: grid;
+  grid: minmax(0, 1fr) / auto-flow 100%;
+  overflow: auto hidden;
+  overscroll-behavior: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.buyut-serit::-webkit-scrollbar {
+  display: none;
+}
+.buyut-serit div {
+  display: grid;
+  grid: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  scroll-snap-align: center;
+} /* fotoğraf inene kadar da bir ekran yer kaplar */
+.buyut-serit img {
+  max-height: 100%;
+}
+.buyut nav {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
 /* kısa bildirim: ekranın altında, ortada, aynı anda bir tane (Ortak.bildir) */
 .bildirim {
   position: fixed;

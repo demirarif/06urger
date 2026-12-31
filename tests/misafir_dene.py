@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Misafirin değerlendirmesini baştan sona dener: python tests/misafir_dene.py
-Dosya yükleme, onaya gönderme, iki hesabın onayı, sitede görünme, kilit, yayından kaldırma, silme.
+Fotoğraf yükleme, onaya gönderme, iki hesabın onayı, fotoğraf seçimi, ağırlıklı ortalama, sitede görünme, kilit, yayından kaldırma, silme.
 Kendi geçici verisini kurar ve siler; gerçek data/ klasörüne dokunmaz. 8673 kapısını kullanır."""
 import http.client
 import json
@@ -15,12 +15,13 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.dont_write_bytecode = True
-sys.path.insert(0, ROOT)
+sys.path[:0] = [ROOT, os.path.join(ROOT, "tests")]
 sys.stdout.reconfigure(encoding="utf-8")
 import server  # noqa: E402
+from foto import ac, foto  # noqa: E402
 
 PORT, veri, hata, sayac = 8673, tempfile.mkdtemp(prefix="06urger-misafir-"), [], [0]
-JPG, PNG, MP4 = b"\xff\xd8\xff\xe0" + b"0" * 60, b"\x89PNG\r\n\x1a\n" + b"0" * 60, b"\0\0\0\x18ftypmp42" + b"0" * 60
+JPG, PNG, MP4, BUYUK = foto(), foto("PNG"), b"\0\0\0\x18ftypmp42" + b"0" * 60, foto(boy=(2400, 1800))
 
 
 def bekle(ad, kosul, ek=""):
@@ -93,33 +94,37 @@ try:
     def mekan(no, kim=arif):
         return next(x for x in kim("GET", "/api/admin/overview")[1]["places"] if x["id"] == no)
 
+    def depoda():
+        return [f for _, _, fs in os.walk(os.path.join(veri, "uploads")) for f in fs]
+
     ILK, liste = site()
     no, tadim = ILK["id"], liste["tadim"]
     YER = "/api/misafir/places/%d/media/" % no
     tam = {c["key"]: 9 for c in tadim}
 
-    def yolla(kim, alan, govde, tur, boy=None):
+    def yolla(kim, alan, govde, tur="image/jpeg", boy=None):
         return kim("PUT", YER + alan, govde, tur, boy)
 
     # ---- yükleme: tür, boy, yer
     bekle("girmeyen yukleyemez", yolla(ziyaretci, "kapak", JPG, "image/jpeg")[0] == 401 and ziyaretci("DELETE", "/api/misafir/media/1", {})[0] == 401)
     bekle("logo ve mekan bilgisi misafire kapali", yolla(ali, "logo", PNG, "image/png")[0] == 404 and yolla(ali, "yok", JPG, "image/jpeg")[0] == 404
           and ali("PUT", "/api/misafir/places/%d" % no, {"name": "X"})[0] == 404 and ali("PUT", "/api/admin/places/%d" % no, {"name": "X"})[0] == 401)
-    bekle("tur ve alan uymali", [yolla(ali, a, g, t)[0] for a, g, t in (("kapak", MP4, "video/mp4"), ("giris_video", JPG, "image/jpeg"), ("kapak", b"<svg/>", "image/svg+xml"),
-                                                                         ("kapak", b"<html>", "text/html"), ("kapak", b"", "image/jpeg"))] == [400] * 5)
-    s, v = yolla(ali, "kapak", b"ftypheic" * 8, "image/jpeg")
+    bekle("yalniz fotograf alinir", [yolla(ali, "kapak", g, t)[0] for g, t in ((MP4, "video/mp4"), (b"<svg/>", "image/svg+xml"), (b"<html>", "text/html"), (b"", "image/jpeg"))] == [400] * 4)
+    s, v = yolla(ali, "kapak", b"ftypheic" * 8)
     bekle("acilmayan foto geri cevrilir", s == 400 and v == {"error": "Dosya açılamadı. Fotoğraf JPEG, PNG ya da WebP olmalı.", "kod": "dosya"}, v)
-    s, v = yolla(ali, "giris_video", b"", "video/mp4", 200 * 1024 * 1024 + 1)
-    bekle("cok buyuk dosya", s == 413 and v == {"error": "Dosya çok büyük (en fazla 200 MB).", "kod": "dosya"}, v)
-    bekle("geri cevrilenlerden iz kalmaz", benim(ali, no) is None and con.execute("SELECT COUNT(*) FROM puan").fetchone()[0] == 0
-          and not [f for _, _, fs in os.walk(os.path.join(veri, "uploads")) for f in fs])
-    bekle("adres once sorulur", ali("POST", YER + "kapak/adres", {"tur": "image/jpeg", "boyut": 10}) == (200, {"yukle": None}))
-    s, v = yolla(ali, "kapak", JPG, "image/jpeg")
+    bekle("video alani kalmadi", [yolla(ali, a, JPG)[0] for a in ("giris_video", "isirik_video", "yapim_video")] == [404] * 3
+          and [x["key"] for x in ali("GET", "/api/misafir/mekanlar")[1]["slots"]] == ["kapak", "kesit", "menu", "mekan"])
+    cok = {"error": "Dosya çok büyük (en fazla 4 MB).", "kod": "dosya"}
+    bekle("cok buyuk dosya", yolla(ali, "kapak", b"0" * (4 * 1024 * 1024 + 1)) == (413, cok) and yolla(ali, "kapak", b"", boy=200 * 1024 * 1024) == (413, cok))
+    bekle("geri cevrilenlerden iz kalmaz", benim(ali, no) is None and con.execute("SELECT COUNT(*) FROM puan").fetchone()[0] == 0 and not depoda())
+    s, v = yolla(ali, "kapak", BUYUK)
     kapak = v["media"]
-    bekle("foto yuklendi", s == 201 and set(kapak) == {"id", "slot", "slot_label", "kind", "url", "mime"} and ali("GET", kapak["url"])[0] == 200, v)
-    s, v = yolla(ali, "giris_video", MP4, "video/mp4")
+    bekle("foto yuklendi", s == 201 and set(kapak) == {"id", "slot", "slot_label", "url", "kucuk"} and kapak["url"].endswith(".webp") and kapak["kucuk"] == kapak["url"][:-5] + "-k.webp"
+          and [(r.format, r.size) for r in (ac(ali("GET", kapak[k])[1]) for k in ("url", "kucuk"))] == [("WEBP", (2000, 1500)), ("WEBP", (1200, 900))] and len(depoda()) == 2, v)
+    s, v = yolla(ali, "menu", PNG, "image/png")
+    bekle("kucuk fotonun tek boyu var", s == 201 and v["media"]["url"] == v["media"]["kucuk"] and ac(ali("GET", v["media"]["url"])[1]).size == (60, 75) and len(depoda()) == 3, v)
     b = benim(ali, no)
-    bekle("taslak acildi", b["durum"] == "taslak" and [m["slot"] for m in b["media"]] == ["kapak", "giris_video"] and b["notlar"] == {}, b)
+    bekle("taslak acildi", b["durum"] == "taslak" and [m["slot"] for m in b["media"]] == ["kapak", "menu"] and b["notlar"] == {}, b)
     bekle("taslak panelde ve sitede yok", gelen() == [] and mekan(no)["puanlar"] == [] and mekan(no)["media"] == [] and site()[0]["media"] == [] and site()[0] == ILK)
     bekle("baskasinin dosyasi", benim(veli, no) is None and veli("DELETE", "/api/misafir/media/%d" % kapak["id"], {})[0] == 404)
     for i in range(4):
@@ -128,20 +133,20 @@ try:
     bekle("alan basina en cok bes dosya", s == 201 and fazla[0] == 409 and len(benim(ali, no)["media"]) == 6, fazla)
     for m in [m for m in benim(ali, no)["media"] if m["slot"] == "kapak"][1:]:
         s, v = ali("DELETE", "/api/misafir/media/%d" % m["id"], {})
-    bekle("kendi dosyasini siler", s == 200 and [m["slot"] for m in v["benim"]["media"]] == ["kapak", "giris_video"] and ali("GET", m["url"])[0] == 404, v)
+    bekle("kendi dosyasini siler", s == 200 and [m["slot"] for m in v["benim"]["media"]] == ["kapak", "menu"] and ali("GET", m["url"])[0] == 404 and len(depoda()) == 3, v)
     # telefon iki dosyayı birden yollar: biri ötekinin yerine yazılmaz, sınır aşılmaz
     gelen_d = {}
-    islem = [threading.Thread(target=lambda i=i: gelen_d.update({i: yolla(ali, "mekan", JPG + bytes([65 + i]) * 9, "image/jpeg")})) for i in range(8)]
+    islem = [threading.Thread(target=lambda i=i: gelen_d.update({i: yolla(ali, "mekan", foto(boy=(60 + i, 80)))})) for i in range(8)]
     for t in islem:
         t.start()
     for t in islem:
         t.join()
     girdi = {i: v["media"] for i, (s, v) in gelen_d.items() if s == 201}
     bekle("ayni anda gelen dosyalar karismaz", sorted(s for s, _ in gelen_d.values()) == [201] * 5 + [409] * 3 and len({m["url"] for m in girdi.values()}) == 5
-          and all(ali("GET", m["url"])[1] == JPG + bytes([65 + i]) * 9 for i, m in girdi.items()), gelen_d)
+          and all(ac(ali("GET", m["url"])[1]).size == (60 + i, 80) for i, m in girdi.items()), gelen_d)
     for m in girdi.values():
         ali("DELETE", "/api/misafir/media/%d" % m["id"], {})
-    bekle("geri cevrilen dosya depoda kalmaz", len([f for _, _, fs in os.walk(os.path.join(veri, "uploads")) for f in fs]) == 2)
+    bekle("geri cevrilen dosya depoda kalmaz", len(depoda()) == 3)
     s, v = yolla(veli, "menu", PNG, "image/png")
     s, v = veli("DELETE", "/api/misafir/media/%d" % v["media"]["id"], {})
     bekle("bosalan taslak gider", s == 200 and v == {"benim": None} and con.execute("SELECT COUNT(*) FROM puan").fetchone()[0] == 1, v)
@@ -159,7 +164,8 @@ try:
     # ---- iki hesaba da düşer; adı yalnızca sahip görür
     x, y = gelen(arif)[0], gelen(ugur)[0]
     bekle("iki hesaba duser", x["ad"] == "Ali Can" and y["ad"] == "Misafir" and {k: x[k] for k in x if k != "ad"} == {k: y[k] for k in y if k != "ad"}, (x, y))
-    bekle("onay ekraninin alanlari", (x["mekan"], x["dahil"], x["puan"], x["sonuc"], x["yorum"], x["onaylayan"], len(x["media"])) == ("Fourway", False, 90.0, 90.0, b["yorum"], "", 2), x)
+    bekle("onay ekraninin alanlari", (x["mekan"], x["dahil"], x["puan"], x["sonuc"], x["yorum"], x["yazi"], x["onaylayan"], [m["secili"] for m in x["media"]])
+          == ("Fourway", False, 90.0, 90.0, b["yorum"], True, "", [True, True]), x)
     bekle("ekibin gordugunde ad yok", "Ali" not in json.dumps([gelen(ugur), ugur("GET", "/api/admin/overview")[1]], ensure_ascii=False))
     bekle("panoda bekler", [(n["tur"], n["dahil"]) for n in mekan(no, ugur)["puanlar"]] == [("misafir", False)] and mekan(no)["total"] == ILK["total"])
     bekle("misafir onaylayamaz", ali("GET", "/api/admin/puan")[0] == 401 and ali("PUT", "/api/admin/puan/%d" % x["id"], {"dahil": True, "surum": x["surum"]})[0] == 401)
@@ -171,7 +177,7 @@ try:
     s, v = ugur("PUT", ONAY, {"dahil": True, "surum": x["surum"]})
     bekle("arada degisen onaylanmaz", s == 409 and v["kod"] == "degisti" and gelen()[0]["dahil"] is False, v)
     eski = gelen()[0]["surum"]
-    yolla(ali, "kesit", JPG, "image/jpeg")
+    yolla(ali, "kesit", JPG)
     bekle("sonradan eklenen dosya da gorulmeli", ugur("PUT", ONAY, {"dahil": True, "surum": eski})[0] == 409)
     y = gelen(ugur)[0]
     s, v = ugur("PUT", ONAY, {"dahil": True, "surum": y["surum"], "yorum": "Köfte sulu, ekmek taze."})
@@ -179,23 +185,25 @@ try:
     bekle("ekip de onaylar", s == 200 and v["place"]["tattik"] is True and v["place"]["kaynak"] == "tadim" and gelen()[0]["onaylayan"] == "Uğur D" and gelen()[0]["onay_tarihi"], v)
     bekle("sitede degerlendirildi", q["kaynak"] == "tadim" and q["total"] == 90.0 and q["tadim"] == {k: 9.0 for k in tam} and d["stats"]["tasted"] == 1 and q["rank"] == 1, (q["total"], q["rank"]))
     bekle("yazisi ve dosyalari sitede", (q["notlar"], q["artilar"], q["eksiler"]) == ("Köfte sulu, ekmek taze.", "Köfte\nEkmek", "Bekleme")
-          and sorted(m["slot"] for m in q["media"]) == ["giris_video", "kapak", "kesit"] and q["cover"]["url"] == kapak["url"], q["media"])
+          and sorted(m["slot"] for m in q["media"]) == ["kapak", "kesit", "menu"] and q["cover"] == {"url": kapak["url"], "kucuk": kapak["kucuk"]}, q["media"])
     bekle("hamburger listesinde", d["burgerler"] == [{"ad": "Prime Burger", "place": "Fourway", "slug": "fourway", "puan": 90.0, "kisi": 1}], d["burgerler"])
-    bekle("sitede misafirin adi yok", "Ali" not in json.dumps(d, ensure_ascii=False) and "puan_id" not in json.dumps(d))
+    bekle("sitede misafirin adi yok", "Ali" not in json.dumps(d, ensure_ascii=False) and "puan_id" not in json.dumps(d) and "secili" not in json.dumps(d))
     pm = mekan(no)
-    bekle("ekibin kendi alanlari bos kalir", (pm["notlar"], pm["artilar"], pm["eksiler"]) == ("", "", "") and pm["yayin"] == {k: q[k] for k in ("notlar", "artilar", "eksiler")} and pm["missing"] == ["isirik_video"], pm["yayin"])
+    bekle("ekibin kendi alanlari bos kalir", (pm["notlar"], pm["artilar"], pm["eksiler"]) == ("", "", "") and pm["yayin"] == {k: q[k] for k in ("notlar", "artilar", "eksiler")} and pm["missing"] == [], pm["yayin"])
+    bekle("fotografin sahibi panelde", {m["ad"] for m in pm["media"]} == {"Ali Can"} and {m["ad"] for m in mekan(no, ugur)["media"]} == {"Misafir"} and all(m["secili"] for m in pm["media"]), pm["media"])
 
     # ---- yayındayken kilitli
-    bekle("yayindaki kilitli", ali("PUT", "/api/misafir/puan/%d" % no, GOVDE)[0] == 409 and yolla(ali, "mekan", JPG, "image/jpeg")[0] == 409
+    bekle("yayindaki kilitli", ali("PUT", "/api/misafir/puan/%d" % no, GOVDE)[0] == 409 and yolla(ali, "mekan", JPG)[0] == 409
           and ali("DELETE", "/api/misafir/media/%d" % kapak["id"], {})[0] == 409 and benim(ali, no)["durum"] == "yayinda" and site()[0] == q)
 
     # ---- ekibin kendi değerlendirmesiyle birlikte
     s, v = arif("PUT", "/api/admin/places/%d/media/kapak" % no, PNG, "image/png")
     arif("PUT", "/api/admin/places/%d" % no, {"tadim": {k: 7 for k in tam}, "notlar": "Bizim yorumumuz.", "artilar": "Sos"})
     q2 = site()[0]
-    bekle("ortalama ve yazilar birlesir", q2["total"] == 80.0 and q2["notlar"] == "Bizim yorumumuz.\n\nKöfte sulu, ekmek taze." and q2["artilar"] == "Sos\nKöfte\nEkmek", (q2["total"], q2["notlar"]))
-    bekle("ekibin kapagi one gecer", q2["cover"]["url"] == v["media"]["url"] and len(q2["media"]) == 4, q2["cover"])
-    bekle("onayda sonuc ortalamadir", gelen()[0]["sonuc"] == 80.0 and gelen()[0]["puan"] == 90.0)
+    bekle("agirlikli ortalama ve yazilar birlesir", q2["total"] == 78.0 and q2["notlar"] == "Bizim yorumumuz.\n\nKöfte sulu, ekmek taze." and q2["artilar"] == "Sos\nKöfte\nEkmek", (q2["total"], q2["notlar"]))
+    bekle("ekibin yeni kapagi gosterilir, misafirinki panelde kalir", q2["cover"]["url"] == v["media"]["url"] and sorted(m["slot"] for m in q2["media"]) == ["kapak", "kesit", "menu"]
+          and [(m["ad"], m["secili"]) for m in mekan(no)["media"] if m["slot"] == "kapak"] == [("Arif D", True), ("Ali Can", False)] and ali("GET", kapak["url"])[0] == 200, q2["cover"])
+    bekle("onayda sonuc agirlikli ortalamadir", gelen()[0]["sonuc"] == 78.0 and gelen()[0]["puan"] == 90.0)
 
     # ---- yayındayken yazı düzeltme, yayından kaldırma
     y = gelen()[0]
@@ -203,7 +211,7 @@ try:
     bekle("yayindayken yazi duzeltilir", s == 200 and site()[0]["eksiler"] == "" and gelen()[0]["onaylayan"] == "Uğur D" and gelen()[0]["burger"] == "Prime", v)
     s, v = ugur("PUT", ONAY, {"dahil": False})
     q3 = site()[0]
-    bekle("yayindan kalkti", s == 200 and q3["total"] == 70.0 and q3["notlar"] == "Bizim yorumumuz." and [m["slot"] for m in q3["media"]] == ["kapak"] and q3["kaynak"] == "tadim" and benim(ali, no)["durum"] == "bekliyor", q3)
+    bekle("yayindan kalkti", s == 200 and q3["total"] == 70.0 and not any(m["secili"] for m in mekan(no)["media"] if m["ad"] == "Ali Can") and q3["notlar"] == "Bizim yorumumuz." and [m["slot"] for m in q3["media"]] == ["kapak"] and q3["kaynak"] == "tadim" and benim(ali, no)["durum"] == "bekliyor", q3)
     arif("PUT", "/api/admin/places/%d" % no, {"tadim": None, "notlar": "", "artilar": ""})
     arif("DELETE", "/api/admin/media/%d" % mekan(no)["media"][0]["id"])
     arif("PUT", ONAY, {"dahil": True, "surum": gelen()[0]["surum"]})
@@ -215,22 +223,100 @@ try:
     x = gelen(ugur)[0]
     kesit = next(m for m in x["media"] if m["slot"] == "kesit")
     s, v = ugur("DELETE", "/api/admin/media/%d" % kesit["id"])
-    bekle("tek dosya silinir", s == 200 and ali("GET", kesit["url"])[0] == 404 and [m["slot"] for m in gelen()[0]["media"]] == ["kapak", "giris_video"] and gelen()[0]["surum"] != x["surum"])
+    bekle("tek dosya silinir", s == 200 and ali("GET", kesit["url"])[0] == 404 and [m["slot"] for m in gelen()[0]["media"]] == ["kapak", "menu"] and gelen()[0]["surum"] != x["surum"])
     arif("PUT", ONAY, {"dahil": True, "surum": gelen()[0]["surum"]})
     s, v = ugur("DELETE", ONAY)
     q5 = site()[0]
-    bekle("degerlendirme dosyalariyla silinir", s == 200 and gelen() == [] and benim(ali, no) is None and ali("GET", kapak["url"])[0] == 404 and q5["total"] == ILK["total"] and q5["media"] == []
+    bekle("degerlendirme dosyalariyla silinir", s == 200 and gelen() == [] and benim(ali, no) is None and not depoda() and q5["total"] == ILK["total"] and q5["media"] == []
           and con.execute("SELECT COUNT(*) FROM media").fetchone()[0] == 0 and ugur("DELETE", ONAY)[0] == 404, v)
     bekle("silinince yeniden baslanir", ali("PUT", "/api/misafir/puan/%d" % no, GOVDE)[0] == 200 and gelen()[0]["media"] == [] and gelen()[0]["dahil"] is False)
 
+    # ---- üç kişi: fotoğraflar alan alan seçilir, seçilmeyen panelde kalır
+    iki = next(x for x in liste["places"] if x["slug"] != "fourway")
+    yer2, n2 = "/places/%d/media/" % iki["id"], iki["id"]
+    ata = Tarayici()
+    ata("POST", "/api/misafir/giris", {"kod": "tursu2222", "ad": "Ata"})
+
+    def koy(kim, alan, en):
+        return kim("PUT", ("/api/admin" if kim in (arif, ugur) else "/api/misafir") + yer2 + alan, foto(boy=(en, 80)))[1]["media"]
+
+    def gonderilen(kim, puan, **ek):
+        kim("PUT", "/api/misafir/puan/%d" % n2, dict({"notlar": {k: puan / 10 for k in tam}}, **ek))
+        return next(x for x in gelen() if x["place_id"] == n2 and not x["dahil"])
+
+    def acik():
+        return site(iki["slug"])[0]
+
+    def gorunen():
+        return {m["id"] for m in acik()["media"]}
+
+    def yayinla(x, kim=arif, **ek):
+        return kim("PUT", "/api/admin/puan/%d" % x["id"], dict({"dahil": True, "surum": x["surum"]}, **ek))
+
+    k1, k2, ke, me = koy(ata, "kapak", 61), koy(ata, "kapak", 62), koy(ata, "kesit", 63), koy(ata, "mekan", 64)
+    x = gonderilen(ata, 60, yorum="Ata yazdı.")
+    bekle("oneri: her alan, kapakta yalniz en yenisi", {m["id"] for m in x["media"] if m["secili"]} == {k2["id"], ke["id"], me["id"]}, x["media"])
+    bekle("kotu secim", [yayinla(x, dosyalar=d)[0] for d in ("hepsi", {"1": True}, ["5"], [True])] == [400] * 4 and gelen()[0]["dahil"] is False)
+    s, v = yayinla(x, kim=ugur, dosyalar=[k1["id"], me["id"]])
+    bekle("yalniz secilenler sitede", s == 200 and gorunen() == {k1["id"], me["id"]} and acik()["cover"]["url"] == k1["url"] and v["place"]["missing"] == ["kesit"] and acik()["total"] == 60.0, acik()["media"])
+    bekle("secilmeyen silinmez", ata("GET", ke["url"])[0] == 200 and {m["id"] for m in mekan(n2)["media"]} == {k1["id"], k2["id"], ke["id"], me["id"]})
+    bekle("misafir secimi gormez", all("secili" not in m for m in benim(ata, n2)["media"]) and len(benim(ata, n2)["media"]) == 4)
+
+    def sec(kim, m, secili):
+        return kim("PUT", "/api/admin/media/%d" % m["id"], {"secili": secili})[0]
+
+    bekle("panelden secilir", sec(arif, ke, True) == 200 and sec(ugur, me, False) == 200 and gorunen() == {k1["id"], ke["id"]})
+    bekle("kapak tektir", sec(arif, k2, True) == 200 and gorunen() == {k2["id"], ke["id"]} and acik()["cover"]["url"] == k2["url"])
+    bekle("kapaksiz da olur", sec(arif, k2, False) == 200 and acik()["cover"] is None and mekan(n2)["missing"] == ["kapak"] and sec(arif, k2, True) == 200)
+    bekle("secim yetkisi ve govdesi", sec(ata, ke, True) == 401 and sec(ziyaretci, ke, True) == 401 and sec(arif, {"id": 99999}, True) == 404 and [sec(arif, ke, x) for x in (1, None, "evet")] == [400] * 3)
+
+    # ikinci misafir: dolu alanlar önerilmez, iki misafirin ortalaması alınır
+    vk, vm = koy(veli, "kapak", 71), koy(veli, "menu", 72)
+    x = gonderilen(veli, 90, yorum="Veli yazdı.", artilar="Köfte")
+    bekle("dolu alan onerilmez", {m["id"] for m in x["media"] if m["secili"]} == {vm["id"]} and x["sonuc"] == 75.0, x)
+    bekle("bekleyenin fotografi secilemez", sec(arif, vk, True) == 409 and vk["id"] not in {m["id"] for m in mekan(n2)["media"]})
+    bekle("onaysiz misafir ortalamaya girmez", acik()["total"] == 60.0)
+    s, v = yayinla(x, dosyalar=[], yazi=False)
+    q = acik()
+    bekle("yalniz puani yayinlanir", s == 200 and q["total"] == 75.0 and gorunen() == {k2["id"], ke["id"]} and "Veli" not in q["notlar"] and q["artilar"] == iki["artilar"] and "Ata yazdı." in q["notlar"], (q["total"], q["notlar"]))
+    x = next(x for x in gelen() if x["ad"] == "Veli")
+    bekle("onay ekrani secimi hatirlar", x["yazi"] is False and not any(m["secili"] for m in x["media"]) and x["yorum"] == "Veli yazdı.", x)
+    s, v = yayinla(x, yorum="Veli düzeltildi.")
+    bekle("secim gonderilmezse degismez", s == 200 and gorunen() == {k2["id"], ke["id"]} and "Veli" not in acik()["notlar"])
+    s, v = yayinla(next(x for x in gelen() if x["ad"] == "Veli"), dosyalar=[vk["id"]], yazi=True)
+    bekle("yayindayken yazi acilir, kapak ondan secilir", s == 200 and gorunen() == {vk["id"], ke["id"]} and "Ata yazdı.\n\nVeli düzeltildi." in acik()["notlar"], acik()["notlar"])
+
+    # ekip de puanlar: bir ekip iki misafir 50 25 25, iki ekip iki misafir 30 30 20 20
+    arif("PUT", "/api/admin/places/%d" % n2, {"tadim": {k: 8.5 for k in tam}, "kaynak": "tadim"})
+    bekle("bir ekip iki misafir", acik()["total"] == 80.0, acik()["total"])
+    ugur("PUT", "/api/admin/places/%d" % n2, {"tadim": {k: 8 for k in tam}})
+    bekle("iki ekip iki misafir", acik()["total"] == 79.5, acik()["total"])
+
+    # kapak gidince: önce ekibinki gelir, misafirin bırakılmış fotoğrafı kendiliğinden çıkmaz
+    e1, e2 = koy(arif, "kapak", 81), koy(ugur, "kapak", 82)
+    bekle("ekibin son kapagi", acik()["cover"]["url"] == e2["url"] and [m["ad"] for m in mekan(n2)["media"] if m["slot"] == "kapak"][:2] == ["Uğur D", "Arif D"])
+    sec(arif, vk, True)
+    ugur("PUT", "/api/admin/puan/%d" % x["id"], {"dahil": False})
+    bekle("yayindan kalkan kapagin yerine ekibinki", acik()["cover"]["url"] == e2["url"], acik()["cover"])
+    arif("DELETE", "/api/admin/media/%d" % e2["id"])
+    bekle("silinen kapagin yerine onceki", acik()["cover"]["url"] == e1["url"])
+    arif("DELETE", "/api/admin/media/%d" % e1["id"])
+    bekle("misafirin birakilmis kapagi cikmaz", acik()["cover"] is None and len([m for m in mekan(n2)["media"] if m["slot"] == "kapak"]) == 2)
+    for x in [x for x in gelen() if x["place_id"] == n2]:
+        arif("DELETE", "/api/admin/puan/%d" % x["id"])
+    arif("PUT", "/api/admin/places/%d" % n2, {"tadim": None})
+    ugur("PUT", "/api/admin/places/%d" % n2, {"tadim": None, "kaynak": "arastirma"})
+    son = acik()
+    bekle("hepsi silinince basa doner", {k: son[k] for k in son if k != "updated_at"} == {k: iki[k] for k in iki if k != "updated_at"} and not depoda(), son)
+
     # ---- gönderilmeyen eski taslak, yeni bir taslak açılınca dosyasıyla gider; gönderilmiş olana dokunulmaz
-    s, v = yolla(veli, "menu", PNG, "image/png")
+    s, v = yolla(veli, "menu", BUYUK)
     u = v["media"]["url"]
     con.execute("UPDATE puan SET updated_at='2026-01-01T00:00:00'")
     con.commit()
-    baska = next(x["id"] for x in liste["places"] if x["id"] != no)
+    baska = next(x["id"] for x in liste["places"] if x["id"] not in (no, n2))
     s, v = ali("PUT", "/api/misafir/places/%d/media/kapak" % baska, JPG, "image/jpeg")
-    bekle("eski taslak temizlenir", s == 201 and benim(veli, no) is None and ali("GET", u)[0] == 404 and len(gelen()) == 1, v)
+    bekle("eski taslak temizlenir", s == 201 and benim(veli, no) is None and ali("GET", u)[0] == 404 and len(gelen()) == 1 and len(depoda()) == 1, v)
 
     # ---- kod: gönderilmemiş taslak sayılmaz ve kodla birlikte silinir; gönderilmiş değerlendirmesi olan kod silinmez
     kid = arif("POST", "/api/admin/misafir/kod", {"kod": "dostlar3333"})[1]["kod"]["id"]

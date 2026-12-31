@@ -127,15 +127,14 @@ module.exports = [
     boy: 'genis,dar',
     adimlar: [`$('.vz-tips input').click();`]
   },
-  { ad: 'p-ziyaret-video', yol: '/#/ziyaret/1/3', panel: true, oturum: true, boy: 'dar' },
   {
     ad: 'p-ziyaret-puan',
-    yol: '/#/ziyaret/1/8',
+    yol: '/#/ziyaret/1/5',
     panel: true,
     oturum: true,
     boy: 'genis,dar',
     adimlar: [`$('#vz [data-adim="0.5"]').click(); $('#vz [data-adim="0.5"]').click();`]
   },
-  { ad: 'p-ziyaret-yorum', yol: '/#/ziyaret/1/9', panel: true, oturum: true, boy: 'dar' },
-  { ad: 'p-ziyaret-ozet', yol: '/#/ziyaret/1/10', panel: true, oturum: true, boy: 'genis,dar' }
+  { ad: 'p-ziyaret-yorum', yol: '/#/ziyaret/1/6', panel: true, oturum: true, boy: 'dar' },
+  { ad: 'p-ziyaret-ozet', yol: '/#/ziyaret/1/7', panel: true, oturum: true, boy: 'genis,dar' }
 ];

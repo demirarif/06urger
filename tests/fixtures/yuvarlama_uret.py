@@ -28,6 +28,14 @@ def ortada(x):
     return (x * 20) % 2 == 1
 
 
+def pay(ekip, misafir):
+    """Ekipten birinin notu misafirinkinin bir buçuk katı sayılır; misafirler birlikte en çok yarısını alır. (ekipten birinin, bir misafirin) payı."""
+    if not ekip or not misafir:
+        return (Fraction(1, ekip or 1), Fraction(1, misafir or 1))
+    m = min(Fraction(1, 2), misafir / (Fraction(3, 2) * ekip + misafir))
+    return (1 - m) / ekip, m / misafir
+
+
 def takim(r, adim):
     return {c["key"]: r.randrange(0, 100 // adim + 1) * adim / 10 for c in TADIM if r.random() > 0.08}
 
@@ -42,21 +50,22 @@ def main():
         n = takim(r, r.choice((1, 5)))
         if n and (ortada(toplam(n)) or len(kisi) % 2):
             kisi.append(n)
-    while len(ortak) < 24:
+    while len(ortak) < 36:
         ks = [takim(r, r.choice((1, 5))) for _ in range(r.randrange(2, 7))]
         ks = [k for k in ks if k]
         if len(ks) > 1:
-            ortak.append(ks)
+            ortak.append((ks, r.randrange(0, min(2, len(ks)) + 1)))  # baştan kaçı ekip: hiçbiri, biri ya da ikisi
     out = {"aciklama": "Tadım toplamı ve ortalaması için ortak örnekler. Üreten: tests/fixtures/yuvarlama_uret.py. Kural: tam ortadaki sayı yukarı gider.",
            "tadim": TADIM,
            "kisi": [{"notlar": n, "toplam": yukari(toplam(n), 1)} for n in kisi], "ortak": []}
-    for ks in ortak:
+    for ks, ekip in ortak:
         ort = {}
         for c in TADIM:
-            v = [kesir(k[c["key"]]) for k in ks if c["key"] in k]
-            if v:
-                ort[c["key"]] = yukari(sum(v) / len(v), 4)
-        out["ortak"].append({"kisiler": ks, "ortalama": ort, "toplam": yukari(toplam(ort), 1)})
+            e, m = [[kesir(k[c["key"]]) for k in l if c["key"] in k] for l in (ks[:ekip], ks[ekip:])]
+            if e or m:
+                pe, pm = pay(len(e), len(m))
+                ort[c["key"]] = yukari(sum(e) * pe + sum(m) * pm, 4)
+        out["ortak"].append({"ekip": ekip, "kisiler": ks, "ortalama": ort, "toplam": yukari(toplam(ort), 1)})
     yol = os.path.join(os.path.dirname(os.path.abspath(__file__)), "yuvarlama.json")
     with open(yol, "w", encoding="utf-8", newline="\n") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)

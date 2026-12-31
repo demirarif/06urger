@@ -17,8 +17,8 @@ HEPSI = {c["key"]: 10 for c in TADIM}
 KRITER = [{"key": "et", "max": 35}, {"key": "denge", "max": 20}, {"key": "ozgunluk", "max": 20}, {"key": "memnuniyet", "max": 15}]
 
 
-def verilen(notlar, burger=""):
-    return {"notlar": json.dumps(notlar), "burger": burger}
+def verilen(notlar, burger="", misafir=False):
+    return {"notlar": json.dumps(notlar), "burger": burger, "user_id": None if misafir else 1}
 
 
 def yer(ad, puan, yayinda=True):
@@ -48,6 +48,24 @@ class Puan(unittest.TestCase):
         self.assertIsNone(P.ortalama([]))
         self.assertIsNone(P.ortalama([verilen({})]))
         self.assertEqual(P.ortalama([verilen({"kofte": 0})]), {"kofte": 0.0})
+
+    def test_kimin_payi_ne_kadar(self):
+        """Arif'in onayladığı tablo (31 Aralık 2026): ekipten birinin payı, bir misafirin payı."""
+        for ekip, misafir, pay in ((1, 0, (100, 0)), (2, 0, (50, 0)), (0, 1, (0, 100)), (0, 4, (0, 25)), (1, 1, (60, 40)), (1, 2, (50, 25)), (1, 5, (50, 10)),
+                                   (2, 1, (37.5, 25)), (2, 2, (30, 20)), (2, 3, (25, 16.7)), (2, 4, (25, 12.5)), (2, 5, (25, 10))):
+            a, b = P.agirlik(ekip, misafir)
+            n = a * ekip + b * misafir
+            self.assertEqual((round(100 * a / n, 1) if ekip else 0, round(100 * b / n, 1) if misafir else 0), pay, (ekip, misafir))
+
+    def test_misafir_ekipten_az_sayilir(self):
+        def puan(*kisiler):
+            return P.yuvarla(P.tadim_puan(P.ortalama([verilen({c["key"]: y / 10 for c in TADIM}, misafir=m) for y, m in kisiler])))
+        self.assertEqual(puan((85, False)), 85.0)
+        self.assertEqual(puan((85, False), (60, True)), 75.0)
+        self.assertEqual(puan((85, False), (60, True), (80, False)), 76.9)
+        self.assertEqual(puan((85, False), (60, True), (80, False), (90, True)), 79.5)
+        self.assertEqual(puan((60, True), (90, True)), 75.0)
+        self.assertEqual(P.ortalama([verilen({"kofte": 8}), verilen({"kofte": 6, "sos": 5}, misafir=True)]), {"kofte": 7.2, "sos": 5.0})  # sosta ekipten not yok
 
     def test_kategori_puani_yapay_zeka_olcegine_cevrilir(self):
         kat = P.tadim_kat({**HEPSI, "kofte": 8}, {"et": 1, "denge": 2, "ozgunluk": 3, "memnuniyet": 4}, KRITER)
@@ -81,7 +99,7 @@ class Yuvarlama(unittest.TestCase):
 
     def test_ortalama_ve_toplami(self):
         for o in self.ORNEK["ortak"]:
-            ort = P.ortalama([verilen(n) for n in o["kisiler"]])
+            ort = P.ortalama([verilen(n, misafir=i >= o["ekip"]) for i, n in enumerate(o["kisiler"])])
             self.assertEqual(ort, o["ortalama"], o["kisiler"])
             self.assertEqual(P.yuvarla(P.tadim_puan(ort)), o["toplam"], o["kisiler"])
 

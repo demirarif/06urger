@@ -46,7 +46,7 @@
       id: 'cekim',
       ad: 'Çekim listesi',
       ik: 'cekim',
-      ne: 'mekanda zorunlu dosya eksik',
+      ne: 'mekanda zorunlu fotoğraf eksik',
       say: function (l) {
         return l.filter(function (p) {
           return missing(p).length;

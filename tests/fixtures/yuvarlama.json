@@ -615,6 +615,7 @@
  ],
  "ortak": [
   {
+   "ekip": 0,
    "kisiler": [
     {
      "ekmek": 0.0,
@@ -651,668 +652,713 @@
    "toplam": 49.5
   },
   {
+   "ekip": 0,
    "kisiler": [
     {
-     "kofte": 5.0,
-     "ekmek": 7.6,
-     "denge": 4.1,
+     "kofte": 6.0,
+     "ekmek": 9.5,
+     "denge": 5.0,
+     "sos": 10.0,
+     "ozgunluk": 5.0,
+     "malzeme": 3.0,
+     "temizlik": 8.0,
+     "tutum": 2.0,
+     "yanlar": 4.5,
+     "fiyat": 2.5
+    },
+    {
+     "kofte": 2.5,
+     "ekmek": 2.5,
      "sos": 8.0,
-     "ozgunluk": 4.3,
-     "malzeme": 2.7,
-     "temizlik": 6.7,
-     "tutum": 1.7,
+     "ozgunluk": 4.0,
+     "malzeme": 10.0,
+     "temizlik": 7.5,
+     "tutum": 3.5,
      "yanlar": 9.5,
-     "fiyat": 6.5
+     "fiyat": 7.5
     },
     {
-     "kofte": 7.1,
-     "ekmek": 4.4,
-     "denge": 2.3,
-     "sos": 2.0,
-     "malzeme": 6.7,
-     "temizlik": 3.4,
-     "tutum": 8.9,
-     "yanlar": 0.3,
-     "fiyat": 3.1
-    },
-    {
-     "kofte": 9.5,
-     "ekmek": 7.5,
-     "denge": 9.0,
-     "ozgunluk": 5.5,
-     "malzeme": 6.5,
-     "temizlik": 9.5,
-     "tutum": 9.0,
-     "yanlar": 4.0,
-     "fiyat": 9.0
+     "kofte": 4.7,
+     "ekmek": 5.2,
+     "denge": 7.8,
+     "sos": 7.4,
+     "ozgunluk": 3.4,
+     "malzeme": 8.9,
+     "temizlik": 7.7,
+     "tutum": 7.9,
+     "yanlar": 3.4,
+     "fiyat": 5.9
     }
    ],
    "ortalama": {
-    "kofte": 7.2,
-    "ekmek": 6.5,
-    "denge": 5.1333,
-    "sos": 5.0,
-    "ozgunluk": 4.9,
-    "malzeme": 5.3,
-    "temizlik": 6.5333,
-    "tutum": 6.5333,
-    "yanlar": 4.6,
-    "fiyat": 6.2
+    "kofte": 4.4,
+    "ekmek": 5.7333,
+    "denge": 6.4,
+    "sos": 8.4667,
+    "ozgunluk": 4.1333,
+    "malzeme": 7.3,
+    "temizlik": 7.7333,
+    "tutum": 4.4667,
+    "yanlar": 5.8,
+    "fiyat": 5.3
    },
-   "toplam": 60.2
+   "toplam": 57.5
   },
   {
+   "ekip": 1,
+   "kisiler": [
+    {
+     "kofte": 1.4,
+     "ekmek": 8.5,
+     "denge": 1.5,
+     "sos": 9.4,
+     "ozgunluk": 0.2,
+     "malzeme": 2.2,
+     "temizlik": 7.5,
+     "tutum": 8.8,
+     "yanlar": 5.6,
+     "fiyat": 3.0
+    },
+    {
+     "kofte": 2.0,
+     "ekmek": 6.5,
+     "denge": 6.5,
+     "sos": 5.5,
+     "ozgunluk": 6.0,
+     "malzeme": 1.5,
+     "temizlik": 5.5,
+     "tutum": 1.0,
+     "fiyat": 9.5
+    },
+    {
+     "kofte": 5.8,
+     "ekmek": 4.1,
+     "denge": 6.5,
+     "sos": 0.8,
+     "ozgunluk": 4.3,
+     "malzeme": 3.8,
+     "temizlik": 6.8,
+     "tutum": 2.7,
+     "yanlar": 3.1,
+     "fiyat": 3.4
+    },
+    {
+     "kofte": 0.9,
+     "ekmek": 4.1,
+     "denge": 5.3,
+     "sos": 9.2,
+     "malzeme": 2.8,
+     "temizlik": 0.4,
+     "tutum": 7.7,
+     "yanlar": 3.9,
+     "fiyat": 0.4
+    }
+   ],
+   "ortalama": {
+    "kofte": 2.15,
+    "ekmek": 6.7,
+    "denge": 3.8,
+    "sos": 7.2833,
+    "ozgunluk": 2.675,
+    "malzeme": 2.45,
+    "temizlik": 5.8667,
+    "tutum": 6.3,
+    "yanlar": 4.55,
+    "fiyat": 3.7167
+   },
+   "toplam": 43.1
+  },
+  {
+   "ekip": 2,
+   "kisiler": [
+    {
+     "kofte": 5.9,
+     "ekmek": 6.7,
+     "denge": 3.0,
+     "sos": 5.2,
+     "ozgunluk": 6.4,
+     "malzeme": 5.7,
+     "temizlik": 0.3,
+     "tutum": 5.5,
+     "yanlar": 1.0,
+     "fiyat": 7.0
+    },
+    {
+     "kofte": 4.5,
+     "ekmek": 1.0,
+     "sos": 6.0,
+     "malzeme": 9.0,
+     "temizlik": 3.5,
+     "tutum": 10.0,
+     "yanlar": 3.5,
+     "fiyat": 4.0
+    },
+    {
+     "kofte": 6.3,
+     "ekmek": 8.4,
+     "denge": 1.4,
+     "sos": 7.6,
+     "ozgunluk": 1.9,
+     "temizlik": 5.4,
+     "tutum": 7.8,
+     "yanlar": 4.2,
+     "fiyat": 7.6
+    },
+    {
+     "kofte": 6.5,
+     "ekmek": 9.5,
+     "denge": 4.5,
+     "sos": 2.5,
+     "ozgunluk": 3.5,
+     "temizlik": 6.5,
+     "tutum": 8.5,
+     "fiyat": 10.0
+    },
+    {
+     "kofte": 2.7,
+     "ekmek": 0.5,
+     "denge": 7.3,
+     "sos": 7.0,
+     "ozgunluk": 6.8,
+     "malzeme": 2.9,
+     "temizlik": 8.0,
+     "yanlar": 6.4
+    },
+    {
+     "kofte": 1.1,
+     "denge": 9.9,
+     "sos": 0.4,
+     "ozgunluk": 0.5,
+     "malzeme": 3.2,
+     "temizlik": 1.8,
+     "tutum": 3.3,
+     "yanlar": 9.6,
+     "fiyat": 6.8
+    }
+   ],
+   "ortalama": {
+    "kofte": 4.675,
+    "ekmek": 4.9917,
+    "denge": 4.3875,
+    "sos": 4.9875,
+    "ozgunluk": 4.7875,
+    "malzeme": 5.63,
+    "temizlik": 3.6625,
+    "tutum": 7.1417,
+    "yanlar": 4.4917,
+    "fiyat": 6.8167
+   },
+   "toplam": 49.0
+  },
+  {
+   "ekip": 0,
+   "kisiler": [
+    {
+     "kofte": 0.7,
+     "denge": 3.1,
+     "sos": 2.2,
+     "malzeme": 4.7,
+     "tutum": 9.0,
+     "yanlar": 1.9,
+     "fiyat": 4.5
+    },
+    {
+     "ekmek": 5.6,
+     "denge": 9.3,
+     "sos": 0.4,
+     "ozgunluk": 8.8,
+     "malzeme": 3.9,
+     "temizlik": 7.0,
+     "tutum": 3.2,
+     "yanlar": 4.9,
+     "fiyat": 0.3
+    }
+   ],
+   "ortalama": {
+    "kofte": 0.7,
+    "ekmek": 5.6,
+    "denge": 6.2,
+    "sos": 1.3,
+    "ozgunluk": 8.8,
+    "malzeme": 4.3,
+    "temizlik": 7.0,
+    "tutum": 6.1,
+    "yanlar": 3.4,
+    "fiyat": 2.4
+   },
+   "toplam": 42.1
+  },
+  {
+   "ekip": 1,
+   "kisiler": [
+    {
+     "kofte": 4.5,
+     "ekmek": 9.5,
+     "denge": 0.5,
+     "sos": 0.0,
+     "ozgunluk": 2.0,
+     "malzeme": 7.5,
+     "temizlik": 4.5,
+     "tutum": 10.0,
+     "yanlar": 7.5,
+     "fiyat": 4.0
+    },
+    {
+     "kofte": 4.7,
+     "ekmek": 9.6,
+     "denge": 8.0,
+     "sos": 9.9,
+     "ozgunluk": 7.6,
+     "malzeme": 3.5,
+     "temizlik": 9.5,
+     "tutum": 4.7,
+     "yanlar": 9.9
+    },
+    {
+     "kofte": 7.0,
+     "ekmek": 5.5,
+     "sos": 1.0,
+     "ozgunluk": 1.0,
+     "malzeme": 9.5,
+     "tutum": 7.0,
+     "yanlar": 5.0,
+     "fiyat": 2.0
+    }
+   ],
+   "ortalama": {
+    "kofte": 5.175,
+    "ekmek": 8.525,
+    "denge": 3.5,
+    "sos": 2.725,
+    "ozgunluk": 3.15,
+    "malzeme": 7.0,
+    "temizlik": 6.5,
+    "tutum": 7.925,
+    "yanlar": 7.475,
+    "fiyat": 3.2
+   },
+   "toplam": 54.7
+  },
+  {
+   "ekip": 2,
+   "kisiler": [
+    {
+     "kofte": 1.3,
+     "ekmek": 8.9,
+     "denge": 1.8,
+     "sos": 2.5,
+     "ozgunluk": 6.4,
+     "malzeme": 6.0,
+     "temizlik": 4.0,
+     "yanlar": 0.7,
+     "fiyat": 1.6
+    },
+    {
+     "kofte": 3.1,
+     "denge": 1.1,
+     "sos": 0.1,
+     "ozgunluk": 4.4,
+     "malzeme": 5.4,
+     "temizlik": 9.1,
+     "tutum": 9.7,
+     "yanlar": 6.8,
+     "fiyat": 8.0
+    },
+    {
+     "kofte": 7.9,
+     "ekmek": 3.7,
+     "denge": 0.1,
+     "sos": 4.3,
+     "ozgunluk": 5.9,
+     "malzeme": 9.3,
+     "temizlik": 7.2,
+     "tutum": 3.6,
+     "yanlar": 3.3,
+     "fiyat": 6.6
+    }
+   ],
+   "ortalama": {
+    "kofte": 3.625,
+    "ekmek": 6.82,
+    "denge": 1.1125,
+    "sos": 2.05,
+    "ozgunluk": 5.525,
+    "malzeme": 6.6,
+    "temizlik": 6.7125,
+    "tutum": 7.26,
+    "yanlar": 3.6375,
+    "fiyat": 5.25
+   },
+   "toplam": 44.3
+  },
+  {
+   "ekip": 1,
+   "kisiler": [
+    {
+     "kofte": 8.0,
+     "ekmek": 6.5,
+     "denge": 9.0,
+     "sos": 0.5,
+     "ozgunluk": 2.0,
+     "temizlik": 4.5,
+     "tutum": 9.0,
+     "yanlar": 7.0
+    },
+    {
+     "kofte": 4.0,
+     "ekmek": 7.2,
+     "denge": 4.7,
+     "sos": 3.5,
+     "ozgunluk": 5.0,
+     "malzeme": 2.9,
+     "yanlar": 5.3,
+     "fiyat": 3.9
+    }
+   ],
+   "ortalama": {
+    "kofte": 6.4,
+    "ekmek": 6.78,
+    "denge": 7.28,
+    "sos": 1.7,
+    "ozgunluk": 3.2,
+    "malzeme": 2.9,
+    "temizlik": 4.5,
+    "tutum": 9.0,
+    "yanlar": 6.32,
+    "fiyat": 3.9
+   },
+   "toplam": 55.5
+  },
+  {
+   "ekip": 1,
    "kisiler": [
     {
      "kofte": 9.5,
-     "ekmek": 0.5,
-     "denge": 9.5,
-     "sos": 1.5,
-     "malzeme": 8.0,
-     "temizlik": 7.0,
-     "tutum": 9.5,
-     "yanlar": 7.5,
-     "fiyat": 6.0
+     "ekmek": 4.0,
+     "denge": 4.5,
+     "sos": 0.0,
+     "ozgunluk": 4.0,
+     "malzeme": 1.5,
+     "temizlik": 0.0,
+     "tutum": 5.0,
+     "yanlar": 3.5,
+     "fiyat": 9.5
     },
     {
-     "kofte": 3.5,
-     "ekmek": 2.0,
-     "denge": 6.5,
+     "kofte": 2.5,
+     "ekmek": 7.5,
+     "denge": 2.5,
      "sos": 6.5,
-     "ozgunluk": 5.5,
-     "malzeme": 6.0,
-     "temizlik": 1.5,
-     "tutum": 5.5,
-     "yanlar": 1.0
-    },
-    {
-     "kofte": 9.5,
-     "denge": 5.0,
-     "sos": 8.0,
-     "ozgunluk": 1.0,
-     "malzeme": 5.0,
-     "temizlik": 4.5,
-     "tutum": 8.5,
-     "yanlar": 3.0,
-     "fiyat": 3.5
-    },
-    {
-     "ekmek": 0.5,
-     "denge": 1.0,
-     "sos": 5.0,
-     "ozgunluk": 6.5,
-     "malzeme": 0.0,
-     "temizlik": 7.0,
-     "tutum": 3.5,
+     "ozgunluk": 9.0,
+     "malzeme": 9.5,
+     "temizlik": 2.0,
+     "tutum": 6.0,
+     "yanlar": 1.5,
      "fiyat": 9.5
     },
     {
      "kofte": 6.0,
-     "ekmek": 0.5,
-     "denge": 10.0,
-     "sos": 2.5,
-     "ozgunluk": 5.0,
-     "malzeme": 5.0,
-     "temizlik": 7.0,
-     "tutum": 2.5,
-     "yanlar": 1.0,
-     "fiyat": 5.0
+     "ekmek": 0.0,
+     "denge": 0.5,
+     "ozgunluk": 2.0,
+     "malzeme": 8.5,
+     "temizlik": 3.5,
+     "tutum": 0.0,
+     "yanlar": 4.5,
+     "fiyat": 9.0
     },
     {
-     "kofte": 5.5,
-     "ekmek": 1.0,
-     "denge": 7.0,
-     "sos": 3.9,
-     "ozgunluk": 8.5,
-     "temizlik": 5.7,
-     "tutum": 5.5,
-     "yanlar": 6.0,
-     "fiyat": 9.1
-    }
-   ],
-   "ortalama": {
-    "kofte": 6.8,
-    "ekmek": 0.9,
-    "denge": 6.5,
-    "sos": 4.5667,
-    "ozgunluk": 5.3,
-    "malzeme": 4.8,
-    "temizlik": 5.45,
-    "tutum": 5.8333,
-    "yanlar": 3.7,
-    "fiyat": 6.62
-   },
-   "toplam": 48.7
-  },
-  {
-   "kisiler": [
-    {
-     "kofte": 4.0,
-     "ekmek": 4.0,
-     "denge": 0.5,
-     "sos": 3.5,
-     "ozgunluk": 6.5,
-     "malzeme": 6.5,
-     "temizlik": 1.0,
-     "tutum": 2.5,
-     "yanlar": 6.5,
-     "fiyat": 9.5
+     "kofte": 2.3,
+     "ekmek": 8.4,
+     "denge": 8.9,
+     "sos": 8.1,
+     "ozgunluk": 0.5,
+     "malzeme": 6.0,
+     "temizlik": 4.7,
+     "tutum": 2.8,
+     "yanlar": 8.7,
+     "fiyat": 3.9
     },
     {
      "kofte": 9.5,
-     "denge": 0.0,
-     "sos": 6.5,
-     "ozgunluk": 9.5,
-     "malzeme": 4.5,
-     "temizlik": 2.5,
-     "tutum": 3.5,
-     "fiyat": 6.5
-    },
-    {
-     "kofte": 6.6,
-     "ekmek": 8.0,
-     "denge": 4.5,
+     "ekmek": 10.0,
+     "denge": 3.5,
      "sos": 0.5,
-     "ozgunluk": 7.3,
-     "malzeme": 7.0,
-     "temizlik": 6.8,
-     "tutum": 2.9,
-     "yanlar": 8.0
-    },
-    {
-     "kofte": 1.5,
-     "denge": 1.1,
-     "ozgunluk": 9.9,
-     "malzeme": 0.4,
-     "temizlik": 0.5,
-     "tutum": 3.2,
-     "yanlar": 1.8,
-     "fiyat": 3.3
-    },
-    {
-     "kofte": 3.9,
-     "ekmek": 6.4,
-     "sos": 6.8,
-     "malzeme": 3.1,
-     "temizlik": 2.2,
-     "yanlar": 4.7
+     "ozgunluk": 4.0,
+     "malzeme": 8.0,
+     "temizlik": 1.0,
+     "tutum": 8.5,
+     "yanlar": 1.5,
+     "fiyat": 6.0
     }
    ],
    "ortalama": {
-    "kofte": 5.1,
-    "ekmek": 6.1333,
-    "denge": 1.525,
-    "sos": 4.325,
-    "ozgunluk": 8.3,
-    "malzeme": 4.3,
-    "temizlik": 2.6,
-    "tutum": 3.025,
-    "yanlar": 5.25,
-    "fiyat": 6.4333
+    "kofte": 7.2875,
+    "ekmek": 5.2375,
+    "denge": 4.175,
+    "sos": 2.5167,
+    "ozgunluk": 3.9375,
+    "malzeme": 4.75,
+    "temizlik": 1.4,
+    "tutum": 4.6625,
+    "yanlar": 3.775,
+    "fiyat": 8.3
    },
-   "toplam": 48.1
+   "toplam": 50.0
   },
   {
+   "ekip": 1,
    "kisiler": [
     {
-     "kofte": 1.9,
-     "ekmek": 4.5,
-     "denge": 0.7,
-     "ozgunluk": 5.6,
-     "malzeme": 9.3,
-     "temizlik": 0.4,
-     "tutum": 8.8,
-     "yanlar": 3.9,
-     "fiyat": 7.0
+     "kofte": 6.6,
+     "ekmek": 4.4,
+     "denge": 7.8,
+     "sos": 2.1,
+     "ozgunluk": 4.6,
+     "malzeme": 4.9,
+     "temizlik": 7.5,
+     "tutum": 9.9,
+     "yanlar": 0.7
     },
     {
-     "kofte": 4.9,
-     "ekmek": 0.3,
-     "denge": 5.0,
-     "sos": 3.8,
-     "ozgunluk": 9.5,
-     "malzeme": 3.2,
-     "temizlik": 0.4,
-     "tutum": 0.3,
-     "yanlar": 1.7,
-     "fiyat": 6.2
-    },
-    {
-     "kofte": 10.0,
-     "ekmek": 7.5,
-     "denge": 4.0,
-     "sos": 3.5,
-     "ozgunluk": 2.5,
-     "malzeme": 2.5,
-     "temizlik": 9.5,
-     "tutum": 5.0,
-     "yanlar": 7.5,
-     "fiyat": 4.0
+     "kofte": 3.0,
+     "ekmek": 2.5,
+     "denge": 7.5,
+     "sos": 8.5,
+     "ozgunluk": 4.0,
+     "malzeme": 2.0,
+     "temizlik": 7.0,
+     "tutum": 5.5,
+     "yanlar": 8.0,
+     "fiyat": 6.5
     }
    ],
    "ortalama": {
-    "kofte": 5.6,
-    "ekmek": 4.1,
-    "denge": 3.2333,
-    "sos": 3.65,
-    "ozgunluk": 5.8667,
+    "kofte": 5.16,
+    "ekmek": 3.64,
+    "denge": 7.68,
+    "sos": 4.66,
+    "ozgunluk": 4.36,
+    "malzeme": 3.74,
+    "temizlik": 7.3,
+    "tutum": 8.14,
+    "yanlar": 3.62,
+    "fiyat": 6.5
+   },
+   "toplam": 51.9
+  },
+  {
+   "ekip": 0,
+   "kisiler": [
+    {
+     "kofte": 5.5,
+     "ekmek": 8.0,
+     "denge": 6.5,
+     "sos": 1.0,
+     "ozgunluk": 4.0,
+     "malzeme": 2.0,
+     "tutum": 4.0,
+     "yanlar": 9.0,
+     "fiyat": 4.0
+    },
+    {
+     "kofte": 0.0,
+     "ekmek": 1.0,
+     "denge": 2.0,
+     "temizlik": 2.0,
+     "tutum": 0.0,
+     "fiyat": 7.5
+    },
+    {
+     "kofte": 5.0,
+     "ekmek": 0.5,
+     "denge": 4.0,
+     "sos": 4.5,
+     "ozgunluk": 6.5,
+     "malzeme": 10.0,
+     "temizlik": 1.0,
+     "tutum": 6.5,
+     "yanlar": 7.0,
+     "fiyat": 1.0
+    },
+    {
+     "kofte": 3.0,
+     "ekmek": 9.5,
+     "denge": 2.0,
+     "sos": 9.0,
+     "ozgunluk": 7.0,
+     "malzeme": 3.0,
+     "tutum": 0.0,
+     "yanlar": 3.5,
+     "fiyat": 8.0
+    }
+   ],
+   "ortalama": {
+    "kofte": 3.375,
+    "ekmek": 4.75,
+    "denge": 3.625,
+    "sos": 4.8333,
+    "ozgunluk": 5.8333,
     "malzeme": 5.0,
-    "temizlik": 3.4333,
-    "tutum": 4.7,
-    "yanlar": 4.3667,
-    "fiyat": 5.7333
+    "temizlik": 1.5,
+    "tutum": 2.625,
+    "yanlar": 6.5,
+    "fiyat": 5.125
+   },
+   "toplam": 42.2
+  },
+  {
+   "ekip": 2,
+   "kisiler": [
+    {
+     "kofte": 4.2,
+     "ekmek": 1.0,
+     "denge": 6.1,
+     "sos": 4.6,
+     "ozgunluk": 3.4,
+     "malzeme": 8.2,
+     "temizlik": 2.2,
+     "tutum": 1.3,
+     "yanlar": 3.0
+    },
+    {
+     "kofte": 5.0,
+     "ekmek": 1.5,
+     "denge": 9.0,
+     "sos": 3.0,
+     "ozgunluk": 1.0,
+     "malzeme": 2.0,
+     "temizlik": 5.5,
+     "tutum": 7.5,
+     "yanlar": 3.0,
+     "fiyat": 2.5
+    },
+    {
+     "ekmek": 10.0,
+     "denge": 4.5,
+     "sos": 0.0,
+     "ozgunluk": 6.0,
+     "malzeme": 2.5,
+     "temizlik": 4.0,
+     "tutum": 5.5,
+     "fiyat": 2.0
+    },
+    {
+     "kofte": 7.0,
+     "ekmek": 5.5,
+     "denge": 6.0,
+     "sos": 8.5,
+     "ozgunluk": 0.5,
+     "malzeme": 5.0,
+     "temizlik": 8.0,
+     "tutum": 0.0,
+     "yanlar": 9.0,
+     "fiyat": 6.0
+    }
+   ],
+   "ortalama": {
+    "kofte": 5.2,
+    "ekmek": 3.85,
+    "denge": 6.63,
+    "sos": 3.98,
+    "ozgunluk": 2.62,
+    "malzeme": 4.56,
+    "temizlik": 4.71,
+    "tutum": 3.74,
+    "yanlar": 4.5,
+    "fiyat": 3.25
    },
    "toplam": 45.8
   },
   {
+   "ekip": 1,
    "kisiler": [
     {
-     "kofte": 0.5,
-     "ekmek": 2.0,
-     "denge": 5.5,
-     "ozgunluk": 1.0,
-     "malzeme": 1.0,
-     "temizlik": 9.5,
-     "yanlar": 7.0,
-     "fiyat": 5.0
-    },
-    {
-     "kofte": 4.9,
-     "ekmek": 7.4,
-     "denge": 8.9,
-     "sos": 1.8,
-     "ozgunluk": 2.5,
-     "malzeme": 6.4,
-     "temizlik": 6.0,
-     "tutum": 4.0,
-     "fiyat": 0.7
-    },
-    {
-     "kofte": 8.0,
-     "ekmek": 3.1,
-     "sos": 1.1,
-     "ozgunluk": 0.1,
-     "malzeme": 4.4,
-     "temizlik": 5.4,
-     "tutum": 9.1,
-     "yanlar": 9.7,
-     "fiyat": 6.8
-    },
-    {
-     "kofte": 2.9,
-     "ekmek": 7.9,
-     "denge": 3.7,
-     "sos": 0.1,
-     "ozgunluk": 4.3,
-     "malzeme": 5.9,
-     "temizlik": 9.3,
-     "tutum": 7.2,
-     "yanlar": 3.6,
-     "fiyat": 3.3
-    }
-   ],
-   "ortalama": {
-    "kofte": 4.075,
-    "ekmek": 5.1,
-    "denge": 6.0333,
-    "sos": 1.0,
-    "ozgunluk": 1.975,
-    "malzeme": 4.425,
-    "temizlik": 7.55,
-    "tutum": 6.7667,
-    "yanlar": 6.7667,
-    "fiyat": 3.95
-   },
-   "toplam": 44.1
-  },
-  {
-   "kisiler": [
-    {
-     "kofte": 6.0,
-     "ekmek": 6.7,
-     "denge": 5.5,
-     "sos": 7.4,
-     "ozgunluk": 8.7,
-     "temizlik": 0.5,
-     "tutum": 7.8,
-     "yanlar": 5.7
-    },
-    {
-     "ekmek": 5.0,
-     "denge": 9.0,
-     "sos": 5.5,
-     "ozgunluk": 4.0,
-     "malzeme": 6.0,
-     "temizlik": 3.5,
-     "fiyat": 6.5
-    },
-    {
-     "kofte": 6.0,
-     "ekmek": 7.0,
-     "denge": 9.5,
-     "sos": 4.0,
-     "ozgunluk": 4.5,
-     "malzeme": 0.0,
-     "temizlik": 4.0,
-     "tutum": 1.5,
-     "yanlar": 0.0,
-     "fiyat": 5.0
-    },
-    {
-     "kofte": 7.9,
-     "ekmek": 2.7,
-     "denge": 10.0,
+     "kofte": 9.5,
+     "ekmek": 0.7,
      "sos": 3.8,
-     "ozgunluk": 8.6,
-     "malzeme": 3.5,
-     "temizlik": 9.1,
-     "tutum": 3.0,
-     "yanlar": 8.1,
-     "fiyat": 6.0
-    }
-   ],
-   "ortalama": {
-    "kofte": 6.6333,
-    "ekmek": 5.35,
-    "denge": 8.5,
-    "sos": 5.175,
-    "ozgunluk": 6.45,
-    "malzeme": 3.1667,
-    "temizlik": 4.275,
-    "tutum": 4.1,
-    "yanlar": 4.6,
-    "fiyat": 5.8333
-   },
-   "toplam": 59.8
-  },
-  {
-   "kisiler": [
-    {
-     "kofte": 9.5,
-     "ekmek": 7.5,
-     "denge": 5.0,
-     "ozgunluk": 0.5,
-     "temizlik": 2.0,
-     "tutum": 8.5,
-     "yanlar": 3.5,
-     "fiyat": 0.0
-    },
-    {
-     "kofte": 9.0,
-     "denge": 1.5,
-     "sos": 6.5,
-     "ozgunluk": 9.0,
-     "malzeme": 4.5,
-     "tutum": 4.0,
-     "yanlar": 5.5,
-     "fiyat": 3.5
-    },
-    {
-     "kofte": 9.5,
-     "ekmek": 8.0,
-     "denge": 9.5,
-     "sos": 10.0,
-     "ozgunluk": 3.5,
-     "malzeme": 0.5,
-     "temizlik": 4.0,
-     "tutum": 8.0,
-     "yanlar": 1.0,
-     "fiyat": 8.5
-    },
-    {
-     "kofte": 1.4,
-     "ekmek": 5.1,
-     "sos": 6.6,
-     "ozgunluk": 4.4,
-     "malzeme": 7.8,
-     "temizlik": 2.1,
-     "tutum": 4.6,
-     "yanlar": 4.9,
-     "fiyat": 7.5
+     "ozgunluk": 0.0,
+     "malzeme": 9.6,
+     "temizlik": 0.0,
+     "tutum": 3.1,
+     "yanlar": 6.3,
+     "fiyat": 5.0
     },
     {
      "kofte": 0.6,
-     "ekmek": 2.1,
-     "denge": 3.5,
-     "sos": 5.9,
-     "ozgunluk": 6.2,
-     "malzeme": 6.9,
-     "temizlik": 3.5,
-     "tutum": 1.7,
-     "yanlar": 5.6,
-     "fiyat": 4.6
-    }
-   ],
-   "ortalama": {
-    "kofte": 6.0,
-    "ekmek": 5.675,
-    "denge": 4.875,
-    "sos": 7.25,
-    "ozgunluk": 4.72,
-    "malzeme": 4.925,
-    "temizlik": 2.9,
-    "tutum": 5.36,
-    "yanlar": 4.1,
-    "fiyat": 4.82
-   },
-   "toplam": 54.6
-  },
-  {
-   "kisiler": [
-    {
-     "kofte": 5.0,
-     "ekmek": 7.0,
-     "denge": 5.5,
-     "sos": 8.0,
-     "ozgunluk": 6.5,
-     "malzeme": 1.0,
-     "temizlik": 4.0,
-     "tutum": 2.0,
-     "fiyat": 4.0
-    },
-    {
-     "kofte": 8.8,
-     "ekmek": 3.5,
-     "denge": 3.5,
-     "sos": 0.2,
-     "ozgunluk": 1.0,
-     "malzeme": 8.8,
-     "temizlik": 1.1,
-     "fiyat": 1.7
-    },
-    {
-     "ekmek": 1.2,
-     "denge": 7.3,
-     "sos": 0.1,
-     "ozgunluk": 2.3,
-     "tutum": 3.7,
-     "yanlar": 5.5,
-     "fiyat": 8.1
-    },
-    {
-     "kofte": 5.5,
-     "ekmek": 5.6,
-     "denge": 1.1,
-     "sos": 5.0,
-     "ozgunluk": 2.5,
-     "malzeme": 7.7,
+     "ekmek": 6.6,
+     "denge": 1.5,
+     "sos": 6.0,
+     "ozgunluk": 3.3,
+     "malzeme": 4.0,
      "temizlik": 1.8,
-     "tutum": 7.4,
-     "yanlar": 8.5,
-     "fiyat": 1.6
-    },
-    {
-     "ekmek": 9.1,
-     "sos": 3.1,
-     "ozgunluk": 6.7,
-     "malzeme": 7.6,
-     "temizlik": 5.6,
-     "tutum": 0.7,
-     "yanlar": 4.6,
-     "fiyat": 7.8
-    },
-    {
-     "kofte": 4.0,
-     "ekmek": 10.0,
-     "denge": 2.5,
-     "sos": 1.5,
-     "ozgunluk": 3.5,
-     "temizlik": 9.5,
-     "tutum": 7.0,
-     "yanlar": 1.5,
-     "fiyat": 9.0
+     "tutum": 0.2,
+     "yanlar": 1.0,
+     "fiyat": 9.6
     }
    ],
    "ortalama": {
-    "kofte": 5.825,
-    "ekmek": 6.0667,
-    "denge": 3.98,
-    "sos": 2.9833,
-    "ozgunluk": 3.75,
-    "malzeme": 6.275,
-    "temizlik": 4.4,
-    "tutum": 4.16,
-    "yanlar": 5.025,
-    "fiyat": 5.3667
+    "kofte": 5.94,
+    "ekmek": 3.06,
+    "denge": 1.5,
+    "sos": 4.68,
+    "ozgunluk": 1.32,
+    "malzeme": 7.36,
+    "temizlik": 0.72,
+    "tutum": 1.94,
+    "yanlar": 4.18,
+    "fiyat": 6.84
    },
-   "toplam": 49.8
+   "toplam": 38.1
   },
   {
+   "ekip": 1,
    "kisiler": [
     {
-     "kofte": 0.8,
-     "ekmek": 1.9,
-     "denge": 4.5,
-     "sos": 6.2,
-     "ozgunluk": 2.7,
-     "malzeme": 2.3,
-     "temizlik": 3.6,
-     "yanlar": 8.0,
-     "fiyat": 8.6
+     "kofte": 6.5,
+     "ekmek": 9.5,
+     "denge": 3.5,
+     "sos": 6.5,
+     "ozgunluk": 1.0,
+     "malzeme": 2.5,
+     "temizlik": 0.5,
+     "tutum": 3.5,
+     "yanlar": 9.0,
+     "fiyat": 7.5
     },
     {
      "kofte": 0.0,
      "ekmek": 6.0,
-     "denge": 2.5,
-     "sos": 4.0,
-     "ozgunluk": 5.5,
-     "temizlik": 2.0,
-     "tutum": 5.0,
-     "yanlar": 7.0,
-     "fiyat": 5.5
-    },
-    {
-     "kofte": 8.5,
-     "ekmek": 0.5,
-     "denge": 5.0,
-     "sos": 8.0,
-     "ozgunluk": 0.0,
-     "malzeme": 9.0,
-     "temizlik": 6.0,
-     "tutum": 1.0,
-     "yanlar": 8.0,
-     "fiyat": 0.0
-    },
-    {
-     "kofte": 0.0,
-     "ekmek": 8.0,
-     "denge": 4.5,
-     "sos": 4.5,
-     "malzeme": 6.0,
-     "temizlik": 6.5,
-     "yanlar": 7.0,
-     "fiyat": 9.0
-    },
-    {
-     "kofte": 4.0,
-     "ekmek": 5.0,
-     "denge": 2.0,
-     "sos": 0.0,
-     "ozgunluk": 1.0,
-     "malzeme": 4.5,
-     "temizlik": 5.5,
-     "tutum": 6.5,
-     "yanlar": 9.5,
-     "fiyat": 3.5
-    }
-   ],
-   "ortalama": {
-    "kofte": 2.66,
-    "ekmek": 4.28,
-    "denge": 3.7,
-    "sos": 4.54,
-    "ozgunluk": 2.3,
-    "malzeme": 5.45,
-    "temizlik": 4.72,
-    "tutum": 4.1667,
-    "yanlar": 7.9,
-    "fiyat": 5.32
-   },
-   "toplam": 38.4
-  },
-  {
-   "kisiler": [
-    {
-     "kofte": 1.0,
-     "ekmek": 2.5,
-     "denge": 0.5,
-     "sos": 3.5,
-     "ozgunluk": 9.0,
+     "denge": 8.5,
+     "sos": 9.0,
+     "ozgunluk": 1.5,
      "malzeme": 7.5,
-     "temizlik": 0.0,
-     "yanlar": 3.0,
-     "fiyat": 7.0
-    },
-    {
-     "kofte": 7.9,
-     "ekmek": 3.2,
-     "denge": 5.7,
-     "sos": 2.5,
-     "ozgunluk": 8.0,
-     "malzeme": 1.6,
-     "temizlik": 7.2,
-     "tutum": 6.1,
-     "yanlar": 8.5,
-     "fiyat": 8.2
-    },
-    {
-     "kofte": 0.3,
-     "ekmek": 8.9,
-     "denge": 8.2,
-     "sos": 2.8,
-     "ozgunluk": 2.6,
-     "temizlik": 5.5,
-     "tutum": 2.7,
-     "yanlar": 9.2,
+     "temizlik": 2.5,
+     "tutum": 1.0,
+     "yanlar": 0.5,
      "fiyat": 8.5
     },
     {
-     "kofte": 7.9,
-     "ekmek": 4.7,
-     "denge": 3.8,
-     "sos": 9.2,
-     "ozgunluk": 3.7,
-     "temizlik": 4.9,
-     "tutum": 4.8,
-     "yanlar": 0.3
-    }
-   ],
-   "ortalama": {
-    "kofte": 4.275,
-    "ekmek": 4.825,
-    "denge": 4.55,
-    "sos": 4.5,
-    "ozgunluk": 5.825,
-    "malzeme": 4.55,
-    "temizlik": 4.4,
-    "tutum": 4.5333,
-    "yanlar": 5.25,
-    "fiyat": 7.9
-   },
-   "toplam": 47.4
-  },
-  {
-   "kisiler": [
+     "kofte": 2.5,
+     "ekmek": 10.0,
+     "sos": 5.0,
+     "ozgunluk": 10.0,
+     "malzeme": 3.5,
+     "temizlik": 3.0,
+     "yanlar": 6.5,
+     "fiyat": 3.0
+    },
+    {
+     "kofte": 2.5,
+     "ekmek": 9.5,
+     "denge": 5.5,
+     "sos": 4.5,
+     "ozgunluk": 6.5,
+     "malzeme": 1.0,
+     "temizlik": 6.0,
+     "tutum": 6.0,
+     "yanlar": 0.0
+    },
     {
      "kofte": 7.5,
      "ekmek": 0.0,
@@ -1324,17 +1370,34 @@
      "tutum": 3.0,
      "yanlar": 5.5,
      "fiyat": 6.5
-    },
+    }
+   ],
+   "ortalama": {
+    "kofte": 4.8125,
+    "ekmek": 7.9375,
+    "denge": 4.3333,
+    "sos": 6.1875,
+    "ozgunluk": 3.625,
+    "malzeme": 2.75,
+    "temizlik": 2.1875,
+    "tutum": 3.4167,
+    "yanlar": 6.0625,
+    "fiyat": 6.75
+   },
+   "toplam": 51.6
+  },
+  {
+   "ekip": 0,
+   "kisiler": [
     {
-     "kofte": 10.0,
-     "ekmek": 0.0,
-     "denge": 7.0,
-     "ozgunluk": 4.5,
-     "malzeme": 1.5,
-     "temizlik": 9.0,
-     "tutum": 9.5,
-     "yanlar": 0.0,
-     "fiyat": 9.0
+     "kofte": 8.5,
+     "sos": 4.5,
+     "ozgunluk": 1.5,
+     "malzeme": 9.0,
+     "temizlik": 9.5,
+     "tutum": 0.0,
+     "yanlar": 9.0,
+     "fiyat": 1.0
     },
     {
      "kofte": 6.6,
@@ -1381,24 +1444,7 @@
      "temizlik": 10.0,
      "yanlar": 2.7,
      "fiyat": 6.5
-    }
-   ],
-   "ortalama": {
-    "kofte": 7.1,
-    "ekmek": 3.1833,
-    "denge": 6.1167,
-    "sos": 4.5,
-    "ozgunluk": 6.8667,
-    "malzeme": 3.8,
-    "temizlik": 6.9667,
-    "tutum": 6.4,
-    "yanlar": 3.8833,
-    "fiyat": 6.9167
-   },
-   "toplam": 55.2
-  },
-  {
-   "kisiler": [
+    },
     {
      "kofte": 5.0,
      "ekmek": 0.5,
@@ -1408,161 +1454,218 @@
      "malzeme": 7.5,
      "temizlik": 10.0,
      "fiyat": 9.5
-    },
-    {
-     "kofte": 9.9,
-     "denge": 6.2,
-     "sos": 5.1,
-     "ozgunluk": 1.5,
-     "malzeme": 2.9,
-     "temizlik": 7.3,
-     "tutum": 3.2,
-     "yanlar": 10.0,
-     "fiyat": 8.1
-    },
-    {
-     "kofte": 10.0,
-     "ekmek": 5.5,
-     "sos": 5.5,
-     "ozgunluk": 10.0,
-     "malzeme": 2.0,
-     "temizlik": 2.0,
-     "yanlar": 0.0
-    },
-    {
-     "kofte": 7.5,
-     "ekmek": 9.0,
-     "denge": 5.0,
-     "ozgunluk": 3.0,
-     "temizlik": 7.0,
-     "tutum": 10.0,
-     "yanlar": 6.5
-    },
-    {
-     "kofte": 6.0,
-     "ekmek": 6.8,
-     "denge": 9.8,
-     "ozgunluk": 6.5,
-     "malzeme": 3.7,
-     "temizlik": 1.7,
-     "tutum": 6.4,
-     "yanlar": 0.6,
-     "fiyat": 0.0
-    },
-    {
-     "kofte": 1.0,
-     "ekmek": 6.5,
-     "denge": 7.0,
-     "sos": 2.0,
-     "ozgunluk": 6.0,
-     "temizlik": 7.5,
-     "tutum": 2.5,
-     "yanlar": 8.0,
-     "fiyat": 2.5
     }
    ],
    "ortalama": {
-    "kofte": 6.5667,
-    "ekmek": 5.66,
-    "denge": 5.7,
-    "sos": 4.525,
-    "ozgunluk": 5.5833,
-    "malzeme": 4.025,
-    "temizlik": 5.9167,
-    "tutum": 5.525,
-    "yanlar": 5.02,
-    "fiyat": 5.025
+    "kofte": 6.4333,
+    "ekmek": 3.92,
+    "denge": 5.74,
+    "sos": 4.5833,
+    "ozgunluk": 6.2833,
+    "malzeme": 6.8,
+    "temizlik": 8.05,
+    "tutum": 4.875,
+    "yanlar": 5.36,
+    "fiyat": 6.0833
    },
-   "toplam": 56.3
+   "toplam": 56.2
   },
   {
+   "ekip": 2,
    "kisiler": [
     {
-     "kofte": 1.2,
-     "denge": 9.5,
-     "sos": 3.8,
-     "ozgunluk": 5.7,
-     "malzeme": 3.3,
-     "temizlik": 4.4,
-     "tutum": 9.0,
-     "yanlar": 7.2,
-     "fiyat": 1.5
+     "kofte": 1.7,
+     "ekmek": 6.2,
+     "denge": 5.1,
+     "sos": 1.5,
+     "ozgunluk": 2.9,
+     "malzeme": 7.3,
+     "temizlik": 3.2,
+     "tutum": 10.0,
+     "yanlar": 8.1,
+     "fiyat": 3.2
     },
     {
-     "kofte": 0.0,
-     "ekmek": 7.5,
-     "sos": 4.0,
-     "ozgunluk": 1.0,
-     "malzeme": 8.5,
-     "temizlik": 9.5,
-     "tutum": 6.5,
-     "yanlar": 6.5,
-     "fiyat": 8.0
+     "denge": 4.6,
+     "sos": 8.1,
+     "ozgunluk": 1.9,
+     "malzeme": 1.8,
+     "tutum": 0.0,
+     "fiyat": 9.7
+    },
+    {
+     "kofte": 9.0,
+     "ekmek": 5.0,
+     "sos": 3.0,
+     "malzeme": 7.0,
+     "temizlik": 10.0,
+     "tutum": 6.5
+    },
+    {
+     "kofte": 5.8,
+     "ekmek": 2.6,
+     "denge": 2.7,
+     "sos": 6.5,
+     "ozgunluk": 3.7,
+     "malzeme": 1.7,
+     "temizlik": 6.4,
+     "tutum": 0.6,
+     "yanlar": 0.0,
+     "fiyat": 0.8
     },
     {
      "kofte": 9.5,
-     "denge": 4.5,
-     "sos": 0.5,
+     "ekmek": 8.5,
+     "denge": 1.8,
+     "sos": 8.7,
      "ozgunluk": 9.5,
-     "malzeme": 0.5,
-     "temizlik": 1.5,
-     "tutum": 9.0,
-     "yanlar": 6.5,
-     "fiyat": 1.5
-    },
-    {
-     "kofte": 0.5,
-     "ekmek": 6.5,
-     "denge": 7.0,
-     "sos": 9.5,
-     "ozgunluk": 5.5,
-     "malzeme": 4.0,
-     "temizlik": 5.5,
+     "malzeme": 8.4,
+     "temizlik": 9.8,
      "tutum": 4.0,
-     "yanlar": 10.0,
-     "fiyat": 9.0
-    },
-    {
-     "kofte": 3.0,
-     "ekmek": 1.0,
-     "denge": 5.0,
-     "sos": 2.5,
-     "ozgunluk": 10.0,
-     "malzeme": 5.0,
-     "temizlik": 5.0,
-     "tutum": 5.0,
-     "yanlar": 3.0,
-     "fiyat": 0.5
+     "yanlar": 8.2,
+     "fiyat": 4.9
     }
    ],
    "ortalama": {
-    "kofte": 2.84,
-    "ekmek": 5.0,
-    "denge": 6.5,
-    "sos": 4.06,
-    "ozgunluk": 6.34,
-    "malzeme": 4.26,
-    "temizlik": 5.18,
-    "tutum": 6.7,
-    "yanlar": 6.64,
-    "fiyat": 4.1
+    "kofte": 4.9,
+    "ekmek": 5.7833,
+    "denge": 3.81,
+    "sos": 5.4333,
+    "ozgunluk": 4.08,
+    "malzeme": 5.125,
+    "temizlik": 5.9667,
+    "tutum": 4.35,
+    "yanlar": 6.1,
+    "fiyat": 5.01
    },
-   "toplam": 47.8
+   "toplam": 49.6
   },
   {
+   "ekip": 2,
    "kisiler": [
     {
-     "kofte": 0.5,
-     "ekmek": 8.5,
-     "denge": 8.0,
-     "sos": 8.0,
-     "ozgunluk": 7.5,
-     "malzeme": 8.0,
-     "temizlik": 1.5,
-     "tutum": 0.5,
-     "yanlar": 6.0,
-     "fiyat": 7.5
+     "ekmek": 9.5,
+     "denge": 3.8,
+     "sos": 5.7,
+     "ozgunluk": 3.3,
+     "malzeme": 4.4,
+     "temizlik": 9.0,
+     "tutum": 7.2,
+     "yanlar": 1.5,
+     "fiyat": 0.1
     },
+    {
+     "kofte": 1.0,
+     "ekmek": 3.5,
+     "denge": 0.8,
+     "sos": 6.9,
+     "ozgunluk": 7.7,
+     "malzeme": 8.5,
+     "temizlik": 5.2,
+     "tutum": 5.4,
+     "yanlar": 6.5,
+     "fiyat": 6.8
+    }
+   ],
+   "ortalama": {
+    "kofte": 1.0,
+    "ekmek": 6.5,
+    "denge": 2.3,
+    "sos": 6.3,
+    "ozgunluk": 5.5,
+    "malzeme": 6.45,
+    "temizlik": 7.1,
+    "tutum": 6.3,
+    "yanlar": 4.0,
+    "fiyat": 3.45
+   },
+   "toplam": 42.5
+  },
+  {
+   "ekip": 2,
+   "kisiler": [
+    {
+     "kofte": 8.9,
+     "ekmek": 0.7,
+     "denge": 7.6,
+     "sos": 0.6,
+     "ozgunluk": 1.3,
+     "malzeme": 7.4,
+     "temizlik": 5.5,
+     "tutum": 1.4,
+     "yanlar": 2.8
+    },
+    {
+     "kofte": 7.0,
+     "ekmek": 9.5,
+     "denge": 5.5,
+     "sos": 4.0,
+     "ozgunluk": 5.5,
+     "malzeme": 4.0,
+     "temizlik": 10.0,
+     "tutum": 9.0,
+     "yanlar": 3.0,
+     "fiyat": 4.5
+    }
+   ],
+   "ortalama": {
+    "kofte": 7.95,
+    "ekmek": 5.1,
+    "denge": 6.55,
+    "sos": 2.3,
+    "ozgunluk": 3.4,
+    "malzeme": 5.7,
+    "temizlik": 7.75,
+    "tutum": 5.2,
+    "yanlar": 2.9,
+    "fiyat": 4.5
+   },
+   "toplam": 56.5
+  },
+  {
+   "ekip": 1,
+   "kisiler": [
+    {
+     "kofte": 5.0,
+     "ekmek": 2.5,
+     "denge": 10.0,
+     "sos": 5.0,
+     "ozgunluk": 5.0,
+     "malzeme": 5.0,
+     "temizlik": 3.0,
+     "tutum": 0.5,
+     "yanlar": 0.0,
+     "fiyat": 5.0
+    },
+    {
+     "ekmek": 6.9,
+     "denge": 6.7,
+     "sos": 6.4,
+     "ozgunluk": 8.5,
+     "malzeme": 6.1,
+     "temizlik": 6.7,
+     "tutum": 1.5,
+     "yanlar": 0.5,
+     "fiyat": 4.8
+    }
+   ],
+   "ortalama": {
+    "kofte": 5.0,
+    "ekmek": 4.26,
+    "denge": 8.68,
+    "sos": 5.56,
+    "ozgunluk": 6.4,
+    "malzeme": 5.44,
+    "temizlik": 4.48,
+    "tutum": 0.9,
+    "yanlar": 0.2,
+    "fiyat": 4.92
+   },
+   "toplam": 53.0
+  },
+  {
+   "ekip": 1,
+   "kisiler": [
     {
      "kofte": 3.3,
      "sos": 5.3,
@@ -1572,185 +1675,206 @@
      "tutum": 7.5,
      "yanlar": 4.7,
      "fiyat": 7.5
-    }
-   ],
-   "ortalama": {
-    "kofte": 1.9,
-    "ekmek": 8.5,
-    "denge": 8.0,
-    "sos": 6.65,
-    "ozgunluk": 4.25,
-    "malzeme": 8.15,
-    "temizlik": 4.7,
-    "tutum": 4.0,
-    "yanlar": 5.35,
-    "fiyat": 7.5
-   },
-   "toplam": 56.9
-  },
-  {
-   "kisiler": [
-    {
-     "ekmek": 8.5,
-     "denge": 8.5,
-     "sos": 1.0,
-     "ozgunluk": 1.5,
-     "malzeme": 0.5,
-     "tutum": 3.0,
-     "yanlar": 2.0,
-     "fiyat": 5.0
     },
     {
-     "kofte": 1.0,
-     "ekmek": 4.5,
-     "denge": 6.5,
-     "sos": 0.5,
-     "ozgunluk": 8.5,
-     "malzeme": 1.0,
-     "temizlik": 7.0,
-     "tutum": 7.0,
-     "yanlar": 2.0
+     "kofte": 4.5,
+     "ekmek": 6.9,
+     "denge": 9.5,
+     "sos": 8.2,
+     "temizlik": 1.3,
+     "tutum": 0.7,
+     "fiyat": 2.4
     },
     {
-     "kofte": 7.0,
-     "denge": 1.0,
-     "sos": 9.0,
-     "ozgunluk": 9.5,
-     "malzeme": 6.0,
-     "temizlik": 8.5,
-     "tutum": 5.5,
-     "fiyat": 10.0
-    }
-   ],
-   "ortalama": {
-    "kofte": 4.0,
-    "ekmek": 6.5,
-    "denge": 5.3333,
-    "sos": 3.5,
-    "ozgunluk": 6.5,
-    "malzeme": 2.5,
-    "temizlik": 7.75,
-    "tutum": 5.1667,
-    "yanlar": 2.0,
-    "fiyat": 7.5
-   },
-   "toplam": 50.0
-  },
-  {
-   "kisiler": [
-    {
-     "kofte": 2.5,
-     "ekmek": 9.5,
-     "denge": 10.0,
-     "sos": 5.0,
-     "ozgunluk": 4.0,
-     "temizlik": 4.0,
-     "tutum": 2.0,
-     "yanlar": 4.5,
-     "fiyat": 5.5
+     "kofte": 0.6,
+     "ekmek": 6.4,
+     "denge": 6.1,
+     "sos": 4.5,
+     "ozgunluk": 2.9,
+     "temizlik": 2.3,
+     "yanlar": 1.6,
+     "fiyat": 1.6
     },
     {
-     "kofte": 5.0,
-     "ekmek": 4.2,
-     "sos": 6.8,
-     "ozgunluk": 5.3,
-     "malzeme": 5.2,
-     "temizlik": 5.9,
-     "tutum": 7.7,
-     "yanlar": 2.2,
-     "fiyat": 6.8
-    },
-    {
-     "kofte": 4.2,
-     "ekmek": 0.0,
-     "denge": 7.3,
-     "ozgunluk": 2.2,
-     "malzeme": 0.1,
-     "temizlik": 8.3,
-     "tutum": 1.6,
-     "yanlar": 2.7,
-     "fiyat": 8.6
-    },
-    {
-     "kofte": 7.8,
-     "ekmek": 4.2,
-     "denge": 6.2,
-     "sos": 7.4,
-     "ozgunluk": 9.3,
-     "malzeme": 8.5,
-     "temizlik": 9.5,
-     "tutum": 1.8,
-     "yanlar": 5.6,
-     "fiyat": 1.5
-    },
-    {
-     "kofte": 3.0,
-     "ekmek": 7.5,
-     "denge": 0.5,
-     "sos": 3.0,
-     "ozgunluk": 1.0,
-     "malzeme": 8.5,
-     "fiyat": 1.0
+     "ekmek": 5.5,
+     "denge": 8.0,
+     "sos": 1.1,
+     "ozgunluk": 7.4,
+     "malzeme": 9.5,
+     "temizlik": 3.1,
+     "tutum": 6.8,
+     "yanlar": 8.6,
+     "fiyat": 7.0
     },
     {
      "kofte": 8.0,
-     "denge": 4.5,
-     "sos": 5.5,
-     "ozgunluk": 1.5,
-     "malzeme": 5.5,
+     "ekmek": 4.0,
+     "denge": 2.5,
+     "sos": 9.5,
+     "ozgunluk": 10.0,
+     "malzeme": 5.0,
      "temizlik": 4.0,
-     "tutum": 9.0,
-     "yanlar": 1.5
+     "yanlar": 4.0,
+     "fiyat": 2.0
     }
    ],
    "ortalama": {
-    "kofte": 5.0833,
-    "ekmek": 5.08,
-    "denge": 5.7,
-    "sos": 5.54,
+    "kofte": 3.8333,
+    "ekmek": 5.7,
+    "denge": 6.525,
+    "sos": 5.5625,
     "ozgunluk": 3.8833,
-    "malzeme": 5.56,
-    "temizlik": 6.34,
-    "tutum": 4.42,
-    "yanlar": 3.3,
-    "fiyat": 4.68
+    "malzeme": 7.775,
+    "temizlik": 5.2875,
+    "tutum": 5.625,
+    "yanlar": 4.7167,
+    "fiyat": 5.375
    },
-   "toplam": 51.0
+   "toplam": 52.5
   },
   {
+   "ekip": 2,
    "kisiler": [
     {
-     "kofte": 2.0,
-     "ekmek": 10.0,
-     "sos": 4.0,
-     "ozgunluk": 5.5,
-     "malzeme": 6.0,
-     "temizlik": 7.0,
-     "tutum": 2.5,
-     "yanlar": 4.0
-    },
-    {
-     "kofte": 8.8,
-     "ekmek": 4.6,
-     "denge": 5.8,
-     "ozgunluk": 3.3,
-     "malzeme": 6.9,
-     "temizlik": 3.1,
-     "tutum": 9.1,
-     "yanlar": 2.6,
-     "fiyat": 9.2
-    },
-    {
-     "kofte": 5.0,
+     "kofte": 5.5,
      "ekmek": 3.0,
-     "denge": 1.5,
-     "sos": 3.0,
-     "ozgunluk": 5.0,
-     "malzeme": 0.5,
+     "denge": 2.0,
+     "sos": 1.0,
+     "ozgunluk": 8.5,
+     "malzeme": 6.5,
      "temizlik": 6.5,
-     "tutum": 3.0,
-     "yanlar": 2.5,
-     "fiyat": 8.0
+     "tutum": 7.0,
+     "yanlar": 9.5,
+     "fiyat": 2.5
+    },
+    {
+     "kofte": 7.1,
+     "denge": 4.2,
+     "sos": 0.0,
+     "ozgunluk": 7.3,
+     "temizlik": 2.2,
+     "tutum": 0.1,
+     "yanlar": 8.3,
+     "fiyat": 1.6
+    },
+    {
+     "kofte": 8.6,
+     "ekmek": 7.4,
+     "denge": 1.4,
+     "sos": 4.2,
+     "ozgunluk": 6.2,
+     "malzeme": 7.4,
+     "temizlik": 9.3,
+     "tutum": 8.5,
+     "yanlar": 9.5,
+     "fiyat": 1.8
+    }
+   ],
+   "ortalama": {
+    "kofte": 6.875,
+    "ekmek": 4.76,
+    "denge": 2.675,
+    "sos": 1.425,
+    "ozgunluk": 7.475,
+    "malzeme": 6.86,
+    "temizlik": 5.5875,
+    "tutum": 4.7875,
+    "yanlar": 9.05,
+    "fiyat": 1.9875
+   },
+   "toplam": 51.7
+  },
+  {
+   "ekip": 2,
+   "kisiler": [
+    {
+     "kofte": 1.5,
+     "ekmek": 4.0,
+     "denge": 2.0,
+     "sos": 0.5,
+     "malzeme": 3.0,
+     "temizlik": 1.0,
+     "tutum": 8.5
+    },
+    {
+     "kofte": 4.4,
+     "ekmek": 7.4,
+     "denge": 6.7,
+     "ozgunluk": 3.8,
+     "malzeme": 4.5,
+     "temizlik": 1.4,
+     "tutum": 4.5,
+     "yanlar": 9.8,
+     "fiyat": 9.8
+    }
+   ],
+   "ortalama": {
+    "kofte": 2.95,
+    "ekmek": 5.7,
+    "denge": 4.35,
+    "sos": 0.5,
+    "ozgunluk": 3.8,
+    "malzeme": 3.75,
+    "temizlik": 1.2,
+    "tutum": 6.5,
+    "yanlar": 9.8,
+    "fiyat": 9.8
+   },
+   "toplam": 40.2
+  },
+  {
+   "ekip": 0,
+   "kisiler": [
+    {
+     "kofte": 4.6,
+     "ekmek": 1.9,
+     "denge": 8.1,
+     "ozgunluk": 3.3,
+     "malzeme": 4.7,
+     "temizlik": 5.1,
+     "tutum": 5.9,
+     "yanlar": 2.3,
+     "fiyat": 9.5
+    },
+    {
+     "ekmek": 0.0,
+     "denge": 7.0,
+     "sos": 5.5,
+     "ozgunluk": 7.0,
+     "temizlik": 4.0,
+     "tutum": 8.5,
+     "yanlar": 3.5,
+     "fiyat": 7.5
+    }
+   ],
+   "ortalama": {
+    "kofte": 4.6,
+    "ekmek": 0.95,
+    "denge": 7.55,
+    "sos": 5.5,
+    "ozgunluk": 5.15,
+    "malzeme": 4.7,
+    "temizlik": 4.55,
+    "tutum": 7.2,
+    "yanlar": 2.9,
+    "fiyat": 8.5
+   },
+   "toplam": 45.9
+  },
+  {
+   "ekip": 2,
+   "kisiler": [
+    {
+     "kofte": 9.5,
+     "ekmek": 5.0,
+     "denge": 3.0,
+     "sos": 1.5,
+     "ozgunluk": 3.0,
+     "malzeme": 5.0,
+     "temizlik": 0.5,
+     "tutum": 6.5,
+     "yanlar": 3.0,
+     "fiyat": 2.5
     },
     {
      "kofte": 1.0,
@@ -1763,120 +1887,106 @@
      "tutum": 4.0,
      "yanlar": 6.0,
      "fiyat": 6.0
-    }
-   ],
-   "ortalama": {
-    "kofte": 4.2,
-    "ekmek": 5.4,
-    "denge": 3.7667,
-    "sos": 2.3333,
-    "ozgunluk": 5.45,
-    "malzeme": 3.975,
-    "temizlik": 5.525,
-    "tutum": 4.65,
-    "yanlar": 3.775,
-    "fiyat": 7.7333
-   },
-   "toplam": 44.3
-  },
-  {
-   "kisiler": [
+    },
     {
-     "kofte": 1.7,
-     "ekmek": 3.7,
-     "denge": 1.1,
-     "sos": 9.7,
-     "ozgunluk": 3.3,
-     "malzeme": 2.9,
-     "temizlik": 7.2,
-     "tutum": 0.2,
-     "yanlar": 9.4,
-     "fiyat": 5.3
+     "kofte": 7.0,
+     "ekmek": 2.0,
+     "denge": 4.5,
+     "sos": 1.0,
+     "ozgunluk": 0.5,
+     "malzeme": 3.5,
+     "temizlik": 9.0,
+     "tutum": 0.0,
+     "yanlar": 2.5,
+     "fiyat": 4.0
     },
     {
      "kofte": 10.0,
-     "ekmek": 10.0,
-     "denge": 9.0,
-     "sos": 7.0,
-     "ozgunluk": 6.5,
-     "malzeme": 1.0,
-     "temizlik": 4.0,
-     "tutum": 8.5,
-     "yanlar": 6.5,
-     "fiyat": 3.0
-    },
-    {
-     "kofte": 8.0,
-     "ekmek": 7.0,
-     "denge": 1.5,
-     "sos": 9.0,
-     "ozgunluk": 8.0,
-     "malzeme": 3.0,
-     "temizlik": 8.0,
-     "tutum": 5.5,
-     "yanlar": 4.5,
-     "fiyat": 1.5
-    },
-    {
-     "kofte": 1.7,
-     "ekmek": 9.9,
-     "denge": 3.7,
-     "sos": 7.3,
-     "ozgunluk": 3.4,
-     "malzeme": 5.9,
-     "tutum": 1.8,
-     "yanlar": 1.8,
-     "fiyat": 0.2
-    },
-    {
-     "kofte": 2.5,
-     "ekmek": 8.5,
-     "denge": 9.0,
-     "sos": 1.0,
-     "ozgunluk": 9.0,
-     "malzeme": 3.0,
-     "tutum": 8.5,
-     "yanlar": 9.0,
-     "fiyat": 0.5
+     "ekmek": 9.0,
+     "denge": 7.0,
+     "sos": 6.5,
+     "ozgunluk": 1.0,
+     "malzeme": 4.0,
+     "temizlik": 8.5,
+     "tutum": 6.5,
+     "yanlar": 3.0,
+     "fiyat": 8.0
     }
    ],
    "ortalama": {
-    "kofte": 4.78,
-    "ekmek": 7.82,
-    "denge": 4.86,
-    "sos": 6.8,
-    "ozgunluk": 6.04,
-    "malzeme": 3.16,
-    "temizlik": 6.4,
-    "tutum": 4.9,
-    "yanlar": 6.24,
-    "fiyat": 2.1
+    "kofte": 6.55,
+    "ekmek": 4.9,
+    "denge": 4.4,
+    "sos": 1.95,
+    "ozgunluk": 3.6,
+    "malzeme": 3.75,
+    "temizlik": 5.3,
+    "tutum": 4.45,
+    "yanlar": 3.8,
+    "fiyat": 4.95
    },
-   "toplam": 56.7
+   "toplam": 47.0
   },
   {
+   "ekip": 2,
    "kisiler": [
     {
-     "kofte": 9.6,
-     "ekmek": 2.1,
-     "denge": 3.2,
-     "sos": 6.8,
-     "ozgunluk": 0.7,
-     "malzeme": 8.9,
-     "tutum": 4.3,
-     "yanlar": 4.8,
-     "fiyat": 6.6
+     "kofte": 9.3,
+     "ekmek": 4.8,
+     "denge": 7.5,
+     "sos": 6.5,
+     "ozgunluk": 2.6,
+     "malzeme": 6.6,
+     "temizlik": 4.7,
+     "tutum": 3.7,
+     "yanlar": 1.3,
+     "fiyat": 0.6
     },
     {
-     "kofte": 2.0,
-     "ekmek": 5.0,
-     "denge": 0.5,
-     "sos": 4.5,
-     "ozgunluk": 5.0,
-     "malzeme": 2.0,
-     "temizlik": 10.0,
-     "yanlar": 2.5,
-     "fiyat": 7.5
+     "kofte": 9.9,
+     "ekmek": 3.7,
+     "denge": 7.3,
+     "sos": 3.4,
+     "ozgunluk": 5.9,
+     "temizlik": 1.8,
+     "tutum": 1.8,
+     "yanlar": 0.2,
+     "fiyat": 3.8
+    },
+    {
+     "kofte": 7.0,
+     "ekmek": 8.5,
+     "denge": 7.5,
+     "sos": 1.0,
+     "ozgunluk": 7.2,
+     "malzeme": 2.6,
+     "tutum": 7.1,
+     "yanlar": 7.2,
+     "fiyat": 0.5
+    },
+    {
+     "kofte": 3.5,
+     "ekmek": 2.5,
+     "denge": 4.0,
+     "sos": 8.5,
+     "ozgunluk": 0.5,
+     "malzeme": 1.0,
+     "temizlik": 9.0,
+     "tutum": 6.0,
+     "yanlar": 8.0,
+     "fiyat": 2.5
+    },
+    {
+     "kofte": 4.0,
+     "ekmek": 8.5,
+     "denge": 8.9,
+     "sos": 7.5,
+     "ozgunluk": 2.2,
+     "malzeme": 2.4,
+     "temizlik": 1.3,
+     "tutum": 8.5,
+     "yanlar": 1.5,
+     "fiyat": 6.5
     },
     {
      "kofte": 1.5,
@@ -1889,7 +1999,25 @@
      "tutum": 4.7,
      "yanlar": 0.8,
      "fiyat": 9.8
-    },
+    }
+   ],
+   "ortalama": {
+    "kofte": 6.8,
+    "ekmek": 4.575,
+    "denge": 6.275,
+    "sos": 5.4,
+    "ozgunluk": 3.7375,
+    "malzeme": 4.525,
+    "temizlik": 4.775,
+    "tutum": 4.6625,
+    "yanlar": 2.5625,
+    "fiyat": 3.5125
+   },
+   "toplam": 53.1
+  },
+  {
+   "ekip": 1,
+   "kisiler": [
     {
      "ekmek": 3.5,
      "denge": 1.5,
@@ -1900,213 +2028,725 @@
      "tutum": 7.5,
      "yanlar": 4.5,
      "fiyat": 6.5
-    }
-   ],
-   "ortalama": {
-    "kofte": 4.3667,
-    "ekmek": 2.675,
-    "denge": 1.35,
-    "sos": 6.175,
-    "ozgunluk": 3.675,
-    "malzeme": 5.05,
-    "temizlik": 8.0333,
-    "tutum": 5.5,
-    "yanlar": 3.15,
-    "fiyat": 7.6
-   },
-   "toplam": 39.6
-  },
-  {
-   "kisiler": [
-    {
-     "ekmek": 8.5,
-     "denge": 4.0,
-     "sos": 10.0,
-     "ozgunluk": 1.0,
-     "malzeme": 6.0,
-     "temizlik": 5.0,
-     "yanlar": 10.0,
-     "fiyat": 0.0
     },
     {
-     "kofte": 8.9,
-     "ekmek": 2.3,
-     "denge": 8.0,
-     "sos": 0.0,
-     "ozgunluk": 3.0,
-     "malzeme": 3.0,
-     "temizlik": 2.4,
-     "tutum": 3.6,
-     "yanlar": 2.3,
-     "fiyat": 6.9
-    },
-    {
-     "kofte": 9.4,
-     "ekmek": 6.3,
-     "sos": 4.9,
-     "ozgunluk": 4.0,
-     "malzeme": 7.6,
-     "temizlik": 5.4,
-     "tutum": 4.0,
-     "yanlar": 3.8,
-     "fiyat": 8.6
-    }
-   ],
-   "ortalama": {
-    "kofte": 9.15,
-    "ekmek": 5.7,
-    "denge": 6.0,
-    "sos": 4.9667,
-    "ozgunluk": 2.6667,
-    "malzeme": 5.5333,
-    "temizlik": 4.2667,
-    "tutum": 3.8,
-    "yanlar": 5.3667,
-    "fiyat": 5.1667
-   },
-   "toplam": 60.7
-  },
-  {
-   "kisiler": [
-    {
-     "kofte": 9.0,
-     "ekmek": 2.5,
-     "denge": 2.0,
-     "sos": 1.5,
+     "kofte": 3.2,
+     "denge": 6.8,
+     "sos": 3.2,
      "ozgunluk": 9.0,
-     "malzeme": 8.0,
-     "temizlik": 9.5,
-     "tutum": 8.5,
-     "yanlar": 7.0,
-     "fiyat": 4.5
+     "malzeme": 5.8,
+     "temizlik": 9.3,
+     "tutum": 3.5,
+     "yanlar": 6.0,
+     "fiyat": 8.0
     },
     {
-     "kofte": 0.5,
-     "ekmek": 9.0,
-     "denge": 4.0,
-     "sos": 2.0,
-     "ozgunluk": 5.0,
-     "malzeme": 2.0,
-     "temizlik": 3.0,
-     "tutum": 4.0,
-     "yanlar": 2.0
-    },
-    {
-     "kofte": 4.1,
-     "ekmek": 6.4,
-     "sos": 9.7,
+     "kofte": 0.0,
+     "denge": 2.5,
+     "sos": 9.5,
      "ozgunluk": 8.0,
-     "malzeme": 5.0,
-     "temizlik": 8.0,
-     "yanlar": 2.7,
-     "fiyat": 1.5
-    }
-   ],
-   "ortalama": {
-    "kofte": 4.5333,
-    "ekmek": 5.9667,
-    "denge": 3.0,
-    "sos": 4.4,
-    "ozgunluk": 7.3333,
-    "malzeme": 5.0,
-    "temizlik": 6.8333,
-    "tutum": 6.25,
-    "yanlar": 3.9,
-    "fiyat": 3.0
-   },
-   "toplam": 50.0
-  },
-  {
-   "kisiler": [
-    {
-     "kofte": 2.9,
-     "ekmek": 2.9,
-     "denge": 1.4,
-     "sos": 6.9,
-     "ozgunluk": 2.7,
-     "malzeme": 7.2,
-     "temizlik": 8.1,
-     "tutum": 4.3,
-     "yanlar": 5.5,
-     "fiyat": 2.0
+     "temizlik": 6.5,
+     "tutum": 9.0,
+     "yanlar": 6.0,
+     "fiyat": 7.5
     },
     {
-     "kofte": 9.3,
-     "ekmek": 8.9,
-     "denge": 8.7,
-     "sos": 0.6,
-     "ozgunluk": 1.2,
-     "malzeme": 0.8,
-     "temizlik": 4.2,
-     "tutum": 8.2,
-     "yanlar": 4.8,
-     "fiyat": 1.8
-    },
-    {
-     "kofte": 6.0,
-     "ekmek": 2.5,
-     "denge": 8.0,
-     "sos": 0.0,
-     "ozgunluk": 4.0,
-     "malzeme": 8.0,
-     "temizlik": 0.0,
-     "tutum": 5.0,
-     "yanlar": 9.5,
-     "fiyat": 2.5
-    }
-   ],
-   "ortalama": {
-    "kofte": 6.0667,
-    "ekmek": 4.7667,
-    "denge": 6.0333,
-    "sos": 2.5,
-    "ozgunluk": 2.6333,
-    "malzeme": 5.3333,
-    "temizlik": 4.1,
-    "tutum": 5.8333,
-    "yanlar": 6.6,
-    "fiyat": 2.1
-   },
-   "toplam": 49.0
-  },
-  {
-   "kisiler": [
-    {
-     "kofte": 8.0,
-     "ekmek": 8.5,
-     "denge": 10.0,
-     "sos": 0.0,
-     "ozgunluk": 4.5,
-     "malzeme": 4.5,
-     "temizlik": 0.0,
-     "tutum": 4.0,
-     "yanlar": 2.0,
+     "kofte": 6.9,
+     "ekmek": 8.1,
+     "denge": 6.7,
+     "sos": 0.4,
+     "ozgunluk": 2.0,
+     "malzeme": 4.9,
+     "temizlik": 4.0,
+     "tutum": 7.6,
+     "yanlar": 5.4,
      "fiyat": 4.0
     },
     {
-     "kofte": 7.9,
-     "ekmek": 1.0,
-     "sos": 7.1,
-     "ozgunluk": 6.8,
-     "malzeme": 3.9,
-     "temizlik": 3.8,
-     "yanlar": 1.8,
-     "fiyat": 6.0
+     "kofte": 4.0,
+     "ekmek": 4.6,
+     "denge": 7.2,
+     "sos": 2.3,
+     "ozgunluk": 9.9,
+     "malzeme": 1.0,
+     "temizlik": 1.5,
+     "tutum": 5.5,
+     "yanlar": 5.4,
+     "fiyat": 2.3
+    },
+    {
+     "kofte": 9.1,
+     "ekmek": 1.6,
+     "denge": 3.9,
+     "sos": 9.3,
+     "ozgunluk": 0.6,
+     "malzeme": 7.2,
+     "temizlik": 9.3,
+     "tutum": 9.9,
+     "yanlar": 8.6,
+     "fiyat": 4.3
     }
    ],
    "ortalama": {
-    "kofte": 7.95,
-    "ekmek": 4.75,
-    "denge": 10.0,
-    "sos": 3.55,
-    "ozgunluk": 5.65,
-    "malzeme": 4.2,
-    "temizlik": 1.9,
-    "tutum": 4.0,
-    "yanlar": 1.9,
-    "fiyat": 5.0
+    "kofte": 4.64,
+    "ekmek": 4.1333,
+    "denge": 3.46,
+    "sos": 5.97,
+    "ozgunluk": 5.95,
+    "malzeme": 5.1125,
+    "temizlik": 5.81,
+    "tutum": 7.3,
+    "yanlar": 5.39,
+    "fiyat": 5.86
    },
-   "toplam": 60.4
+   "toplam": 48.6
+  },
+  {
+   "ekip": 2,
+   "kisiler": [
+    {
+     "kofte": 2.4,
+     "ekmek": 3.3,
+     "denge": 1.7,
+     "ozgunluk": 7.5,
+     "malzeme": 4.1,
+     "temizlik": 6.4,
+     "yanlar": 9.7,
+     "fiyat": 8.0
+    },
+    {
+     "kofte": 2.2,
+     "ekmek": 0.2,
+     "denge": 6.1,
+     "sos": 2.9,
+     "ozgunluk": 6.4,
+     "malzeme": 7.9,
+     "temizlik": 9.2,
+     "tutum": 4.9,
+     "yanlar": 1.6,
+     "fiyat": 1.4
+    },
+    {
+     "kofte": 4.5,
+     "denge": 9.0,
+     "sos": 10.0,
+     "ozgunluk": 5.0,
+     "malzeme": 6.5,
+     "temizlik": 2.5,
+     "yanlar": 9.5,
+     "fiyat": 2.5
+    },
+    {
+     "ekmek": 6.5,
+     "denge": 1.0,
+     "sos": 5.0,
+     "ozgunluk": 10.0,
+     "malzeme": 6.0,
+     "temizlik": 2.0,
+     "tutum": 6.0,
+     "yanlar": 2.5,
+     "fiyat": 8.0
+    },
+    {
+     "kofte": 8.8,
+     "ekmek": 7.1,
+     "sos": 0.3,
+     "ozgunluk": 4.0,
+     "malzeme": 7.7,
+     "temizlik": 2.1,
+     "yanlar": 6.6,
+     "fiyat": 6.8
+    },
+    {
+     "kofte": 4.3,
+     "ekmek": 3.8,
+     "denge": 3.6,
+     "sos": 0.2,
+     "ozgunluk": 3.2,
+     "malzeme": 1.9,
+     "temizlik": 8.6,
+     "tutum": 5.9,
+     "yanlar": 5.0,
+     "fiyat": 0.4
+    }
+   ],
+   "ortalama": {
+    "kofte": 4.0833,
+    "ekmek": 3.775,
+    "denge": 4.2167,
+    "sos": 3.3875,
+    "ozgunluk": 6.25,
+    "malzeme": 5.7625,
+    "temizlik": 5.8,
+    "tutum": 5.425,
+    "yanlar": 5.775,
+    "fiyat": 4.5625
+   },
+   "toplam": 44.9
+  },
+  {
+   "ekip": 2,
+   "kisiler": [
+    {
+     "kofte": 1.0,
+     "ekmek": 7.0,
+     "denge": 4.7,
+     "sos": 1.8,
+     "ozgunluk": 6.0,
+     "malzeme": 3.6,
+     "temizlik": 7.9,
+     "tutum": 7.1,
+     "yanlar": 9.9,
+     "fiyat": 5.9
+    },
+    {
+     "kofte": 7.9,
+     "ekmek": 5.3,
+     "denge": 4.4,
+     "sos": 5.2,
+     "ozgunluk": 2.4,
+     "malzeme": 9.1,
+     "temizlik": 0.8,
+     "tutum": 9.4,
+     "yanlar": 7.6,
+     "fiyat": 8.6
+    },
+    {
+     "ekmek": 0.5,
+     "denge": 8.0,
+     "sos": 5.0,
+     "malzeme": 0.0,
+     "temizlik": 4.0,
+     "tutum": 7.0,
+     "yanlar": 6.5,
+     "fiyat": 2.5
+    },
+    {
+     "kofte": 4.0,
+     "ekmek": 9.0,
+     "denge": 5.0,
+     "sos": 4.0,
+     "ozgunluk": 0.5,
+     "malzeme": 4.0,
+     "temizlik": 9.0,
+     "tutum": 6.0,
+     "yanlar": 8.0,
+     "fiyat": 4.5
+    },
+    {
+     "kofte": 1.7,
+     "ekmek": 9.5,
+     "denge": 2.1,
+     "sos": 0.6,
+     "ozgunluk": 2.7,
+     "malzeme": 5.3,
+     "temizlik": 2.3,
+     "tutum": 3.9,
+     "yanlar": 5.7,
+     "fiyat": 3.7
+    },
+    {
+     "kofte": 3.5,
+     "ekmek": 9.9,
+     "sos": 9.0,
+     "ozgunluk": 5.2,
+     "malzeme": 4.1,
+     "temizlik": 2.5,
+     "yanlar": 6.1,
+     "fiyat": 6.5
+    }
+   ],
+   "ortalama": {
+    "kofte": 3.7583,
+    "ekmek": 6.6875,
+    "denge": 4.7917,
+    "sos": 4.075,
+    "ozgunluk": 3.5,
+    "malzeme": 4.85,
+    "temizlik": 4.4,
+    "tutum": 6.9417,
+    "yanlar": 7.6625,
+    "fiyat": 5.775
+   },
+   "toplam": 48.9
+  },
+  {
+   "ekip": 0,
+   "kisiler": [
+    {
+     "kofte": 5.5,
+     "ekmek": 7.5,
+     "denge": 9.0,
+     "sos": 0.5,
+     "ozgunluk": 6.0,
+     "malzeme": 0.5,
+     "temizlik": 1.5,
+     "tutum": 6.5,
+     "yanlar": 6.5
+    },
+    {
+     "kofte": 4.5,
+     "ekmek": 5.0,
+     "denge": 9.5,
+     "sos": 10.0,
+     "ozgunluk": 5.0,
+     "malzeme": 0.0,
+     "temizlik": 8.0,
+     "tutum": 0.0,
+     "yanlar": 5.0,
+     "fiyat": 5.0
+    },
+    {
+     "kofte": 0.0,
+     "ekmek": 9.0,
+     "denge": 7.2,
+     "sos": 2.1,
+     "ozgunluk": 8.2,
+     "temizlik": 9.6,
+     "tutum": 6.7,
+     "yanlar": 4.0,
+     "fiyat": 2.4
+    }
+   ],
+   "ortalama": {
+    "kofte": 3.3333,
+    "ekmek": 7.1667,
+    "denge": 8.5667,
+    "sos": 4.2,
+    "ozgunluk": 6.4,
+    "malzeme": 0.25,
+    "temizlik": 6.3667,
+    "tutum": 4.4,
+    "yanlar": 5.1667,
+    "fiyat": 3.7
+   },
+   "toplam": 52.9
+  },
+  {
+   "ekip": 2,
+   "kisiler": [
+    {
+     "ekmek": 4.2,
+     "denge": 5.1,
+     "sos": 5.9,
+     "ozgunluk": 7.6,
+     "malzeme": 8.5,
+     "tutum": 9.6,
+     "yanlar": 9.4,
+     "fiyat": 5.6
+    },
+    {
+     "kofte": 1.1,
+     "ekmek": 8.8,
+     "denge": 1.2,
+     "sos": 7.5,
+     "ozgunluk": 6.9,
+     "malzeme": 0.7,
+     "temizlik": 6.3,
+     "tutum": 0.2,
+     "yanlar": 4.3,
+     "fiyat": 9.4
+    },
+    {
+     "kofte": 6.2,
+     "ekmek": 2.0,
+     "denge": 0.6,
+     "sos": 5.1,
+     "ozgunluk": 7.3,
+     "malzeme": 4.9,
+     "temizlik": 9.3,
+     "tutum": 2.3,
+     "yanlar": 1.3,
+     "fiyat": 10.0
+    },
+    {
+     "ekmek": 2.0,
+     "denge": 9.5,
+     "sos": 8.5,
+     "ozgunluk": 5.5,
+     "malzeme": 2.0,
+     "temizlik": 7.0,
+     "tutum": 3.5,
+     "yanlar": 4.0,
+     "fiyat": 5.0
+    },
+    {
+     "kofte": 9.5,
+     "ekmek": 4.5,
+     "denge": 6.5,
+     "sos": 5.5,
+     "ozgunluk": 6.5,
+     "temizlik": 7.0,
+     "tutum": 6.0,
+     "yanlar": 3.5,
+     "fiyat": 5.5
+    },
+    {
+     "ekmek": 2.6,
+     "denge": 9.5,
+     "sos": 4.0,
+     "ozgunluk": 5.2,
+     "malzeme": 9.9,
+     "tutum": 2.4,
+     "yanlar": 3.1,
+     "fiyat": 2.4
+    }
+   ],
+   "ortalama": {
+    "kofte": 4.475,
+    "ekmek": 4.6375,
+    "denge": 4.8375,
+    "sos": 6.2375,
+    "ozgunluk": 6.6875,
+    "malzeme": 5.1,
+    "temizlik": 7.0333,
+    "tutum": 4.225,
+    "yanlar": 4.9125,
+    "fiyat": 6.6125
+   },
+   "toplam": 51.5
+  },
+  {
+   "ekip": 2,
+   "kisiler": [
+    {
+     "ekmek": 6.4,
+     "denge": 5.0,
+     "sos": 4.0,
+     "ozgunluk": 4.9,
+     "malzeme": 9.7,
+     "temizlik": 2.5,
+     "tutum": 5.3,
+     "yanlar": 6.9,
+     "fiyat": 3.2
+    },
+    {
+     "kofte": 0.5,
+     "ekmek": 6.0,
+     "denge": 10.0,
+     "sos": 10.0,
+     "ozgunluk": 4.5,
+     "malzeme": 5.5,
+     "temizlik": 7.5,
+     "tutum": 3.0,
+     "yanlar": 9.5,
+     "fiyat": 1.0
+    }
+   ],
+   "ortalama": {
+    "kofte": 0.5,
+    "ekmek": 6.2,
+    "denge": 7.5,
+    "sos": 7.0,
+    "ozgunluk": 4.7,
+    "malzeme": 7.6,
+    "temizlik": 5.0,
+    "tutum": 4.15,
+    "yanlar": 8.2,
+    "fiyat": 2.1
+   },
+   "toplam": 48.5
+  },
+  {
+   "ekip": 1,
+   "kisiler": [
+    {
+     "kofte": 4.5,
+     "ekmek": 3.0,
+     "denge": 6.5,
+     "sos": 10.0,
+     "ozgunluk": 1.5,
+     "malzeme": 0.0,
+     "temizlik": 5.0,
+     "yanlar": 5.0,
+     "fiyat": 3.0
+    },
+    {
+     "kofte": 3.5,
+     "ekmek": 10.0,
+     "denge": 9.5,
+     "sos": 7.5,
+     "ozgunluk": 2.5,
+     "malzeme": 3.5,
+     "temizlik": 0.5,
+     "tutum": 5.5,
+     "yanlar": 1.5,
+     "fiyat": 4.0
+    },
+    {
+     "kofte": 7.0,
+     "ekmek": 5.5,
+     "denge": 5.5,
+     "sos": 6.0,
+     "ozgunluk": 6.5,
+     "malzeme": 6.0,
+     "temizlik": 9.5,
+     "tutum": 7.0,
+     "yanlar": 6.0,
+     "fiyat": 2.5
+    },
+    {
+     "kofte": 9.0,
+     "denge": 1.0,
+     "sos": 9.0,
+     "ozgunluk": 8.0,
+     "malzeme": 8.0,
+     "temizlik": 4.0,
+     "tutum": 0.5,
+     "yanlar": 0.5
+    },
+    {
+     "kofte": 6.5,
+     "ekmek": 6.5,
+     "denge": 4.5,
+     "sos": 0.5,
+     "ozgunluk": 7.0,
+     "malzeme": 9.0,
+     "temizlik": 4.0,
+     "tutum": 8.5,
+     "yanlar": 9.5,
+     "fiyat": 6.5
+    },
+    {
+     "kofte": 2.5,
+     "ekmek": 3.5,
+     "denge": 6.0,
+     "sos": 9.0,
+     "ozgunluk": 9.0,
+     "malzeme": 4.0,
+     "temizlik": 0.0,
+     "yanlar": 2.5,
+     "fiyat": 7.0
+    }
+   ],
+   "ortalama": {
+    "kofte": 5.1,
+    "ekmek": 4.6875,
+    "denge": 5.9,
+    "sos": 8.2,
+    "ozgunluk": 4.05,
+    "malzeme": 3.05,
+    "temizlik": 4.3,
+    "tutum": 5.375,
+    "yanlar": 4.5,
+    "fiyat": 4.0
+   },
+   "toplam": 51.4
+  },
+  {
+   "ekip": 0,
+   "kisiler": [
+    {
+     "kofte": 3.5,
+     "ekmek": 9.0,
+     "denge": 1.5,
+     "sos": 7.5,
+     "ozgunluk": 3.0,
+     "malzeme": 0.0,
+     "temizlik": 0.0,
+     "tutum": 0.0,
+     "yanlar": 5.0,
+     "fiyat": 0.5
+    },
+    {
+     "kofte": 6.2,
+     "ekmek": 1.0,
+     "denge": 4.2,
+     "sos": 8.9,
+     "ozgunluk": 1.0,
+     "malzeme": 8.8,
+     "temizlik": 7.6,
+     "tutum": 0.8,
+     "yanlar": 0.0,
+     "fiyat": 2.4
+    },
+    {
+     "kofte": 0.7,
+     "ekmek": 2.5,
+     "denge": 0.9,
+     "sos": 6.9,
+     "ozgunluk": 9.3,
+     "malzeme": 3.2,
+     "temizlik": 7.3,
+     "tutum": 7.2,
+     "fiyat": 0.2
+    },
+    {
+     "kofte": 6.5,
+     "ekmek": 3.5,
+     "sos": 1.5,
+     "ozgunluk": 5.5,
+     "malzeme": 9.5,
+     "tutum": 4.5,
+     "yanlar": 5.0,
+     "fiyat": 9.0
+    }
+   ],
+   "ortalama": {
+    "kofte": 4.225,
+    "ekmek": 4.0,
+    "denge": 2.2,
+    "sos": 6.2,
+    "ozgunluk": 4.7,
+    "malzeme": 5.375,
+    "temizlik": 4.9667,
+    "tutum": 3.125,
+    "yanlar": 3.3333,
+    "fiyat": 3.025
+   },
+   "toplam": 41.4
+  },
+  {
+   "ekip": 0,
+   "kisiler": [
+    {
+     "kofte": 1.2,
+     "ekmek": 5.5,
+     "denge": 2.5,
+     "ozgunluk": 6.5,
+     "malzeme": 5.1,
+     "temizlik": 7.6,
+     "tutum": 2.6,
+     "yanlar": 7.4,
+     "fiyat": 5.3
+    },
+    {
+     "kofte": 1.5,
+     "ekmek": 1.0,
+     "denge": 3.5,
+     "sos": 5.0,
+     "ozgunluk": 2.0,
+     "malzeme": 6.5,
+     "temizlik": 2.0,
+     "tutum": 4.0,
+     "yanlar": 10.0,
+     "fiyat": 4.0
+    },
+    {
+     "kofte": 1.0,
+     "ekmek": 0.0,
+     "denge": 4.0,
+     "sos": 10.0,
+     "ozgunluk": 9.5,
+     "malzeme": 3.5,
+     "temizlik": 9.0,
+     "tutum": 7.0,
+     "yanlar": 2.5,
+     "fiyat": 9.0
+    },
+    {
+     "kofte": 5.8,
+     "ekmek": 7.7,
+     "denge": 6.9,
+     "sos": 1.6,
+     "ozgunluk": 4.6,
+     "malzeme": 9.5,
+     "temizlik": 6.4,
+     "tutum": 6.9,
+     "yanlar": 1.5,
+     "fiyat": 3.3
+    }
+   ],
+   "ortalama": {
+    "kofte": 2.375,
+    "ekmek": 3.55,
+    "denge": 4.225,
+    "sos": 5.5333,
+    "ozgunluk": 5.65,
+    "malzeme": 6.15,
+    "temizlik": 6.25,
+    "tutum": 5.125,
+    "yanlar": 5.35,
+    "fiyat": 5.4
+   },
+   "toplam": 42.1
+  },
+  {
+   "ekip": 0,
+   "kisiler": [
+    {
+     "kofte": 9.5,
+     "ekmek": 0.9,
+     "denge": 0.8,
+     "ozgunluk": 3.7,
+     "malzeme": 0.8,
+     "temizlik": 1.7,
+     "tutum": 0.5,
+     "fiyat": 6.6
+    },
+    {
+     "kofte": 0.0,
+     "ekmek": 5.5,
+     "denge": 3.5,
+     "ozgunluk": 8.0,
+     "malzeme": 3.0,
+     "temizlik": 9.0,
+     "tutum": 6.0,
+     "fiyat": 5.0
+    },
+    {
+     "kofte": 1.5,
+     "ekmek": 6.5,
+     "denge": 8.0,
+     "sos": 2.0,
+     "ozgunluk": 7.5,
+     "malzeme": 8.0,
+     "temizlik": 2.0,
+     "tutum": 0.5,
+     "fiyat": 9.0
+    }
+   ],
+   "ortalama": {
+    "kofte": 3.6667,
+    "ekmek": 4.3,
+    "denge": 4.1,
+    "sos": 2.0,
+    "ozgunluk": 6.4,
+    "malzeme": 3.9333,
+    "temizlik": 4.2333,
+    "tutum": 2.3333,
+    "fiyat": 6.8667
+   },
+   "toplam": 39.1
+  },
+  {
+   "ekip": 1,
+   "kisiler": [
+    {
+     "kofte": 6.6,
+     "denge": 2.1,
+     "sos": 2.0,
+     "ozgunluk": 8.4,
+     "malzeme": 7.3,
+     "temizlik": 0.1,
+     "tutum": 1.7,
+     "yanlar": 2.3,
+     "fiyat": 1.8
+    },
+    {
+     "kofte": 4.8,
+     "ekmek": 5.6,
+     "denge": 5.2,
+     "sos": 0.5,
+     "ozgunluk": 9.6,
+     "malzeme": 7.7,
+     "temizlik": 3.6,
+     "fiyat": 8.2
+    }
+   ],
+   "ortalama": {
+    "kofte": 5.88,
+    "ekmek": 5.6,
+    "denge": 3.34,
+    "sos": 1.4,
+    "ozgunluk": 8.88,
+    "malzeme": 7.46,
+    "temizlik": 1.5,
+    "tutum": 1.7,
+    "yanlar": 2.3,
+    "fiyat": 4.36
+   },
+   "toplam": 49.3
   }
  ]
 }

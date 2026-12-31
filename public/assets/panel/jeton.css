@@ -38,7 +38,7 @@
   --y-p-satir-sira: var(--m-3); /* .ad-rank, .mk-no */
   --y-p-satir-ad: var(--m-2); /* .ad-rowname, .mk-ad b */
   --y-p-satir-puan: var(--y-4); /* .ad-total, .mk-puan */
-  --y-p-etiket: var(--m-4); /* .ad-chip, .ad-badge, .ad-kind, .ad-hal */
+  --y-p-etiket: var(--m-4); /* .ad-chip, .ad-badge, .ad-hal */
 
   /* pano, misafirler, ayarlar, çekim listesi */
   --y-p-pano-baslik: var(--y-2); /* .pn-durak h2 */
@@ -60,7 +60,7 @@
   --y-p-ben: var(--m-4); /* .ad-ben */
   --y-p-veren-ad: var(--m-2); /* .ad-verenler b */
 
-  /* fotoğraf ve video */
+  /* fotoğraflar */
   --y-p-medya-baslik: var(--m-2); /* .ad-mediahead h3 */
 
   /* mekan düzenleme */

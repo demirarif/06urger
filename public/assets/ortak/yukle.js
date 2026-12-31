@@ -1,104 +1,71 @@
-/* Fotoğraf ve video yükleme. Panel ve misafir sayfası aynı yolu kullanır: önce sunucudan adres istenir; adres gelirse dosya doğrudan depoya gider, gelmezse sunucunun kendisine yüklenir.
-   var is = Yukle({ yer, tur, dosya, api, enCok, ilerle, kapandi }); is.soz → { media }, is.dur() yarıda keser
-   yer: '/api/…/places/<no>/media/<alan>' · tur: 'photo' ya da 'video' · api(yöntem, yol, gövde): sayfanın kendi istek işlevi · enCok: MB · ilerle(0 ile 1 arası) · kapandi(): oturum bitmiş
-   @verir Yukle
-   @gerek ortak/ortak */
+/* Fotoğraf yükleme. Panel ve misafir sayfası aynı yolu kullanır: fotoğraf burada isteğe sığacak boya iner, sunucu WebP'ye çevirip saklar (sunucu/resim.py).
+   var is = Yukle({ yer, dosya, ilerle, kapandi }); is.soz → { media }, is.dur() yarıda keser
+   yer: '/api/…/places/<no>/media/<alan>' · ilerle(0 ile 1 arası) · kapandi(): oturum bitmiş
+   @verir Yukle */
 (function () {
   'use strict';
-  var KABUL = { photo: 'image/jpeg,image/png,image/webp', video: 'video/*' }; // image/* yazılırsa iPhone HEIC gönderir; böyle yazılınca JPEG'e kendisi çevirir
-  var TURLER = {
-    photo: ['image/jpeg', 'image/png', 'image/webp'],
-    video: ['video/mp4', 'video/quicktime', 'video/webm']
-  };
-  // bazı telefonlar videonun türünü boş bırakır
-  function turu(f) {
-    if (f.type) return f.type;
-    return /\.mov$/i.test(f.name || '') ? 'video/quicktime' : /\.mp4$/i.test(f.name || '') ? 'video/mp4' : '';
+  var TURLER = ['image/jpeg', 'image/png', 'image/webp'], // image/* yazılırsa iPhone HEIC gönderir; böyle yazılınca JPEG'e kendisi çevirir
+    UZUN = 2400, // sitedeki büyük hali 2000: son küçültmeyi sunucu yapar
+    EN_COK = 4 * 1024 * 1024, // sunucu/ayar.py, MAX_UPLOAD
+    NITELIK = [0.92, 0.84, 0.72, 0.55]; // ilki yeter; çok ayrıntılı resim sığmazsa sıradaki
+
+  function hata(yazi, ne) {
+    var e = new Error(yazi);
+    if (ne) e[ne] = true;
+    return e;
   }
-  // büyük fotoğraf uzun kenarı 2400 olana kadar küçülür
-  function kucult(file) {
-    return new Promise(function (res) {
-      var url = URL.createObjectURL(file),
-        img = new Image();
+  /* Türü ve boyu uygun dosya olduğu gibi gider. Ötekini tarayıcı açar, küçültür, JPEG yapar; açamazsa dosya alınmaz */
+  function hazirla(f) {
+    return new Promise(function (tamam, olmadi) {
+      var url = URL.createObjectURL(f),
+        img = new Image(),
+        uygun = TURLER.indexOf(f.type) >= 0 && f.size <= EN_COK;
+      function bitti(b) {
+        URL.revokeObjectURL(url);
+        if (b) tamam(b);
+        else olmadi(hata('Dosya açılamadı. Fotoğraf JPEG, PNG ya da WebP olmalı.', 'alinmaz'));
+      }
+      img.onerror = function () {
+        bitti(uygun && f); // sunucu da bakar
+      };
       img.onload = function () {
-        var long = Math.max(img.naturalWidth, img.naturalHeight);
-        if (long <= 2400) {
-          URL.revokeObjectURL(url);
-          res(file);
-          return;
-        }
-        var k = 2400 / long,
-          c = document.createElement('canvas');
+        var k = Math.min(1, UZUN / Math.max(img.naturalWidth, img.naturalHeight));
+        if (uygun && k === 1) return bitti(f);
+        var c = document.createElement('canvas'),
+          x = c.getContext('2d');
         c.width = Math.round(img.naturalWidth * k);
         c.height = Math.round(img.naturalHeight * k);
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        URL.revokeObjectURL(url);
-        c.toBlob(
-          function (b) {
-            if (!b) {
-              res(file);
-              return;
-            }
-            b.name = String(file.name || 'foto').replace(/\.[^.]+$/, '') + '.jpg';
-            res(b);
-          },
-          'image/jpeg',
-          0.88
-        );
-      };
-      img.onerror = function () {
-        URL.revokeObjectURL(url);
-        res(file);
+        x.fillStyle = '#fff'; // saydam yerler JPEG'de siyah kalmasın
+        x.fillRect(0, 0, c.width, c.height);
+        x.imageSmoothingQuality = 'high';
+        x.drawImage(img, 0, 0, c.width, c.height);
+        (function dene(i) {
+          c.toBlob(
+            function (b) {
+              if (b && b.size > EN_COK && i + 1 < NITELIK.length) return dene(i + 1);
+              c.width = c.height = 0; // iPhone tuvallere ayırdığı belleği kendisi hemen bırakmaz
+              bitti(b && b.size <= EN_COK ? b : uygun && f);
+            },
+            'image/jpeg',
+            NITELIK[i]
+          );
+        })(0);
       };
       img.src = url;
     });
   }
 
   function Yukle(o) {
-    var f = o.dosya,
-      type = turu(f),
-      x = null,
+    var x = null,
       durdu = false;
-    // dosyanın kendisi alınmıyor: yeniden denemek sonucu değiştirmez
-    function alinmaz(m) {
-      var e = new Error(m);
-      e.alinmaz = true;
-      return Promise.reject(e);
-    }
-    function kesildi() {
-      var e = new Error('Yükleme durduruldu.');
-      e.durdu = true;
-      return e;
-    }
-    function basla() {
-      if (TURLER[o.tur].indexOf(type) < 0)
-        return alinmaz(
-          o.tur === 'video'
-            ? 'Bu alan MP4, MOV ya da WebM video kabul eder.'
-            : 'Bu alan JPEG, PNG ya da WebP fotoğraf kabul eder.'
-        );
-      if (o.tur === 'video' && f.size > o.enCok * 1024 * 1024)
-        return alinmaz('Dosya ' + o.enCok + ' MB sınırını aşıyor.');
-      return (o.tur === 'photo' ? kucult(f) : Promise.resolve(f)).then(function (body) {
-        if (durdu) throw kesildi();
-        return o.api('POST', o.yer + '/adres', { tur: body.type || type, boyut: body.size }).then(function (r) {
-          if (durdu) throw kesildi();
-          return gonder(body, r);
-        });
-      });
-    }
-    function gonder(body, r) {
-      var ad = body.name || f.name || 'dosya',
-        dis = r.yukle;
-      return new Promise(function (res, rej) {
+    function gonder(b) {
+      return new Promise(function (tamam, olmadi) {
+        if (durdu) return olmadi(hata('Yükleme durduruldu.', 'durdu'));
         x = new XMLHttpRequest();
-        x.open('PUT', dis || o.yer);
-        if (!dis) {
-          x.withCredentials = true;
-          x.setRequestHeader('X-Requested-With', '06urger');
-          x.setRequestHeader('X-Filename', encodeURIComponent(ad));
-        }
-        x.setRequestHeader('Content-Type', body.type || type);
+        x.open('PUT', o.yer);
+        x.setRequestHeader('X-Requested-With', '06urger');
+        x.setRequestHeader('X-Filename', encodeURIComponent(o.dosya.name || 'foto'));
+        x.setRequestHeader('Content-Type', b.type);
         x.upload.onprogress = function (e) {
           if (e.lengthComputable && o.ilerle) o.ilerle(e.loaded / e.total);
         };
@@ -109,29 +76,22 @@
           } catch (e) {
             j = {};
           }
-          if (x.status >= 200 && x.status < 300) return res(j);
-          if (x.status === 401 && !dis && o.kapandi) o.kapandi();
-          var e = new Error((!dis && j.error) || 'Yükleme başarısız (' + x.status + ')');
-          if (!dis) e.kod = j.kod;
-          rej(e);
+          if (x.status >= 200 && x.status < 300) return tamam(j);
+          if (x.status === 401 && o.kapandi) o.kapandi();
+          // kod dosya ise sunucu dosyanın kendisini almadı: yeniden denemek sonucu değiştirmez
+          olmadi(hata(j.error || 'Yükleme başarısız (' + x.status + ')', j.kod === 'dosya' && 'alinmaz'));
         };
         x.onerror = function () {
-          rej(new Error('Bağlantı koptu. Dosya duruyor, yeniden dene.'));
+          olmadi(hata('Bağlantı koptu. Fotoğraf duruyor, yeniden dene.'));
         };
         x.onabort = function () {
-          rej(kesildi());
+          olmadi(hata('Yükleme durduruldu.', 'durdu'));
         };
-        x.send(body);
-      }).then(function (j) {
-        x = null;
-        return dis ? o.api('POST', o.yer + '/tamam', { yol: r.yol, ad: ad }) : j;
+        x.send(b);
       });
     }
     return {
-      soz: basla().catch(function (e) {
-        if (e.kod === 'dosya') e.alinmaz = true; // sunucu da dosyanın kendisini almadı
-        throw e;
-      }),
+      soz: hazirla(o.dosya).then(gonder),
       dur: function () {
         durdu = true;
         if (x) x.abort();
@@ -139,6 +99,6 @@
     };
   }
 
-  Yukle.KABUL = KABUL;
+  Yukle.KABUL = TURLER.join();
   window.Yukle = Yukle;
 })();

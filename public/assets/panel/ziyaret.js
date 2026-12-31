@@ -1,5 +1,5 @@
 /* Panel, ziyaret modu: mekandayken adım adım çekim, not ve yorum; tam ekran açılır (#vz).
-   @gerek panel/cekirdek panel/puan panel/medya panel/kabuk panel/duzenle panel/sor ortak/ortak */
+   @gerek panel/cekirdek panel/puan panel/medya panel/kabuk panel/duzenle panel/sor ortak/ortak ortak/yukle */
 (function () {
   'use strict';
   var P = Panel,
@@ -32,7 +32,6 @@
     benYazi = P.benYazi,
     totalBox = P.totalBox,
     refreshTotals = P.refreshTotals,
-    KABUL = P.KABUL,
     upload = P.upload,
     makeDraft = P.makeDraft,
     area = P.area;
@@ -235,53 +234,40 @@
     var back = n > 1 ? '<button type="button" class="dugme ikincil" data-vb>Geri</button>' : '';
     if (st.t === 'slot') {
       var s = st.s,
-        files = placeMedia(p, s.key),
-        video = s.kind === 'video';
+        files = placeMedia(p, s.key);
       vzFrame(
         p,
         steps,
         n,
-        '<div class="vz-kicker"><span class="ad-kind">' +
-          (video ? 'Video' : 'Fotoğraf') +
-          '</span>' +
+        '<div class="vz-kicker">' +
           (s.required
             ? '<span class="ad-badge ad-badge--eksik">Zorunlu</span>'
             : '<span class="ad-badge">İsteğe bağlı</span>') +
-          (files.length ? '<span class="ad-badge ad-badge--ok">' + files.length + ' dosya yüklü</span>' : '') +
+          (files.length ? '<span class="ad-badge ad-badge--ok">' + files.length + ' fotoğraf yüklü</span>' : '') +
           '</div>' +
           '<h1 class="vz-h">' +
           esc(s.label) +
           '</h1>' +
-          '<div class="vz-guide"><div class="vz-phone' +
-          (video ? ' is-video' : '') +
-          '" aria-hidden="true"><i class="vz-rec"></i><svg viewBox="0 0 64 48" width="56"><path d="M8 22c0-10 11-16 24-16s24 6 24 16z" fill="var(--kehribar)"/><rect x="6" y="24" width="52" height="8" rx="4" fill="var(--murekkep)"/><path d="M8 35h48c0 5-4 8-8 8H16c-4 0-8-3-8-8z" fill="var(--kehribar)"/></svg><em>' +
-          (video ? '9:16 dikey' : '4:5 dikey') +
-          '</em></div>' +
+          '<div class="vz-guide"><div class="vz-phone" aria-hidden="true"><svg viewBox="0 0 64 48" width="56"><path d="M8 22c0-10 11-16 24-16s24 6 24 16z" fill="var(--kehribar)"/><rect x="6" y="24" width="52" height="8" rx="4" fill="var(--murekkep)"/><path d="M8 35h48c0 5-4 8-8 8H16c-4 0-8-3-8-8z" fill="var(--kehribar)"/></svg><em>4:5 dikey</em></div>' +
           (s.hint ? '<p class="vz-hint">' + esc(s.hint) + '</p>' : '') +
           '</div>' +
           '<div class="vz-preview" id="vprev" hidden></div>' +
           '<div class="vz-actions" id="vact">' +
           '<label class="dugme b"><input type="file" hidden id="vcam" accept="' +
-          KABUL[s.kind] +
+          Yukle.KABUL +
           '" capture="environment">' +
           ik('kamera') +
           '<span>' +
           (files.length ? 'Bir daha çek' : 'Şimdi çek') +
           '</span></label>' +
           '<label class="dugme ikincil b"><input type="file" hidden id="vgal" accept="' +
-          KABUL[s.kind] +
+          Yukle.KABUL +
           '">Galeriden seç</label></div>' +
           (files.length
-            ? '<div class="ad-thumbs vz-thumbs">' +
+            ? '<div class="vz-thumbs">' +
               files
                 .map(function (m) {
-                  return (
-                    '<figure class="ad-thumb">' +
-                    (m.kind === 'video'
-                      ? '<video src="' + esc(m.url) + '" preload="metadata" muted playsinline></video>'
-                      : '<img src="' + esc(m.url) + '" alt="">') +
-                    '</figure>'
-                  );
+                  return '<img src="' + esc(m.kucuk) + '" alt="">';
                 })
                 .join('') +
               '</div>'
@@ -301,10 +287,9 @@
           url = URL.createObjectURL(f);
         prev.hidden = false;
         prev.innerHTML =
-          (video
-            ? '<video src="' + url + '" controls muted playsinline></video>'
-            : '<img src="' + url + '" alt="Seçilen dosya">') +
-          '<div class="ad-prog"><i style="width:2%"></i></div><p class="vz-upmsg" id="vmsg">Yükleniyor… %0</p>';
+          '<img src="' +
+          url +
+          '" alt="Seçilen fotoğraf"><div class="ad-prog"><i style="width:2%"></i></div><p class="vz-upmsg" id="vmsg">Yükleniyor… %0</p>';
         $('#vact').hidden = true;
         upload(p.id, s, f, function (fr) {
           var pc = Math.round(fr * 100);
@@ -330,6 +315,7 @@
             toast('Yüklendi: ' + s.label, 'ok');
           })
           .catch(function (e) {
+            prev.hidden = !!e.alinmaz; // dosyanın kendisi açılmıyorsa gösterilecek fotoğraf da yok
             var m = $('#vmsg');
             if (m) {
               m.textContent = 'Yüklenemedi. Tekrar dene ya da sonra yükle.';
@@ -508,7 +494,7 @@
           q.baslik = 'Zorunlu içerik eksik.';
           q.yazi =
             miss.length +
-            ' dosya henüz yüklenmedi: ' +
+            ' fotoğraf henüz yüklenmedi: ' +
             miss
               .map(function (k) {
                 return slot(k).label;

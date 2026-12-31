@@ -1,6 +1,6 @@
-/* Misafir sayfasında fotoğraf ve video: karolar, karonun penceresi, küçük resimler (misafir/dosya.js). */
+/* Misafir sayfasında fotoğraflar: karolar, karonun penceresi, küçük resimler (misafir/dosya.js). */
 
-/* karolar: telefonda üstte kapak, altında öteki üç zorunlu, en altta isteğe bağlı üç; geniş ekranda yedisi tek sırada */
+/* karolar: telefonda üstte kapak, altında öteki üçü; geniş ekranda dördü tek sırada */
 .ms-karolar {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -22,14 +22,14 @@
   color: inherit;
   text-align: left;
   overflow: hidden;
-  isolation: isolate; /* köşesi yuvarlak karoda video dışarı taşmasın */
+  isolation: isolate; /* resim yazının altında ama karonun içinde kalsın */
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 .ms-karo:first-child {
   grid-column: 1 / -1;
 }
-.ms-karo :is(img, video) {
+.ms-karo img {
   position: absolute;
   z-index: -1;
   inset: 0;
@@ -178,13 +178,13 @@
   background: var(--murekkep);
   isolation: isolate;
 }
-.ms-resimler :is(img, video) {
+.ms-resimler img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.ms-resimler :is(.is-yuk, .is-hata) :is(img, video) {
+.ms-resimler :is(.is-yuk, .is-hata) img {
   opacity: 0.5;
 }
 .ms-resim-sil,
@@ -227,7 +227,7 @@
 }
 @media (min-width: 860px) {
   .ms-karolar {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .ms-karo {
     min-height: 148px;

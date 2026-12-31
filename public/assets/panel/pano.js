@@ -83,7 +83,7 @@
       esc(p.name) +
       '</h2><p>' +
       P.puanSatiri(p) +
-      '</p></div><ul class="pn-dosya" aria-label="Dosyalar">' +
+      '</p></div><ul class="pn-dosya" aria-label="Fotoğraflar">' +
       P.slotsOrdered()
         .map(function (s) {
           var v = P.placeMedia(p, s.key).length > 0,
@@ -96,7 +96,7 @@
             '"><span class="gizli">' +
             ad +
             '</span>' +
-            ik(v ? 'onay' : s.kind === 'video' ? 'video' : 'kamera', 'k') +
+            ik(v ? 'onay' : 'kamera', 'k') +
             '</li>'
           );
         })
@@ -153,9 +153,9 @@
     if (eksik.length === 1)
       l.push([
         '#/ziyaret/' + eksik[0].id,
-        esc(eksik[0].name) + ': ' + missing(eksik[0]).length + ' zorunlu dosya eksik'
+        esc(eksik[0].name) + ': ' + missing(eksik[0]).length + ' zorunlu fotoğraf eksik'
       ]);
-    else if (eksik.length) l.push(['#/cekim', 'Gidilen ' + eksik.length + ' mekanda zorunlu dosya eksik']);
+    else if (eksik.length) l.push(['#/cekim', 'Gidilen ' + eksik.length + ' mekanda zorunlu fotoğraf eksik']);
     return (
       '<section class="ad-card pn-bekleyen"><h2>Bekleyen işler</h2>' +
       (l.length

@@ -39,8 +39,7 @@ a {
 }
 img,
 svg,
-canvas,
-video {
+canvas {
   max-width: 100%;
 }
 button,
